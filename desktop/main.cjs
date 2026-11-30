@@ -1,0 +1,19 @@
+const {app,BrowserWindow,dialog,ipcMain,Menu}=require('electron');
+const fs=require('node:fs/promises'),path=require('node:path');
+const {BuildManager,validateText,checkTools}=require('./builder.cjs');
+let win,projectPath=null,manager;
+const verify=e=>{if(!win||e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame)throw Error('Недопустимый источник');};
+function handle(name,fn){ipcMain.handle('liter:'+name,async(e,...args)=>{verify(e);return fn(...args)})}
+app.whenReady().then(()=>{
+ const template=app.isPackaged?path.join(process.resourcesPath,'android-template'):path.join(__dirname,'..','android-template');
+ manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
+ win=new BrowserWindow({width:1550,height:940,minWidth:900,minHeight:580,title:'Литер Studio 0.8',backgroundColor:'#141917',webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
+ Menu.setApplicationMenu(null);win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(wc===win.webContents&&['pointerLock','fullscreen'].includes(p)));win.loadFile(path.join(__dirname,'..','index.html'));
+ handle('open',async()=>{const r=await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Литер проект',extensions:['terproj']}]});if(r.canceled)return null;const p=r.filePaths[0],st=await fs.stat(p);if(st.size>128*1024*1024)throw Error('Проект больше 128 МБ');let text=await fs.readFile(p,'utf8');let parsed=JSON.parse(text);if(![1,2].includes(parsed.version)||typeof parsed.code!=='string'||!Array.isArray(parsed.assets))throw Error('Некорректный проект');projectPath=p;return {text,name:path.basename(p)}});
+ handle('save',async r=>{validateText(r.text);const parsed=JSON.parse(r.text);if(![1,2].includes(parsed.version)||typeof parsed.code!=='string'||!Array.isArray(parsed.assets))throw Error('Некорректный проект');if(r.as||!projectPath){let s=await dialog.showSaveDialog(win,{defaultPath:path.basename(String(r.name||'game.terproj')),filters:[{name:'Литер проект',extensions:['terproj']}]});if(s.canceled)return null;projectPath=s.filePath;}await fs.writeFile(projectPath,r.text,'utf8');return {name:path.basename(projectPath)}});
+ handle('html',async text=>{validateText(text);let s=await dialog.showSaveDialog(win,{defaultPath:'game.html',filters:[{name:'HTML',extensions:['html']}]});if(s.canceled)return null;await fs.writeFile(s.filePath,text,'utf8');return {name:path.basename(s.filePath)}});
+ handle('tools',checkTools);
+ handle('build',async r=>{if(manager.busy)throw Error('Сборка уже выполняется');manager.validate(r);let d=await dialog.showOpenDialog(win,{title:'Куда сохранить сборку игры',properties:['openDirectory','createDirectory']});if(d.canceled)return {cancelled:true};return manager.build(r,d.filePaths[0])});
+ handle('cancel',()=>manager.cancel());
+});
+app.on('window-all-closed',()=>{manager?.cancel();app.quit()});
