@@ -1,0 +1,56 @@
+{
+  "name": "liter-studio",
+  "version": "0.8.0",
+  "description": "Liter Studio desktop development environment",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage --x64",
+    "test:build": "node --test tests/build.test.cjs",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "40.0.0",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "org.liter.studio",
+    "productName": "Liter Studio",
+    "artifactName": "Liter-Studio-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "desktop/*.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "android-template",
+        "to": "android-template"
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Liter Studio",
+      "uninstallDisplayName": "Liter Studio",
+      "artifactName": "Liter-Studio-Setup-${version}-${arch}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
