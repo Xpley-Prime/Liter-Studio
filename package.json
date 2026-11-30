@@ -1,19 +1,23 @@
 {
   "name": "liter-studio",
-  "version": "0.8.0",
+  "version": "0.9.0-beta.1",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:win": "npm run icon && electron-builder --win nsis --x64 --publish never",
     "dist:linux": "electron-builder --linux AppImage --x64 --publish never",
     "test:build": "node --test tests/build.test.cjs",
-    "dist:portable": "electron-builder --win portable --x64 --publish never"
+    "dist:portable": "electron-builder --win portable --x64 --publish never",
+    "test:language": "node --test tests/language09.test.cjs",
+    "test:browser": "node tests/browser09.cjs",
+    "icon": "node tools/icon09.cjs"
   },
   "devDependencies": {
     "electron": "40.0.0",
-    "electron-builder": "26.0.12"
+    "electron-builder": "26.0.12",
+    "playwright-core": "1.51.1"
   },
   "build": {
     "appId": "org.liter.studio",
@@ -25,7 +29,8 @@
     "files": [
       "index.html",
       "desktop/*.cjs",
-      "package.json"
+      "package.json",
+      "build/icon.png"
     ],
     "extraResources": [
       {
@@ -34,7 +39,8 @@
       }
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "build/icon.png"
     },
     "linux": {
       "target": "AppImage",
