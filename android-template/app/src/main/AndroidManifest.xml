@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <application android:label="@@NAME@@" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:hardwareAccelerated="true" android:allowBackup="false" android:usesCleartextTraffic="false">
+ <activity android:name="org.liter.game.MainActivity" android:exported="true" android:screenOrientation="@@ORIENTATION@@" android:configChanges="keyboardHidden|orientation|screenSize">
+ <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+ </activity></application>
+</manifest>
