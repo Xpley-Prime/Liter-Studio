@@ -1,5 +1,11 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literDesktop',{
+ libraryList:()=>ipcRenderer.invoke('liter:libraryList'),
+ libraryGet:id=>ipcRenderer.invoke('liter:libraryGet',id),
+ libraryPut:r=>ipcRenderer.invoke('liter:libraryPut',r),
+ libraryDelete:id=>ipcRenderer.invoke('liter:libraryDelete',id),
+ libraryPath:()=>ipcRenderer.invoke('liter:libraryPath'),
+ libraryFolder:()=>ipcRenderer.invoke('liter:libraryFolder'),
  openProject:()=>ipcRenderer.invoke('liter:open'),
  saveProject:request=>ipcRenderer.invoke('liter:save',request),
  saveHTML:html=>ipcRenderer.invoke('liter:html',html),
