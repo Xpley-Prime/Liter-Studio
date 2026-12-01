@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "0.9.0",
+  "version": "1.0.0-beta.1.dev.1",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -12,7 +12,9 @@
     "dist:portable": "electron-builder --win portable --x64 --publish never",
     "test:language": "node --test tests/language09.test.cjs",
     "test:browser": "node tests/browser09.cjs",
-    "icon": "node tools/icon09.cjs"
+    "icon": "node tools/icon09.cjs",
+    "test:foundation": "node --test tests/foundation10.test.cjs",
+    "test:studio10": "node tests/studio10.cjs"
   },
   "devDependencies": {
     "electron": "40.0.0",

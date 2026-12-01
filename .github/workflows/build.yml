@@ -2,7 +2,7 @@ name: Liter Studio Windows and web
 on:
   workflow_dispatch:
   push:
-    branches: [main, v0.9-preview]
+    branches: [main, v0.9-preview, v1.0-beta1-development]
 permissions:
   contents: read
 jobs:
@@ -16,9 +16,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm run test:language
+      - run: npm run test:foundation
       - run: npm run test:build
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
+      - run: npm run test:studio10
       - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
