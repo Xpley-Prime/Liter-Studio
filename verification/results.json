@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-02T12:02:43.392Z",
+  "started": "2026-12-02T12:13:05.788Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "b875bba000cfb2cb87df4c7f9639559881fae1df77c97ec9d41409fe8d2fee0c",
-    "desktop/main.cjs": "b2e29731df9f790a71a6756fe4718d9f60b43a2dcbc9828599d669b78910a5f9",
+    "index.html": "2ce832a09d25a62c42c12a7091237b8e092dc4e778bc4ee3aa7136e9a1bd6abf",
+    "desktop/main.cjs": "989e42ca96853149be4d7d33a10aa8b38ba2349e1701a5d16874fd006841bd93",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
   "tests": [
@@ -19,7 +19,7 @@
         "tests/beta2-save.test.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 402
+      "elapsedMs": 419
     },
     {
       "name": "p0-browser",
@@ -28,7 +28,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2450
+      "elapsedMs": 2632
     },
     {
       "name": "uv",
@@ -37,7 +37,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4886
+      "elapsedMs": 4800
     },
     {
       "name": "gui",
@@ -46,7 +46,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2648
+      "elapsedMs": 3263
     },
     {
       "name": "viewport",
@@ -55,7 +55,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5471
+      "elapsedMs": 8298
     },
     {
       "name": "browser-regression",
@@ -64,7 +64,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5014
+      "elapsedMs": 6116
     },
     {
       "name": "studio",
@@ -73,7 +73,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2059
+      "elapsedMs": 2865
     },
     {
       "name": "webgl-audio",
@@ -82,7 +82,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2979
+      "elapsedMs": 3622
     },
     {
       "name": "api-compatibility",
@@ -91,8 +91,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3040
+      "elapsedMs": 3214
     }
   ],
-  "completed": "2026-12-02T12:03:12.345Z"
+  "completed": "2026-12-02T12:13:41.140Z"
 }
