@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-02T12:13:05.788Z",
+  "started": "2026-12-02T12:28:53.101Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "2ce832a09d25a62c42c12a7091237b8e092dc4e778bc4ee3aa7136e9a1bd6abf",
-    "desktop/main.cjs": "989e42ca96853149be4d7d33a10aa8b38ba2349e1701a5d16874fd006841bd93",
+    "index.html": "ff577bcb09b800b8d085265928b076bc06ea7c43b06d52ada3b7de14ef44d863",
+    "desktop/main.cjs": "a4617b10f718f6183da9c27aa2f09338a36f01dc8b130545116eaaf8ae19b7eb",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
   "tests": [
@@ -19,7 +19,7 @@
         "tests/beta2-save.test.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 419
+      "elapsedMs": 266
     },
     {
       "name": "p0-browser",
@@ -28,7 +28,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2632
+      "elapsedMs": 1884
     },
     {
       "name": "uv",
@@ -37,7 +37,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4800
+      "elapsedMs": 3406
     },
     {
       "name": "gui",
@@ -46,7 +46,16 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3263
+      "elapsedMs": 2473
+    },
+    {
+      "name": "gui-editor",
+      "command": [
+        "node",
+        "tests/beta2-gui-editor.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3197
     },
     {
       "name": "viewport",
@@ -55,7 +64,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 8298
+      "elapsedMs": 5467
     },
     {
       "name": "browser-regression",
@@ -64,7 +73,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6116
+      "elapsedMs": 4359
     },
     {
       "name": "studio",
@@ -73,7 +82,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2865
+      "elapsedMs": 1590
     },
     {
       "name": "webgl-audio",
@@ -82,7 +91,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3622
+      "elapsedMs": 2345
     },
     {
       "name": "api-compatibility",
@@ -91,8 +100,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3214
+      "elapsedMs": 2153
     }
   ],
-  "completed": "2026-12-02T12:13:41.140Z"
+  "completed": "2026-12-02T12:29:20.245Z"
 }

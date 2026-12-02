@@ -58,7 +58,7 @@
 | ED-07 | Частицы | Runtime эмиттеры есть; визуальный редактор отсутствует. | index.html:399 | Только исходники |
 | ED-08 | Анимации | Ключи и скелет частичные; blending/веса/полный Timeline не закрыты. | index.html:338 | Только исходники |
 | ED-09 | Звук | Управляемый preview реализован; waveform/cut/fade/export не завершены. | index.html:931 | tests/beta2-browser.cjs |
-| ED-10 | GUI | Базовый визуальный GUI есть; hierarchy/layout/viewport не завершены. | index.html:968 | Только исходники |
+| ED-10 | GUI | dev.4: визуальные контейнеры, hierarchy/layout, native controls, Undo/Redo и безопасный GUI-блок проверены; визуальное наполнение viewport и полный GUI-контракт не завершены. | index.html:968 | Только исходники |
 | ED-11 | Сцена и катсцены | Timeline и сцена частичные; scene assets и полноценный монтаж не завершены. | index.html:1174 | tests/browser09.cjs |
 | ED-12 | Согласованность редакторов | Нет единого undo и stable asset IDs для всех редакторов. | index.html:1042 | Только исходники |
 | SDK-01 | Формат .teraddon | Manifest/архив аддона не реализован. | Нет реализации / см. desktop и workflow | Только исходники |

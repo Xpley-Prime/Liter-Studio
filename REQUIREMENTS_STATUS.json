@@ -826,9 +826,9 @@
       "acceptance": "Создать экран камер и меню, проверить mouse/touch, 16:9/4:3/portrait, разные эффекты текста, экспорт.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Базовый визуальный GUI есть; hierarchy/layout/viewport не завершены.",
-      "source": "index.html:968",
-      "test": null,
+      "finding": "dev.4: визуальные контейнеры, hierarchy/layout, native controls, Undo/Redo и безопасный GUI-блок проверены; визуальное наполнение viewport и полный GUI-контракт не завершены.",
+      "source": "index.html: guiRender14 / guiCode / guiValidate14",
+      "test": "tests/beta2-gui-editor.cjs",
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
     },

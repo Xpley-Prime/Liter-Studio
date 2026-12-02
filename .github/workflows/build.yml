@@ -23,6 +23,7 @@ jobs:
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
+      - run: node tests/beta2-gui-editor.cjs
       - run: node tests/beta2-viewport.cjs
       - run: node tests/beta2-api.cjs
       - run: npm run test:build

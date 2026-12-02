@@ -1,22 +1,22 @@
-✔ failed Save As preserves previous destination; later saves recover (2.8278ms)
-✔ concurrent saves serialize dialogs and writes in request order (19.4831ms)
-✔ cancelled Save As retains path and writes nothing (0.4851ms)
-✔ opening another document during a write does not redirect its next save (7.2946ms)
-✔ queued old-document save is rejected after opening a different document (1.4605ms)
-✔ request validation (2.5558ms)
-✔ native kit generation and escaping (111.2212ms)
-✔ missing builder does not claim successful executable (44.6815ms)
-✔ LANG-01/02: typed binding, nullable and typed defaults, legacy dynamic (9.8224ms)
-✔ LANG-03: vector operations (1.2024ms)
-✔ K02: a breakpoint cannot skip sibling handlers (1.0436ms)
-✔ K03/K10/K12: constants, modulo zero, operator string (1.1796ms)
-✔ UI-06/08: native catalog create, restart, backup, folder and trash (66.4562ms)
-✔ legacy arithmetic, arrays, functions and frame (6.2633ms)
-✔ new grammar: else-if, dictionaries, defaults, foreach, lexical scope and catch (3.5292ms)
-✔ parallel waits, startup, condition, payload, reentrancy guard and cancellation (1.2753ms)
-✔ errors contain a line; asynchronous error does not kill other handlers (1.3477ms)
-✔ classes: independent fields, constructor defaults, methods, immutable enum (0.8091ms)
-✔ timer repeats and cancels, debug pauses before a statement and steps (1.3458ms)
+✔ failed Save As preserves previous destination; later saves recover (2.1377ms)
+✔ concurrent saves serialize dialogs and writes in request order (21.6502ms)
+✔ cancelled Save As retains path and writes nothing (0.4776ms)
+✔ opening another document during a write does not redirect its next save (2.9082ms)
+✔ queued old-document save is rejected after opening a different document (1.0303ms)
+✔ request validation (1.1204ms)
+✔ native kit generation and escaping (68.0659ms)
+✔ missing builder does not claim successful executable (26.8222ms)
+✔ LANG-01/02: typed binding, nullable and typed defaults, legacy dynamic (6.562ms)
+✔ LANG-03: vector operations (0.5575ms)
+✔ K02: a breakpoint cannot skip sibling handlers (0.5313ms)
+✔ K03/K10/K12: constants, modulo zero, operator string (0.5422ms)
+✔ UI-06/08: native catalog create, restart, backup, folder and trash (49.1194ms)
+✔ legacy arithmetic, arrays, functions and frame (4.183ms)
+✔ new grammar: else-if, dictionaries, defaults, foreach, lexical scope and catch (1.5897ms)
+✔ parallel waits, startup, condition, payload, reentrancy guard and cancellation (0.6665ms)
+✔ errors contain a line; asynchronous error does not kill other handlers (0.9092ms)
+✔ classes: independent fields, constructor defaults, methods, immutable enum (0.5947ms)
+✔ timer repeats and cancels, debug pauses before a statement and steps (1.0726ms)
 ℹ tests 19
 ℹ suites 0
 ℹ pass 19
@@ -24,4 +24,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 323.9858
+ℹ duration_ms 198.437
