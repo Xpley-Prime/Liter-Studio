@@ -62,6 +62,28 @@ const { pathToFileURL } = require('node:url');
     },pairSource);
     for(const [v1,v2] of pairs){assert.ok(Math.abs(v1+3.5)<1e-8);assert.ok(Math.abs(v2-1.5)<1e-8)}
     console.log('PASS: four sphere/box shape orders give analytic elastic velocities for unequal masses.');
+    const fastSource=fs.readFileSync(path.resolve(__dirname,'../EXAMPLES/FAST_BODY_CONTACTS.ter'),'utf8');
+    const sweeps=await page.evaluate(source=>{
+      const a=engine.api;
+      function runCase(first,second,mode){
+        engine.reset();
+        const rt=Liter.runtime(a);rt.start(Liter.compile(source));
+        const left=a.объект('левый'),right=a.объект('правый');
+        a.контакты_тела(left,first);a.контакты_тела(right,second);
+        if(mode==='off')a.непрерывная_коллизия(right,false);
+        if(mode==='corner'){right.з=.9;right.у+=.9}
+        if(mode==='layers'){a.слой(left,'a');a.слой(right,'b');a.слои_сталкиваются('a','b',false)}
+        if(mode==='wall')a.стена('стена',-.8,2,0,.1,3,3,'белый');
+        engine.update(1/120);
+        rt.dispose();
+        return [left.х,right.х,a.скорость_тела(left).х,a.скорость_тела(right).х];
+      }
+      return {pairs:['шар','коробка'].flatMap(a=>['шар','коробка'].map(b=>runCase(a,b))),off:runCase('шар','шар','off'),corner:runCase('шар','коробка','corner'),layers:runCase('шар','шар','layers'),wall:runCase('шар','шар','wall')};
+    },fastSource);
+    for(const pair of sweeps.pairs)for(const [i,value] of [-4.5,3.5,-840,360].entries())assert.ok(Math.abs(pair[i]-value)<1e-7,JSON.stringify(pair));
+    for(const miss of [sweeps.off,sweeps.corner,sweeps.layers])assert.deepEqual(miss,[6,0,960,-240]);
+    assert.ok(sweeps.wall[0]<-.8 && sweeps.wall[2]===-960);
+    console.log('PASS: swept moving pairs, four shape orders, time of impact, remaining motion, rounded corner miss, disabled modes and earlier wall.');
     const filtered=await page.evaluate(source=>{
       engine.reset();
       const a=engine.api,rt=Liter.runtime(a);

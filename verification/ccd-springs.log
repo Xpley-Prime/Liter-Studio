@@ -1,3 +1,4 @@
 PASS: four sphere/box shape orders give analytic elastic velocities for unequal masses.
+PASS: swept moving pairs, four shape orders, time of impact, remaining motion, rounded corner miss, disabled modes and earlier wall.
 PASS: spring lifts weight, applies equal opposite impulses and releases both anchors.
 PASS: legacy tunnelling reproduced; swept collision matches expected rebound, rotation, round collider, vertical hit, miss and full search.
