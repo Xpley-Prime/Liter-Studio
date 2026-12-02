@@ -23,7 +23,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  await row('фонарь').click();assert.equal(await parent.inputValue(),'основание');
  await p.locator('#lvApply').click();
  const source=await p.locator('#code').inputValue();
- assert.ok(source.endsWith(before));assert.match(source,/смени_родителя\("фонарь", "основание", да\)/);
+ assert.ok(source.startsWith('# >>> ЛИТЕР УРОВЕНЬ'),await p.locator('#lvMsg').textContent());assert.ok(source.endsWith(before));assert.match(source,/смени_родителя\("фонарь", "основание", да\)/);
  const result=await p.evaluate(async()=>{
   const stored=pack();await restoreProject(JSON.parse(JSON.stringify(stored)));run();
   if(!running)throw Error(document.querySelector('#log').textContent);
