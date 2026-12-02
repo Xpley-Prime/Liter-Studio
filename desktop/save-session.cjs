@@ -7,7 +7,9 @@ class SaveSession {
  constructor(write=atomicWrite){this.path=null;this.queue=Promise.resolve();this.write=write;this.revision=0}
  setPath(file){this.path=file;this.revision++}
  save(request,choose){
+  const requestedRevision=this.revision;
   const task=this.queue.then(async()=>{
+   if(requestedRevision!==this.revision)throw Error('Проект изменился до начала сохранения; повторите сохранение текущего проекта');
    let target=this.path,revision=this.revision;
    if(request.as||!target){target=await choose(request.name);if(!target)return null}
    await this.write(target,request.text,true);

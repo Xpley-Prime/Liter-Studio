@@ -1,11 +1,11 @@
 {
-  "started": "2026-12-02T11:52:40.981Z",
+  "started": "2026-12-02T11:58:37.325Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
     "index.html": "cd302e4a009e0bebe804e76e8481357f654ce26491536566f0711c7ce1507dd9",
     "desktop/main.cjs": "b2e29731df9f790a71a6756fe4718d9f60b43a2dcbc9828599d669b78910a5f9",
-    "desktop/save-session.cjs": "b6bf071e6569f7776db11d00e1f8782b9ac635cc5beac231f3f3b4bc23dad254"
+    "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
   "tests": [
     {
@@ -19,7 +19,7 @@
         "tests/beta2-save.test.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 332
+      "elapsedMs": 467
     },
     {
       "name": "p0-browser",
@@ -28,7 +28,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2178
+      "elapsedMs": 3461
     },
     {
       "name": "uv",
@@ -37,7 +37,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4010
+      "elapsedMs": 5134
     },
     {
       "name": "gui",
@@ -46,7 +46,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3027
+      "elapsedMs": 3630
     },
     {
       "name": "viewport",
@@ -55,7 +55,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6350
+      "elapsedMs": 8522
     },
     {
       "name": "browser-regression",
@@ -64,7 +64,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5375
+      "elapsedMs": 5781
     },
     {
       "name": "studio",
@@ -73,7 +73,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2408
+      "elapsedMs": 2484
     },
     {
       "name": "webgl-audio",
@@ -82,7 +82,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3271
+      "elapsedMs": 3219
     },
     {
       "name": "api-compatibility",
@@ -91,8 +91,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3419
+      "elapsedMs": 2972
     }
   ],
-  "completed": "2026-12-02T11:53:11.357Z"
+  "completed": "2026-12-02T11:59:13.001Z"
 }
