@@ -31,6 +31,8 @@ jobs:
       - run: node tests/beta2-intelligence-browser.cjs
       - run: node tests/beta2-spatial-browser.cjs
       - run: node tests/beta2-profiler-browser.cjs
+      - run: node tests/beta2-instancing.cjs
+      - run: node tests/beta2-capacity.cjs
       - run: node tests/beta2-viewport.cjs
       - run: node tests/beta2-api.cjs
       - run: npm run test:build

@@ -1,9 +1,9 @@
 {
-  "started": "2026-12-02T14:06:34.857Z",
+  "started": "2026-12-02T14:23:51.794Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "a32e2da80e0e7b4a70ff2c9f966b6fdca5de1ebab625e11f1059074a702b8c7b",
+    "index.html": "eb8a3fd83e03c3df31621fa91303b9f241162d637eafe2902174dbe9487081d3",
     "desktop/main.cjs": "31c90f235fbae882a5d3124a3906c8fa6c990d5cc3749b196b7a437f0ddf5e46",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
@@ -24,7 +24,7 @@
         "tests/beta2-profiler.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 476
+      "elapsedMs": 327
     },
     {
       "name": "p0-browser",
@@ -33,7 +33,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2050
+      "elapsedMs": 1679
     },
     {
       "name": "uv",
@@ -42,7 +42,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3665
+      "elapsedMs": 3018
     },
     {
       "name": "gui",
@@ -51,7 +51,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2544
+      "elapsedMs": 2126
     },
     {
       "name": "gui-editor",
@@ -60,7 +60,7 @@
         "tests/beta2-gui-editor.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2196
+      "elapsedMs": 1961
     },
     {
       "name": "gui-style",
@@ -69,7 +69,7 @@
         "tests/beta2-gui-style.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1920
+      "elapsedMs": 1589
     },
     {
       "name": "inventory",
@@ -78,7 +78,7 @@
         "tests/beta2-inventory.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 15978
+      "elapsedMs": 11940
     },
     {
       "name": "inventory-edges",
@@ -87,7 +87,7 @@
         "tests/beta2-inventory-edges.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 8886
+      "elapsedMs": 6101
     },
     {
       "name": "modules-browser",
@@ -96,7 +96,7 @@
         "tests/beta2-modules-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2539
+      "elapsedMs": 2192
     },
     {
       "name": "intelligence-browser",
@@ -105,7 +105,7 @@
         "tests/beta2-intelligence-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3490
+      "elapsedMs": 3169
     },
     {
       "name": "spatial-browser",
@@ -114,7 +114,7 @@
         "tests/beta2-spatial-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3665
+      "elapsedMs": 2967
     },
     {
       "name": "profiler-browser",
@@ -123,7 +123,25 @@
         "tests/beta2-profiler-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 8496
+      "elapsedMs": 7311
+    },
+    {
+      "name": "instancing",
+      "command": [
+        "node",
+        "tests/beta2-instancing.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2528
+    },
+    {
+      "name": "capacity",
+      "command": [
+        "node",
+        "tests/beta2-capacity.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 5003
     },
     {
       "name": "viewport",
@@ -132,7 +150,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5369
+      "elapsedMs": 5207
     },
     {
       "name": "browser-regression",
@@ -141,7 +159,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4930
+      "elapsedMs": 4872
     },
     {
       "name": "studio",
@@ -150,7 +168,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1767
+      "elapsedMs": 2242
     },
     {
       "name": "webgl-audio",
@@ -159,7 +177,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2557
+      "elapsedMs": 2542
     },
     {
       "name": "api-compatibility",
@@ -168,19 +186,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2235
-    },
-    {
-      "name": "desktop-build-and-layout-after-title-fix",
-      "commands": [
-        "node --test tests/build.test.cjs",
-        "node tests/layout11.cjs"
-      ],
-      "exitCode": 0,
-      "note": "Only desktop title changed after suite; version now uses app.getVersion(). 3 build tests and 13 Electron window/DPI combinations passed.",
-      "completed": "2026-12-02T14:10:22.971Z",
-      "evidence": "verification/desktop-layout.json"
+      "elapsedMs": 2428
     }
   ],
-  "completed": "2026-12-02T14:07:47.745Z"
+  "completed": "2026-12-02T14:25:01.092Z"
 }
