@@ -1,0 +1,71 @@
+{
+  "started": "2026-12-02T11:32:26.675Z",
+  "platform": "win32",
+  "node": "v24.13.0",
+  "source": {
+    "index.html": "fcb857b01f2293a536f38040c755333c1fba1f96be845fca938d245c8c6cb7c3",
+    "desktop/main.cjs": "a811e3d5bdf2ba8d2f5d9a950d2c4fd9b1ee86280f0d2dc6da364b32471a2bd7",
+    "desktop/save-session.cjs": "b6bf071e6569f7776db11d00e1f8782b9ac635cc5beac231f3f3b4bc23dad254"
+  },
+  "tests": [
+    {
+      "name": "unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/build.test.cjs",
+        "tests/language09.test.cjs",
+        "tests/foundation10.test.cjs",
+        "tests/beta2-save.test.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 268
+    },
+    {
+      "name": "p0-browser",
+      "command": [
+        "node",
+        "tests/beta2-browser.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 1771
+    },
+    {
+      "name": "uv",
+      "command": [
+        "node",
+        "tests/beta2-uv.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3461
+    },
+    {
+      "name": "browser-regression",
+      "command": [
+        "node",
+        "tests/browser09.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3929
+    },
+    {
+      "name": "studio",
+      "command": [
+        "node",
+        "tests/studio10.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 1810
+    },
+    {
+      "name": "webgl-audio",
+      "command": [
+        "node",
+        "tests/webgl-audio09.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2919
+    }
+  ],
+  "completed": "2026-12-02T11:32:40.839Z"
+}

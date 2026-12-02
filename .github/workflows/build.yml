@@ -2,7 +2,7 @@ name: Liter Studio Windows and web
 on:
   workflow_dispatch:
   push:
-    branches: [main, v0.9-preview, v1.0-beta1-development]
+    branches: [main, v0.9-preview, v1.0-beta1-development, v1.0-beta2-development]
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run test:language
       - run: npm run test:foundation
+      - run: node --test tests/beta2-save.test.cjs
+      - run: node tests/beta2-browser.cjs
+      - run: node tests/beta2-uv.cjs
       - run: npm run test:build
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
