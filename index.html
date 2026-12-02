@@ -260,9 +260,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.23</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.24</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.23
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.24
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="projectList10" data-private10></div><p id="projectMessage10" role="status"></p></dialog>
@@ -307,9 +307,63 @@ var LiterRigid=(()=>{var Zt=Object.defineProperty;var He=Object.getOwnPropertyDe
 </script>
 <script>'use strict';
 const LiterAssets=new Map();
-function parseOBJ(text){const v=[],uv=[],norm=[],tris=[];const idx=(s,a)=>{let n=Number(s);return a[n<0?a.length+n:n-1]};for(const raw of text.split(/\r?\n/)){let [k,...a]=raw.split('#')[0].trim().split(/\s+/);if(k==='v'||k==='vt'||k==='vn'){let t=a.slice(0,k==='vt'?2:3).map(Number);if(t.length!==(k==='vt'?2:3)||!t.every(Number.isFinite))throw Error('Некорректные координаты OBJ');(k==='v'?v:k==='vt'?uv:norm).push(t)}if(k==='f'){let f=a.map(s=>{let [p,t,n]=s.split('/');let q=idx(p,v);if(!q)throw Error('Неверный индекс вершины OBJ');return {p:q,t:idx(t,uv)||[0,0],n:idx(n,norm)}});for(let i=1;i<f.length-1;i++){tris.push([f[0],f[i],f[i+1]]);if(tris.length>20000)throw Error('OBJ: максимум 20 000 треугольников')}}}if(!tris.length)throw Error('OBJ не содержит граней');let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(let p of v)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}let size=hi.map((x,i)=>x-lo[i]),s=Math.max(...size)||1;return {size:size.map(x=>Math.max(.001,x/s)),triangles:tris.map(t=>{let p=t.map(q=>q.p.map((x,i)=>(x-(lo[i]+hi[i])/2)/s));let a=p[1].map((x,i)=>x-p[0][i]),b=p[2].map((x,i)=>x-p[0][i]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n)||1;return {p,n:t.map(q=>q.n||n.map(x=>x/l)),uv:t.map(q=>q.t)}})}}
+function* objGeometry34(text){
+ const vertices=[],uv=[],normals=[],faces=[],triangles=[];
+ const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ const lookup=(key,rows)=>{const n=Number(key);return rows[n<0?rows.length+n:n-1]};
+ let cursor=0,lines=0;
+ while(cursor<text.length){
+  let end=text.indexOf('\n',cursor);if(end<0)end=text.length;
+  const line=text.slice(cursor,end).split('#',1)[0].trim();
+  cursor=end+1;
+  if(++lines%256===0)yield;
+  if(!line)continue;
+  const [kind,...values]=line.split(/\s+/);
+  if(kind==='v'||kind==='vt'||kind==='vn'){
+   const count=kind==='vt'?2:3,point=values.slice(0,count).map(Number);
+   if(point.length!==count||!point.every(Number.isFinite))throw Error('Некорректные координаты OBJ');
+   if(kind==='v'){
+    vertices.push(point);
+    for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],point[i]);hi[i]=Math.max(hi[i],point[i])}
+   }else if(kind==='vt')uv.push(point);else normals.push(point);
+  }else if(kind==='f'){
+   if(values.length-2>20000-faces.length)throw Error('OBJ: максимум 20 000 треугольников');
+   const polygon=values.map(value=>{
+    const [p,t,n]=value.split('/'),point=lookup(p,vertices);
+    if(!point)throw Error('Неверный индекс вершины OBJ');
+    return {p:point,t:lookup(t,uv)||[0,0],n:lookup(n,normals)};
+   });
+   for(let i=1;i<polygon.length-1;i++)faces.push([polygon[0],polygon[i],polygon[i+1]]);
+  }
+ }
+ if(!faces.length)throw Error('OBJ не содержит граней');
+ const size=hi.map((x,i)=>x-lo[i]),scale=Math.max(...size)||1;
+ for(let k=0;k<faces.length;k++){
+  if(k&&k%128===0)yield;
+  const face=faces[k],p=face.map(v=>v.p.map((x,i)=>(x-(lo[i]+hi[i])/2)/scale));
+  const a=p[1].map((x,i)=>x-p[0][i]),b=p[2].map((x,i)=>x-p[0][i]);
+  const normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],length=Math.hypot(...normal)||1;
+  triangles.push({p,n:face.map(v=>v.n||normal.map(x=>x/length)),uv:face.map(v=>v.t)});
+ }
+ return {size:size.map(x=>Math.max(.001,x/scale)),triangles};
+}
+function parseOBJ(text){
+ const iterator=objGeometry34(text);let result;
+ do{result=iterator.next()}while(!result.done);
+ return result.value;
+}
+function yieldWorkspace34(){
+ return new Promise(resolve=>setTimeout(resolve,0));
+}
+async function decodeOBJ34(text){
+ const iterator=objGeometry34(text);let start=performance.now();
+ for(;;){
+  const result=iterator.next();if(result.done)return result.value;
+  if(performance.now()-start>=8){await yieldWorkspace34();start=performance.now()}
+ }
+}
 function dataURL(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
-async function decodeAsset(name,kind,data){if(typeof name!=='string'||!name||name.length>200||typeof data!=='string'||data.length>32*1024*1024)throw Error('Неверный ресурс');if(kind==='model')return {name,kind,data,model:parseOBJ(data)};if(!['image','audio'].includes(kind)||!/^data:(image|audio)\//i.test(data))throw Error('Неверный тип ресурса');if(kind==='image'){let img=new Image();img.src=data;await img.decode();if(img.width>8192||img.height>8192||img.width*img.height>33554432)throw Error('Изображение слишком большое');let c=document.createElement('canvas');let s=Math.min(1,512/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));let x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);return {name,kind,data,image:c}}return {name,kind,data}}
+async function decodeAsset(name,kind,data){if(typeof name!=='string'||!name||name.length>200||typeof data!=='string'||data.length>32*1024*1024)throw Error('Неверный ресурс');if(kind==='model')return {name,kind,data,model:await decodeOBJ34(data)};if(!['image','audio'].includes(kind)||!/^data:(image|audio)\//i.test(data))throw Error('Неверный тип ресурса');if(kind==='image'){let img=new Image();img.src=data;await img.decode();if(img.width>8192||img.height>8192||img.width*img.height>33554432)throw Error('Изображение слишком большое');let c=document.createElement('canvas');let s=Math.min(1,512/Math.max(img.width,img.height));c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));let x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);return {name,kind,data,image:c}}return {name,kind,data}}
 function retroImage(a){if(a.retro)return a.retro;let c=document.createElement('canvas'),s=Math.min(1,96/Math.max(a.image.width,a.image.height));c.width=Math.max(1,Math.round(a.image.width*s));c.height=Math.max(1,Math.round(a.image.height*s));let x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(a.image,0,0,c.width,c.height);let d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4)for(let k=0;k<3;k++)d.data[i+k]=Math.round(d.data[i+k]/8)*8;x.putImageData(d,0,0);return a.retro=c.toDataURL()}
 </script><script>'use strict';
 // Литер: самостоятельный синтаксический анализатор. Не использует eval.
@@ -1760,7 +1814,7 @@ code.addEventListener('input',changed);code.addEventListener('scroll',sync);code
 function physicalKey12(e){const c=e.code||'';if(/^Key[A-Z]$/.test(c))return c.slice(3).toLowerCase();if(/^Digit[0-9]$/.test(c))return c.slice(5);if(c==='Space')return ' ';if(/^(Shift|Control|Alt|Meta)(Left|Right)$/.test(c))return c.replace(/Left|Right/,'').toLowerCase();return c?c.toLowerCase():engine.key(e.key)}
 function restorePointer12(canvas){if(!running||matchMedia('(pointer:coarse)').matches)return;canvas.focus({preventScroll:true});const fail=()=>{$('overlay').textContent='Кликните по сцене, чтобы восстановить управление мышью'};try{let p=canvas.requestPointerLock?.();if(p?.catch)p.catch(fail);else if(!canvas.requestPointerLock)fail()}catch{fail()}}
 let workspaceBusy12=false;
-async function workspaceStage12(label,done,total){let d=$('workspaceProgress12');if(!d){d=document.createElement('dialog');d.id='workspaceProgress12';d.innerHTML='<strong>Загрузка рабочего пространства…</strong><p></p><progress></progress>';document.body.append(d);d.addEventListener('cancel',e=>e.preventDefault())}d.querySelector('p').textContent=label;let p=d.querySelector('progress');if(total){p.max=total;p.value=done}else p.removeAttribute('value');if(!d.open)d.showModal();await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)))}
+async function workspaceStage12(label,done,total){let d=$('workspaceProgress12');if(!d){d=document.createElement('dialog');d.id='workspaceProgress12';d.innerHTML='<strong>Загрузка рабочего пространства…</strong><p></p><progress></progress>';document.body.append(d);d.addEventListener('cancel',e=>e.preventDefault())}d.querySelector('p').textContent=total?label+' · '+Math.floor(done/total*100)+'%':label;let p=d.querySelector('progress');if(total){p.max=total;p.value=done}else p.removeAttribute('value');if(!d.open)d.showModal();await yieldWorkspace34()}
 function workspaceEnd12(){$('workspaceProgress12')?.close()}
 const preview12={audio:null,name:'',volume:1,loop:false,epoch:0,
  async play(asset){let a,epoch;try{if(this.audio&&this.name===asset.name){a=this.audio;epoch=this.epoch}else{this.stop();epoch=this.epoch;this.name=asset.name;a=this.audio=new Audio(asset.data);a.volume=this.volume;a.loop=this.loop;a.onloadedmetadata=a.ontimeupdate=a.onended=()=>this.update();this.update()}await a.play();if(epoch!==this.epoch)a.pause()}catch(e){if(epoch===this.epoch&&this.audio===a){this.stop();log('Предпрослушивание: '+e.message,true)}}},
@@ -1771,7 +1825,42 @@ const preview12={audio:null,name:'',volume:1,loop:false,epoch:0,
 
 const download=(data,name,type='application/json')=>{let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function assetList(){let box=$('assetList');box.replaceChildren();for(let a of LiterAssets.values()){let row=document.createElement('div');row.className='assetrow';if(a.kind==='image'){let im=document.createElement('img');im.src=a.data;row.append(im)}let t=document.createElement('span');t.textContent=({model:'OBJ',image:'Текстура',audio:'Аудио'})[a.kind]+' · '+a.name;row.append(t);if(a.kind==='audio'){let b=document.createElement('button');b.textContent='▶';b.onclick=()=>preview12.play(a);row.append(b)}let b=document.createElement('button');b.textContent='Удалить';b.onclick=()=>{if(confirm('Удалить ресурс? Ссылающийся на него код перестанет работать.')){preview12.stop();LiterAssets.delete(a.name);assetList()}};row.append(b)}if(!LiterAssets.size)box.textContent='Ресурсов пока нет.'}
-$('assets').onclick=()=>{stop();assetList();$('assetDialog').showModal()};$('assetClose').onclick=()=>$('assetDialog').close();$('assetAdd').onclick=()=>$('assetFiles').click();$('assetFiles').onchange=async e=>{for(let f of e.target.files){try{if(f.size>20*1024*1024)throw Error('Файл больше 20 МБ');let kind=/\.obj$/i.test(f.name)?'model':f.type.startsWith('image/')?'image':f.type.startsWith('audio/')||/\.(wav|mp3|ogg|m4a|flac)$/i.test(f.name)?'audio':null;if(!kind)throw Error('Формат не поддержан');if(LiterAssets.has(f.name)&&!confirm('Заменить '+f.name+'?'))continue;let d=kind==='model'?await f.text():await dataURL(f);if(kind==='audio'&&!d.startsWith('data:audio/'))d=d.replace(/^data:[^;]+/,'data:audio/'+f.name.split('.').at(-1));let a=await decodeAsset(f.name,kind,d);LiterAssets.set(a.name,a);log('Импорт: '+a.name)}catch(err){alert(f.name+': '+err.message)}}e.target.value='';assetList()};
+$('assets').onclick=()=>{stop();assetList();$('assetDialog').showModal()};$('assetClose').onclick=()=>$('assetDialog').close();$('assetAdd').onclick=()=>$('assetFiles').click();async function importAssets34(files){
+ if(workspaceBusy12)throw Error('Рабочее пространство занято');
+ const accepted=[],names=new Set(LiterAssets.keys());
+ for(const file of files){
+  if(names.has(file.name)&&!confirm('Заменить '+file.name+'?'))continue;
+  names.add(file.name);accepted.push(file);
+ }
+ if(!accepted.length)return;
+ workspaceBusy12=true;const project=projectExtra10,staged=new Map();
+ try{
+  for(const [index,file] of accepted.entries()){
+   for(;;){
+    try{
+     await workspaceStage12('Импорт ресурса: '+file.name,index,accepted.length);
+     if(file.size>20*1024*1024)throw Error('Файл больше 20 МБ');
+     const kind=/\.obj$/i.test(file.name)?'model':file.type.startsWith('image/')?'image':file.type.startsWith('audio/')||/\.(wav|mp3|ogg|m4a|flac)$/i.test(file.name)?'audio':null;
+     if(!kind)throw Error('Формат не поддержан');
+     let data=kind==='model'?await file.text():await dataURL(file);
+     if(kind==='audio'&&!data.startsWith('data:audio/'))data=data.replace(/^data:[^;]+/,'data:audio/'+file.name.split('.').at(-1));
+     const asset=await decodeAsset(file.name,kind,data);staged.set(asset.name,asset);break;
+    }catch(e){if(!await workspaceRetry12(Error(file.name+': '+e.message)))return false}
+   }
+  }
+  await workspaceStage12('Добавление ресурсов в проект',accepted.length,accepted.length);
+  if(project!==projectExtra10)throw Error('Открыт другой проект. Повторите импорт.');
+  const candidate=pack(),merged=new Map(candidate.assets.map(a=>[a.name,a]));
+  for(const [name,{kind,data}] of staged)merged.set(name,{name,kind,data});
+  validateProject10({...candidate,assets:[...merged.values()]});
+  for(const asset of staged.values()){if(preview12.name===asset.name)preview12.stop();LiterAssets.set(asset.name,asset)}
+  log('Импортировано ресурсов: '+staged.size);changed();assetList();refreshTree10();return true;
+ }finally{workspaceEnd12();workspaceBusy12=false}
+}
+$('assetFiles').onchange=async e=>{
+ const input=e.currentTarget,files=Array.from(input.files);input.value='';
+ try{await importAssets34(files)}catch(error){alert(error.message)}
+};
 $('projectSave').onclick=()=>download(JSON.stringify({version:1,name:filename,code:code.value,assets:[...LiterAssets.values()].map(({name,kind,data})=>({name,kind,data}))}),filename.replace(/\.ter$/,'')+'.terproj');$('projectOpen').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(!confirm('Заменить текущий код и ресурсы проектом?'))return;let p=JSON.parse(await f.text());if(p.version!==1||typeof p.code!=='string'||!Array.isArray(p.assets))throw Error('Некорректный проект');let m=new Map();for(let a of p.assets)m.set(a.name,await decodeAsset(a.name,a.kind,a.data));stop();projectExtra10=Object.fromEntries(Object.entries(p).filter(([k])=>!['version','name','code','active','scripts','controls','assets'].includes(k)));managedId10=null;LiterAssets.clear();for(let [k,v] of m)LiterAssets.set(k,v);load(p.code,String(p.name||'main.ter'));log('Проект открыт: '+f.name)}catch(err){alert(err.message)}finally{e.target.value=''}};
 const BEGIN='# >>> ЛИТЕР УРОВЕНЬ',END='# <<< ЛИТЕР УРОВЕНЬ';let lv=[],selected=-1,undo=[],redo=[],zoom=28,ox=0,oz=4,drag=null,mode3=false,preview=null,orbitYaw=37,orbitPitch=30,orbitDist=24,orbitDrag=null;const map=$('lvMap'),ctx=map.getContext('2d');const snap=n=>{let s=+$('lvSnap').value;return Math.round((s?Math.round(n/s)*s:n)*1000)/1000};const clone=o=>JSON.parse(JSON.stringify(o));const history=()=>{undo.push(snapshotLevel32());if(undo.length>60)undo.shift();redo=[]};function unique(n){let a=n,i=1;while(lv.some(o=>o.name===a))a=n+'_'+(++i);return a}
 let openedLevel32=null;
@@ -1810,7 +1899,7 @@ function capturePrefab32(root,name){
   node.x-=root.x;node.y-=root.y;node.z-=root.z;nodes.push(node);
   queue.push(...descendants.get(row.name)||[]);
  }
- return {version:1,id:crypto.randomUUID(),name,nodes};
+ return {version:1,id:newId10(),name,nodes};
 }
 function refreshPrefab32(){
  const select=$('lvPrefabs32'),value=select.value;
@@ -2185,16 +2274,79 @@ const changedBase10=changed;changed=function(){changedBase10();if(document.body.
 const scriptSwitch10=switchScript;switchScript=function(n){scriptSwitch10(n);refreshTree10()};
 const stopBase10=stop;stop=function(){stopBase10();if(!document.body.classList.contains('game-only'))inspect10()};
 const runBase10=run;run=function(){runBase10();if(!document.body.classList.contains('game-only')){inspect10();refreshTree10()}};
-function db10(){return new Promise((resolve,reject)=>{let r=indexedDB.open('literStudio10',1);r.onupgradeneeded=()=>r.result.createObjectStore('projects',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function dbOp10(mode,fn){let d=await db10();return new Promise((resolve,reject)=>{let t=d.transaction('projects',mode),r=fn(t.objectStore('projects')),v;r.onsuccess=()=>v=r.result;t.oncomplete=()=>{d.close();resolve(v)};t.onerror=t.onabort=()=>{d.close();reject(t.error||Error('Не удалось сохранить проект'))}})}
+function db10(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('literStudio10',2);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   for(const store of ['projects','backups'])if(!db.objectStoreNames.contains(store))db.createObjectStore(store,{keyPath:'id'});
+  };
+  request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>db.close();resolve(db)};
+  request.onerror=()=>reject(request.error);
+  request.onblocked=()=>projectMsg10('Закройте другие вкладки со старой версией Studio для обновления каталога.');
+ });
+}
+async function catalogTransaction34(stores,mode,operation){
+ const db=await db10();
+ return new Promise((resolve,reject)=>{
+  const transaction=db.transaction(stores,mode);let value;
+  transaction.oncomplete=()=>{db.close();resolve(value)};
+  transaction.onerror=transaction.onabort=()=>{db.close();reject(transaction.error||Error('Ошибка записи каталога'))};
+  operation(transaction,result=>{value=result});
+ });
+}
+function catalogGet34(id,store='projects'){
+ return catalogTransaction34([store],'readonly',(t,done)=>{
+  const r=t.objectStore(store).get(id);r.onsuccess=()=>done(r.result);
+ });
+}
+function catalogPut34(record){
+ return catalogTransaction34(['projects','backups'],'readwrite',t=>{
+  const projects=t.objectStore('projects'),backups=t.objectStore('backups'),read=projects.get(record.id);
+  read.onsuccess=()=>{if(read.result)backups.put(read.result);projects.put(record)};
+ });
+}
+function catalogList34(){
+ return catalogTransaction34(['projects','backups'],'readonly',(t,done)=>{
+  const rows=t.objectStore('projects').getAll(),keys=t.objectStore('backups').getAllKeys();
+  function read(){
+   if(rows.readyState!=='done'||keys.readyState!=='done')return;
+   const backed=new Set(keys.result);
+   done(rows.result.map(({id,name,updated,project})=>({id,name,updated,version:project.version,hasBackup:backed.has(id)})));
+  }
+  rows.onsuccess=keys.onsuccess=read;
+ });
+}
+function catalogDelete34(id){
+ return catalogTransaction34(['projects','backups'],'readwrite',t=>{t.objectStore('projects').delete(id);t.objectStore('backups').delete(id)});
+}
 const native10=window.literDesktop?.libraryList?window.literDesktop:null;
-const library10={list:()=>native10?native10.libraryList():dbOp10('readonly',s=>s.getAll()).then(a=>a.map(({id,name,updated,project})=>({id,name,updated,version:project.version}))),get:id=>native10?native10.libraryGet(id):dbOp10('readonly',s=>s.get(id)),put:r=>native10?native10.libraryPut(r):dbOp10('readwrite',s=>s.put(r)),del:id=>native10?native10.libraryDelete(id):dbOp10('readwrite',s=>s.delete(id))};
+const library10={
+ list:()=>native10?native10.libraryList():catalogList34(),
+ get:id=>native10?native10.libraryGet(id):catalogGet34(id),
+ backup:id=>native10?native10.libraryBackup(id):catalogGet34(id,'backups'),
+ put:r=>native10?native10.libraryPut(r):catalogPut34(r),
+ del:id=>native10?native10.libraryDelete(id):catalogDelete34(id)
+};
+async function recoverCatalog34(id){
+ if(!validId10(id))throw Error('Некорректный ID');
+ const backup=await library10.backup(id);
+ if(!backup)throw Error('Резервная копия отсутствует');
+ validateProject10(backup.project);
+ if(!await canSwitch10())return;
+ const name=backup.name.slice(0,100)+' (восстановлено)',newId=newId10();
+ const project={...backup.project,displayName:name,projectId:newId};
+ await restoreProject(project);
+ try{await library10.put({id:newId,name,updated:Date.now(),project});managedId10=newId;dirty10=false}
+ catch(e){managedId10=null;dirty10=true;throw Error('Копия открыта. Сохраните её как .terproj. '+e.message)}
+ $('projectsDialog10').close();refreshTree10();activateWork11('Код',false);code.focus({preventScroll:true});
+}
 function newId10(){if(crypto.randomUUID)return crypto.randomUUID();return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{let r=crypto.getRandomValues(new Uint8Array(1))[0]&15;return (c==='x'?r:(r&3)|8).toString(16)})}
 async function canSwitch10(){if(projectBusy10)throw Error('Дождись завершения сохранения');if(!dirty10)return true;if(managedId10){await saveManaged10();return true}return confirm('Открыть другой проект? Несохранённые изменения могут быть потеряны.')}
 async function saveManaged10(){if(!managedId10||projectBusy10)return;projectBusy10=true;let id=managedId10,p=pack(),generation=editGeneration10,name=String(p.displayName||filename||'Проект');try{validateProject10(p);await library10.put({id,name,updated:Date.now(),project:p});if(id===managedId10){dirty10=generation!==editGeneration10;$('saved').textContent=dirty10?'Изменено':'Сохранено в каталог'}}finally{projectBusy10=false}}
 async function catalogOpen10(id){if(!validId10(id))throw Error('Некорректный ID');if(!await canSwitch10())return;let r=await library10.get(id);if(!r)throw Error('Проект не найден');await restoreProject(r.project);managedId10=id;projectExtra10.displayName=r.name;dirty10=false;$('projectsDialog10').close();refreshTree10();activateWork11('Код',false);code.focus({preventScroll:true})}
 function projectMsg10(s){$('projectMessage10').textContent=s}
-async function drawCatalog10(){let b=$('projectList10');b.replaceChildren();let list=await library10.list();list.sort((a,b)=>b.updated-a.updated);$('projectPath10').textContent=native10?await native10.libraryPath():'Проекты хранятся в IndexedDB этого браузера. Для переноса экспортируй .terproj.';if(!list.length){b.textContent='Каталог пуст. Создай проект или импортируй существующий.';return}for(let r of list){let row=document.createElement('div'),desc=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');row.className='projectRow10';title.textContent=r.name;sub.textContent='v'+r.version+' · '+new Date(r.updated).toLocaleString('ru-RU');desc.append(title,sub);row.append(desc);for(let [label,fn] of [['Открыть',()=>catalogOpen10(r.id)],['Переименовать',async()=>{let name=await literPrompt('Имя проекта',r.name);if(!name?.trim())return;let old=await library10.get(r.id);old.name=name.trim().slice(0,120);old.project.displayName=old.name;old.updated=Date.now();await library10.put(old);if(managedId10===r.id){projectExtra10.displayName=old.name;refreshTree10()}await drawCatalog10()}],['В корзину',async()=>{if(!confirm('Убрать проект «'+r.name+'» из каталога?'))return;if(managedId10===r.id){clearTimeout(savePending10);managedId10=null}await library10.del(r.id);await drawCatalog10()}]]){let x=document.createElement('button');x.textContent=native10?label:label==='В корзину'?'Удалить':label;x.onclick=()=>Promise.resolve(fn()).catch(e=>projectMsg10(e.message));row.append(x)}b.append(row)}}
+async function drawCatalog10(){let b=$('projectList10');b.replaceChildren();let list=await library10.list();list.sort((a,b)=>b.updated-a.updated);$('projectPath10').textContent=native10?await native10.libraryPath():'Проекты хранятся в IndexedDB этого браузера. Для переноса экспортируй .terproj.';if(!list.length){b.textContent='Каталог пуст. Создай проект или импортируй существующий.';return}for(let r of list){let row=document.createElement('div'),desc=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');row.className='projectRow10';title.textContent=r.name;sub.textContent='v'+r.version+' · '+new Date(r.updated).toLocaleString('ru-RU');desc.append(title,sub);row.append(desc);for(let [label,fn] of [...(r.hasBackup?[['Восстановить копию',()=>recoverCatalog34(r.id)]]:[]),['Открыть',()=>catalogOpen10(r.id)],['Переименовать',async()=>{let name=await literPrompt('Имя проекта',r.name);if(!name?.trim())return;let old=await library10.get(r.id);old.name=name.trim().slice(0,120);old.project.displayName=old.name;old.updated=Date.now();await library10.put(old);if(managedId10===r.id){projectExtra10.displayName=old.name;refreshTree10()}await drawCatalog10()}],['В корзину',async()=>{if(!confirm('Убрать проект «'+r.name+'» из каталога?'))return;if(managedId10===r.id){clearTimeout(savePending10);managedId10=null}await library10.del(r.id);await drawCatalog10()}]]){let x=document.createElement('button');if(r.backupOnly&&label!=='Восстановить копию')continue;x.textContent=native10?label:label==='В корзину'?'Удалить':label;x.onclick=()=>Promise.resolve(fn()).catch(e=>projectMsg10(e.message));row.append(x)}b.append(row)}}
 $('projects10').onclick=()=>{projectMsg10('');$('projectsDialog10').showModal();drawCatalog10().catch(e=>projectMsg10(e.message))};
 $('projectNew10').onclick=async()=>{try{if(!await canSwitch10())return;let name=await literPrompt('Название нового проекта','Новая игра');if(!name?.trim())return;let p={version:2,name:'main.ter',displayName:name.trim().slice(0,120),code:examples[$('projectExample18').value]??('# '+name.trim()+'\n\n'),active:'',scripts:[],assets:[],controls:[]},id=newId10();await library10.put({id,name:p.displayName,updated:Date.now(),project:p});await restoreProject(p);managedId10=id;dirty10=false;$('projectsDialog10').close();activateWork11('Код',false);code.focus({preventScroll:true})}catch(e){projectMsg10(e.message)}};
 $('projectKeep10').onclick=async()=>{try{let name=await literPrompt('Название проекта',projectExtra10.displayName||filename.replace(/\.ter$/,''));if(!name?.trim())return;let p=pack(),id=managedId10||newId10();p.displayName=name.trim().slice(0,120);await library10.put({id,name:p.displayName,updated:Date.now(),project:p});managedId10=id;projectExtra10.displayName=p.displayName;dirty10=false;await drawCatalog10();refreshTree10();projectMsg10('Сохранено.')}catch(e){projectMsg10(e.message)}};
@@ -2273,7 +2425,11 @@ const oldTree11=refreshTree10;refreshTree10=function(){oldTree11();drawTabs11()}
 const oldSwitch11=switchScript;switchScript=function(n){oldSwitch11(n);if(!openFilesState11.includes(n))openFilesState11.push(n);drawTabs11()};
 const oldLoad11=load;load=function(s,n){oldLoad11(s,n);if(dockReady11)drawTabs11()};
 async function workspaceRetry12(error){workspaceEnd12();let d=$('workspaceError12');if(!d){d=document.createElement('dialog');d.id='workspaceError12';d.innerHTML='<strong>Не удалось загрузить рабочее пространство</strong><p></p><button data-retry>Повторить загрузку</button><button data-cancel>Отмена</button>';document.body.append(d)}d.querySelector('p').textContent=error.message;return new Promise(resolve=>{let done=value=>{d.close();d.oncancel=null;resolve(value)};d.querySelector('[data-retry]').onclick=()=>done(true);d.querySelector('[data-cancel]').onclick=()=>done(false);d.oncancel=e=>{e.preventDefault();done(false)};d.showModal()})}
-const oldRestore11=restoreProject;restoreProject=async function(p){if(workspaceBusy12)throw Error('Рабочее пространство уже загружается');workspaceBusy12=true;try{for(;;){try{await oldRestore11(p);openFilesState11=[''];drawTabs11();workspaceEnd12();return}catch(e){if(!await workspaceRetry12(e))throw e}}}finally{workspaceEnd12();workspaceBusy12=false}};
+const oldRestore11=restoreProject;restoreProject=async function(p){if(workspaceBusy12)throw Error('Рабочее пространство уже загружается');workspaceBusy12=true;try{for(;;){try{await oldRestore11(p);openFilesState11=[''];drawTabs11();workspaceEnd12();
+ if(dockReady11&&!document.body.classList.contains('game-only')&&!document.querySelector('dialog:modal')){
+  activateWork11('Код',false);code.focus({preventScroll:true})
+ }
+ return}catch(e){if(!await workspaceRetry12(e))throw e}}}finally{workspaceEnd12();workspaceBusy12=false}};
 const oldLog11=log;log=function(s,e=false){oldLog11(s,e);if(dockReady11&&e&&activeBottom11==='problems')setBottom11('problems')};
 inspect10=function(){let b=$('inspectBody10'),objects=engine?.snapshot?.()||[],previous=b.querySelector('select')?.value;b.replaceChildren();if(!objects.length){b.textContent='Запусти игру, чтобы увидеть созданные объекты.';return}let sel=el11('select'),fields=el11('div');for(let o of objects)sel.add(new Option(o.имя,o.имя));if(objects.some(o=>o.имя===previous))sel.value=previous;let row=(label,node)=>{let r=el11('div','','field11');r.append(el11('span','','',label),node);fields.append(r)};let root=el11('div','','field11');root.append(el11('span','','','Объект'),sel);b.append(root,fields);function draw(){fields.replaceChildren();let o=objects.find(x=>x.имя===sel.value);if(!o)return;let msg=el11('div','','inspectHint11','Предпросмотр: изменения действуют до следующего запуска.');fields.append(msg);let number=(key,caption)=>{let inp=el11('input');inp.type='number';inp.step='.1';inp.value=Number(o[key]||0).toFixed(2);inp.title=caption;inp.setAttribute('aria-label',caption);inp.onchange=()=>{let value=+inp.value;if(!Number.isFinite(value))return;try{let live=engine.api.объект(o.имя);live[key]=value;o[key]=value;engine.render()}catch(e){inp.value=o[key];log(e.message,true)}};return inp};for(let [label,keys] of [['Позиция',['х','у','з']],['Размер',['ширина','высота','глубина']],['Поворот',['поворот','наклон','крен']]]){let x=el11('div','','xyz11');keys.forEach((k,i)=>x.append(number(k,label+' '+['X','Y','Z'][i])));row(label,x)}for(let [title,keys] of [['Материал',['цвет','прозрачность','свечение','ресурс']],['Компоненты',['тип','твердый','видимый']]]){let d=el11('details'),s=el11('summary','','',title);d.append(s);for(let k of keys)if(o[k]!==undefined)d.append(el11('p','','',k+': '+String(o[k])));if(title==='Компоненты')try{d.append(el11('p','','',engine.api.компоненты(o.имя).join(', ')))}catch{}fields.append(d)}}sel.onchange=draw;draw();b.append(makeButton11('Редактировать уровень','Открыть редактор уровня для сохранения изменений в код',()=>activateWork11('Сцена')))};
 $('inspectRefresh10').onclick=()=>inspect10();

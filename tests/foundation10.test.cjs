@@ -7,3 +7,18 @@ test('LANG-03: vector operations',()=>{let r=run('вектор3 v = вектор
 test('K02: a breakpoint cannot skip sibling handlers',()=>{let r=run('x = 0\nпри "e"\n x += 1\nконец\nпри "e"\n x += 10\nконец',{debug:n=>n===3});r.event('e');assert.equal(r.paused,true);assert.equal(r.globals.x,0);r.debugContinue();r.frame(.01);assert.equal(r.globals.x,11)});
 test('K03/K10/K12: constants, modulo zero, operator string',()=>{assert.throws(()=>run('да = 0'),/Константу/);assert.throws(()=>run('локально пи = 0'),/Константу/);assert.throws(()=>run('x=1%0'),/ноль/);let r=run('x = "="\ny=5\ny%=2\ny--');assert.equal(r.globals.x,'=');assert.equal(r.globals.y,0)});
 test('UI-06/08: native catalog create, restart, backup, folder and trash',async()=>{let d=await fs.mkdtemp(path.join(os.tmpdir(),'liter10-'));try{let root=path.join(d,'Проекты с пробелами'),cfg=path.join(d,'config.json'),a=new ProjectLibrary(root,cfg);await a.init();let id='12345678-1234-4234-8234-123456789abc',r={id,name:'Игра',updated:1,project:{version:2,code:'пиши 1',assets:[],scripts:[],controls:[],extra:{v:1}}};await a.put(r);r.project.code='пиши 2';await a.put(r);let b=new ProjectLibrary(root,cfg);await b.init();assert.equal((await b.list()).length,1);assert.equal((await b.get(id)).project.code,'пиши 2');assert.equal(JSON.parse(await fs.readFile(path.join(root,id+'.terproj.bak'),'utf8')).code,'пиши 1');assert.equal((await b.get(id)).project.extra.v,1);await assert.rejects(b.get('../bad'),/ID/);await b.remove(id);assert.equal((await b.list()).length,0);assert.equal((await fs.readdir(path.join(root,'.trash'))).length,2);let next=path.join(d,'другая папка');await b.setRoot(next);let c=new ProjectLibrary(root,cfg);await c.init();assert.equal(c.root,await fs.realpath(next));}finally{await fs.rm(d,{recursive:true,force:true,maxRetries:3,retryDelay:100})}});
+test('catalog offers last complete backup when the primary file is corrupt or missing',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'liter-backup-'));
+ try{
+  const lib=new ProjectLibrary(path.join(dir,'library'),path.join(dir,'config'));
+  await lib.init();const id='aefce74b-a22c-4d35-a19c-c657033d6584';
+  const record={id,name:'Маяк',updated:1,project:{version:2,code:'пиши 1',assets:[]}};
+  await lib.put(record);record.project.code='пиши 2';await lib.put(record);
+  assert.equal((await lib.list())[0].hasBackup,true);
+  for(const missing of [false,true]){
+   if(missing)await fs.unlink(lib.file(id));else await fs.writeFile(lib.file(id),'{');
+   assert.equal((await lib.list())[0].backupOnly,true);
+   assert.equal((await lib.getBackup(id)).project.code,'пиши 1');
+  }
+ }finally{await fs.rm(dir,{recursive:true,force:true})}
+});
