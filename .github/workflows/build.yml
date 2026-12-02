@@ -22,11 +22,14 @@ jobs:
       - run: node tests/webgl-audio09.cjs
       - run: npm run test:studio10
       - run: npm run test:studio-layout
+        if: always() && !cancelled()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: Liter-Studio-UI-Verification
-          path: ui-verification/
+          path: |
+            ui-verification/
+            index.html
           if-no-files-found: warn
       - run: npm run dist:win
         env:
