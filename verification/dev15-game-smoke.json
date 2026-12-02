@@ -1,0 +1,32 @@
+{
+  "commit": "5962a34f78540544ba3bf4f3a212fbba8b05948b",
+  "scope": "Chromium CPU: restore and run first 100 frames without player input",
+  "report": [
+    {
+      "name": "AetherBlade.terproj",
+      "failure": "page.waitForFunction: Timeout 60000ms exceeded.",
+      "errors": []
+    },
+    {
+      "name": "MidnightShow_1.3.terproj",
+      "running": true,
+      "frames": 100,
+      "objects": 203,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    },
+    {
+      "name": "Station09.terproj",
+      "failure": "page.waitForFunction: Timeout 60000ms exceeded.",
+      "errors": []
+    },
+    {
+      "name": "Threshold.terproj",
+      "running": true,
+      "frames": 100,
+      "objects": 42,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    }
+  ]
+}

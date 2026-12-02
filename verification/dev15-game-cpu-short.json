@@ -1,0 +1,46 @@
+{
+  "commit": "5962a34f78540544ba3bf4f3a212fbba8b05948b",
+  "scope": "Chromium CPU: restore and run first 10 frames without player input",
+  "report": [
+    {
+      "name": "AetherBlade.terproj",
+      "running": true,
+      "frames": 10,
+      "profile": {
+        "samples": 10,
+        "total": 10,
+        "fps": 0.9437701730875825,
+        "frameMs": 1241.6000000000004,
+        "averageMs": 1059.579999999851,
+        "low1": null,
+        "physicsMs": 0.29000000059604647,
+        "scriptMs": 0.23999999985098838,
+        "renderMs": 602.539999999851,
+        "updateMs": 0.650000000745058
+      },
+      "objects": 233,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    },
+    {
+      "name": "Station09.terproj",
+      "running": true,
+      "frames": 10,
+      "profile": {
+        "samples": 10,
+        "total": 10,
+        "fps": 1.568356832546541,
+        "frameMs": 616.7000000000007,
+        "averageMs": 637.61,
+        "low1": null,
+        "physicsMs": 0.5499999992549419,
+        "scriptMs": 0.07000000104308128,
+        "renderMs": 604.219999999553,
+        "updateMs": 0.7599999979138374
+      },
+      "objects": 449,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    }
+  ]
+}

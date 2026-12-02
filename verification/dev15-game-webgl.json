@@ -1,0 +1,38 @@
+{
+  "commit": "5962a34f78540544ba3bf4f3a212fbba8b05948b",
+  "scope": "Chromium software WebGL: opening and initial frames, target 20 within 45s, no input",
+  "report": [
+    {
+      "name": "AetherBlade.terproj",
+      "running": true,
+      "frames": 20,
+      "objects": 233,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    },
+    {
+      "name": "MidnightShow_1.3.terproj",
+      "running": true,
+      "frames": 20,
+      "objects": 203,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    },
+    {
+      "name": "Station09.terproj",
+      "running": true,
+      "frames": 20,
+      "objects": 449,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    },
+    {
+      "name": "Threshold.terproj",
+      "running": true,
+      "frames": 20,
+      "objects": 42,
+      "log": "Запущено: main.ter\n",
+      "errors": []
+    }
+  ]
+}
