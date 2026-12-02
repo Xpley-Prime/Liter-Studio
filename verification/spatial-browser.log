@@ -1,0 +1,4 @@
+world pointer locked
+world placed
+world destroyed
+Spatial API: hit points/normals, all hits, inside, filter/tags/components, volume, deletion; real mouse placement/destruction, stock conservation, inventory/control return, wheel and standalone HTML PASS
