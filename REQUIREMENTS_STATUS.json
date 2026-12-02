@@ -436,11 +436,11 @@
       "acceptance": "Мини-карта Midnight Show занимает заданную малую долю и не перекрывает всё; click-through у декоративных слоёв; 16:9/4:3/mobile.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Hierarchy/layout/native controls, aspect, базовое разрешение, состояния оформления, маски, nine-slice, анимации и очередь событий проверены частично. Полный GUI-контракт не закрыт.",
+      "finding": "Hierarchy/layout/native controls, aspect, базовое разрешение, состояния оформления, маски, nine-slice, анимации и очередь событий проверены частично. Полный GUI-контракт не закрыт. В MidnightShow_1.3 измерены ширина 30% и высота 40% малой карты на 16:9, 4:3 и эмулированном телефоне. Проверены увеличение карты сквозь декоративный слой и выбор камеры касанием. Настройка гарнитуры шрифта остаётся открытой.",
       "source": "index.html:466",
       "test": "tests/beta2-gui-style.cjs; tests/beta2-inventory.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev27-midnight-map.json; tests/beta2-gui-style.cjs"
     },
     {
       "id": "ENG-12",
@@ -494,13 +494,13 @@
       "title": "Диагностика",
       "requirement": "Реальный FPS из времени кадров, frame-time ms и фазовый profiler, количество объектов/draw calls/tasks, ошибки с привязкой к исходнику.",
       "acceptance": "При throttling значение FPS снижается, фазы суммируются осмысленно, метрики не являются постоянной строкой.",
-      "status": "implemented_pending_acceptance",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Измеряются интервалы кадров, время фаз, 1% Low, draw calls, объекты и активные задачи. Осталась сквозная проверка ошибок по исходнику в профилируемом проекте.",
+      "finding": "В работающей сцене замерены снижение FPS при ограничении частоты кадров, длительности фаз, счётчики сцены и ошибка на третьей строке импортированного модуля. Замер относится к программному рендерингу.",
       "source": "index.html (LiterFrameProfile20, profileSnapshot20)",
-      "test": "tests/beta2-profiler-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "test": "tests/beta2-profiler-browser.cjs; verification/profiler-acceptance.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev27-profiler.json"
     },
     {
       "id": "UI-01",
@@ -644,13 +644,13 @@
       "title": "Файловые ассоциации",
       "requirement": ".ter, .terproj, .teraddon с утверждёнными ICO; установщик регистрирует ProgID/open command с кавычками, корректно single instance/argv, подтверждение аддона; уважать выбор Windows.",
       "acceptance": "Двойной клик по пути с пробелами и кириллицей, Studio уже открыта, dirty prompt, неизвестный формат не исполняется; uninstall убирает свои регистрации.",
-      "status": "implemented_pending_acceptance",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Dev.26 прошла регистрацию, восстановление значка и открытие через Проводник. Удаление затронуло чужую запись .ter. В dev.27 исправлена очистка, расширена проверка чужих OpenWith. Ожидается повторная приёмка.",
+      "finding": "На чистой Windows проверены три регистрации и значка, восстановление записи повторной установкой, открытие .terproj и .teraddon через системную оболочку в уже работающей Studio, отмена открытия и удаление регистраций с сохранением чужого обработчика. Отдельно проверено исключение неизвестных форматов до чтения файла.",
       "source": "build/associations.nsh; desktop/open-files.cjs",
       "test": "tests/beta2-file-open.cjs; tests/windows-associations.ps1",
-      "acceptance_passed": false,
-      "verification": "Проверена часть интеграционного сценария."
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная проверка Windows. https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46939771868"
     },
     {
       "id": "UI-11",
@@ -1182,8 +1182,7 @@
   "build": "1.0.0-beta.2.dev.27",
   "counts": {
     "partial": 56,
-    "verified": 9,
-    "not_started": 11,
-    "implemented_pending_acceptance": 2
+    "verified": 11,
+    "not_started": 11
   }
 }

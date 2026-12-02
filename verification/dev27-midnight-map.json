@@ -1,0 +1,44 @@
+{
+  "sha": "534efb2e7117214602ba6f69cd9ec1b0979ea4bc",
+  "cases": [
+    {
+      "width": 1280,
+      "height": 720,
+      "touch": false,
+      "small": {
+        "width": 0.3,
+        "height": 0.4
+      },
+      "large": {
+        "width": 0.489990234375,
+        "height": 0.6399956597222223
+      }
+    },
+    {
+      "width": 960,
+      "height": 720,
+      "touch": false,
+      "small": {
+        "width": 0.3,
+        "height": 0.4
+      },
+      "large": {
+        "width": 0.489990234375,
+        "height": 0.6399956597222223
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "small": {
+        "width": 0.3,
+        "height": 0.3999925947867299
+      },
+      "large": {
+        "width": 0.48998397435897434,
+        "height": 0.6399955568720379
+      }
+    }
+  ]
+}
