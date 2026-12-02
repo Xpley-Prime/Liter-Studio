@@ -1,0 +1,5 @@
+PASS public Liter program receives drop after real pointer drag; item follows cursor
+PASS Escape cancels drag and restores position
+PASS anchors/pivot, px size, cycle rejection and subtree removal
+PASS native text/checkbox/select/slider synchronize public Liter state without leaking keyboard input
+PASS editable examples run; real preview character follows cursor and equipment checkbox changes its model

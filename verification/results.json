@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-02T11:32:26.675Z",
+  "started": "2026-12-02T11:52:40.981Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "fcb857b01f2293a536f38040c755333c1fba1f96be845fca938d245c8c6cb7c3",
-    "desktop/main.cjs": "a811e3d5bdf2ba8d2f5d9a950d2c4fd9b1ee86280f0d2dc6da364b32471a2bd7",
+    "index.html": "cd302e4a009e0bebe804e76e8481357f654ce26491536566f0711c7ce1507dd9",
+    "desktop/main.cjs": "b2e29731df9f790a71a6756fe4718d9f60b43a2dcbc9828599d669b78910a5f9",
     "desktop/save-session.cjs": "b6bf071e6569f7776db11d00e1f8782b9ac635cc5beac231f3f3b4bc23dad254"
   },
   "tests": [
@@ -19,7 +19,7 @@
         "tests/beta2-save.test.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 268
+      "elapsedMs": 332
     },
     {
       "name": "p0-browser",
@@ -28,7 +28,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1771
+      "elapsedMs": 2178
     },
     {
       "name": "uv",
@@ -37,7 +37,25 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3461
+      "elapsedMs": 4010
+    },
+    {
+      "name": "gui",
+      "command": [
+        "node",
+        "tests/beta2-gui.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3027
+    },
+    {
+      "name": "viewport",
+      "command": [
+        "node",
+        "tests/beta2-viewport.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 6350
     },
     {
       "name": "browser-regression",
@@ -46,7 +64,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3929
+      "elapsedMs": 5375
     },
     {
       "name": "studio",
@@ -55,7 +73,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1810
+      "elapsedMs": 2408
     },
     {
       "name": "webgl-audio",
@@ -64,8 +82,17 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2919
+      "elapsedMs": 3271
+    },
+    {
+      "name": "api-compatibility",
+      "command": [
+        "node",
+        "tests/beta2-api.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3419
     }
   ],
-  "completed": "2026-12-02T11:32:40.839Z"
+  "completed": "2026-12-02T11:53:11.357Z"
 }

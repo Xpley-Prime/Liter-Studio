@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 ui-verification/
+build/
+verification/*-export.html

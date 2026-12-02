@@ -1,0 +1,32 @@
+✔ failed Save As preserves previous destination; later saves recover (3.7418ms)
+✔ concurrent saves serialize dialogs and writes in request order (28.7031ms)
+✔ cancelled Save As retains path and writes nothing (0.5092ms)
+✔ opening another document during a write does not redirect its next save (2.289ms)
+✔ request validation (1.4422ms)
+✔ native kit generation and escaping (86.0569ms)
+✔ missing builder does not claim successful executable (29.5275ms)
+✔ LANG-01/02: typed binding, nullable and typed defaults, legacy dynamic (7.0448ms)
+✔ LANG-03: vector operations (0.7396ms)
+✔ K02: a breakpoint cannot skip sibling handlers (0.5872ms)
+✔ K03/K10/K12: constants, modulo zero, operator string (0.6205ms)
+✖ UI-06/08: native catalog create, restart, backup, folder and trash (51.0231ms)
+✔ legacy arithmetic, arrays, functions and frame (4.8487ms)
+✔ new grammar: else-if, dictionaries, defaults, foreach, lexical scope and catch (1.8742ms)
+✔ parallel waits, startup, condition, payload, reentrancy guard and cancellation (0.7278ms)
+✔ errors contain a line; asynchronous error does not kill other handlers (0.9853ms)
+✔ classes: independent fields, constructor defaults, methods, immutable enum (0.6401ms)
+✔ timer repeats and cancels, debug pauses before a statement and steps (1.2074ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 237.364
+
+✖ failing tests:
+
+test at tests\foundation10.test.cjs:9:1
+✖ UI-06/08: native catalog create, restart, backup, folder and trash (51.0231ms)
+  [Error: ENOTEMPTY: directory not empty, rmdir 'C:\Users\mycin\AppData\Local\Temp\liter10-5UeAvp\Проекты с пробелами'] { errno: -4051, code: 'ENOTEMPTY', syscall: 'rmdir', path: 'C:\\Users\\mycin\\AppData\\Local\\Temp\\liter10-5UeAvp\\Проекты с пробелами' }

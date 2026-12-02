@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -20,6 +22,9 @@ jobs:
       - run: node --test tests/beta2-save.test.cjs
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
+      - run: node tests/beta2-gui.cjs
+      - run: node tests/beta2-viewport.cjs
+      - run: node tests/beta2-api.cjs
       - run: npm run test:build
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
@@ -32,11 +37,13 @@ jobs:
           name: Liter-Studio-UI-Verification
           path: |
             ui-verification/
+            verification/
             index.html
           if-no-files-found: warn
       - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: node tests/packaged-beta2.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: Liter-Studio-Web

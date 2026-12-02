@@ -1,5 +1,6 @@
 PASS physical KeyQ with Russian character, layout change on release, text input isolation, rejected pointer-lock guidance
 PASS catalog workspace -> open -> visible editable code -> actual keyboard insertion
 PASS failed decoding preserves prior project; visible retry completes actual load
+PASS actual New Project dialog, catalog write, workspace activation and keyboard entry
 PASS audio lifecycle with instrumented Audio: repeated play, replacement, pause, workspace exit disposal
 PASS late rejection from disposed audio cannot stop replacement

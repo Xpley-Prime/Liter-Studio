@@ -107,7 +107,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Legacy include есть; изолированные модули не реализованы.",
-      "source": "index.html:885",
+      "source": "index.html:931",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -182,7 +182,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Изолированный двусторонний JS RPC не реализован.",
-      "source": "index.html:885",
+      "source": "index.html:931",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -227,7 +227,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Ограниченный desktop bridge есть; общий capability API отсутствует.",
-      "source": "index.html:993",
+      "source": "index.html:1039",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -271,8 +271,8 @@
       "acceptance": "Все поддерживаемые старые примеры проходят либо изменение утверждено и документировано; реальные игровые проекты загружаются.",
       "status": "partial_or_unverified",
       "priority": "P0",
-      "finding": "10 встроенных примеров проходят; инвентаризация всех 231 команд не завершена.",
-      "source": "index.html:614",
+      "finding": "12 встроенных примеров проходят; инвентаризация всех 231 команд не завершена.",
+      "source": "index.html:660",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -317,7 +317,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Runtime prefab проверен; сериализуемые assets/overrides не закрыты.",
-      "source": "index.html:524",
+      "source": "index.html:570",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -346,7 +346,7 @@
       "acceptance": "Монитор CCTV показывает другую комнату при неизменной основной камере; resize и отключение освобождают GPU.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Переключение камер есть; viewport/render targets не завершены.",
+      "finding": "Добавлены независимые GUI viewport, две проекции и disposal; world render targets не завершены.",
       "source": "index.html:419",
       "test": null,
       "acceptance_passed": false,
@@ -392,7 +392,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "HRTF/occlusion/reverb/groups проверены; полноценные шины и зоны не завершены.",
-      "source": "index.html:496",
+      "source": "index.html:542",
       "test": "tests/webgl-audio09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -407,7 +407,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Физический ввод и edge проверены; released и все устройства ещё не закрыты.",
-      "source": "index.html:886",
+      "source": "index.html:932",
       "test": "tests/beta2-browser.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -422,7 +422,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Pointer capture есть; физическое мультитач-устройство не проверялось.",
-      "source": "index.html:886",
+      "source": "index.html:932",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -436,8 +436,8 @@
       "acceptance": "Мини-карта Midnight Show занимает заданную малую долю и не перекрывает всё; click-through у декоративных слоёв; 16:9/4:3/mobile.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Процентные виджеты есть; hierarchy/layout/focus не завершены.",
-      "source": "index.html:424",
+      "finding": "Есть hierarchy, px/%, anchors, layout и native controls; полный GUI-контракт не закрыт.",
+      "source": "index.html:466",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -451,7 +451,7 @@
       "acceptance": "Заголовок искажён, подсказка без эффекта, кнопка остаётся кликабельной, параметры меняются по времени.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Глобальные эффекты есть; per-element contract не завершён.",
+      "finding": "Ретро отдельных текста/изображений отключается; весь per-element FX contract не закрыт.",
       "source": "index.html:288",
       "test": null,
       "acceptance_passed": false,
@@ -497,7 +497,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Реальные времена фаз/FPS есть; draw calls/tasks/1% low не завершены.",
-      "source": "index.html:885",
+      "source": "index.html:931",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -512,7 +512,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Дизайн dev.6 сохранён; повторная визуальная приёмка текущего среза ещё требуется.",
-      "source": "index.html:1160",
+      "source": "index.html:1206",
       "test": "tests/layout11.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -527,7 +527,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Рабочие пространства частичные; частицы/аддоны отключены.",
-      "source": "index.html:1226",
+      "source": "index.html:1272",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -542,7 +542,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Докинг dev.6 есть; текущая DPI-регрессия ещё требуется.",
-      "source": "index.html:1249",
+      "source": "index.html:1295",
       "test": "tests/layout11.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -557,7 +557,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Вкладки/базовый редактор есть; IntelliSense уровня ТЗ отсутствует.",
-      "source": "index.html:1240",
+      "source": "index.html:1286",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -572,7 +572,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Базовая отладка есть; step into/out и условные точки не завершены.",
-      "source": "index.html:1120",
+      "source": "index.html:1166",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -587,7 +587,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Каталог, roundtrip и фокус проверены; весь менеджер ещё не принят.",
-      "source": "index.html:1186",
+      "source": "index.html:1232",
       "test": "tests/beta2-browser.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -602,7 +602,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Пять тем и настройки есть; пользовательская тема/полный набор не завершены.",
-      "source": "index.html:1161",
+      "source": "index.html:1207",
       "test": "tests/studio10.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -617,7 +617,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Атомарная запись и Save As recovery проверены; crash recovery/единый undo не завершены.",
-      "source": "index.html:1175",
+      "source": "index.html:1221",
       "test": "tests/beta2-save.test.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -632,7 +632,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Ограниченные статические правки проверены; весь контракт конфликтов не закрыт.",
-      "source": "index.html:1065",
+      "source": "index.html:1111",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -647,7 +647,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Файловые ассоциации не реализованы.",
-      "source": "index.html:993",
+      "source": "index.html:1039",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -662,7 +662,7 @@
       "status": "partial_or_unverified",
       "priority": "P2",
       "finding": "Hot reload не реализован; в исходном ТЗ это предложение.",
-      "source": "index.html:885",
+      "source": "index.html:931",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -677,7 +677,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Базовые docs есть; структурированные defaults/return/platforms не завершены.",
-      "source": "index.html:886",
+      "source": "index.html:932",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -692,7 +692,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Базовый редактор есть; multi-select/vertex-edge/gizmo не завершены.",
-      "source": "index.html:938",
+      "source": "index.html:984",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -707,7 +707,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Extrude проверен; полный набор операций не реализован.",
-      "source": "index.html:1030",
+      "source": "index.html:1076",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -722,7 +722,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "OBJ/rig частично есть; UV roundtrip и точный snap не закрыты.",
-      "source": "index.html:960",
+      "source": "index.html:1006",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -737,7 +737,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Кисть/заливка/undo проверены; слои и editable assets не завершены.",
-      "source": "index.html:1170",
+      "source": "index.html:1216",
       "test": "tests/studio10.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -752,7 +752,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Редактор UV и рисование по поверхности не реализованы.",
-      "source": "index.html:960",
+      "source": "index.html:1006",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -812,7 +812,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Управляемый preview реализован; waveform/cut/fade/export не завершены.",
-      "source": "index.html:885",
+      "source": "index.html:931",
       "test": "tests/beta2-browser.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -827,7 +827,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Базовый визуальный GUI есть; hierarchy/layout/viewport не завершены.",
-      "source": "index.html:922",
+      "source": "index.html:968",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -842,7 +842,7 @@
       "status": "partial_or_unverified",
       "priority": "P1",
       "finding": "Timeline и сцена частичные; scene assets и полноценный монтаж не завершены.",
-      "source": "index.html:1128",
+      "source": "index.html:1174",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -857,7 +857,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Нет единого undo и stable asset IDs для всех редакторов.",
-      "source": "index.html:996",
+      "source": "index.html:1042",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
@@ -1066,7 +1066,7 @@
       "acceptance": "Успешный workflow, скачиваемый installer, проверка запуска на чистой Windows; приложить ссылки/хеши и статус тестов.",
       "status": "partial_or_unverified",
       "priority": "P0",
-      "finding": "Workflow Windows/HTML существует; новый Actions run блокирован авторизацией.",
+      "finding": "Локальные Windows/HTML dev-сборки проверены; результат Actions фиксируется отдельно.",
       "source": null,
       "test": null,
       "acceptance_passed": false,
@@ -1082,7 +1082,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Разделение desktop/web есть; полная матрица возможностей не принята.",
-      "source": "index.html:993",
+      "source": "index.html:1039",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -1127,7 +1127,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "v1/v2 читаются; v3 и полная миграция отсутствуют.",
-      "source": "index.html:943",
+      "source": "index.html:989",
       "test": "tests/studio10.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -1142,7 +1142,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Валидация/atomic save/IPC есть; полный негативный аудит не завершён.",
-      "source": "index.html:943",
+      "source": "index.html:989",
       "test": "tests/beta2-save.test.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -1157,7 +1157,7 @@
       "status": "partial_or_unverified",
       "priority": "P0",
       "finding": "Реестр частичный; полный machine-readable contract не завершён.",
-      "source": "index.html:886",
+      "source": "index.html:932",
       "test": null,
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
