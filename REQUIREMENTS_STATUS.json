@@ -434,13 +434,13 @@
       "title": "GUI layout",
       "requirement": "Якоря, масштабирование, z-order, clip, шрифты, текстуры, прозрачность, стили, focus/hit testing, состояния и несколько разрешений.",
       "acceptance": "Мини-карта Midnight Show занимает заданную малую долю и не перекрывает всё; click-through у декоративных слоёв; 16:9/4:3/mobile.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Hierarchy/layout/native controls, aspect, базовое разрешение, состояния оформления, маски, nine-slice, анимации и очередь событий проверены частично. Полный GUI-контракт не закрыт. В MidnightShow_1.3 измерены ширина 30% и высота 40% малой карты на 16:9, 4:3 и эмулированном телефоне. Проверены увеличение карты сквозь декоративный слой и выбор камеры касанием. Настройка гарнитуры шрифта остаётся открытой.",
-      "source": "index.html:466",
-      "test": "tests/beta2-gui-style.cjs; tests/beta2-inventory.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev27-midnight-map.json; tests/beta2-gui-style.cjs"
+      "finding": "Мини-карта MidnightShow_1.3 занимает 30% ширины и 40% высоты на 16:9, 4:3 и эмулированном телефоне. Проверены касание и выбор камеры через декоративный слой, оформление и маски, координаты и масштабирование. В игровом табло проверены пользовательский шрифт, наследование, изображение глифов, нативное поле и автономный HTML.",
+      "source": "index.html (renderUI, guiStyles15, widgetFont31, decodeFont31)",
+      "test": "verification/midnight-map.cjs; tests/beta2-gui.cjs; tests/beta2-gui-style.cjs; tests/beta2-scoreboard.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev27-midnight-map.json; verification/scoreboard.log; verification/gui.log; verification/gui-style.log"
     },
     {
       "id": "ENG-12",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.30",
+  "build": "1.0.0-beta.2.dev.31",
   "counts": {
-    "partial": 55,
-    "verified": 13,
+    "partial": 54,
+    "verified": 14,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

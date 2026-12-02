@@ -31,6 +31,7 @@ jobs:
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
+      - run: node tests/beta2-scoreboard.cjs
       - run: node tests/beta2-gui-style.cjs
       - run: node tests/beta2-inventory.cjs
       - run: node tests/beta2-inventory-edges.cjs
