@@ -260,9 +260,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.14</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.15</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.14
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.15
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="projectList10" data-private10></div><p id="projectMessage10" role="status"></p></dialog>
@@ -453,7 +453,7 @@ const importedMeshes=new Map(), importedTextures=new Map(), playing=new Set();le
 const terrainCache=new Map(),lights=new Map(),tracks=new Map(),emitters=new Map(),particles=[];let ambient=null,sun=null,flash=null;
 function reset(){springs24.clear();physicsClock23.configure(0,16);grid22.clear();grid22.configure(4);indexEnabled22=true;sceneCapacity21=1200;instanceEnabled21=true;stopSynth20();physicsMs20=0;renderCounts20={objects:0,visible:0,triangles:0,drawCalls:0,cpuTriangles:0,instances:0};reset09();for(let m of rigMeshes.values())gl?.deleteBuffer(m.b);rigMeshes.clear();rigAnims.clear();resetExtra();resetGameplay();for(let m of terrainCache.values())gl?.deleteBuffer(m.b);terrainCache.clear();lights.clear();tracks.clear();emitters.clear();particles.length=0;ambient=null;sun=null;flash=null;canvas.style.filter="";for(let a of playing){a.pause();a.currentTime=0}playing.clear();objects.clear();labels.clear();keys.clear();pressed.clear();mouse.x=mouse.y=0;counter=0;elapsed=0;player=null;cam={х:0,у:1.6,з:-5,поворот:0,наклон:0,обзор:75};world={фон:'#171c24',туман:.055,свет:1,пиксели:320,дрожь:1};hud.replaceChildren()}
 function create(type,name,x=0,y=0,z=0,w=1,h=w,d=w,c='#aab4ae'){if(objects.size>=sceneCapacity21)throw Error('Лимит объектов сцены: '+sceneCapacity21);name=String(name);if(objects.has(name))throw Error('Имя уже занято: '+name);let o={имя:name,тип:type,х:num(x),у:num(y),з:num(z),ширина:Math.max(.001,num(w)),высота:Math.max(.001,num(h)),глубина:Math.max(.001,num(d)),цвет:c,поворот:0,наклон:0,крен:0,текстура:0,твердый:false,видимый:true,прозрачность:1};color(c);grid22.track(o);objects.set(name,o);pressed.add('создание:'+name);return o}
-function coll(x,y,z,r,h,ignore){for(let o of candidates22(x-r,z-r,x+r,z+r))if(o!==ignore&&o.тип!=='местность'&&o.твердый&&layerMatch09(ignore||cam,o)&&horizontal092(o,x,z,r)&&y>o.у-o.высота/2&&y-h<o.у+o.высота/2)return true;return false}
+function coll(x,y,z,r,h,ignore,pairMode=false){for(let o of candidates22(x-r,z-r,x+r,z+r))if(o!==ignore&&!(pairMode&&bodies.get(o)?.контакт)&&o.тип!=='местность'&&o.твердый&&layerMatch09(ignore||cam,o)&&horizontal092(o,x,z,r)&&y>o.у-o.высота/2&&y-h<o.у+o.высота/2)return true;return false}
 function asset(n,k){let a=LiterAssets.get(String(n));if(!a||a.kind!==k)throw Error('Нет ресурса «'+n+'» ('+k+')');return a}
 const rigMeshes=new Map(),rigAnims=new Map();
 function getMesh(o){if(o.тип==='местность')return terrainMesh(o);if(o.ресурс){let a=asset(o.ресурс,'model'),anim=rigAnims.get(o);if(anim&&a.rig){let t=Math.floor((elapsed-anim.start)*24)/24,m=rigMeshes.get(o);if(!m||m.t!==t||m.anim!==anim){if(m)gl?.deleteBuffer(m.b);let tris=rigPose(a,t,anim.clip,anim.loop);m=mesh(t=>{for(let v of tris)t(...v.p,v.n,v.uv)});m.t=t;m.anim=anim;rigMeshes.set(o,m)}return m}let m=importedMeshes.get(a.name);if(!m||m.asset!==a){if(m)gl?.deleteBuffer(m.b);m=mesh(t=>{for(let v of a.model.triangles)t(...v.p,v.n,v.uv)});m.asset=a;importedMeshes.set(a.name,m)}return m}return o.тип==='шар'?sphere:o.тип==='цилиндр'?cylinder:cube}
@@ -664,7 +664,7 @@ function advanceContinuous(body, velocity, seconds) {
   const endX=body.х+delta[0],endZ=body.з+delta[2];
   let earliest=null;
   for(const target of candidates22(Math.min(body.х,endX)-padding,Math.min(body.з,endZ)-padding,Math.max(body.х,endX)+padding,Math.max(body.з,endZ)+padding)){
-   if(target===body || !target.твердый || target.тип==='местность' || !layerMatch09(body,target))continue;
+   if(target===body || (velocity.контакт && bodies.get(target)?.контакт) || !target.твердый || target.тип==='местность' || !layerMatch09(body,target))continue;
    const hit=sweepBody(body,target,delta);
    if(hit && (!earliest || hit.t<earliest.t))earliest=hit;
   }
@@ -688,7 +688,74 @@ add('непрерывная_коллизия','непрерывная_колли
  if(typeof enabled!=='boolean')throw Error('Ожидается логическое значение');
  return velocity.непрерывная=enabled;
 });
-function physics(dt){updateSprings24(dt);for(let [o,p] of bodies){if(!aliveEntity(o)){bodies.delete(o);continue}p.у-=(p.гравитация??12)*dt;if(p.непрерывная){advanceContinuous(o,p,dt);continue}let h=o.высота,r=Math.max(o.ширина,o.глубина)/2;for(let k of ['х','з','у']){let n=o[k]+p[k]*dt,old=o[k];o[k]=n;let ground=groundAt(o.х,o.з,old+(k==='у'?-h/2:Infinity)+.2);if(k==='у'&&p.у<0&&o.у-h/2<=ground){o.у=ground+h/2;p.у=Math.abs(p.у)<.5?0:-p.у*p.упругость;p.х*=Math.pow(p.трение,dt*10);p.з*=Math.pow(p.трение,dt*10)}else if(coll(o.х,o.у+h/2,o.з,r,h,o)){o[k]=old;p[k]*=-p.упругость}}}}
+add('контакты_тела','контакты_тела(тело, форма)','Передача импульса между динамическими телами. Формы: шар, коробка, выкл.',(object,shape='коробка')=>{
+ const velocity=api.скорость_тела(object);
+ if(!['шар','коробка','выкл'].includes(shape))throw Error('Форма контакта: шар, коробка или выкл');
+ velocity.контакт=shape==='выкл'?null:shape;
+ return shape;
+});
+function pairContact25(a,b,sa,sb){
+ const axes=['х','у','з'], delta=axes.map(k=>b[k]-a[k]);
+ const halves=o=>[o.ширина/2,o.высота/2,o.глубина/2];
+ const ha=halves(a),hb=halves(b);
+ if(sa==='коробка' && sb==='коробка'){
+  const depths=ha.map((h,k)=>h+hb[k]-Math.abs(delta[k]));
+  const depth=Math.min(...depths);
+  if(depth<0)return null;
+  const axis=depths.indexOf(depth),normal=[0,0,0];
+  normal[axis]=Math.sign(delta[axis])||1;
+  return {depth,normal};
+ }
+ if(sa==='шар' && sb==='шар'){
+  const distance=Math.hypot(...delta), depth=Math.max(...ha)+Math.max(...hb)-distance;
+  return depth<0?null:{depth,normal:distance?delta.map(x=>x/distance):[1,0,0]};
+ }
+ // Outward normal from the box points towards the sphere.
+ const sphereFirst=sa==='шар', center=sphereFirst?delta.map(x=>-x):delta;
+ const box=sphereFirst?hb:ha,radius=Math.max(...(sphereFirst?ha:hb));
+ const offset=center.map((x,k)=>x-clamp(x,-box[k],box[k]));
+ const distance=Math.hypot(...offset);
+ if(distance>radius)return null;
+ let depth=radius-distance, normal;
+ if(distance>0)normal=offset.map(x=>x/distance);
+ else{
+  const gaps=box.map((h,k)=>h-Math.abs(center[k])), gap=Math.min(...gaps);
+  const k=gaps.indexOf(gap);
+  normal=[0,0,0];normal[k]=Math.sign(center[k])||1;depth+=gap;
+ }
+ return {depth,normal:sphereFirst?normal.map(x=>-x):normal};
+}
+function resolvePair25(a,b,va,vb,contact){
+ const {normal,depth}=contact,axes=['х','у','з'];
+ const ia=1/va.масса,ib=1/vb.масса,total=ia+ib;
+ const relative=axes.map(k=>vb[k]-va[k]);
+ const closing=normal.reduce((sum,n,k)=>sum+n*relative[k],0);
+ const impulse=closing<0?-(1+Math.min(va.упругость,vb.упругость))*closing/total:0;
+ const tangent=relative.map((v,k)=>v-closing*normal[k]), slip=Math.hypot(...tangent);
+ // Legacy friction is velocity retention: 1 is a frictionless contact.
+ const friction=Math.sqrt((1-va.трение)*(1-vb.трение));
+ const drag=slip?Math.min(slip/total,friction*impulse)/slip:0;
+ axes.forEach((axis,k)=>{
+  const push=normal[k]*depth/total;
+  a[axis]-=push*ia;b[axis]+=push*ib;
+  const impact=impulse*normal[k]-drag*tangent[k];
+  va[axis]-=impact*ia;vb[axis]+=impact*ib;
+ });
+}
+function solvePairs25(){
+ for(const [a,va] of bodies){
+  if(!a.твердый||!va.контакт)continue;
+  const radius=Math.max(a.ширина,a.высота,a.глубина)/2;
+  const serial=grid22.records.get(a)?.serial;
+  for(const b of candidates22(a.х-radius,a.з-radius,a.х+radius,a.з+radius)){
+   const vb=bodies.get(b);
+   if(!vb?.контакт||!b.твердый||grid22.records.get(b).serial<=serial||!layerMatch09(a,b))continue;
+   const contact=pairContact25(a,b,va.контакт,vb.контакт);
+   if(contact)resolvePair25(a,b,va,vb,contact);
+  }
+ }
+}
+function physics(dt){updateSprings24(dt);for(let [o,p] of bodies){if(!aliveEntity(o)){bodies.delete(o);continue}p.у-=(p.гравитация??12)*dt;if(p.непрерывная){advanceContinuous(o,p,dt);continue}let h=o.высота,r=Math.max(o.ширина,o.глубина)/2;for(let k of ['х','з','у']){let n=o[k]+p[k]*dt,old=o[k];o[k]=n;let ground=groundAt(o.х,o.з,old+(k==='у'?-h/2:Infinity)+.2);if(k==='у'&&p.у<0&&o.у-h/2<=ground){o.у=ground+h/2;p.у=Math.abs(p.у)<.5?0:-p.у*p.упругость;p.х*=Math.pow(p.трение,dt*10);p.з*=Math.pow(p.трение,dt*10)}else if(coll(o.х,o.у+h/2,o.з,r,h,o,!!p.контакт)){o[k]=old;p[k]*=-p.упругость}}}solvePairs25()}
 function pathfind(o,x,z,step=1){step=clamp(num(step),.5,4);let sx=Math.round(o.х/step),sz=Math.round(o.з/step),tx=Math.round(x/step),tz=Math.round(z/step),key=(a,b)=>a+','+b,start=key(sx,sz),goal=key(tx,tz),open=[{x:sx,z:sz,g:0,f:Math.abs(tx-sx)+Math.abs(tz-sz),k:start}],cost=new Map([[start,0]]),parent=new Map(),closed=new Set();for(let i=0;i<1800&&open.length;i++){open.sort((a,b)=>b.f-a.f);let q=open.pop();if(closed.has(q.k))continue;closed.add(q.k);if(q.k===goal){let out=[];for(let k=goal;k!==start;k=parent.get(k)){let [a,b]=k.split(',').map(Number);out.unshift([a*step,b*step])}return out}for(let [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=q.x+a,Z=q.z+b,K=key(X,Z),g=q.g+1;if(Math.abs(X-sx)>35||Math.abs(Z-sz)>35||closed.has(K)||(cost.get(K)??Infinity)<=g)continue;if(coll(X*step,o.у+o.высота/2,Z*step,Math.max(o.ширина,o.глубина)/2,o.высота,o))continue;cost.set(K,g);parent.set(K,q.k);open.push({x:X,z:Z,k:K,g,f:g+Math.abs(tx-X)+Math.abs(tz-Z)})}}return []}
 add('путь','путь(объект, х, з, шаг)','A* по сетке, возвращает массив точек [х, з] или пустой массив.',(o,x,z,s=1)=>pathfind(obj(o),num(x),num(z),s));add('нпс','нпс(объект, скорость)','Включить контроллер NPC.',(o,s=2)=>{o=obj(o);let a={скорость:clamp(num(s),0,20),цель:null,путь:[],таймер:0};agents.set(o,a);return a});add('иди_к','иди_к(объект, х, з)','NPC строит маршрут, обходит статические препятствия.',(o,x,z)=>{o=obj(o);let a=agents.get(o);if(!a)throw Error('Сначала нпс');a.цель=[num(x),num(z)];a.таймер=0});add('следуй','следуй(объект, цель)','NPC периодически строит путь к объекту или глаз().',(o,t)=>{o=obj(o);let a=agents.get(o);t=entity(t);if(!a)throw Error('Сначала нпс()');a.цель=t;a.таймер=0});add('стоп_нпс','стоп_нпс(объект)','Прекратить движение NPC.',o=>{let a=agents.get(obj(o));if(a){a.цель=null;a.путь=[]}});
 function navigate(dt){for(let [o,a] of agents){if(!aliveEntity(o)){agents.delete(o);continue}if(!a.цель)continue;if(!Array.isArray(a.цель)&&!aliveEntity(a.цель)){a.цель=null;a.путь=[];continue}let t=Array.isArray(a.цель)?a.цель:[a.цель.х,a.цель.з];a.таймер-=dt;if(a.таймер<=0){a.путь=pathfind(o,...t);a.таймер=.7}let q=a.путь[0];if(!q)continue;let dx=q[0]-o.х,dz=q[1]-o.з,d=Math.hypot(dx,dz),v=a.скорость*dt;if(d<=v){o.х=q[0];o.з=q[1];a.путь.shift()}else{let x=o.х+dx/d*v,z=o.з+dz/d*v;if(!coll(x,o.у+o.высота/2,z,Math.max(o.ширина,o.глубина)/2,o.высота,o)){o.х=x;o.з=z;o.поворот=Math.atan2(dx,dz)*180/Math.PI}}let h=groundAt(o.х,o.з);if(Number.isFinite(h))o.у=h+o.высота/2}}

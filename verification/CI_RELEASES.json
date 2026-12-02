@@ -232,6 +232,14 @@
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46906459136/artifacts/15616048960"
         }
       ]
+    },
+    {
+      "sha": "7711a7c6c68e6a614fbf51050d3f9cc43a0a5b86",
+      "run": 46909879443,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46909879443",
+      "status": "failure",
+      "artifacts": [],
+      "note": "GUI event queue test failed between separate browser evaluations. Changed dev15 to drain and inspect in one JS turn."
     }
   ]
 }

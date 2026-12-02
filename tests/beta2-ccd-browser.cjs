@@ -47,6 +47,31 @@ const { pathToFileURL } = require('node:url');
     assert.equal(miss[0],4);
     assert.deepEqual(full,wall);
     assert.equal(vertical[4],960);
+    const pairSource=fs.readFileSync(path.resolve(__dirname,'../EXAMPLES/BODY_CONTACTS.ter'),'utf8').replace(/^\uFEFF/,'');
+    const pairs=await page.evaluate(source=>{
+      const a=engine.api;
+      return [['шар','шар'],['шар','коробка'],['коробка','шар'],['коробка','коробка']].map(([one,two])=>{
+        engine.reset();
+        const rt=Liter.runtime(a);
+        rt.start(Liter.compile(source));
+        a.контакты_тела('левый',one);a.контакты_тела('правый',two);
+        for(let i=0;i<120;i++)engine.update(1/120);
+        rt.dispose();
+        return [a.скорость_тела('левый').х,a.скорость_тела('правый').х];
+      });
+    },pairSource);
+    for(const [v1,v2] of pairs){assert.ok(Math.abs(v1+3.5)<1e-8);assert.ok(Math.abs(v2-1.5)<1e-8)}
+    console.log('PASS: four sphere/box shape orders give analytic elastic velocities for unequal masses.');
+    const filtered=await page.evaluate(source=>{
+      engine.reset();
+      const a=engine.api,rt=Liter.runtime(a);
+      rt.start(Liter.compile(source));
+      a.слой('левый','один');a.слой('правый','два');a.слои_сталкиваются('один','два',false);
+      for(let i=0;i<120;i++)engine.update(1/120);
+      rt.dispose();
+      return [a.скорость_тела('левый').х,a.скорость_тела('правый').х];
+    },pairSource);
+    assert.deepEqual(filtered,[4,-1]);
     const springSource=fs.readFileSync(path.resolve(__dirname,'../EXAMPLES/SPRING.ter'),'utf8');
     const spring=await page.evaluate(source=>{
       engine.reset();
