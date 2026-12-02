@@ -78,7 +78,21 @@ export class Simulation{
     }
     return true;
   }
-  reset(){this.world=null;this.entries.clear();this.joints.clear();this.touches.clear()}
+  reset(keep){
+    const previous=this.world;
+    const entries=keep?[...this.entries].filter(([o])=>keep.has(o)):[];
+    const joints=entries.length?[...this.joints].filter(([,joint])=>keep.has(joint.bodyA.liter)&&keep.has(joint.bodyB.liter)):[];
+    this.world=null;this.entries.clear();this.joints.clear();this.touches.clear();
+    if(!entries.length)return;
+    this.init();
+    for(const [o,entry] of entries){
+      previous.removeBody(entry.body);this.world.addBody(entry.body);
+      entry.body.aabbNeedsUpdate=true;this.entries.set(o,entry);
+    }
+    for(const [id,joint] of joints){
+      previous.removeConstraint(joint);this.world.addConstraint(joint);this.joints.set(id,joint);
+    }
+  }
   detach(id){const j=this.joints.get(id);if(!j)return false;this.world.removeConstraint(j);return this.joints.delete(id)}
   join(kind,a,b,pa,pb,ax,bx){
     const A=this.entry(a).body,B=this.entry(b).body;

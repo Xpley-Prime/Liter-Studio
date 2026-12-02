@@ -284,13 +284,13 @@
       "title": "Сцены",
       "requirement": "Отдельные assets сцен со стабильными IDs, менеджер create/open/duplicate/delete, загрузка/выгрузка и переходы; persistent объекты явно помечены; освобождение ресурсов.",
       "acceptance": "Переход A→B→A, сохранение persistent player, отсутствие старых коллайдеров/звуков/задач.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "У сцен есть UUID и собственные скрипты. В редакторе доступны создание, дублирование, переименование, удаление и отдельный запуск. Компиляция перехода выполняется в Worker, перенос данных проверен в HTML. Отдельные ресурсы графики ещё загружаются при открытии проекта; перенос выбранных объектов между сценами остаётся открытым.",
-      "source": "index.html (validateScenes28, sceneSource28, sceneBoundary28)",
-      "test": "tests/beta2-scenes.cjs",
-      "acceptance_passed": false,
-      "verification": "Интеграционные проверки Studio и автономной HTML-игры."
+      "finding": "Сцены с UUID можно создать, открыть, дублировать и удалить. Проверены переход A→B→A, сохранение FPS-игрока, иерархии, физического тела и внутренних соединений. Старые тела, звуки и задачи освобождены. Инструментальная проверка WebGL подтвердила удаление буфера и текстуры и повторную загрузку при возврате.",
+      "source": "index.html (preparePersistent29, restorePersistent29, sceneBoundary28); engine/rigid-simulation.mjs",
+      "test": "tests/beta2-scenes.cjs; tests/beta2-cargo.cjs; tests/beta2-scene-cache.cjs",
+      "acceptance_passed": true,
+      "verification": "Интеграционные игровые сценарии в Studio и самостоятельном HTML. WebGL проверен на SwiftShader."
     },
     {
       "id": "ENG-02",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.28",
+  "build": "1.0.0-beta.2.dev.29",
   "counts": {
-    "partial": 56,
-    "verified": 12,
+    "partial": 55,
+    "verified": 13,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

@@ -1,0 +1,1 @@
+WebGL scene resources PASS: model and texture allocated, released through GL on exit, then recreated on return (SwiftShader).
