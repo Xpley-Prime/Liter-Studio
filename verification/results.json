@@ -1,10 +1,10 @@
 {
-  "started": "2026-12-02T17:57:25.183Z",
+  "started": "2026-12-02T18:08:52.722Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "f5da1ac96b0c5e409734982815945106aabb7e6764129ec3f46a46053d2db1d7",
-    "desktop/main.cjs": "4188761305c734f61fd7cb1f235df91c829deadfae5389be40ab0b59181e7821",
+    "index.html": "218989d4f7e1a76f8045990e28a1748ea5cd6fa7a3381d70230c133bf729289e",
+    "desktop/main.cjs": "f36046b6238c220eaea95122c0cc86d881437c297d76dace30f58d89cf26de44",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
   "tests": [
@@ -26,7 +26,7 @@
         "tests/beta2-physics-clock.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 613
+      "elapsedMs": 1103
     },
     {
       "name": "crash-draft",
@@ -35,7 +35,17 @@
         "tests/beta2-crash-draft.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4246
+      "elapsedMs": 5319
+    },
+    {
+      "name": "file-open",
+      "command": [
+        "node",
+        "tests/beta2-file-open.cjs",
+        "--source"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 4251
     },
     {
       "name": "workspace-recovery",
@@ -44,7 +54,7 @@
         "tests/beta2-workspace-recovery.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 8538
+      "elapsedMs": 8155
     },
     {
       "name": "p0-browser",
@@ -53,7 +63,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2588
+      "elapsedMs": 2282
     },
     {
       "name": "uv",
@@ -62,7 +72,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5878
+      "elapsedMs": 4818
     },
     {
       "name": "gui",
@@ -71,7 +81,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3274
+      "elapsedMs": 2496
     },
     {
       "name": "gui-editor",
@@ -80,7 +90,7 @@
         "tests/beta2-gui-editor.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2778
+      "elapsedMs": 2252
     },
     {
       "name": "gui-style",
@@ -89,7 +99,7 @@
         "tests/beta2-gui-style.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2110
+      "elapsedMs": 2010
     },
     {
       "name": "inventory",
@@ -98,7 +108,7 @@
         "tests/beta2-inventory.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 18078
+      "elapsedMs": 14547
     },
     {
       "name": "inventory-edges",
@@ -107,7 +117,7 @@
         "tests/beta2-inventory-edges.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 9646
+      "elapsedMs": 7796
     },
     {
       "name": "language-values",
@@ -116,7 +126,7 @@
         "tests/beta2-values-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1684
+      "elapsedMs": 1678
     },
     {
       "name": "modules-browser",
@@ -125,7 +135,7 @@
         "tests/beta2-modules-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2874
+      "elapsedMs": 2550
     },
     {
       "name": "intelligence-browser",
@@ -134,7 +144,7 @@
         "tests/beta2-intelligence-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4202
+      "elapsedMs": 3537
     },
     {
       "name": "physics-clock-browser",
@@ -143,7 +153,7 @@
         "tests/beta2-physics-clock-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2448
+      "elapsedMs": 1634
     },
     {
       "name": "physics-export",
@@ -152,7 +162,7 @@
         "tests/beta2-physics-export.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6793
+      "elapsedMs": 5849
     },
     {
       "name": "rigid-library",
@@ -162,7 +172,7 @@
         "--check"
       ],
       "exitCode": 0,
-      "elapsedMs": 384
+      "elapsedMs": 477
     },
     {
       "name": "level-prefabs",
@@ -171,7 +181,7 @@
         "tests/beta2-prefabs.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3835
+      "elapsedMs": 4978
     },
     {
       "name": "level-hierarchy",
@@ -180,7 +190,7 @@
         "tests/beta2-level-hierarchy.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2812
+      "elapsedMs": 2454
     },
     {
       "name": "hierarchy",
@@ -189,7 +199,7 @@
         "tests/beta2-hierarchy-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2624
+      "elapsedMs": 1559
     },
     {
       "name": "player-course",
@@ -198,7 +208,7 @@
         "tests/beta2-player-course.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5162
+      "elapsedMs": 4001
     },
     {
       "name": "shapes-vehicle",
@@ -207,7 +217,7 @@
         "tests/beta2-shapes-vehicle.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2480
+      "elapsedMs": 2111
     },
     {
       "name": "rigid-browser",
@@ -216,7 +226,7 @@
         "tests/beta2-rigid-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2571
+      "elapsedMs": 1924
     },
     {
       "name": "ccd-springs",
@@ -225,7 +235,7 @@
         "tests/beta2-ccd-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2409
+      "elapsedMs": 1599
     },
     {
       "name": "grid-browser",
@@ -234,7 +244,7 @@
         "tests/beta2-grid-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 8414
+      "elapsedMs": 7666
     },
     {
       "name": "spatial-browser",
@@ -243,7 +253,7 @@
         "tests/beta2-spatial-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3791
+      "elapsedMs": 3339
     },
     {
       "name": "profiler-browser",
@@ -252,7 +262,7 @@
         "tests/beta2-profiler-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 9330
+      "elapsedMs": 7581
     },
     {
       "name": "instancing",
@@ -261,7 +271,7 @@
         "tests/beta2-instancing.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3658
+      "elapsedMs": 2776
     },
     {
       "name": "capacity",
@@ -270,7 +280,7 @@
         "tests/beta2-capacity.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 7544
+      "elapsedMs": 5221
     },
     {
       "name": "viewport",
@@ -279,7 +289,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 7249
+      "elapsedMs": 4455
     },
     {
       "name": "browser-regression",
@@ -288,7 +298,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6763
+      "elapsedMs": 6107
     },
     {
       "name": "studio",
@@ -297,7 +307,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1747
+      "elapsedMs": 1511
     },
     {
       "name": "webgl-audio",
@@ -306,7 +316,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2326
+      "elapsedMs": 2145
     },
     {
       "name": "api-compatibility",
@@ -315,8 +325,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2144
+      "elapsedMs": 1914
     }
   ],
-  "completed": "2026-12-02T17:59:56.319Z"
+  "completed": "2026-12-02T18:11:04.831Z"
 }

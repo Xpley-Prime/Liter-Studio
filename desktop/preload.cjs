@@ -1,5 +1,8 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literDesktop',{
+ nextFile:()=>ipcRenderer.invoke('liter:nextFile'),
+ finishFile:(ticket,opened)=>ipcRenderer.invoke('liter:finishFile',ticket,opened),
+ onFileAvailable:fn=>{if(typeof fn==='function')ipcRenderer.on('liter:fileAvailable',()=>fn())},
  libraryList:()=>ipcRenderer.invoke('liter:libraryList'),
  libraryGet:id=>ipcRenderer.invoke('liter:libraryGet',id),
  libraryBackup:id=>ipcRenderer.invoke('liter:libraryBackup',id),

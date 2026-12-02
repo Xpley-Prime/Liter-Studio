@@ -100,11 +100,21 @@ jobs:
           if ($setup.Count -ne 1) { throw 'Expected one installer' }
           $target = Join-Path $env:RUNNER_TEMP 'LiterStudioInstallTest'
           if (Test-Path -LiteralPath $target) { throw 'Expected a clean installation directory' }
-          $install = Start-Process -FilePath $setup[0].FullName -ArgumentList '/S', '/currentuser', "/D=$target" -Wait -PassThru -WindowStyle Hidden
+          ./tests/windows-associations.ps1 Prepare $target
+          $install = Start-Process -FilePath $setup[0].FullName -ArgumentList '/S', '/currentuser', '/LITER-FILE-TYPES', "/D=$target" -Wait -PassThru -WindowStyle Hidden
           if ($install.ExitCode -ne 0) { throw "Installer exited with $($install.ExitCode)" }
           $env:LITER_TEST_INSTALLED_EXE = Join-Path $target 'Liter Studio.exe'
           if (!(Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE -PathType Leaf)) { throw 'Installed EXE missing' }
+          ./tests/windows-associations.ps1 Installed $target
+          $iconKey = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Classes\LiterStudio.Project\DefaultIcon', $true)
+          try { $iconKey.DeleteValue('') } finally { $iconKey.Dispose() }
+          $repair = Start-Process -FilePath $setup[0].FullName -ArgumentList '/S', '/currentuser', "/D=$target" -Wait -PassThru -WindowStyle Hidden
+          if ($repair.ExitCode -ne 0) { throw "Repair exited with $($repair.ExitCode)" }
+          ./tests/windows-associations.ps1 Installed $target
           node tests/packaged-beta2.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:LITER_TEST_SHELL_OPEN = '1'
+          node tests/beta2-file-open.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $uninstall = @(Get-ChildItem -LiteralPath $target -Filter 'Uninstall*.exe' -File)
           if ($uninstall.Count -ne 1) { throw 'Expected the Studio uninstaller' }
@@ -113,3 +123,4 @@ jobs:
           $deadline = (Get-Date).AddSeconds(40)
           while ((Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
           if (Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE) { throw 'Uninstall left the Studio executable' }
+          ./tests/windows-associations.ps1 Removed $target

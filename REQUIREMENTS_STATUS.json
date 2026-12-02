@@ -644,13 +644,13 @@
       "title": "Файловые ассоциации",
       "requirement": ".ter, .terproj, .teraddon с утверждёнными ICO; установщик регистрирует ProgID/open command с кавычками, корректно single instance/argv, подтверждение аддона; уважать выбор Windows.",
       "acceptance": "Двойной клик по пути с пробелами и кириллицей, Studio уже открыта, dirty prompt, неизвестный формат не исполняется; uninstall убирает свои регистрации.",
-      "status": "not_started",
+      "status": "implemented_pending_acceptance",
       "priority": "P1",
-      "finding": "Файловые ассоциации не реализованы.",
-      "source": "index.html:1039",
-      "test": null,
+      "finding": "Установщик предлагает три утверждённых значка. Открытие скрипта и проекта, отмена при несохранённых изменениях и подтверждение ресурсов аддона проверены через второй процесс. Приёмка регистрации Проводника завершается в Windows CI.",
+      "source": "build/associations.nsh; desktop/open-files.cjs",
+      "test": "tests/beta2-file-open.cjs; tests/windows-associations.ps1",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Проверена часть интеграционного сценария."
     },
     {
       "id": "UI-11",
@@ -869,13 +869,13 @@
       "title": "Формат .teraddon",
       "requirement": "ZIP с manifest.json, id, semver, engine/API range, entrypoints, dependencies, permissions, assets, exports; schema validation, path traversal/zip bombs/duplicates reject, hash; разделить editor/runtime.",
       "acceptance": "Валидный архив устанавливается, вредный путь ../, symlink, дубли и несовместимая версия отклоняются.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Manifest/архив аддона не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Чтение ZIP, проверка manifest, версии, разрешений, точек входа, целостности и лимитов. Подключение пакета ресурсов после подтверждения. Исполняемые точки входа только отображаются.",
+      "source": "desktop/addon-package.cjs",
+      "test": "tests/beta2-file-open.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Проверена часть интеграционного сценария."
     },
     {
       "id": "SDK-02",
@@ -884,13 +884,13 @@
       "title": "Менеджер",
       "requirement": "Install/enable/disable/update/uninstall, dependencies, конфликты, версии, permission diff, безопасный режим при startup failure, rollback.",
       "acceptance": "Установить зависимый аддон, отказать разрешению, обновить и откатить, отключить сломанный без потери проекта.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Менеджер аддонов не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Пользователь может подключить ресурсы в проект. Удаление, зависимости, обновление и управление разрешениями остаются открытыми.",
+      "source": "index.html (inspectFileAddon26, addPackage26)",
+      "test": "tests/beta2-file-open.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Проверена часть интеграционного сценария."
     },
     {
       "id": "SDK-03",
@@ -974,13 +974,13 @@
       "title": "Экспорт",
       "requirement": "Разрешённые runtime addons и lockfile экспортируются, dev/editor code исключается; неподдерживаемые capabilities дают понятную ошибку, а не silent fallback.",
       "acceptance": "Игра с командой аддона запускается standalone, в bundle нет dev панели, несовместимый desktop addon блокирует web export.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Экспорт аддонов не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Подключённые ресурсы попадают в автономную игру с проверкой разрешённых платформ. Исполняемые модули аддонов не поддерживаются.",
+      "source": "index.html (gameHTML, addPackage26)",
+      "test": "tests/beta2-file-open.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Проверена часть интеграционного сценария."
     },
     {
       "id": "EXP-01",
@@ -1064,13 +1064,13 @@
       "title": "Поставка Studio",
       "requirement": "Первая публичная сборка 1.0 Beta 1. Внутренние этапы без публичных Alpha. GitHub Actions Windows installer + HTML как ранее, не добавлять автоматические APK/EXE игр в CI; актуальные версии/имена файлов, логи и артефакты.",
       "acceptance": "Успешный workflow, скачиваемый installer, проверка запуска на чистой Windows; приложить ссылки/хеши и статус тестов.",
-      "status": "implemented_pending_acceptance",
+      "status": "verified",
       "priority": "P0",
-      "finding": "В Actions проходят сборка установщика Windows, запуск упакованной Studio и публикация браузерного HTML. Установка на чистой Windows отдельно ожидает проверки.",
+      "finding": "Установщик dev.25 скачан в отдельной свежей Windows VM, выполнены установка, запуск установленной Studio, игровой GUI, восстановление проекта и деинсталляция. HTML, установщик и журналы опубликованы.",
       "source": ".github/workflows/build.yml",
-      "test": "tests/packaged-beta2.cjs; verification/CI_RELEASES.json",
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "test": "tests/packaged-beta2.cjs; Actions 46935331108",
+      "acceptance_passed": true,
+      "verification": "Проверено в отдельной Windows VM."
     },
     {
       "id": "EXP-07",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.25",
+  "build": "1.0.0-beta.2.dev.26",
   "counts": {
-    "partial": 54,
-    "verified": 7,
-    "not_started": 15,
+    "partial": 57,
+    "verified": 8,
+    "not_started": 11,
     "implemented_pending_acceptance": 2
   }
 }

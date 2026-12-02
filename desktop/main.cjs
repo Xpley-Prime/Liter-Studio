@@ -5,12 +5,23 @@ const {BuildManager,validateText,checkTools}=require('./builder.cjs');
 const {SaveSession}=require('./save-session.cjs');const saves=new SaveSession();let win,manager,library;
 const verify=e=>{if(!win||e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame)throw Error('Недопустимый источник');};
 function handle(name,fn){ipcMain.handle('liter:'+name,async(e,...args)=>{verify(e);return fn(...args)})}
+const {OpenFiles}=require('./open-files.cjs');
+const files=new OpenFiles(app.getVersion());
+if(!app.requestSingleInstanceLock())app.quit();
+else{
+ files.add(process.argv.slice(1),process.cwd());
+ app.on('second-instance',(_event,argv,cwd)=>{
+  files.add(argv.slice(1),cwd);
+  if(win&&!win.isDestroyed()){if(win.isMinimized())win.restore();win.show();win.focus();win.webContents.send('liter:fileAvailable')}
+ });
 app.whenReady().then(async()=>{
  library=new ProjectLibrary(path.join(app.getPath('documents'),'Liter Studio','Projects'),path.join(app.getPath('userData'),'project-library.json'));await library.init();
  const template=app.isPackaged?path.join(process.resourcesPath,'android-template'):path.join(__dirname,'..','android-template');
  manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
  win=new BrowserWindow({width:1550,height:940,minWidth:640,minHeight:400,title:'Liter Studio '+app.getVersion(),backgroundColor:'#141917',icon:path.join(__dirname,'..','build','icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
  Menu.setApplicationMenu(null);win.webContents.on('did-finish-load',()=>{win.focus();win.webContents.focus()});win.webContents.on('before-input-event',(event,input)=>{if(input.type==='keyDown'&&(input.control||input.meta)&&!input.shift&&!input.alt){let action={KeyC:'copy',KeyV:'paste',KeyX:'cut'}[input.code];if(action){event.preventDefault();win.webContents[action]()}}});win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(wc===win.webContents&&['pointerLock','fullscreen'].includes(p)));win.loadFile(path.join(__dirname,'..','index.html'));
+ handle('nextFile',()=>files.next());
+ handle('finishFile',(ticket,opened)=>{const file=files.finish(ticket,opened===true);if(file)saves.setPath(file)});
  handle('libraryList',()=>library.list());handle('libraryGet',id=>library.get(id));handle('libraryBackup',id=>library.getBackup(id));handle('libraryPut',r=>library.put(r));handle('libraryDelete',id=>library.remove(id));handle('libraryPath',()=>library.root);handle('libraryFolder',async()=>{let r=await dialog.showOpenDialog(win,{title:'Каталог проектов Liter Studio',properties:['openDirectory','createDirectory']});if(r.canceled)return null;await library.setRoot(r.filePaths[0]);return library.root});
  handle('open',async()=>{const r=await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Литер проект',extensions:['terproj']}]});if(r.canceled)return null;const p=r.filePaths[0],st=await fs.stat(p);if(st.size>128*1024*1024)throw Error('Проект больше 128 МБ');let text=await fs.readFile(p,'utf8');let parsed=JSON.parse(text);if(![1,2].includes(parsed.version)||typeof parsed.code!=='string'||!Array.isArray(parsed.assets))throw Error('Некорректный проект');saves.setPath(p);return {text,name:path.basename(p)}});
  handle('save',async r=>{validateText(r.text);const parsed=JSON.parse(r.text);if(![1,2].includes(parsed.version)||typeof parsed.code!=='string'||!Array.isArray(parsed.assets))throw Error('Некорректный проект');return saves.save(r,async name=>{let s=await dialog.showSaveDialog(win,{defaultPath:path.basename(String(name||'game.terproj')),filters:[{name:'Литер проект',extensions:['terproj']}]});return s.canceled?null:s.filePath})});
@@ -19,4 +30,5 @@ app.whenReady().then(async()=>{
  handle('build',async r=>{if(manager.busy)throw Error('Сборка уже выполняется');manager.validate(r);let d=await dialog.showOpenDialog(win,{title:'Куда сохранить сборку игры',properties:['openDirectory','createDirectory']});if(d.canceled)return {cancelled:true};return manager.build(r,d.filePaths[0])});
  handle('cancel',()=>manager.cancel());
 });
+}
 app.on('window-all-closed',()=>{manager?.cancel();app.quit()});
