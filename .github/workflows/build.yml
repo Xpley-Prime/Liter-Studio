@@ -20,6 +20,7 @@ jobs:
       - run: npm run test:language
       - run: npm run test:foundation
       - run: node --test tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-modules.cjs tests/beta2-intelligence.cjs tests/beta2-spatial.cjs tests/beta2-profiler.cjs tests/beta2-grid.cjs tests/beta2-physics-clock.cjs
+      - run: node tests/beta2-crash-draft.cjs
       - run: node tests/beta2-workspace-recovery.cjs
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
@@ -77,3 +78,38 @@ jobs:
           name: Liter-Studio-Installer
           path: dist/Liter-Studio-Setup-*.exe
           if-no-files-found: error
+
+  installed-windows:
+    needs: studio-windows
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: Liter-Studio-Installer
+          path: installer
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install and exercise Studio on a fresh Windows runner
+        shell: pwsh
+        run: |
+          $setup = @(Get-ChildItem -LiteralPath installer -Filter '*.exe' -File)
+          if ($setup.Count -ne 1) { throw 'Expected one installer' }
+          $target = Join-Path $env:RUNNER_TEMP 'LiterStudioInstallTest'
+          if (Test-Path -LiteralPath $target) { throw 'Expected a clean installation directory' }
+          $install = Start-Process -FilePath $setup[0].FullName -ArgumentList '/S', '/currentuser', "/D=$target" -Wait -PassThru -WindowStyle Hidden
+          if ($install.ExitCode -ne 0) { throw "Installer exited with $($install.ExitCode)" }
+          $env:LITER_TEST_INSTALLED_EXE = Join-Path $target 'Liter Studio.exe'
+          if (!(Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE -PathType Leaf)) { throw 'Installed EXE missing' }
+          node tests/packaged-beta2.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $uninstall = @(Get-ChildItem -LiteralPath $target -Filter 'Uninstall*.exe' -File)
+          if ($uninstall.Count -ne 1) { throw 'Expected the Studio uninstaller' }
+          $removed = Start-Process -FilePath $uninstall[0].FullName -ArgumentList '/S', '/currentuser' -Wait -PassThru -WindowStyle Hidden
+          if ($removed.ExitCode -ne 0) { throw "Uninstaller exited with $($removed.ExitCode)" }
+          $deadline = (Get-Date).AddSeconds(40)
+          while ((Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+          if (Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE) { throw 'Uninstall left the Studio executable' }

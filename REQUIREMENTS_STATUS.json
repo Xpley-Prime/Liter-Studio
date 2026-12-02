@@ -616,9 +616,9 @@
       "acceptance": "Прервать запись, открыть последнюю валидную копию; undo изменения модели/GUI; не потерять несохранённый скрипт.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Атомарная запись, отмена неисправного пакета ресурсов и восстановление предыдущей версии в отдельный проект проверены. Восстановление несохранённого сеанса и общий undo остаются открытыми.",
+      "finding": "Проверены атомарная запись, отказ импорта, каталог резервных копий и восстановление кода, активного скрипта и ресурсов после падения процесса редактора. Общий undo для всех редакторов остаётся открытым.",
       "source": "index.html:1221",
-      "test": "tests/beta2-workspace-recovery.cjs; tests/foundation10.test.cjs; tests/beta2-save.test.cjs",
+      "test": "tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
     },
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.24",
+  "build": "1.0.0-beta.2.dev.25",
   "counts": {
     "partial": 54,
     "verified": 7,
