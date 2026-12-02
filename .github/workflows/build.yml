@@ -32,6 +32,7 @@ jobs:
       - run: node tests/beta2-physics-clock-browser.cjs
       - run: node tests/beta2-physics-export.cjs
       - run: node tools/build-rigid.cjs --check
+      - run: node tests/beta2-shapes-vehicle.cjs
       - run: node tests/beta2-rigid-browser.cjs
       - run: node tests/beta2-ccd-browser.cjs
       - run: node tests/beta2-grid-browser.cjs

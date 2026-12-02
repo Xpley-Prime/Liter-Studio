@@ -331,9 +331,9 @@
       "acceptance": "Повернутый узкий объект, тонкий пол, проход в двери, отталкивание и точный snap; K11.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Подтверждены встречный CCD для шаров/осевых коробок и вращательная динамика в отдельном режиме с коробками и шарами. Составные/выпуклые формы и полная приёмка открыты.",
+      "finding": "Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта.",
       "source": "engine/rigid-simulation.mjs, index.html (movingContact26)",
-      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs",
+      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs",
       "acceptance_passed": false,
       "verification": "Игровой пример и автоматическая проверка в Chromium"
     },

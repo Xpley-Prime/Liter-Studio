@@ -1,4 +1,5 @@
-import { World, Body, Vec3, Box, Sphere, Material, SAPBroadphase,
+import {buildParts} from './rigid-colliders.mjs';
+import { World, Body, Vec3,  Material, SAPBroadphase,
   HingeConstraint, DistanceConstraint, LockConstraint } from 'cannon-es';
 
 const DEG=Math.PI/180;
@@ -8,18 +9,22 @@ function vector(a){
   if(!Array.isArray(a)||a.length!==3)throw Error('Ожидается массив из трёх чисел');
   return new Vec3(...a.map(scalar));
 }
-function shapeOf(o,shape){
-  const h=[o.ширина,o.высота,o.глубина].map(n=>scalar(n)/2);
-  if(h.some(n=>n<=0))throw Error('Размер тела должен быть положительным');
-  if(shape==='шар')return new Sphere(Math.max(...h));
-  if(shape==='коробка')return new Box(new Vec3(...h));
-  throw Error('Форма тела: шар или коробка');
-}
-function updateInertia(body){
-  body.shapes[0].calculateLocalInertia(body.mass,body.inertia);
-  const {x,y,z}=body.inertia;
-  body.invInertia.set(x>0?1/x:0,y>0?1/y:0,z>0?1/z:0);
-  body.updateInertiaWorld(true);
+function installParts(body,parts){
+  while(body.shapes.length)body.removeShape(body.shapes[body.shapes.length-1]);
+  for(const {shape,offset,rotation} of parts)body.addShape(shape,offset,rotation);
+  // For a single centered primitive use its shape inertia exactly. For a compound,
+  // Cannon stores a diagonal tensor: use the local enclosing box about the body origin.
+  if(parts.length===1&&parts[0].offset.isZero()&&parts[0].rotation.w===1){
+    parts[0].shape.calculateLocalInertia(body.mass,body.inertia);
+  }else{
+    const orientation=body.quaternion.clone();body.quaternion.set(0,0,0,1);
+    body.updateAABB();
+    const {lowerBound:lo,upperBound:hi}=body.aabb;
+    const [x,y,z]=['x','y','z'].map(k=>2*Math.max(Math.abs(hi[k]-body.position[k]),Math.abs(lo[k]-body.position[k])));
+    const m=body.mass/12;body.inertia.set(m*(y*y+z*z),m*(x*x+z*z),m*(x*x+y*y));
+    body.quaternion.copy(orientation);body.aabbNeedsUpdate=true;
+  }
+  const {x,y,z}=body.inertia;body.invInertia.set(x>0?1/x:0,y>0?1/y:0,z>0?1/z:0);body.updateInertiaWorld(true);
 }
 function readPose(o){return [o.х,o.у,o.з,o.наклон,o.поворот,o.крен].map(scalar)}
 function setPose(body,p){
@@ -37,7 +42,8 @@ function exportPose(o,body){
   o.крен=singular?2*Math.atan2(z,w)/DEG:Math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))/DEG;
 }
 export class Simulation{
-  constructor(layers,emit){
+  constructor(layers,emit,mesh){
+    this.mesh=mesh;
     this.layers=layers;this.emit=emit;this.entries=new Map();this.joints=new Map();this.nextJoint=1;
     this.touches=new Map();this.world=null;
   }
@@ -51,12 +57,13 @@ export class Simulation{
   add(o,mode,mass,shape){
     if(!Object.hasOwn(modes,mode)||scalar(mass)<=0)throw Error('Проверьте режим тела и положительную массу');
     if(this.entries.has(o))throw Error('Тело уже создано');
-    const collider=shapeOf(o,shape),p=readPose(o);
+    shape=structuredClone(shape);
+    const parts=buildParts(o,shape,this.mesh),p=readPose(o);
     this.init();
-    const body=new Body({type:modes[mode],mass:mode==='динамическое'?mass:0,shape:collider,
+    const body=new Body({type:modes[mode],mass:mode==='динамическое'?mass:0,
       material:new Material({friction:.5,restitution:0}),linearDamping:0,angularDamping:0,
       collisionResponse:mode!=='триггер'});
-    body.liter=o;updateInertia(body);setPose(body,p);
+    body.liter=o;installParts(body,parts);setPose(body,p);
     this.world.addBody(body);
     this.entries.set(o,{body,mode,shape,pose:p,size:[o.ширина,o.высота,o.глубина],torque:new Vec3()});
     return o;
@@ -125,8 +132,8 @@ export class Simulation{
       if(p.some((n,i)=>n!==e.pose[i]))setPose(body,p);
       const size=[o.ширина,o.высота,o.глубина];
       if(size.some((n,i)=>n!==e.size[i])){
-        const next=shapeOf(o,e.shape);body.removeShape(body.shapes[0]);body.addShape(next);
-        body.updateMassProperties();updateInertia(body);body.wakeUp();e.size=size;
+        const next=buildParts(o,e.shape,this.mesh);installParts(body,next);
+        body.wakeUp();e.size=size;
       }
       body.torque.vadd(e.torque,body.torque);
     }
