@@ -466,11 +466,11 @@
       "acceptance": "Bench 100/500/1000 объектов, 10 минут, сцены с частицами/terrain, после 20 перезапусков нет монотонной утечки.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Culling/чанки есть; batching/instancing и 10-минутные измерения не выполнены.",
-      "source": "index.html:419",
-      "test": null,
+      "finding": "Culling, instancing примитивов и XZ-индекс проверены; короткие статические замеры до 10000 объектов сохранены. Полный batching/LOD/стриминг и 10-минутные измерения не выполнены.",
+      "source": "index.html:408",
+      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Автоматизированные проверки и короткие CPU/SwiftShader-замеры; не полная приёмка"
     },
     {
       "id": "ENG-14",

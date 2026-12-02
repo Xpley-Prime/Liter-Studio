@@ -34,7 +34,7 @@
 | ENG-10 | Мобильный ввод | Pointer capture есть; физическое мультитач-устройство не проверялось. | index.html:932 | Только исходники |
 | ENG-11 | GUI layout | Hierarchy/layout/native controls, aspect, базовое разрешение, состояния оформления, маски, nine-slice, анимации и очередь событий проверены частично. Полный GUI-контракт не закрыт. | index.html:466 | tests/beta2-gui-style.cjs; tests/beta2-inventory.cjs |
 | ENG-12 | Индивидуальные ретро-эффекты GUI | Ретро отдельных текста/изображений отключается; весь per-element FX contract не закрыт. | index.html:288 | Только исходники |
-| ENG-13 | Оптимизация | Culling/чанки есть; batching/instancing и 10-минутные измерения не выполнены. | index.html:419 | Только исходники |
+| ENG-13 | Оптимизация | Culling, instancing примитивов и XZ-индекс проверены; короткие статические замеры до 10000 объектов сохранены. Полный batching/LOD/стриминг и 10-минутные измерения не выполнены. | index.html:408 | tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; не полная приёмка |
 | ENG-14 | Мультиплеер | Сервер и репликация не реализованы. | index.html:265 | Только исходники |
 | ENG-15 | Диагностика | Реальные времена фаз/FPS есть; draw calls/tasks/1% low не завершены. | index.html:931 | Только исходники |
 | UI-01 | Утверждённый дизайн | Дизайн dev.6 сохранён; повторная визуальная приёмка текущего среза ещё требуется. | index.html:1206 | tests/layout11.cjs |
