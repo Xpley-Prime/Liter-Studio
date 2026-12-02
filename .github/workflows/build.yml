@@ -27,6 +27,7 @@ jobs:
       - run: node tests/beta2-gui-style.cjs
       - run: node tests/beta2-inventory.cjs
       - run: node tests/beta2-inventory-edges.cjs
+      - run: node tests/beta2-values-browser.cjs
       - run: node tests/beta2-modules-browser.cjs
       - run: node tests/beta2-intelligence-browser.cjs
       - run: node tests/beta2-physics-clock-browser.cjs

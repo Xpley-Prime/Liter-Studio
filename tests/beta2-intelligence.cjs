@@ -24,3 +24,7 @@ test('completion avoids comments/strings and indexes dictionary fields',()=>{ass
 test('signature help tracks nested arguments without evaluating expressions',()=>{let s='функция сумма(число a, число b)\n верни a+b\nконец\nсумма([1, 2], ';let hint=I.signature(s,s.length);assert.equal(hint.argument,1);assert.equal(hint.params[1],'число b');let nested=s+'сумма(3, ';assert.equal(I.signature(nested,nested.length).argument,1);let quoted='сумма("a,b", ';assert.equal(I.signature(quoted,quoted.length,{docs:[{n:'сумма',s:'сумма(a, b)'}]}).argument,1)});
 
 test('definition follows imported aliases; enum, constructor metadata and asset arguments',()=>{let modules=new Map([['lib.ter','экспорт функция f(x)\n верни x\nконец']]),s='из "lib.ter" импорт f как alias\nalias(1)';assert.deepEqual(I.definition(s,s.indexOf('alias(1)')+2,{modules}),{file:'lib.ter',line:1,name:'alias'});assert.deepEqual(complete('перечисление Цвет=["красный","синий"]\nЦвет.|').map(x=>x.n),['красный','синий']);assert.deepEqual(complete('o=куб("a")\no.|',{docs:[{n:'куб',s:'куб()',resultMembers:['х','у']}]}).map(x=>x.n).sort(),['у','х']);let asset=complete('аудио("sho|',{docs:[{n:'аудио',s:'аудио(файл)',assetArguments:{0:'audio'}}],assets:[{name:'shot.wav',kind:'audio'},{name:'short.png',kind:'image'}]});assert.deepEqual(asset.map(x=>x.n),['shot.wav']);});
+test('multiple assignment contributes independently resolved names and fields to completion',()=>{
+ const items=complete('a,b = {баллы:1}, {уровень:2}\nx=b.ур|');
+ assert.ok(items.some(x=>x.n==='уровень'));
+});

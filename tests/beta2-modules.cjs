@@ -49,3 +49,14 @@ y=Игра.шаг()`);assert.equal(r.globals.x,10);assert.equal(r.globals.y,2);a
 test('failed module initialization rolls back scheduled handlers and dependency cache',()=>{let hits=[],r=Liter.runtime({запиши:n=>hits.push(n)},{modules:{dep:'кадр\n запиши(1)\nконец\nпри событие("ping")\n запиши(2)\nконец',bad:'импорт "dep" как d\nасинхронная функция pending()\n ждать(10)\nконец\nt=pending()\nx=1/0'}});r.start(Liter.compile('попробуй\n импорт "bad" как b\nпоймай e\n ошибка=e\nконец\nимпорт "dep" как d'));assert.equal(r.pending,0);r.frame(.1);r.globals.вызови('ping');assert.deepEqual(hits,[1,2]);});
 
 test('failed module does not leak deferred async error reports',()=>{let errors=[],r=Liter.runtime({}, {onError:e=>errors.push(e.message),modules:{bad:'асинхронная функция f()\n x=1/0\nконец\nt=f()\ny=1/0'}});r.start(Liter.compile('ошибка=""\nпопробуй\n импорт "bad" как b\nпоймай e\n ошибка=e\nконец'));r.frame(.1);assert.deepEqual(errors,[]);assert.match(r.globals.ошибка,/Деление/)});
+test('LANG-07: independent private names in sibling modules, repeated import, project-scoped cache and original source locations',()=>{
+ let initializations=0;
+ const modules={'zones/a.ter':'отметь()\nсекрет=7\nэкспорт функция прочти()\n верни секрет\nконец',
+  'zones/b.ter':'отметь()\nсекрет=9\nэкспорт функция прочти()\n верни секрет\nконец\nэкспорт функция сбой()\n верни 1/0\nконец'};
+ const main='импорт "zones/a.ter" как а\nиз "zones/a.ter" импорт прочти как снова\nимпорт "zones/b.ter" как б\nитог=[а.прочти(),снова(),б.прочти()]';
+ for(let i=1;i<=2;i++){
+  const r=Liter.runtime({отметь:()=>initializations++},{modules,filename:'main.ter'});
+  r.start(Liter.compile(main,'main.ter'));assert.deepEqual(r.globals.итог,[7,7,9]);assert.equal(initializations,2*i);
+  assert.throws(()=>r.globals.б.сбой(),e=>e.file==='zones/b.ter'&&e.line===7);
+ }
+});

@@ -29,13 +29,13 @@
       "title": "Типы значений",
       "requirement": "Число, строка, логика, массив, словарь, вектор2, вектор3, цвет, объект, любой, пусто/nullable. Существующие число(x), текст(x), да/нет/пусто не ломать; контекстная грамматика для имён типов.",
       "acceptance": "Тесты на каждую аннотацию, нулевой индекс, null, неоднородный массив, совместимость число(x).",
-      "status": "implemented_pending_acceptance",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Не все типы и граничные значения покрыты тестами.",
-      "source": "index.html:297",
-      "test": "tests/foundation10.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверены все аннотации, nullable, отрицательные проверки типов с файлом и строкой, нулевой индекс, неоднородный массив, преобразования число и текст.",
+      "source": "index.html (typeSpec10, check10)",
+      "test": "tests/beta2-values-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "Пройдена автоматизированная проверка исходного критерия."
     },
     {
       "id": "LANG-03",
@@ -44,13 +44,13 @@
       "title": "Векторная математика",
       "requirement": "Сложение, вычитание, скалярное умножение, длина, нормализация, dot/cross, преобразование в/из XYZ. Для нулевого вектора определённый результат либо диагностируемая ошибка.",
       "acceptance": "(3,4,0).длина = 5; нормализованный ненулевой вектор имеет длину 1; перемещение объекта через вектор.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Базовые векторы проверены; весь контракт преобразований требует приёмки.",
-      "source": "index.html:331",
-      "test": "tests/foundation10.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверены арифметика векторов, скалярное и векторное произведения, длина, нормализация, нулевой вектор и перемещение реального объекта по XYZ.",
+      "source": "index.html (vector10, binary, двигай, позиция)",
+      "test": "tests/beta2-values-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "Пройдена автоматизированная проверка исходного критерия."
     },
     {
       "id": "LANG-04",
@@ -59,13 +59,13 @@
       "title": "Сокращения",
       "requirement": "Сохранить += -= *= /=; добавить %=, ++/-- как statements, однострочные условия, множественное присваивание с вычислением RHS до записи, многострочные выражения.",
       "acceptance": "x,y=y,x меняет местами; старая форма если: с конец не меняется; ++ не разрешать как выражение без документированной семантики.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Добавлены многострочные выражения; остальные критерии сокращений не приняты целиком.",
-      "source": "index.html:293",
+      "finding": "Множественное присваивание сначала вычисляет правую часть и адреса целей, проверяет допустимость записи. Работают однострочные условия с двоеточием, инкремент и декремент отдельной командой, составное присваивание и многострочные выражения.",
+      "source": "index.html (appendStatement33, checkedWrite33, splitOperands33)",
       "test": "tests/beta2-language.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "acceptance_passed": true,
+      "verification": "Пройдена автоматизированная проверка исходного критерия."
     },
     {
       "id": "LANG-05",
@@ -74,13 +74,13 @@
       "title": "Интерполяция",
       "requirement": "Явный синтаксис интерполяции (рекомендация: ф\"...{expr}...\"); обычные строки не менять, экранирование фигурных скобок.",
       "acceptance": "Обычный JSON в строке сохраняется; шаблон форматирует значение и корректно сообщает ошибку выражения.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Явный синтаксис интерполированной строки отсутствует. Обычные строки поддерживаются.",
-      "source": "index.html (lex, expression)",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Явная интерполяция ф\"…{выражение}…\" использует вычислитель Литера. Двойные фигурные скобки выводят одиночную скобку. Проверены вложенные шаблоны, ошибки, неизменность обычного JSON и игровой HTML.",
+      "source": "index.html (template33, templateValue33)",
+      "test": "tests/beta2-language.cjs; tests/beta2-modules-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "Пройдена автоматизированная проверка исходного критерия."
     },
     {
       "id": "LANG-06",
@@ -104,13 +104,13 @@
       "title": "Модули",
       "requirement": "Сохранить подключи как legacy textual include. Новый импорт с изолированной областью, явным экспортом, alias/выборочным импортом, кешем на проект, диагностикой циклов и source map; только разрешённые пути.",
       "acceptance": "Два модуля с одинаковым внутренним именем не конфликтуют; повторный импорт не запускает init дважды; цикл диагностирован.",
-      "status": "implemented_pending_acceptance",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Изолированные модули, import/export, aliases, namespace, cache, live bindings и rollback новых обработчиков при ошибке проверены. Полная приёмка модулей/редактора не закрыта.",
-      "source": "index.html:317",
+      "finding": "Подтверждены изоляция одинаковых имён, единичная инициализация на runtime, защита путей, цикл, исходный файл и строка ошибки, импорт и экспорт классов и функций в игре.",
+      "source": "index.html (loadModule17, modulePath17, expanded)",
       "test": "tests/beta2-modules.cjs; tests/beta2-modules-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "acceptance_passed": true,
+      "verification": "Пройдена автоматизированная проверка исходного критерия."
     },
     {
       "id": "LANG-08",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.22",
+  "build": "1.0.0-beta.2.dev.23",
   "counts": {
-    "partial": 56,
-    "implemented_pending_acceptance": 4,
-    "not_started": 16,
-    "verified": 2
+    "partial": 54,
+    "verified": 7,
+    "not_started": 15,
+    "implemented_pending_acceptance": 2
   }
 }

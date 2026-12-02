@@ -158,3 +158,55 @@ test('parallel event policy and bounded queue reject overflow without hanging',(
 подпишись("p",f)
 вызови("p",1)
 вызови("p",2)`);r.frame(.1);r.frame(.1);assert.equal(r.globals.x,3);r.globals.очередь_события('p','очередь',1);r.globals.вызови('p',3);r.globals.вызови('p',4);assert.throws(()=>r.globals.вызови('p',5),/Переполнение/);for(let i=0;i<5;i++)r.frame(.1);assert.equal(r.globals.x,10);r.dispose();assert.equal(r.pending,0)});
+test('LANG-05: explicit templates evaluate Liter expressions in scope and leave ordinary JSON alone',()=>{
+ const rt=run(`функция очки(x)
+  верни ф"{{итог}} {x + 1}, { {"a": [2, 4]}["a"][1]}, {да}, {пусто}"
+ конец
+ json = '{"опыт": "{x}"}'
+ x = очки(8)
+ nested = ф'[{ф"тест {2}"}]'
+ data = ф"{[1, {а: нет}]}"
+ фаза = 'Старт'
+ title = ф"{фаза}! {0 ? 'да' : 'нет'}"`);
+ assert.equal(rt.globals.json,'{"опыт": "{x}"}');
+ assert.equal(rt.globals.nested,'[тест 2]');
+ assert.equal(rt.globals.x,'{итог} 9, 4, да, пусто');
+ assert.equal(rt.globals.data,'[1, {"а": нет}]');assert.equal(rt.globals.title,'Старт! нет');
+});
+test('LANG-05: error locations, unbalanced delimiters and cyclic collections',()=>{
+ for(const code of ['ф"{1 + }"','ф"х}"','ф"{}"','ф"{2"'])assert.throws(()=>Liter.compile('x=0\nx='+code),/Строка 2/);
+ assert.throws(()=>run('x=1\ny=ф"{неизвестное}"'),/Строка 2:.*неизвестное/);
+ assert.throws(()=>run('a=[0]\na[0]=a\nx=ф"{a}"'),/Циклическое значение/);
+});
+test('LANG-04: one-line and block conditions, simultaneous addresses and side effects',()=>{
+ const r=run(`a = 2
+ b = 3
+ a,b = b,a
+ list = [4,5]
+ i = 0
+ i,list[i] = 1,9
+ если да ? нет : да: a = -1
+ если {"a": a}["a"] == 3: если да: b += 4
+ если b == 6:
+  b %= 4
+ конец
+ calls=0
+ функция next()
+  calls++
+  верни calls
+ конец
+ a,b=next(),next()
+ константа fixed=100
+ msg=""
+ попробуй
+  a,fixed=10,0
+ поймай e
+  msg=e
+ конец`);
+ assert.equal(r.globals.a,1);assert.equal(r.globals.b,2);
+ assert.equal(r.globals.calls,2);assert.deepEqual(r.globals.list,[9,5]);
+ assert.match(r.globals.msg,/Константу/);
+ for(const source of ['x=1++','x=++y','x,y=1','x,y+=1,2','если да:'])assert.throws(()=>Liter.compile(source));
+ const trace=run('x=1\ny=2\nx,y=y,x\nесли x==2: y++\nесли нет: y--');
+ assert.equal(trace.globals.x,2);assert.equal(trace.globals.y,2);
+});
