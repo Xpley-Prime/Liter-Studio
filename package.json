@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.16",
+  "version": "1.0.0-beta.2.dev.17",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -18,8 +18,10 @@
     "test:studio-layout": "node tests/layout11.cjs"
   },
   "devDependencies": {
+    "cannon-es": "0.20.0",
     "electron": "40.0.0",
     "electron-builder": "26.0.12",
+    "esbuild": "0.25.12",
     "playwright-core": "1.51.1"
   },
   "build": {

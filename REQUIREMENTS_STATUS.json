@@ -331,9 +331,9 @@
       "acceptance": "Повернутый узкий объект, тонкий пол, проход в двери, отталкивание и точный snap; K11.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "CCD вертикальных коробок и круглых коллайдеров проверен. Полный контракт остаётся открытым.",
-      "source": "index.html (sweepBody)",
-      "test": "tests/beta2-ccd-browser.cjs",
+      "finding": "Подтверждены встречный CCD для шаров/осевых коробок и вращательная динамика в отдельном режиме с коробками и шарами. Составные/выпуклые формы и полная приёмка открыты.",
+      "source": "engine/rigid-simulation.mjs, index.html (movingContact26)",
+      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs",
       "acceptance_passed": false,
       "verification": "Игровой пример и автоматическая проверка в Chromium"
     },
