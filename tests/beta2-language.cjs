@@ -1,0 +1,116 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8'),start=html.indexOf('const Liter=(()=>{'),end=html.indexOf("if(typeof module!=='undefined')module.exports=Liter;",start),Liter=new Function(html.slice(start,end)+';return Liter;')();function run(s){let r=Liter.runtime();r.start(Liter.compile(s));return r}
+test('inheritance: parent constructor, override, base method and independent mutable fields',()=>{let r=run(`класс Живое
+ здоровье = 10
+ вещи = [1]
+ функция создай(h = 10)
+  сам.здоровье = h
+ конец
+ функция урон(n): число
+  сам.здоровье -= n
+  верни сам.здоровье
+ конец
+конец
+класс Герой наследует Живое
+ броня = 2
+ функция создай(h = 20)
+  база(h)
+ конец
+ функция урон(n): число
+  верни база.урон(n - сам.броня)
+ конец
+конец
+а = Герой(30)
+б = Герой()
+результат = а.урон(7)
+а.вещи[0] = 9`);assert.equal(r.globals.результат,25);assert.equal(r.globals.б.здоровье,20);assert.equal(r.globals.б.вещи[0],1)});
+test('inherited constructor and multilevel dynamic dispatch',()=>{let r=run(`класс А
+ x = 1
+ функция создай(n)
+  сам.x = n
+ конец
+ функция значение()
+  верни сам.x
+ конец
+конец
+класс Б : А
+ функция значение()
+  верни база.значение() * 2
+ конец
+конец
+класс В : Б
+ функция значение()
+  верни база.значение() + 1
+ конец
+конец
+o = В(5)
+y = o.значение()`);assert.equal(r.globals.y,11);assert.throws(()=>run('x = 2\nкласс А : x\nконец'),/только от класса/)});
+test('constants and static state have checked writes and shared class storage',()=>{let r=run(`константа Максимум = 8
+класс Счётчик
+ статический число всего = 0
+ статический функция прибавить(n): число
+  Счётчик.всего += n
+  верни Счётчик.всего
+ конец
+ константа метка = "объект"
+ функция создай()
+  Счётчик.прибавить(1)
+ конец
+конец
+а = Счётчик()
+б = Счётчик()
+x = Счётчик.всего`);assert.equal(r.globals.x,2);for(let source of ['константа x = 1\nx = 2','константа x = 1\nлокально x = 2','класс А\n константа x = 1\nконец\na=А()\na.x=2'])assert.throws(()=>run(source),/Константу/);assert.throws(()=>run('функция f(): число\n верни "не число"\nконец\nx=f()'),/Ожидался тип/)});
+test('multiline expressions preserve original statement lines and return annotations',()=>{let r=run(`функция сумма(
+ число a,
+ число b = 3
+): число
+ верни (
+  a +
+  b
+ )
+конец
+x = сумма(
+ 2,
+ 4
+)
+d = {
+ "x": x,
+ "a": [1,
+  2]
+}`);assert.equal(r.globals.d.x,6);assert.deepEqual(r.globals.d.a,[1,2]);assert.throws(()=>Liter.compile('x = [\n1,2'),/Незакрытые скобки/);assert.throws(()=>Liter.compile('x = [\n1,2)'),/Несогласованные/)});
+test('typed arrays enforce indexed and appended values through aliases',()=>{let r=Liter.runtime({добавь:(a,v)=>a.push(v)});r.start(Liter.compile('массив<число> a = [1,2]\nb=a\nдобавь(b,3)'));assert.deepEqual(r.globals.a,[1,2,3]);assert.throws(()=>r.globals.добавь(r.globals.a,'bad'),/Ожидался тип/);assert.throws(()=>run('массив<число> a=[1]\nb=a\nb[0]="x"'),/Ожидался тип/);assert.throws(()=>run('массив<массив<число>> a=[[1],[2]]\na[0][0]="x"'),/Ожидался тип/);assert.throws(()=>run('массив<число> a=[]\nмассив<строка> b=a'),/Несовместимые типы/)});
+test('async functions return typed values, await other tasks and keep independent scopes',()=>{let r=run(`асинхронная функция позже(число n): число
+ ждать(0.1)
+ верни n * 2
+конец
+асинхронная функция цепочка(): число
+ локально a = позже(4)
+ локально результат = ожидай(a)
+ число второй = ожидай(позже(3))
+ верни результат + второй
+конец
+а = цепочка()
+б = позже(5)`);assert.equal(r.globals.а.готово,false);for(let i=0;i<5;i++)r.frame(.1);assert.equal(r.globals.а.результат,14);assert.equal(r.globals.б.результат,10);assert.equal(r.pending,0);assert.equal(Object.isFrozen(r.globals.а),true)});
+test('async errors are catchable; cancellation wakes waiters; siblings survive',()=>{let errors=[],r=Liter.runtime({}, {onError:e=>errors.push(e.message)});r.start(Liter.compile(`асинхронная функция ошибка(): число
+ ждать(0.1)
+ верни "строка"
+конец
+асинхронная функция долго()
+ ждать(100)
+ верни 5
+конец
+поймано = ""
+отмена = ""
+задача = долго()
+при начало
+ попробуй
+  a = ожидай(ошибка())
+ поймай e
+  поймано = e
+ конец
+ попробуй
+  a = ожидай(задача)
+ поймай e
+  отмена = e
+ конец
+конец`));r.frame(.1);r.frame(.1);assert.match(r.globals.поймано,/Ожидался тип/);assert.equal(r.globals.отмени_задачу(r.globals.задача),true);r.frame(.1);assert.match(r.globals.отмена,/отменена/);assert.equal(r.globals.задача.состояние,'отменена');assert.equal(r.pending,0);assert.deepEqual(errors,[])});
+test('unhandled async errors report once; non-async functions cannot suspend',()=>{let errors=[],r=Liter.runtime({}, {onError:e=>errors.push(e.message)});r.start(Liter.compile('асинхронная функция f()\n ждать(0.1)\n x=1/0\nконец\nt=f()'));r.frame(.1);r.frame(.1);r.frame(.1);assert.equal(errors.length,1);assert.match(errors[0],/Деление/);assert.throws(()=>run('функция f()\n ждать(1)\nконец\nf()'),/Ожидание/);assert.throws(()=>run('асинхронная функция f()\n ждать(1)\nконец\nx=ожидай(f())'),/Ожидание/)});

@@ -4,14 +4,14 @@
 
 | ID | Требование | Фактический статус | Источник | Частичная проверка |
 |---|---|---|---|---|
-| LANG-01 | Необязательная типизация | Типизированные переменные/параметры есть; возвраты и статический анализ не завершены. | index.html:298 | tests/foundation10.test.cjs |
+| LANG-01 | Необязательная типизация | Добавлены runtime-проверки возвращаемых типов; полный статический анализ не реализован. | index.html:298 | tests/foundation10.test.cjs |
 | LANG-02 | Типы значений | Не все типы и граничные значения покрыты тестами. | index.html:297 | tests/foundation10.test.cjs |
 | LANG-03 | Векторная математика | Базовые векторы проверены; весь контракт преобразований требует приёмки. | index.html:331 | tests/foundation10.test.cjs |
-| LANG-04 | Сокращения | Сокращения частично есть; swap RHS и многострочные выражения не подтверждены. | index.html:293 | tests/foundation10.test.cjs |
+| LANG-04 | Сокращения | Добавлены многострочные выражения; остальные критерии сокращений не приняты целиком. | index.html:293 | tests/foundation10.test.cjs |
 | LANG-05 | Интерполяция | Интерполяция по полному контракту не подтверждена. | Нет реализации / см. desktop и workflow | Только исходники |
-| LANG-06 | ООП | Классы и независимые поля есть; наследование/private/static не закрыты. | index.html:298 | tests/language09.test.cjs |
+| LANG-06 | ООП | Наследование, база(), база.метод(), статические члены и константы проверены; private и вся приёмка ООП не закрыты. | index.html:298 | tests/language09.test.cjs |
 | LANG-07 | Модули | Legacy include есть; изолированные модули не реализованы. | index.html:931 | tests/browser09.cjs |
-| LANG-08 | Асинхронность | Задачи/ожидания есть; async функции с результатами и timeout не закрыты. | index.html:329 | tests/language09.test.cjs |
+| LANG-08 | Асинхронность | Async функции с результатами, ожидай, ошибки и отмена проверены. Timeout, полная приёмка scheduler и все async edge cases не закрыты. | index.html:329 | tests/language09.test.cjs |
 | LANG-09 | Исключения | Старые исключения работают; finally/структурированный стек не закрыты. | index.html:298 | tests/language09.test.cjs |
 | LANG-10 | События | Payload и несколько обработчиков есть; tokens/once/priority не завершены. | index.html:329 | tests/foundation10.test.cjs |
 | LANG-11 | Пользовательские команды | Реестр встроенных команд есть; SDK регистрации отсутствует. | Нет реализации / см. desktop и workflow | Только исходники |
@@ -21,7 +21,7 @@
 | LANG-15 | Стандартная библиотека: I/O | Ограниченный desktop bridge есть; общий capability API отсутствует. | index.html:1039 | Только исходники |
 | LANG-16 | Диагностика и безопасность исполнения | Есть ошибки и квоты; полный аудит K03/K06–K10/K12 не завершён. | index.html:293 | tests/foundation10.test.cjs |
 | LANG-17 | Производительность | Нет сравнительных raw benchmark 0.9/1.0. | index.html:299 | Только исходники |
-| LANG-18 | Совместимость | 12 встроенных примеров проходят; инвентаризация всех 231 команд не завершена. | index.html:660 | tests/browser09.cjs |
+| LANG-18 | Совместимость | 13 встроенных примеров проходят; сохранены 219 engine API имён dev.6. Это не полная семантическая проверка всех команд. | index.html:660 | tests/browser09.cjs |
 | ENG-01 | Сцены | Полноценные scene assets/persistent transitions отсутствуют. | index.html:360 | Только исходники |
 | ENG-02 | Иерархия | Частичная иерархия; полные TRS и reparent не закрыты. | index.html:307 | tests/browser09.cjs |
 | ENG-03 | Префабы | Runtime prefab проверен; сериализуемые assets/overrides не закрыты. | index.html:570 | tests/browser09.cjs |
@@ -32,7 +32,7 @@
 | ENG-08 | Звук | HRTF/occlusion/reverb/groups проверены; полноценные шины и зоны не завершены. | index.html:542 | tests/webgl-audio09.cjs |
 | ENG-09 | Ввод | Физический ввод и edge проверены; released и все устройства ещё не закрыты. | index.html:932 | tests/beta2-browser.cjs |
 | ENG-10 | Мобильный ввод | Pointer capture есть; физическое мультитач-устройство не проверялось. | index.html:932 | Только исходники |
-| ENG-11 | GUI layout | Есть hierarchy, px/%, anchors, layout и native controls; полный GUI-контракт не закрыт. | index.html:466 | Только исходники |
+| ENG-11 | GUI layout | Hierarchy/layout/native controls, aspect, базовое разрешение, состояния оформления, маски, nine-slice, анимации и очередь событий проверены частично. Полный GUI-контракт не закрыт. | index.html:466 | Только исходники |
 | ENG-12 | Индивидуальные ретро-эффекты GUI | Ретро отдельных текста/изображений отключается; весь per-element FX contract не закрыт. | index.html:288 | Только исходники |
 | ENG-13 | Оптимизация | Culling/чанки есть; batching/instancing и 10-минутные измерения не выполнены. | index.html:419 | Только исходники |
 | ENG-14 | Мультиплеер | Сервер и репликация не реализованы. | index.html:265 | Только исходники |
@@ -58,7 +58,7 @@
 | ED-07 | Частицы | Runtime эмиттеры есть; визуальный редактор отсутствует. | index.html:399 | Только исходники |
 | ED-08 | Анимации | Ключи и скелет частичные; blending/веса/полный Timeline не закрыты. | index.html:338 | Только исходники |
 | ED-09 | Звук | Управляемый preview реализован; waveform/cut/fade/export не завершены. | index.html:931 | tests/beta2-browser.cjs |
-| ED-10 | GUI | dev.4: визуальные контейнеры, hierarchy/layout, native controls, Undo/Redo и безопасный GUI-блок проверены; визуальное наполнение viewport и полный GUI-контракт не завершены. | index.html:968 | Только исходники |
+| ED-10 | GUI | Визуальный GUI: hierarchy/layout/native controls/Undo, состояния/маски/nine-slice. Всё ТЗ редактора, viewport authoring и полный игровой сценарий не приняты. | index.html:968 | Только исходники |
 | ED-11 | Сцена и катсцены | Timeline и сцена частичные; scene assets и полноценный монтаж не завершены. | index.html:1174 | tests/browser09.cjs |
 | ED-12 | Согласованность редакторов | Нет единого undo и stable asset IDs для всех редакторов. | index.html:1042 | Только исходники |
 | SDK-01 | Формат .teraddon | Manifest/архив аддона не реализован. | Нет реализации / см. desktop и workflow | Только исходники |

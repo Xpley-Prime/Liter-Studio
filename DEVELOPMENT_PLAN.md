@@ -28,6 +28,9 @@
 - [ ] Полное GUI-ТЗ и визуальный редактор новых возможностей.
 - [x] dev.4: визуальное редактирование контейнеров/иерархии/layout и native controls, Undo/Redo, сохранение и повторное открытие управляемого GUI-блока; проверено отдельной интеграцией.
 - [ ] Остальные P1/P2 и финальная приёмка всех 78 требований / 41 раздела.
+- [x] Срез dev.5: runtime GUI styles/aspect/masks/nine-slice/animations/event queue и игровой inventory/craft/furnace — проверенные подэтапы, не весь GUI.
+- [x] Срез dev.5: inheritance/base/static/const, multiline, typed returns/arrays, async results/errors/cancel — восемь новых unit-тестов, не весь язык.
+- [ ] Продолжение по подробному плану `HANDOFF/NEXT_STEPS.md`; закрыть отмеченные ограничения до приёмки.
 
 Подробные тесты и границы результата: `CHANGELOG_BETA2_DEV.md`, `BETA2_STATUS.md`, `verification/`. Результат конкретной Actions-поставки определяется её SHA и журналом CI, а не галочками этого списка.
 

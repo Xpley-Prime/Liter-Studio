@@ -1,27 +1,35 @@
-✔ failed Save As preserves previous destination; later saves recover (2.1377ms)
-✔ concurrent saves serialize dialogs and writes in request order (21.6502ms)
-✔ cancelled Save As retains path and writes nothing (0.4776ms)
-✔ opening another document during a write does not redirect its next save (2.9082ms)
-✔ queued old-document save is rejected after opening a different document (1.0303ms)
-✔ request validation (1.1204ms)
-✔ native kit generation and escaping (68.0659ms)
-✔ missing builder does not claim successful executable (26.8222ms)
-✔ LANG-01/02: typed binding, nullable and typed defaults, legacy dynamic (6.562ms)
-✔ LANG-03: vector operations (0.5575ms)
-✔ K02: a breakpoint cannot skip sibling handlers (0.5313ms)
-✔ K03/K10/K12: constants, modulo zero, operator string (0.5422ms)
-✔ UI-06/08: native catalog create, restart, backup, folder and trash (49.1194ms)
-✔ legacy arithmetic, arrays, functions and frame (4.183ms)
-✔ new grammar: else-if, dictionaries, defaults, foreach, lexical scope and catch (1.5897ms)
-✔ parallel waits, startup, condition, payload, reentrancy guard and cancellation (0.6665ms)
-✔ errors contain a line; asynchronous error does not kill other handlers (0.9092ms)
-✔ classes: independent fields, constructor defaults, methods, immutable enum (0.5947ms)
-✔ timer repeats and cancels, debug pauses before a statement and steps (1.0726ms)
-ℹ tests 19
+✔ inheritance: parent constructor, override, base method and independent mutable fields (7.1717ms)
+✔ inherited constructor and multilevel dynamic dispatch (1.1567ms)
+✔ constants and static state have checked writes and shared class storage (1.668ms)
+✔ multiline expressions preserve original statement lines and return annotations (1.2466ms)
+✔ typed arrays enforce indexed and appended values through aliases (0.8596ms)
+✔ async functions return typed values, await other tasks and keep independent scopes (0.8691ms)
+✔ async errors are catchable; cancellation wakes waiters; siblings survive (0.9285ms)
+✔ unhandled async errors report once; non-async functions cannot suspend (0.8871ms)
+✔ failed Save As preserves previous destination; later saves recover (1.9835ms)
+✔ concurrent saves serialize dialogs and writes in request order (30.1334ms)
+✔ cancelled Save As retains path and writes nothing (0.2805ms)
+✔ opening another document during a write does not redirect its next save (1.3417ms)
+✔ queued old-document save is rejected after opening a different document (1.1584ms)
+✔ request validation (1.0158ms)
+✔ native kit generation and escaping (70.0784ms)
+✔ missing builder does not claim successful executable (26.7102ms)
+✔ LANG-01/02: typed binding, nullable and typed defaults, legacy dynamic (6.0698ms)
+✔ LANG-03: vector operations (0.5722ms)
+✔ K02: a breakpoint cannot skip sibling handlers (0.5203ms)
+✔ K03/K10/K12: constants, modulo zero, operator string (0.5814ms)
+✔ UI-06/08: native catalog create, restart, backup, folder and trash (48.0226ms)
+✔ legacy arithmetic, arrays, functions and frame (5.771ms)
+✔ new grammar: else-if, dictionaries, defaults, foreach, lexical scope and catch (2.1739ms)
+✔ parallel waits, startup, condition, payload, reentrancy guard and cancellation (0.8793ms)
+✔ errors contain a line; asynchronous error does not kill other handlers (1.0991ms)
+✔ classes: independent fields, constructor defaults, methods, immutable enum (1.5809ms)
+✔ timer repeats and cancels, debug pauses before a statement and steps (0.55ms)
+ℹ tests 27
 ℹ suites 0
-ℹ pass 19
+ℹ pass 27
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 198.437
+ℹ duration_ms 214.244
