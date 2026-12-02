@@ -119,13 +119,13 @@
       "title": "Асинхронность",
       "requirement": "Управляемые задачи, async функции, ожидание результата, отмена, timeout, обработка ошибки, отмена на Stop/смене сцены; старые ждать/события сохранять.",
       "acceptance": "Во время ожидания двигается игрок; отменённая задача не меняет объект после Stop; ошибка async ловится.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Результаты задач, отмена, ожидание с таймаутом по игровому времени, повторное ожидание, обработка ошибок и движение во время ожидания проверены. Stop отменяет незавершённую зарядку в игровом тесте. Отмена при смене отдельной сцены остаётся открытой.",
-      "source": "index.html (awaitValue16, dispatch10, resume)",
-      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Автоматические тесты интерпретатора и игрового сценария."
+      "finding": "Проверены результат задачи, таймаут, перехват ошибки, движение во время ожидания и отмена по Stop. В Studio и экспортированной игре смена сцены отменила задачу шлюза и освободила очередь прежнего runtime.",
+      "source": "index.html (awaitValue16, sceneBoundary28)",
+      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs; tests/beta2-scenes.cjs",
+      "acceptance_passed": true,
+      "verification": "Интеграционные проверки Studio и автономной HTML-игры."
     },
     {
       "id": "LANG-09",
@@ -284,13 +284,13 @@
       "title": "Сцены",
       "requirement": "Отдельные assets сцен со стабильными IDs, менеджер create/open/duplicate/delete, загрузка/выгрузка и переходы; persistent объекты явно помечены; освобождение ресурсов.",
       "acceptance": "Переход A→B→A, сохранение persistent player, отсутствие старых коллайдеров/звуков/задач.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Полноценные scene assets/persistent transitions отсутствуют.",
-      "source": "index.html:360",
-      "test": null,
+      "finding": "У сцен есть UUID и собственные скрипты. В редакторе доступны создание, дублирование, переименование, удаление и отдельный запуск. Компиляция перехода выполняется в Worker, перенос данных проверен в HTML. Отдельные ресурсы графики ещё загружаются при открытии проекта; перенос выбранных объектов между сценами остаётся открытым.",
+      "source": "index.html (validateScenes28, sceneSource28, sceneBoundary28)",
+      "test": "tests/beta2-scenes.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Интеграционные проверки Studio и автономной HTML-игры."
     },
     {
       "id": "ENG-02",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.27",
+  "build": "1.0.0-beta.2.dev.28",
   "counts": {
     "partial": 56,
-    "verified": 11,
+    "verified": 12,
     "implemented_pending_acceptance": 0,
-    "not_started": 11
+    "not_started": 10
   }
 }

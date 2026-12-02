@@ -1,5 +1,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8'),start=html.indexOf('const Liter=(()=>{'),end=html.indexOf('</script>',start),I=new Function(html.slice(start,end)+';return LiterIntelligence17;')();
+const html=fs.readFileSync(path.resolve(__dirname,'../index.html'),'utf8');
+const sources=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(match=>match[1]);
+const language=sources.find(source=>source.includes('const Liter=(()=>{'));
+const intelligence=sources.find(source=>source.includes('const LiterIntelligence17='));
+const I=new Function([...new Set([language,intelligence])].join('\n')+';return LiterIntelligence17;')();
 const complete=(s,options={})=>{let cursor=s.indexOf('|');s=s.replace('|','');return I.complete(s,cursor,options).items};
 test('completion resolves instance/inherited/static members without executing code',()=>{let s=`класс База
  здоровье=10
