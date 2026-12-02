@@ -47,3 +47,5 @@ test('namespaces expose own bindings and preserve outer state',()=>{let r=run(`x
 y=Игра.шаг()`);assert.equal(r.globals.x,10);assert.equal(r.globals.y,2);assert.equal(r.globals.Игра.x,2)});
 
 test('failed module initialization rolls back scheduled handlers and dependency cache',()=>{let hits=[],r=Liter.runtime({запиши:n=>hits.push(n)},{modules:{dep:'кадр\n запиши(1)\nконец\nпри событие("ping")\n запиши(2)\nконец',bad:'импорт "dep" как d\nасинхронная функция pending()\n ждать(10)\nконец\nt=pending()\nx=1/0'}});r.start(Liter.compile('попробуй\n импорт "bad" как b\nпоймай e\n ошибка=e\nконец\nимпорт "dep" как d'));assert.equal(r.pending,0);r.frame(.1);r.globals.вызови('ping');assert.deepEqual(hits,[1,2]);});
+
+test('failed module does not leak deferred async error reports',()=>{let errors=[],r=Liter.runtime({}, {onError:e=>errors.push(e.message),modules:{bad:'асинхронная функция f()\n x=1/0\nконец\nt=f()\ny=1/0'}});r.start(Liter.compile('ошибка=""\nпопробуй\n импорт "bad" как b\nпоймай e\n ошибка=e\nконец'));r.frame(.1);assert.deepEqual(errors,[]);assert.match(r.globals.ошибка,/Деление/)});

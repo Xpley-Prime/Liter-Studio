@@ -556,9 +556,9 @@
       "acceptance": "Открыть 3 файла, изменить, переключить, Ctrl+S сохраняет правильные файлы; новое API появляется в autocomplete.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Вкладки/базовый редактор есть; IntelliSense уровня ТЗ отсутствует.",
+      "finding": "Контекстные подсказки, сигнатуры, F12 и диагностика без запуска проверены. Полный вывод типов, rename/references/folds и весь контракт редактора не закрыты.",
       "source": "index.html:1286",
-      "test": null,
+      "test": "tests/beta2-intelligence.cjs; tests/beta2-intelligence-browser.cjs",
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
     },

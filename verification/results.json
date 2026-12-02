@@ -1,9 +1,9 @@
 {
-  "started": "2026-12-02T13:26:45.420Z",
+  "started": "2026-12-02T13:35:08.443Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "07ca0462ffb3d018481a77bb987a40dd14c9d21a867db37d3741a28ed665a9f1",
+    "index.html": "ab90d448e8f3fbad4e738479d327e8479af3a716d01891cb7d9130cc6d8d5c60",
     "desktop/main.cjs": "a30e8641e70f1160b1bec9cc39f3c72f49ed935c30014709d4c64bbbddd1c927",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
@@ -18,10 +18,16 @@
         "tests/foundation10.test.cjs",
         "tests/beta2-save.test.cjs",
         "tests/beta2-language.cjs",
-        "tests/beta2-modules.cjs"
+        "tests/beta2-modules.cjs",
+        "tests/beta2-intelligence.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 321
+      "elapsedMs": 2334,
+      "previousAttempt": {
+        "exitCode": 1,
+        "reason": "Test assertion incorrectly expected a new catch-local variable in globals; fixture now declares it before try."
+      },
+      "completed": "2026-12-02T13:37:02.316Z"
     },
     {
       "name": "p0-browser",
@@ -30,7 +36,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1944
+      "elapsedMs": 2694
     },
     {
       "name": "uv",
@@ -39,7 +45,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3369
+      "elapsedMs": 5966
     },
     {
       "name": "gui",
@@ -48,7 +54,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2294
+      "elapsedMs": 3922
     },
     {
       "name": "gui-editor",
@@ -57,7 +63,7 @@
         "tests/beta2-gui-editor.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2027
+      "elapsedMs": 3537
     },
     {
       "name": "gui-style",
@@ -66,7 +72,7 @@
         "tests/beta2-gui-style.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1878
+      "elapsedMs": 3686
     },
     {
       "name": "inventory",
@@ -75,7 +81,7 @@
         "tests/beta2-inventory.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 16819
+      "elapsedMs": 38236
     },
     {
       "name": "modules-browser",
@@ -84,7 +90,16 @@
         "tests/beta2-modules-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2402
+      "elapsedMs": 9963
+    },
+    {
+      "name": "intelligence-browser",
+      "command": [
+        "node",
+        "tests/beta2-intelligence-browser.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 8833
     },
     {
       "name": "viewport",
@@ -93,7 +108,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5575
+      "elapsedMs": 16943
     },
     {
       "name": "browser-regression",
@@ -102,7 +117,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4859
+      "elapsedMs": 12701
     },
     {
       "name": "studio",
@@ -111,7 +126,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1701
+      "elapsedMs": 7864
     },
     {
       "name": "webgl-audio",
@@ -120,7 +135,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2500
+      "elapsedMs": 10547
     },
     {
       "name": "api-compatibility",
@@ -129,8 +144,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2376
+      "elapsedMs": 10985
     }
   ],
-  "completed": "2026-12-02T13:27:33.495Z"
+  "completed": "2026-12-02T13:37:24.945Z"
 }
