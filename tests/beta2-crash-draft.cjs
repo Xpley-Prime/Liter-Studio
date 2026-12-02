@@ -20,6 +20,7 @@ const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
   const obj='v 0 0 0\nv 2 0 0\nv 0 2 0\nf 1 2 3\n';
   await p.evaluate(async({original,obj})=>{
    const project={version:2,displayName:'Ангар',name:'main.ter',code:'пиши 1',scripts:[['пульт.ter','пиши 2']],controls:[],assets:[{name:'корпус.obj',kind:'model',data:obj}]};
+   project.sceneLibrary=[{id:'2019483a-936c-49ec-9fb0-eb96cadd1c35',version:1,name:'Рубка',script:'пульт.ter',assets:[{name:'корпус.obj',kind:'model',data:obj+'# local\n'}]}];
    await library10.put({id:original,name:'Ангар',updated:1,project});
    settings10.autosave=false;await catalogOpen10(original);
   },{original,obj});
@@ -46,6 +47,7 @@ const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
   assert.notEqual(check.id,original);assert.equal(check.copy.active,'пульт.ter');
   assert.equal(check.copy.code,'пиши 101');assert.deepEqual(check.copy.scripts,[['пульт.ter','пиши 202']]);assert.equal(check.triangles,1);
   assert.deepEqual(check.saved.assets.map(a=>a.data),[obj,obj]);assert.equal(check.old.code,'пиши 1');assert.equal(check.old.assets.length,1);
+  assert.equal(check.copy.sceneLibrary[0].assets[0].data,obj+'# local\n');
   await p.keyboard.press('Control+End');await p.keyboard.insertText('\nпиши 303');
   await p.waitForFunction(()=>!!activeDraft35);
   await p.evaluate(async()=>{await flushDraft35();await saveManaged10()});

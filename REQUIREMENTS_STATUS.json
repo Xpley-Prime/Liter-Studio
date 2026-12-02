@@ -466,9 +466,9 @@
       "acceptance": "Bench 100/500/1000 объектов, 10 минут, сцены с частицами/terrain, после 20 перезапусков нет монотонной утечки.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Culling, instancing примитивов и XZ-индекс проверены; короткие статические замеры до 10000 объектов сохранены. Полный batching/LOD/стриминг и 10-минутные измерения не выполнены.",
+      "finding": "Culling, instancing примитивов и XZ-индекс проверены; короткие статические замеры до 10000 объектов сохранены. Полный batching/LOD/стриминг и 10-минутные измерения не выполнены. В dev.30 локальная модель из 20 000 треугольников подготовлена при переходе, с возвратом управления браузеру. Декодированные локальные ресурсы освобождаются после выхода, если их не использует постоянный объект.",
       "source": "index.html:408",
-      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs",
+      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs",
       "acceptance_passed": false,
       "verification": "Автоматизированные проверки и короткие CPU/SwiftShader-замеры; не полная приёмка"
     },
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.29",
+  "build": "1.0.0-beta.2.dev.30",
   "counts": {
     "partial": 55,
     "verified": 13,

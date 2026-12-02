@@ -1,28 +1,28 @@
 {
-  "sourceSha256": "c604d8033b7812b45fced674e3e29185f2f735fe97a5f0b7c7726bf6da98c567",
+  "sourceSha256": "c68e3554c8e36c9a713c912980e8825b85a6eae9637d1a2f7fe0d83c784aebe2",
   "scope": "CPU world queries, 10000 static cubes, 5 batches of 100 short rays; first query includes index construction; not GPU or full stress acceptance",
   "timings": [
     {
       "enabled": false,
-      "firstMs": 16.5,
+      "firstMs": 13.099999994039536,
       "samples": [
-        1079.4000000059605,
-        1037.6999999955297,
-        1026.7000000029802,
-        1026.7999999970198,
-        1070.5
+        989.8000000044703,
+        967.1999999955297,
+        941.8000000044703,
+        961.1000000014901,
+        980.5
       ],
       "candidates": 10000
     },
     {
       "enabled": true,
-      "firstMs": 7.100000001490116,
+      "firstMs": 6.5,
       "samples": [
-        6.399999998509884,
-        5.399999998509884,
-        6,
-        5.700000002980232,
-        6.0999999940395355
+        5.800000004470348,
+        5.699999995529652,
+        5.300000004470348,
+        5.699999995529652,
+        5.600000001490116
       ],
       "candidates": 7
     }
