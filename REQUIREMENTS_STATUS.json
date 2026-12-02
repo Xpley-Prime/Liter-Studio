@@ -331,11 +331,11 @@
       "acceptance": "Повернутый узкий объект, тонкий пол, проход в двери, отталкивание и точный snap; K11.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Текущая физика не удовлетворяет полному контракту коллайдеров.",
-      "source": "index.html:362",
-      "test": null,
+      "finding": "CCD вертикальных коробок и круглых коллайдеров проверен. Полный контракт остаётся открытым.",
+      "source": "index.html (sweepBody)",
+      "test": "tests/beta2-ccd-browser.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Игровой пример и автоматическая проверка в Chromium"
     },
     {
       "id": "ENG-05",
