@@ -301,11 +301,11 @@
       "acceptance": "Поворот и масштаб родителя корректно меняют дочерний объект; undo reparent.",
       "status": "partial_or_unverified",
       "priority": "P1",
-      "finding": "Частичная иерархия; полные TRS и reparent не закрыты.",
-      "source": "index.html:307",
-      "test": "tests/browser09.cjs",
+      "finding": "Трёхосные TRS и сохранение мировой позы проверены в runtime; редакторский undo reparent ещё не подтверждён.",
+      "source": "index.html (parent30, writeWorld30)",
+      "test": "tests/beta2-hierarchy-browser.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Игровой runtime и шаблон; редакторская приёмка открыта."
     },
     {
       "id": "ENG-03",

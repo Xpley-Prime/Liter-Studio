@@ -23,7 +23,7 @@
 | LANG-17 | Производительность | Нет сравнительных raw benchmark 0.9/1.0. | index.html:299 | Только исходники |
 | LANG-18 | Совместимость | 15 встроенных примеров проходят; сохранены 219 engine API имён dev.6. Это не полная семантическая проверка всех команд. | index.html:660 | tests/browser09.cjs; tests/beta2-api.cjs |
 | ENG-01 | Сцены | Полноценные scene assets/persistent transitions отсутствуют. | index.html:360 | Только исходники |
-| ENG-02 | Иерархия | Частичная иерархия; полные TRS и reparent не закрыты. | index.html:307 | tests/browser09.cjs |
+| ENG-02 | Иерархия | Трёхосные TRS и сохранение мировой позы проверены в runtime; редакторский undo reparent ещё не подтверждён. | index.html (parent30, writeWorld30) | tests/beta2-hierarchy-browser.cjs |
 | ENG-03 | Префабы | Runtime prefab проверен; сериализуемые assets/overrides не закрыты. | index.html:570 | tests/browser09.cjs |
 | ENG-04 | Геометрия и коллизии | Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта. | engine/rigid-simulation.mjs, index.html (movingContact26) | tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs |
 | ENG-05 | Камеры | Добавлены независимые GUI viewport, две проекции и disposal; world render targets не завершены. | index.html:419 | Только исходники |

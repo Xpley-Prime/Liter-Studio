@@ -1,4 +1,4 @@
-Started examples: 23
+Started examples: 24
 Preview 2: prefab isolation, hierarchy, deletion, events, >4 lights, quest saves and dialogue passed
 0.9: attached scripts, prefab scripts, timeline, materials, post effects, branching dialogue passed
 Browser: references, blocked interaction, waits, static scene/GUI, Ctrl+Z/Y, extrusion, text, script import and standalone export passed
