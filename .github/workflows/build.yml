@@ -21,6 +21,13 @@ jobs:
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
       - run: npm run test:studio10
+      - run: npm run test:studio-layout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Liter-Studio-UI-Verification
+          path: ui-verification/
+          if-no-files-found: warn
       - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
