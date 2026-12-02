@@ -1,0 +1,1 @@
+GUI editor: native preview, hierarchy, parent-relative drag, px>100, undo/redo, code roundtrip, controls, recursive deletion, cycle rejection, source conflict, cleanup PASS
