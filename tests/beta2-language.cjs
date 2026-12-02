@@ -210,3 +210,91 @@ test('LANG-04: one-line and block conditions, simultaneous addresses and side ef
  const trace=run('x=1\ny=2\nx,y=y,x\nесли x==2: y++\nесли нет: y--');
  assert.equal(trace.globals.x,2);assert.equal(trace.globals.y,2);
 });
+
+test('LANG-10 dispatches by priority, preserves equal-order subscriptions and queued events across a breakpoint',()=>{
+ const calls=[],errors=[];
+ let armed=false;
+ const rt=Liter.runtime({запиши:(value)=>calls.push(value)},{
+  debug:line=>armed&&line===8,onError:error=>errors.push(error.message)
+ });
+ rt.start(Liter.compile(`функция высокий(число n)
+ запиши(n*10+1)
+конец
+функция низкий(число n)
+ запиши(n*10+4)
+конец
+при событие("ход")
+ запиши(аргументы[0]*10+2)
+конец
+т=подпишись("ход", низкий, нет, -8)
+подпишись("ход", высокий, да, 8)
+подпишись("ход", функция(n)=>запиши(n*10+3))`));
+ armed=true; rt.globals.вызови('ход',1);
+ assert.equal(rt.paused,true);assert.deepEqual(calls,[11]);
+ rt.globals.вызови('ход',2);rt.globals.вызови('ход',3);
+ assert.equal(rt.globals.отпишись(rt.globals.т),true);
+ armed=false;rt.debugContinue();rt.frame(.02);
+ assert.deepEqual(calls,[11,12,13,22,23,32,33]);assert.deepEqual(errors,[]);
+ assert.equal(rt.pending,0);
+ assert.throws(()=>rt.globals.подпишись('ход',()=>{},false,0.5),/Приоритет/);
+ rt.globals.подпишись('тип',rt.globals.высокий);
+ rt.globals.вызови('тип','строка');assert.match(errors[0],/Ожидался тип/);
+ rt.dispose();
+});
+test('LANG-08 timeouts run on frame time, leave shared work alive and preserve later errors',()=>{
+ const errors=[], rt=Liter.runtime({}, {onError:error=>errors.push(error.message)});
+ rt.start(Liter.compile(`асинхронная функция работа()
+ ждать(0.3)
+ верни 51
+конец
+асинхронная функция ждать_ответ(з, время)
+ попробуй
+  верни ожидай(з, время)
+ поймай ошибка
+  верни ошибка
+ конец
+конец
+асинхронная функция отказ()
+ ждать(0.3)
+ верни 1/0
+конец
+з=работа()
+быстро=ждать_ответ(з,0.1)
+позже=ждать_ответ(з,1)
+сразу=ждать_ответ(з,0)
+плохое=ждать_ответ(з,-1)
+отказавшая=отказ()
+отказ_время=ждать_ответ(отказавшая,0.1)`));
+ const g=rt.globals;
+ assert.match(g.сразу.результат,/Истекло время/);assert.match(g.плохое.результат,/Таймаут/);
+ rt.frame(0);assert.equal(g.быстро.готово,false);
+ rt.frame(.1);assert.match(g.быстро.результат,/Истекло время/);
+ assert.equal(g.з.готово,false);rt.frame(.21);rt.frame(.01);
+ assert.equal(g.позже.результат,51);assert.equal(g.ждать_ответ(g.з,0).результат,51);
+ assert.equal(errors.length,1);assert.match(errors[0],/Деление/);rt.dispose();
+});
+test('predicate failures re-enter their suspended Liter try/catch and propagate through await',()=>{
+ const r=run(`делитель=1
+асинхронная функция проверка()
+ попробуй
+  ждать_пока(1/делитель>2)
+ поймай причина
+  верни причина
+ конец
+конец
+асинхронная функция без_обработки()
+ ждать_пока(1/делитель>2)
+конец
+асинхронная функция получить(з)
+ попробуй
+  верни ожидай(з)
+ поймай причина
+  верни причина
+ конец
+конец
+а=проверка()
+б=получить(без_обработки())
+делитель=0`);
+ r.frame(.02);r.frame(.02);
+ assert.match(r.globals.а.результат,/Деление/);assert.match(r.globals.б.результат,/Деление/);assert.equal(r.pending,0);
+});

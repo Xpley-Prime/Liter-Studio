@@ -592,6 +592,39 @@
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46935331108/artifacts/15635769231"
         }
       ]
+    },
+    {
+      "sha": "9a1b282ee1c8c52ee368fb1e073900d5a96ad577",
+      "run": 46936876090,
+      "status": "failure",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46936876090",
+      "artifacts": [
+        {
+          "id": 15638500761,
+          "name": "Liter-Studio-UI-Verification",
+          "bytes": 3941252,
+          "expired": false,
+          "digest": "sha256:b386e30bd1166e9973d502928659a25920baef3c968a1e6c2cbaa5299b158019",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46936876090/artifacts/15638500761"
+        },
+        {
+          "id": 15637716041,
+          "name": "Liter-Studio-Web",
+          "bytes": 214666,
+          "expired": false,
+          "digest": "sha256:9c1c5499b20fd9d652949e208c561c43af47ab79536ab616979f213d69240170",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46936876090/artifacts/15637716041"
+        },
+        {
+          "id": 15637671115,
+          "name": "Liter-Studio-Installer",
+          "bytes": 96470181,
+          "expired": false,
+          "digest": "sha256:1b330a5ffa5df7401cb11aa2116e5c6cbaac92293832b1bedf4ae0583781b850",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46936876090/artifacts/15637671115"
+        }
+      ],
+      "finding": "Build, installation, repair and ShellExecute passed. Uninstall removed a competing association."
     }
   ]
 }

@@ -121,11 +121,11 @@
       "acceptance": "Во время ожидания двигается игрок; отменённая задача не меняет объект после Stop; ошибка async ловится.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Async функции с результатами, ожидай, ошибки и отмена проверены. Timeout, полная приёмка scheduler и все async edge cases не закрыты.",
-      "source": "index.html:329",
-      "test": "tests/beta2-language.cjs",
+      "finding": "Результаты задач, отмена, ожидание с таймаутом по игровому времени, повторное ожидание, обработка ошибок и движение во время ожидания проверены. Stop отменяет незавершённую зарядку в игровом тесте. Отмена при смене отдельной сцены остаётся открытой.",
+      "source": "index.html (awaitValue16, dispatch10, resume)",
+      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Автоматические тесты интерпретатора и игрового сценария."
     },
     {
       "id": "LANG-09",
@@ -136,11 +136,11 @@
       "acceptance": "Наконец выполняется при возврате, throw и отмене по контракту; старый поймай печатает текст; ошибка predicate передаётся задаче.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Старые исключения работают; finally/структурированный стек не закрыты.",
-      "source": "index.html:298",
-      "test": "tests/language09.test.cjs",
+      "finding": "Ошибка отложенного условия возвращается в поймай соответствующей задачи и передаётся ожидающему коду. Наконец, структурированная причина и полный стек не завершены.",
+      "source": "index.html (awaitValue16, dispatch10, resume)",
+      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Автоматические тесты интерпретатора и игрового сценария."
     },
     {
       "id": "LANG-10",
@@ -149,13 +149,13 @@
       "title": "События",
       "requirement": "Подписка с токеном, отписка, одноразовые, приоритеты, типизированный payload, очередь и правила reentrancy; сохранить при/вызови/аргументы.",
       "acceptance": "Три обработчика исполняются в заданном порядке; once ровно один раз; отписка и breakpoint не теряют другие события.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Payload, tokens, once, unsubscribe и ограниченные очереди/parallel/skip проверены. Приоритеты и полная приёмка событий не закрыты.",
-      "source": "index.html:329",
-      "test": "tests/beta2-language.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Целочисленный приоритет задаёт порядок запуска. При равенстве сохраняется порядок регистрации, включая при. Проверены типизированный аргумент, однократный вызов, отписка, накопление событий на точке останова, продолжение без потери оставшихся слушателей и награда игрока в HTML.",
+      "source": "index.html (awaitValue16, dispatch10, resume)",
+      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматические тесты интерпретатора и игрового сценария."
     },
     {
       "id": "LANG-11",
@@ -646,7 +646,7 @@
       "acceptance": "Двойной клик по пути с пробелами и кириллицей, Studio уже открыта, dirty prompt, неизвестный формат не исполняется; uninstall убирает свои регистрации.",
       "status": "implemented_pending_acceptance",
       "priority": "P1",
-      "finding": "Установщик предлагает три утверждённых значка. Открытие скрипта и проекта, отмена при несохранённых изменениях и подтверждение ресурсов аддона проверены через второй процесс. Приёмка регистрации Проводника завершается в Windows CI.",
+      "finding": "Dev.26 прошла регистрацию, восстановление значка и открытие через Проводник. Удаление затронуло чужую запись .ter. В dev.27 исправлена очистка, расширена проверка чужих OpenWith. Ожидается повторная приёмка.",
       "source": "build/associations.nsh; desktop/open-files.cjs",
       "test": "tests/beta2-file-open.cjs; tests/windows-associations.ps1",
       "acceptance_passed": false,
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.26",
+  "build": "1.0.0-beta.2.dev.27",
   "counts": {
-    "partial": 57,
-    "verified": 8,
+    "partial": 56,
+    "verified": 9,
     "not_started": 11,
     "implemented_pending_acceptance": 2
   }

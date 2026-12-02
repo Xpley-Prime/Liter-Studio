@@ -12,9 +12,12 @@ if ($Stage -eq 'Prepare') {
   if (Read-Default $key) { throw 'Expected an unused test extension' }
   New-Item -Path $key -Force | Out-Null
   Set-Item -LiteralPath $key -Value 'Liter.Test.Preexisting'
+  $other = New-Item -Path (Join-Path $key 'OpenWithProgids') -Force
+  New-ItemProperty -LiteralPath $other.PSPath -Name 'Liter.Test.OtherEditor' -Value '' | Out-Null
   return
 }
 if ((Read-Default (Join-Path $classes '.ter')) -ne 'Liter.Test.Preexisting') { throw 'Preexisting file handler changed' }
+if ((Get-Item -LiteralPath (Join-Path $classes '.ter\OpenWithProgids')).GetValueNames() -notcontains 'Liter.Test.OtherEditor') { throw 'Other application removed from Open With' }
 foreach ($ext in $types.Keys) {
   $id = $types[$ext]
   $entry = Join-Path $classes $id

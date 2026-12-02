@@ -40,14 +40,30 @@ FunctionEnd
 !macroend
 !endif
 
+; NSIS /ifempty only checks for subkeys. Keep keys containing another
+; application's values, including an unnamed default with an empty name.
+!macro LiterDeleteUnusedKey KEY
+  ClearErrors
+  ReadRegStr $1 SHCTX "${KEY}" ""
+  ${If} ${Errors}
+    ClearErrors
+    EnumRegValue $1 SHCTX "${KEY}" 0
+    ${If} ${Errors}
+      ClearErrors
+      DeleteRegKey /ifempty SHCTX "${KEY}"
+    ${EndIf}
+  ${EndIf}
+  ClearErrors
+!macroend
+
 !macro LiterRemove EXT PROG
   ReadRegStr $0 SHCTX "Software\Classes\.${EXT}" ""
   ${If} $0 == "${PROG}"
     DeleteRegValue SHCTX "Software\Classes\.${EXT}" ""
   ${EndIf}
   DeleteRegValue SHCTX "Software\Classes\.${EXT}\OpenWithProgids" "${PROG}"
-  DeleteRegKey /ifempty SHCTX "Software\Classes\.${EXT}\OpenWithProgids"
-  DeleteRegKey /ifempty SHCTX "Software\Classes\.${EXT}"
+  !insertmacro LiterDeleteUnusedKey "Software\Classes\.${EXT}\OpenWithProgids"
+  !insertmacro LiterDeleteUnusedKey "Software\Classes\.${EXT}"
   DeleteRegKey SHCTX "Software\Classes\${PROG}"
   DeleteRegValue SHCTX "Software\LiterStudio\Capabilities\FileAssociations" ".${EXT}"
 !macroend
@@ -109,7 +125,7 @@ FunctionEnd
     DeleteRegValue SHCTX "Software\RegisteredApplications" "Liter Studio"
     DeleteRegKey SHCTX "Software\LiterStudio\Capabilities"
     DeleteRegKey SHCTX "Software\LiterStudio\Associations"
-    DeleteRegKey /ifempty SHCTX "Software\LiterStudio"
+    !insertmacro LiterDeleteUnusedKey "Software\LiterStudio"
     System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
   ${EndIf}
 !macroend
