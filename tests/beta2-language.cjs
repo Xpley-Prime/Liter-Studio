@@ -114,3 +114,47 @@ test('async errors are catchable; cancellation wakes waiters; siblings survive',
  конец
 конец`));r.frame(.1);r.frame(.1);assert.match(r.globals.поймано,/Ожидался тип/);assert.equal(r.globals.отмени_задачу(r.globals.задача),true);r.frame(.1);assert.match(r.globals.отмена,/отменена/);assert.equal(r.globals.задача.состояние,'отменена');assert.equal(r.pending,0);assert.deepEqual(errors,[])});
 test('unhandled async errors report once; non-async functions cannot suspend',()=>{let errors=[],r=Liter.runtime({}, {onError:e=>errors.push(e.message)});r.start(Liter.compile('асинхронная функция f()\n ждать(0.1)\n x=1/0\nконец\nt=f()'));r.frame(.1);r.frame(.1);r.frame(.1);assert.equal(errors.length,1);assert.match(errors[0],/Деление/);assert.throws(()=>run('функция f()\n ждать(1)\nконец\nf()'),/Ожидание/);assert.throws(()=>run('асинхронная функция f()\n ждать(1)\nконец\nx=ожидай(f())'),/Ожидание/)});
+test('anonymous functions capture lexical state; conditional branches are lazy',()=>{let r=run(`функция фабрика(n)
+ верни функция(x) => x > 0 ? x + n : 0
+конец
+f=фабрика(5)
+a=f(2)
+b=f(-1)
+c=да ? 7 : 1/0
+d=нет ? 1/0 : да ? 9 : 0
+z=функция() => 3
+v=z()`);assert.equal(r.globals.a,7);assert.equal(r.globals.b,0);assert.equal(r.globals.c,7);assert.equal(r.globals.d,9);assert.equal(r.globals.v,3);assert.throws(()=>Liter.compile('f=функция(a,a)=>a'),/параметры/)});
+test('subscription tokens, payloads, once and unsubscription preserve legacy events',()=>{let r=run(`x=0
+y=0
+функция добавить(n)
+ x+=n
+конец
+t=подпишись("a", добавить)
+одно=подпишись("a", функция(n)=>добавить(n * 10), да)
+при событие("a")
+ y+=аргументы[0]
+конец
+вызови("a",2)
+вызови("a",3)
+снято=отпишись(t)
+повтор=отпишись(t)
+вызови("a",4)`);assert.equal(r.globals.x,25);assert.equal(r.globals.y,9);assert.equal(r.globals.снято,true);assert.equal(r.globals.повтор,false)});
+test('queued async subscribers preserve order and remove queued work on unsubscribe',()=>{let calls=[],r=Liter.runtime({запиши:n=>calls.push(n)});r.start(Liter.compile(`асинхронная функция f(n)
+ запиши(n)
+ ждать(0.1)
+ запиши(n * 10)
+конец
+очередь_события("a","очередь",4)
+t=подпишись("a",f)
+вызови("a",1)
+вызови("a",2)
+вызови("a",3)`));for(let i=0;i<8;i++)r.frame(.1);assert.deepEqual(calls,[1,10,2,20,3,30]);assert.equal(r.pending,0);r.globals.вызови('a',4);r.globals.вызови('a',5);r.globals.отпишись(r.globals.t);for(let i=0;i<4;i++)r.frame(.1);assert.deepEqual(calls,[1,10,2,20,3,30,4,40]);assert.equal(r.pending,0)});
+test('parallel event policy and bounded queue reject overflow without hanging',()=>{let r=run(`x=0
+асинхронная функция f(n)
+ ждать(0.1)
+ x+=n
+конец
+очередь_события("p","параллельно")
+подпишись("p",f)
+вызови("p",1)
+вызови("p",2)`);r.frame(.1);r.frame(.1);assert.equal(r.globals.x,3);r.globals.очередь_события('p','очередь',1);r.globals.вызови('p',3);r.globals.вызови('p',4);assert.throws(()=>r.globals.вызови('p',5),/Переполнение/);for(let i=0;i<5;i++)r.frame(.1);assert.equal(r.globals.x,10);r.dispose();assert.equal(r.pending,0)});

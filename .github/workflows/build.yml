@@ -19,13 +19,14 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run test:language
       - run: npm run test:foundation
-      - run: node --test tests/beta2-save.test.cjs tests/beta2-language.cjs
+      - run: node --test tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-modules.cjs
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
       - run: node tests/beta2-gui-style.cjs
       - run: node tests/beta2-inventory.cjs
+      - run: node tests/beta2-modules-browser.cjs
       - run: node tests/beta2-viewport.cjs
       - run: node tests/beta2-api.cjs
       - run: npm run test:build
