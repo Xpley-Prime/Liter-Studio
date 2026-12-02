@@ -192,6 +192,14 @@
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46902601227/artifacts/15615704744"
         }
       ]
+    },
+    {
+      "sha": "f76512c6eca56fe656fe097bab3ee1eaff8e3be0",
+      "run": 46905538887,
+      "status": "failed_profiler_stall_observation",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46905538887",
+      "artifacts": [],
+      "note": "30s timeout observing injected long frame; no Windows/HTML release claimed. Test synchronization changed in dev13."
     }
   ]
 }

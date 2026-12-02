@@ -19,7 +19,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run test:language
       - run: npm run test:foundation
-      - run: node --test tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-modules.cjs tests/beta2-intelligence.cjs tests/beta2-spatial.cjs tests/beta2-profiler.cjs tests/beta2-grid.cjs
+      - run: node --test tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-modules.cjs tests/beta2-intelligence.cjs tests/beta2-spatial.cjs tests/beta2-profiler.cjs tests/beta2-grid.cjs tests/beta2-physics-clock.cjs
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
@@ -29,6 +29,7 @@ jobs:
       - run: node tests/beta2-inventory-edges.cjs
       - run: node tests/beta2-modules-browser.cjs
       - run: node tests/beta2-intelligence-browser.cjs
+      - run: node tests/beta2-physics-clock-browser.cjs
       - run: node tests/beta2-grid-browser.cjs
       - run: node tests/beta2-spatial-browser.cjs
       - run: node tests/beta2-profiler-browser.cjs
