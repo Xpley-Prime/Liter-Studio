@@ -30,6 +30,7 @@ jobs:
       - run: node tests/beta2-modules-browser.cjs
       - run: node tests/beta2-intelligence-browser.cjs
       - run: node tests/beta2-physics-clock-browser.cjs
+      - run: node tests/beta2-physics-export.cjs
       - run: node tests/beta2-ccd-browser.cjs
       - run: node tests/beta2-grid-browser.cjs
       - run: node tests/beta2-spatial-browser.cjs
