@@ -299,13 +299,13 @@
       "title": "Иерархия",
       "requirement": "Полные родительские transform (translation, rotation, scale), local/world, reparent с сохранением мировой позиции, защита циклов.",
       "acceptance": "Поворот и масштаб родителя корректно меняют дочерний объект; undo reparent.",
-      "status": "partial_or_unverified",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Трёхосные TRS и сохранение мировой позы проверены в runtime; редакторский undo reparent ещё не подтверждён.",
-      "source": "index.html (parent30, writeWorld30)",
-      "test": "tests/beta2-hierarchy-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Игровой runtime и шаблон; редакторская приёмка открыта."
+      "finding": "Проверены мировые и локальные TRS (позиция, ориентация, масштаб), поворот/масштаб родителя, сохранение позы, циклы, Undo/Redo смены родителя в редакторе и повторное открытие проекта. Семантика без shear описана в HIERARCHY_BETA2.md.",
+      "source": "index.html (parent30, composeWorld30, levelParentField31)",
+      "test": "tests/beta2-hierarchy-browser.cjs; tests/beta2-level-hierarchy.cjs",
+      "acceptance_passed": true,
+      "verification": "Критерий ENG-02 пройден в runtime и браузерном UI-тесте редактора уровня."
     },
     {
       "id": "ENG-03",
