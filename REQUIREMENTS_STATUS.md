@@ -21,7 +21,7 @@
 | LANG-15 | Стандартная библиотека: I/O | Ограниченный desktop bridge есть; общий capability API отсутствует. | index.html:1039 | Только исходники |
 | LANG-16 | Диагностика и безопасность исполнения | Есть ошибки и квоты; полный аудит K03/K06–K10/K12 не завершён. | index.html:293 | tests/foundation10.test.cjs |
 | LANG-17 | Производительность | Нет сравнительных raw benchmark 0.9/1.0. | index.html:299 | Только исходники |
-| LANG-18 | Совместимость | 13 встроенных примеров проходят; сохранены 219 engine API имён dev.6. Это не полная семантическая проверка всех команд. | index.html:660 | tests/browser09.cjs; tests/beta2-api.cjs |
+| LANG-18 | Совместимость | 14 встроенных примеров проходят; сохранены 219 engine API имён dev.6. Это не полная семантическая проверка всех команд. | index.html:660 | tests/browser09.cjs; tests/beta2-api.cjs |
 | ENG-01 | Сцены | Полноценные scene assets/persistent transitions отсутствуют. | index.html:360 | Только исходники |
 | ENG-02 | Иерархия | Частичная иерархия; полные TRS и reparent не закрыты. | index.html:307 | tests/browser09.cjs |
 | ENG-03 | Префабы | Runtime prefab проверен; сериализуемые assets/overrides не закрыты. | index.html:570 | tests/browser09.cjs |
