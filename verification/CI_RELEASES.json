@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-03T18:29:29.176817+00:00",
+  "checked": "2026-12-03T18:47:24.970043+00:00",
   "releases": [
     {
       "sha": "8c394f14e59dc5694fb0863779da76cd314a0dd4",
@@ -975,6 +975,48 @@
           "expired": false,
           "digest": "sha256:f478e82c4ff92b2f9326c684dfc7f9ad11c61c6057d5e814d871bba9511238ec",
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47173202066/artifacts/15758328964"
+        }
+      ]
+    },
+    {
+      "sha": "e9991a58fb69e9dc8e205644ee35e6db0444ae1d",
+      "run": 47175261161,
+      "status": "success",
+      "attempt": 2,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161",
+      "artifacts": [
+        {
+          "id": 15761890555,
+          "name": "Liter-Studio-Web",
+          "bytes": 241080,
+          "expired": false,
+          "digest": "sha256:20431fb9c5498576e952c10d0a613f465c369660c9cce408b749a82c03eb61f3",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161/artifacts/15761890555"
+        },
+        {
+          "id": 15761415784,
+          "name": "Liter-Studio-Installer",
+          "bytes": 96491248,
+          "expired": false,
+          "digest": "sha256:1ac23d5ab03a676765fe231c69561509cb70dc11ffb3a3863207d0d70f1fa55f",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161/artifacts/15761415784"
+        },
+        {
+          "id": 15760562608,
+          "name": "Liter-Studio-UI-Verification",
+          "bytes": 4100256,
+          "expired": false,
+          "digest": "sha256:58c90a3da6e9bf35fd87e1ad261250a960f846540174a708a1ed077229fad5da",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161/artifacts/15760562608"
+        }
+      ],
+      "priorAttempts": [
+        {
+          "attempt": 1,
+          "job": "installed-windows",
+          "result": "failed",
+          "finding": "tests/packaged-beta2.cjs:16; при первом запуске движок не подтвердил готовность за 30 с. Установочная сборка и её исходники между попытками не изменились.",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161/attempts/1"
         }
       ]
     }
