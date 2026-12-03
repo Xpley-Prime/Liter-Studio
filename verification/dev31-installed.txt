@@ -1,0 +1,6 @@
+https://github.com/Xpley-Prime/Liter-Studio/actions/runs/46952316671
+228e37ce16fc80191fc66883eaea8bf390008998
+2026-12-02T19:35:35.4943375Z Packaged Windows EXE: isolated renderer, interactive 3D GUI, corrupt catalog entry recovered via preload into separate editable project.
+2026-12-02T19:35:39.3515404Z Scene package PASS: Studio, round trip, exported HTML, two real transitions, task cancellation, syntax failure and stop during loading.
+2026-12-02T19:35:42.5701618Z Scene assets PASS: deferred decoding, editor import and removal, isolated same-name OBJ resources, pinned model, cleanup, failed load, scene preview and standalone export.
+2026-12-02T19:35:49.0756150Z Windows ShellExecute PASS: initial TER, Cyrillic path with spaces, dirty cancellation, TERPROJ, separate addon consent, real model import, correct save target, one Studio window.
