@@ -13,7 +13,12 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
   app=await electron.launch({executablePath,args:[...(source?[path.resolve(__dirname,'..')]:[]),'--disable-gpu','--user-data-dir='+profile],
    env:{...process.env,ELECTRON_RUN_AS_NODE:undefined},timeout:60000});
   const p=await app.firstWindow(),errors=[];p.on('pageerror',e=>errors.push(e.message));
-  await p.waitForFunction(()=>typeof engine!=='undefined'&&engine);
+  try{await p.waitForFunction(()=>typeof engine!=='undefined'&&!!engine,null,{polling:100})}
+  catch(error){
+   const details=await p.evaluate(()=>({url:location.href,ready:document.readyState,visibility:document.visibilityState,
+    state:document.getElementById('state')?.textContent,log:document.getElementById('log')?.innerText}));
+   throw Error('Инициализация установленной Studio: '+JSON.stringify({errors,...details}),{cause:error});
+  }
   const isolation=await p.evaluate(()=>({node:typeof require,process:typeof process,bridge:typeof window.literDesktop?.saveProject}));
   assert.deepEqual(isolation,{node:'undefined',process:'undefined',bridge:'function'});
   assert.equal(path.normalize(await p.evaluate(()=>literDesktop.libraryPath())).toLowerCase(),path.normalize(await fs.realpath(library)).toLowerCase());

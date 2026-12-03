@@ -571,11 +571,11 @@
       "acceptance": "K02: остановка первого из двух обработчиков, после Continue исполняется второй; step into вложенной функции.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Базовая отладка есть; step into/out и условные точки не завершены.",
-      "source": "index.html:1166",
-      "test": null,
+      "finding": "Обычные и условные точки в приостанавливаемом коде, просмотр переменных, назначение условий и наблюдения в Studio. Наблюдения не вызывают методы и вычисляемые свойства. Runtime сохраняет очередь обработчиков при продолжении. В режиме отладки измеряются вызовы и активные отрезки выполнения функций; ожидание задачи исключено. Вход в обычные синхронные функции и полный набор шагов ещё открыты.",
+      "source": "index.html (pauseReason39, watch39, refreshWatches39, beginFunction39, finishSegment39)",
+      "test": "tests/beta2-watch.cjs; tests/beta2-debugger-game.cjs; tests/beta2-language.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/unit.log; verification/debugger-game.log; EXAMPLES/SORTING_LINE.terproj"
     },
     {
       "id": "UI-06",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.38",
+  "build": "1.0.0-beta.2.dev.39",
   "counts": {
     "partial": 50,
     "verified": 18,

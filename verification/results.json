@@ -1,9 +1,9 @@
 {
-  "started": "2026-12-03T18:29:03.825Z",
+  "started": "2026-12-03T18:34:39.751Z",
   "platform": "win32",
   "node": "v24.13.0",
   "source": {
-    "index.html": "fd8bd89425d4f6e963ab1339c1cbaacc694c78514c14ef5966ab82d7b4fcf5b4",
+    "index.html": "cbf52eab2aba603119bc32712fb9299277278bbc7925f7e0a20ed81bea0a3e55",
     "desktop/main.cjs": "f36046b6238c220eaea95122c0cc86d881437c297d76dace30f58d89cf26de44",
     "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
   },
@@ -20,6 +20,7 @@
         "tests/beta2-open-files.test.cjs",
         "tests/beta2-language.cjs",
         "tests/beta2-class-members.cjs",
+        "tests/beta2-watch.cjs",
         "tests/beta2-errors.cjs",
         "tests/beta2-type-diagnostics.cjs",
         "tests/beta2-modules.cjs",
@@ -31,7 +32,7 @@
         "tests/beta2-physics-clock.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 705
+      "elapsedMs": 856
     },
     {
       "name": "crash-draft",
@@ -40,7 +41,7 @@
         "tests/beta2-crash-draft.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4508
+      "elapsedMs": 6502
     },
     {
       "name": "scene-assets",
@@ -49,7 +50,7 @@
         "tests/beta2-scene-assets.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3154
+      "elapsedMs": 3349
     },
     {
       "name": "scene-cache",
@@ -58,7 +59,7 @@
         "tests/beta2-scene-cache.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2598
+      "elapsedMs": 2955
     },
     {
       "name": "cargo",
@@ -67,7 +68,7 @@
         "tests/beta2-cargo.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3295
+      "elapsedMs": 3675
     },
     {
       "name": "scenes",
@@ -76,7 +77,7 @@
         "tests/beta2-scenes.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3160
+      "elapsedMs": 3659
     },
     {
       "name": "beacon-game",
@@ -85,7 +86,7 @@
         "tests/beta2-beacon-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4109
+      "elapsedMs": 4655
     },
     {
       "name": "file-open",
@@ -95,7 +96,7 @@
         "--source"
       ],
       "exitCode": 0,
-      "elapsedMs": 4628
+      "elapsedMs": 4995
     },
     {
       "name": "workspace-recovery",
@@ -104,7 +105,7 @@
         "tests/beta2-workspace-recovery.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3195
+      "elapsedMs": 8732
     },
     {
       "name": "p0-browser",
@@ -113,7 +114,7 @@
         "tests/beta2-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2330
+      "elapsedMs": 2397
     },
     {
       "name": "uv",
@@ -122,7 +123,7 @@
         "tests/beta2-uv.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 11683
+      "elapsedMs": 4610
     },
     {
       "name": "gui",
@@ -131,7 +132,7 @@
         "tests/beta2-gui.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3637
+      "elapsedMs": 3046
     },
     {
       "name": "gui-editor",
@@ -140,7 +141,16 @@
         "tests/beta2-gui-editor.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3369
+      "elapsedMs": 2813
+    },
+    {
+      "name": "debugger-game",
+      "command": [
+        "node",
+        "tests/beta2-debugger-game.cjs"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2412
     },
     {
       "name": "battery-lock",
@@ -149,7 +159,7 @@
         "tests/beta2-battery-lock.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3250
+      "elapsedMs": 3098
     },
     {
       "name": "sorting",
@@ -158,7 +168,7 @@
         "tests/beta2-sorting.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2920
+      "elapsedMs": 2960
     },
     {
       "name": "pump",
@@ -167,7 +177,7 @@
         "tests/beta2-pump.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6482
+      "elapsedMs": 5887
     },
     {
       "name": "tv-station",
@@ -176,7 +186,7 @@
         "tests/beta2-tv-station.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 28102
+      "elapsedMs": 30154
     },
     {
       "name": "radio-room",
@@ -185,7 +195,7 @@
         "tests/beta2-radio-room.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4053
+      "elapsedMs": 4438
     },
     {
       "name": "dispatch",
@@ -194,7 +204,7 @@
         "tests/beta2-dispatch.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 5600
+      "elapsedMs": 5281
     },
     {
       "name": "scoreboard",
@@ -203,7 +213,7 @@
         "tests/beta2-scoreboard.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3472
+      "elapsedMs": 3459
     },
     {
       "name": "gui-style",
@@ -212,7 +222,7 @@
         "tests/beta2-gui-style.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2601
+      "elapsedMs": 2289
     },
     {
       "name": "inventory",
@@ -221,7 +231,7 @@
         "tests/beta2-inventory.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 17363
+      "elapsedMs": 18583
     },
     {
       "name": "inventory-edges",
@@ -230,7 +240,7 @@
         "tests/beta2-inventory-edges.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 10758
+      "elapsedMs": 9540
     },
     {
       "name": "language-values",
@@ -239,7 +249,7 @@
         "tests/beta2-values-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1944
+      "elapsedMs": 1789
     },
     {
       "name": "modules-browser",
@@ -248,7 +258,7 @@
         "tests/beta2-modules-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3179
+      "elapsedMs": 3111
     },
     {
       "name": "intelligence-browser",
@@ -257,7 +267,7 @@
         "tests/beta2-intelligence-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4022
+      "elapsedMs": 3974
     },
     {
       "name": "physics-clock-browser",
@@ -266,7 +276,7 @@
         "tests/beta2-physics-clock-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1983
+      "elapsedMs": 1795
     },
     {
       "name": "physics-export",
@@ -275,7 +285,7 @@
         "tests/beta2-physics-export.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6222
+      "elapsedMs": 5852
     },
     {
       "name": "rigid-library",
@@ -285,7 +295,7 @@
         "--check"
       ],
       "exitCode": 0,
-      "elapsedMs": 348
+      "elapsedMs": 212
     },
     {
       "name": "level-prefabs",
@@ -294,7 +304,7 @@
         "tests/beta2-prefabs.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3504
+      "elapsedMs": 3285
     },
     {
       "name": "level-hierarchy",
@@ -303,7 +313,7 @@
         "tests/beta2-level-hierarchy.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2579
+      "elapsedMs": 2468
     },
     {
       "name": "hierarchy",
@@ -312,7 +322,7 @@
         "tests/beta2-hierarchy-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2011
+      "elapsedMs": 1992
     },
     {
       "name": "player-course",
@@ -321,7 +331,7 @@
         "tests/beta2-player-course.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4475
+      "elapsedMs": 4393
     },
     {
       "name": "shapes-vehicle",
@@ -330,7 +340,7 @@
         "tests/beta2-shapes-vehicle.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2250
+      "elapsedMs": 2008
     },
     {
       "name": "rigid-browser",
@@ -339,7 +349,7 @@
         "tests/beta2-rigid-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2265
+      "elapsedMs": 2107
     },
     {
       "name": "ccd-springs",
@@ -348,7 +358,7 @@
         "tests/beta2-ccd-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 2433
+      "elapsedMs": 1942
     },
     {
       "name": "grid-browser",
@@ -357,7 +367,7 @@
         "tests/beta2-grid-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 9427
+      "elapsedMs": 10714
     },
     {
       "name": "spatial-browser",
@@ -366,7 +376,7 @@
         "tests/beta2-spatial-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 4132
+      "elapsedMs": 4590
     },
     {
       "name": "profiler-browser",
@@ -375,7 +385,7 @@
         "tests/beta2-profiler-browser.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 9056
+      "elapsedMs": 9397
     },
     {
       "name": "instancing",
@@ -384,7 +394,7 @@
         "tests/beta2-instancing.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3348
+      "elapsedMs": 3508
     },
     {
       "name": "capacity",
@@ -393,7 +403,7 @@
         "tests/beta2-capacity.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 7026
+      "elapsedMs": 6878
     },
     {
       "name": "viewport",
@@ -402,7 +412,7 @@
         "tests/beta2-viewport.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 6130
+      "elapsedMs": 6354
     },
     {
       "name": "browser-regression",
@@ -411,7 +421,7 @@
         "tests/browser09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 7118
+      "elapsedMs": 7184
     },
     {
       "name": "studio",
@@ -420,7 +430,7 @@
         "tests/studio10.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 1962
+      "elapsedMs": 2303
     },
     {
       "name": "webgl-audio",
@@ -429,7 +439,7 @@
         "tests/webgl-audio09.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3153
+      "elapsedMs": 2685
     },
     {
       "name": "api-compatibility",
@@ -438,19 +448,8 @@
         "tests/beta2-api.cjs"
       ],
       "exitCode": 0,
-      "elapsedMs": 3309
+      "elapsedMs": 2350
     }
   ],
-  "completed": "2026-12-03T18:33:59.865Z",
-  "retries": [
-    {
-      "name": "file-open",
-      "priorExitCode": 1,
-      "priorElapsedMs": 33121,
-      "priorLog": "(node:268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.\n(Use `node --trace-deprecation ...` to show where the warning was created)\npage.waitForFunction: Timeout 30000ms exceeded.\n    at C:\\Users\\mycin\\Documents\\Codex\\2026-12-02\\referenced-chatgpt-conversation-this-is-an\\work\\Liter-Studio\\tests\\beta2-file-open.cjs:29:35 {\n  name: 'TimeoutError'\n}\n",
-      "started": "2026-12-03T18:33:55.237Z",
-      "completed": "2026-12-03T18:33:59.865Z",
-      "testFileSHA256": "67fca36778e89c18746f161e1b7d9e0ea88e459cc2bee7db591bf5e727706398"
-    }
-  ]
+  "completed": "2026-12-03T18:38:30.999Z"
 }
