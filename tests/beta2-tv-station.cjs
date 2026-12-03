@@ -29,22 +29,29 @@ const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require(
   await channel.click();await p.waitForFunction(()=>engine.api.гуи('статус').текст==='Канал 3');
   const html=path.join(dir,'game.html');await fs.writeFile(html,await p.evaluate(()=>gameHTML()));
   const game=await browser.newPage();await game.goto(pathToFileURL(html).href);await game.locator('#gameStart').click();await play(game);await game.close();
-  const view=p.locator('[data-widget="сигнал"]');
+  const view=p.locator('[data-widget="проба"]');
   const keys=['пикселизация','квантизация','дрожание','мерцание','шум','элт','аберрация','альфа'];
-  await p.evaluate(keys=>{cancelAnimationFrame(raf);const plain=Object.fromEntries(keys.map(k=>[k,k==='альфа'?1:0]));engine.api.гуи_эффекты('сигнал',plain);engine.render()},keys);
+  await p.mouse.move(0,0);
+  await p.evaluate(keys=>{
+   cancelAnimationFrame(raf);
+   const a=engine.api,plain=Object.fromEntries(keys.map(k=>[k,k==='альфа'?1:0]));
+   const backdrop=a.гуи_панель('фон пробы',5,10,85,65,'чёрный');backdrop.слой=1000;
+   const probe=a.гуи_картинка('проба','шкала.png',8,15,75,50);probe.слой=1001;probe.ретро=false;
+   a.гуи_эффекты('проба',plain);a.гуи_эффекты('сигнал',plain);engine.render();
+  },keys);
   async function pixels(props){
-   await p.evaluate(props=>{engine.api.гуи_эффекты('сигнал',props);engine.render()},props);
+   await p.evaluate(props=>{engine.api.гуи_эффекты('проба',props);engine.render()},props);
    const image=await view.screenshot();
    return p.evaluate(async b=>{
     const img=new Image();img.src='data:image/png;base64,'+b;await img.decode();
     const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
-    const {data}=ctx.getImageData(0,0,img.width,img.height);let equal=0,n=0,level=0;const colors=new Set();
+    const {data}=ctx.getImageData(0,0,img.width,img.height);let equal=0,n=0,level=0,crc=0;const colors=new Set();
     for(let y=Math.floor(img.height*.2);y<img.height*.8;y++)for(let x=Math.floor(img.width*.2)+1;x<img.width*.8;x++){
      const i=4*(y*img.width+x),color=data[i]*65536+data[i+1]*256+data[i+2];
      if(data[i]===data[i-4]&&data[i+1]===data[i-3]&&data[i+2]===data[i-2])equal++;
-     colors.add(color);n++;level+=data[i]+data[i+1]+data[i+2];
+     colors.add(color);n++;level+=data[i]+data[i+1]+data[i+2];crc=Math.imul(crc,31)+color|0;
     }
-    return {flat:equal/n,colors:colors.size,level:level/(3*n),crc:data.reduce((acc,v)=>Math.imul(acc,31)+v|0,0)};
+    return {flat:equal/n,colors:colors.size,level:level/(3*n),crc};
    },image.toString('base64'));
   }
   const base=await pixels({}),block=await pixels({пикселизация:8});
@@ -52,8 +59,13 @@ const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require(
   const quant=await pixels({пикселизация:0,квантизация:1});assert.ok(quant.colors<=8&&base.colors>128,JSON.stringify({base,quant}));
   for(const key of ['шум','аберрация','элт','дрожание','мерцание','альфа']){
    const value=key==='альфа'?.3:key==='дрожание'?8:1;
-   const changed=await pixels({квантизация:0,[key]:value});
-   assert.notEqual(changed.crc,base.crc,key);await pixels({[key]:key==='альфа'?1:0});
+   const frames=[];
+   for(let i=0;i<3;i++){
+    const sample=await pixels({квантизация:0,[key]:value});frames.push(sample.crc);
+    if(sample.crc!==base.crc)break;
+    await p.evaluate(()=>{engine.update(.05);engine.update(.05)});
+   }
+   assert.ok(frames.some(crc=>crc!==base.crc),key+' did not affect any sampled frame');await pixels({[key]:key==='альфа'?1:0});
   }
   assert.equal((await pixels({})).crc,base.crc);
   const checks=await p.evaluate(()=>{

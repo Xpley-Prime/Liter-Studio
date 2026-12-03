@@ -134,13 +134,13 @@
       "title": "Исключения",
       "requirement": "Сохранить попробуй/поймай со строкой ошибки для старого кода. Добавить структурированные ошибки, выбросить, наконец, стек и причину; ошибки компиляции отдельно.",
       "acceptance": "Наконец выполняется при возврате, throw и отмене по контракту; старый поймай печатает текст; ошибка predicate передаётся задаче.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Ошибка отложенного условия возвращается в поймай соответствующей задачи и передаётся ожидающему коду. Наконец, структурированная причина и полный стек не завершены.",
-      "source": "index.html (awaitValue16, dispatch10, resume)",
-      "test": "tests/beta2-language.cjs; tests/beta2-beacon-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Автоматические тесты интерпретатора и игрового сценария."
+      "finding": "Наконец выполняется при возврате, ошибке и отмене. Обычная отмена позволяет завершить асинхронную очистку. При остановке runtime очистка должна завершиться синхронно. Старый поймай получает строку. Поймай подробно возвращает запись с местом, стеком и причиной. Проверены ошибки отложенных условий, ошибки модулей, несколько задач и восстановление после сбоя в игре.",
+      "source": "index.html (compileSource35, errorDetails35, raise35, cancelTask35, exec, resume)",
+      "test": "tests/beta2-errors.cjs; tests/beta2-language.cjs; tests/beta2-pump.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/unit.log; verification/pump.log; EXAMPLES/PUMP_STATION.terproj"
     },
     {
       "id": "LANG-10",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.34",
+  "build": "1.0.0-beta.2.dev.35",
   "counts": {
-    "partial": 53,
-    "verified": 15,
+    "partial": 52,
+    "verified": 16,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

@@ -19,7 +19,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run test:language
       - run: npm run test:foundation
-      - run: node --test tests/beta2-open-files.test.cjs tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-modules.cjs tests/beta2-intelligence.cjs tests/beta2-spatial.cjs tests/beta2-profiler.cjs tests/beta2-grid.cjs tests/beta2-physics-clock.cjs
+      - run: node --test tests/beta2-open-files.test.cjs tests/beta2-save.test.cjs tests/beta2-language.cjs tests/beta2-errors.cjs tests/beta2-modules.cjs tests/beta2-intelligence.cjs tests/beta2-spatial.cjs tests/beta2-profiler.cjs tests/beta2-grid.cjs tests/beta2-physics-clock.cjs
       - run: node tests/beta2-scene-cache.cjs
       - run: node tests/beta2-cargo.cjs
       - run: node tests/beta2-scenes.cjs
@@ -31,6 +31,7 @@ jobs:
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
+      - run: node tests/beta2-pump.cjs
       - run: node tests/beta2-tv-station.cjs
       - run: node tests/beta2-radio-room.cjs
       - run: node tests/beta2-dispatch.cjs
@@ -123,6 +124,8 @@ jobs:
           node tests/packaged-beta2.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-scenes.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-pump.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-tv-station.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
