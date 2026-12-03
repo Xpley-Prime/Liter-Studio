@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-03T18:47:24.970043+00:00",
+  "checked": "2026-12-03T18:57:35.823296+00:00",
   "releases": [
     {
       "sha": "8c394f14e59dc5694fb0863779da76cd314a0dd4",
@@ -1017,6 +1017,39 @@
           "result": "failed",
           "finding": "tests/packaged-beta2.cjs:16; при первом запуске движок не подтвердил готовность за 30 с. Установочная сборка и её исходники между попытками не изменились.",
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47175261161/attempts/1"
+        }
+      ]
+    },
+    {
+      "sha": "18a65dbbeb75d7496dfaf5a01d0c2968fb70f851",
+      "run": 47177820735,
+      "status": "success",
+      "attempt": 1,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47177820735",
+      "artifacts": [
+        {
+          "id": 15762466552,
+          "name": "Liter-Studio-Installer",
+          "bytes": 96493308,
+          "expired": false,
+          "digest": "sha256:562a3dada0bc57f41bd4cb3f8f83081ff56db6a933893a87ef449a9b2cec532b",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47177820735/artifacts/15762466552"
+        },
+        {
+          "id": 15762466534,
+          "name": "Liter-Studio-Web",
+          "bytes": 243594,
+          "expired": false,
+          "digest": "sha256:ff275b58c553d40076b9b49fb801df5a1c362288ce88b35282d08459cb956f12",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47177820735/artifacts/15762466534"
+        },
+        {
+          "id": 15759704667,
+          "name": "Liter-Studio-UI-Verification",
+          "bytes": 4106295,
+          "expired": false,
+          "digest": "sha256:c7692ce5488e605cc59a7a3c83dac1a7638a9a8a47311412efb839c95320bfd7",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47177820735/artifacts/15759704667"
         }
       ]
     }
