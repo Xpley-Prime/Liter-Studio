@@ -1,0 +1,10 @@
+https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47167131575
+60c929186d3624fb8426390b9b4fcdda2716f7bd
+2026-12-03T17:56:36.1683087Z Packaged Windows EXE: isolated renderer, interactive 3D GUI, corrupt catalog entry recovered via preload into separate editable project.
+2026-12-03T17:56:41.2764825Z Scene package PASS: Studio, round trip, exported HTML, two real transitions, task cancellation, syntax failure and stop during loading.
+2026-12-03T17:56:46.6030651Z Pump station PASS: a 3D valve closes on success, an operator cancellation, a pressure fault and Studio Stop. Standalone HTML reports the cause and starts a fresh cycle.
+2026-12-03T17:56:52.6833873Z TV station PASS: {"original":{"flat":0.06097560975609756,"colors":12320,"level":127.32871396895787,"crc":811193928},"pixelated":{"flat":0.8719512195121951,"colors":264,"level":129.86067997043608,"crc":1292826288},"quantized":{"flat":0.893569844789357,"colors":8,"level":127.02882483370288,"crc":2098632288}}; all visual effects changed captured pixels; inherited override, independent hit testing, animation replacement, editor seek, export and cleanup.
+2026-12-03T17:56:57.2069424Z Radio room PASS: menu choices, keyboard and pointer opening, accessible focus trap, cancellation, explicit confirmation, modeless window, visual editor and HTML export.
+2026-12-03T17:57:01.1887654Z Dispatch PASS: mouse, keyboard, ARIA tab panels, notifications, focus and hover tooltips, emulated touch hold and movement, editor, undo, redo, exported game.
+2026-12-03T17:57:03.9432114Z Scene assets PASS: deferred decoding, editor import and removal, isolated same-name OBJ resources, pinned model, cleanup, failed load, scene preview and standalone export.
+2026-12-03T17:57:10.2248460Z Windows ShellExecute PASS: initial TER, Cyrillic path with spaces, dirty cancellation, TERPROJ, separate addon consent, real model import, correct save target, one Studio window.
