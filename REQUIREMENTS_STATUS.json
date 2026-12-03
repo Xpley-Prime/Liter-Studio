@@ -89,13 +89,13 @@
       "title": "ООП",
       "requirement": "Один базовый класс, наследует, переопределение, вызов базового конструктора/метода, приватные/статические поля и методы, свойства; отдельные экземпляры изменяемых полей.",
       "acceptance": "Два экземпляра имеют разные массивы, наследник переопределяет метод, закрытое поле недоступно извне, старый создай работает.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Наследование, база(), база.метод(), статические члены и константы проверены; private и вся приёмка ООП не закрыты.",
-      "source": "index.html:298",
-      "test": "tests/beta2-language.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Отдельные массивы и закрытые поля экземпляров, закрытые и статические методы, наследование, переопределение, создай и база, вычисляемые свойства чтения и записи. Проверены доступ извне и из наследника, индексная запись, чтение и изменение заряда в игровом шлюзе. Статические свойства загружаются без вызова getter.",
+      "source": "index.html (initialize16, initializeMembers38, memberStore38, validateMembers38)",
+      "test": "tests/beta2-language.cjs; tests/beta2-class-members.cjs; tests/beta2-battery-lock.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/battery-lock.log; verification/unit.log; EXAMPLES/BATTERY_LOCK.terproj"
     },
     {
       "id": "LANG-07",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.37",
+  "build": "1.0.0-beta.2.dev.38",
   "counts": {
-    "partial": 51,
-    "verified": 17,
+    "partial": 50,
+    "verified": 18,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

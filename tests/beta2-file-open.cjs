@@ -26,7 +26,13 @@ const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:u
   await open(projectFile);
   const deadline=Date.now()+7000;while(deny&&Date.now()<deadline)await new Promise(r=>setTimeout(r,40));
   assert.equal(deny,false);assert.equal(await p.locator('#code').inputValue(),'пиши 42');
-  await open(projectFile);await p.waitForFunction(()=>code.value==='пиши 51'&&document.activeElement===code);
+  await open(projectFile);
+  try{await p.waitForFunction(()=>code.value==='пиши 51'&&document.activeElement===code)}
+  catch(error){
+   const state=await p.evaluate(()=>({code:code.value,focus:document.activeElement?.id,busy:workspaceBusy12,
+    handling:handlingFile26,pending:fileNotice26,modals:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),log:document.getElementById('log').innerText}));
+   throw Error('Повторное открытие после отмены: '+JSON.stringify({prompts,...state}),{cause:error});
+  }
   assert.equal(await p.evaluate(()=>running),false);
   await open(packageFile);await p.locator('#addonOpen26').waitFor();
   assert.ok((await p.locator('#addonOpen26').innerText()).includes('liter.example.beacon'));

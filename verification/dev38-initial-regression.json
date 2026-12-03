@@ -1,0 +1,18 @@
+{
+  "source": {
+    "index.html": "fd8bd89425d4f6e963ab1339c1cbaacc694c78514c14ef5966ab82d7b4fcf5b4",
+    "desktop/main.cjs": "f36046b6238c220eaea95122c0cc86d881437c297d76dace30f58d89cf26de44",
+    "desktop/save-session.cjs": "9044ddab101504ffa91306f84dbd8b0a1967a2eda7fad23ddd9f8fbb7238b6fc"
+  },
+  "test": {
+    "name": "scenes",
+    "command": [
+      "node",
+      "tests/beta2-scenes.cjs"
+    ],
+    "exitCode": 1,
+    "elapsedMs": 32061
+  },
+  "log": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-widget=\"шлюз\"]')\u001b[22m\n\n    at play (C:\\Users\\mycin\\Documents\\Codex\\2026-12-02\\referenced-chatgpt-conversation-this-is-an\\work\\Liter-Studio\\tests\\beta2-scenes.cjs:21:44)\n    at C:\\Users\\mycin\\Documents\\Codex\\2026-12-02\\referenced-chatgpt-conversation-this-is-an\\work\\Liter-Studio\\tests\\beta2-scenes.cjs:32:9 {\n  name: 'TimeoutError'\n}\n",
+  "cause": "Новый пример по ошибке использовал путь старого проекта AIRLOCK.terproj. Восстановлен исходный файл из dev.37, новый пример перенесён в BATTERY_LOCK.terproj, запущен полный повторный прогон."
+}
