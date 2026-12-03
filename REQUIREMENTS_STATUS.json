@@ -449,13 +449,13 @@
       "title": "Индивидуальные ретро-эффекты GUI",
       "requirement": "Для каждого элемента/группы отдельные pixelation, jitter, noise, chromatic aberration, flicker, CRT и opacity; наследование/override, анимация из кода и редактора, глобальный ретро_текст сохраняется.",
       "acceptance": "Заголовок искажён, подсказка без эффекта, кнопка остаётся кликабельной, параметры меняются по времени.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Ретро отдельных текста/изображений отключается; весь per-element FX contract не закрыт.",
-      "source": "index.html:288",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Индивидуальные пикселизация, квантизация, дрожание, шум, аберрация, мерцание, ЭЛТ и альфа проверены по снимкам экрана. В «Телецентре» заголовок наследует помехи панели, строка состояния переопределяет их, подсказка остаётся чистой, кнопка переключает канал. Анимации доступны в Литере и редакторе с выбором момента предпросмотра.",
+      "source": "index.html (inheritedEffects34, filterGraph34, renderEffects34, guiTick15)",
+      "test": "tests/beta2-tv-station.cjs; tests/beta2-gui-style.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/tv-station.log; EXAMPLES/TV_STATION.terproj"
     },
     {
       "id": "ENG-13",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.33",
+  "build": "1.0.0-beta.2.dev.34",
   "counts": {
-    "partial": 54,
-    "verified": 14,
+    "partial": 53,
+    "verified": 15,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

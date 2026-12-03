@@ -20,5 +20,5 @@ test('catalog offers last complete backup when the primary file is corrupt or mi
    assert.equal((await lib.list())[0].backupOnly,true);
    assert.equal((await lib.getBackup(id)).project.code,'пиши 1');
   }
- }finally{await fs.rm(dir,{recursive:true,force:true})}
+ }finally{await fs.rm(dir,{recursive:true,force:true,maxRetries:3,retryDelay:100})}
 });
