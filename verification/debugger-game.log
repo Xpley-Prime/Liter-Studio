@@ -1,1 +1,2 @@
+Nested debugger PASS: entered a function and its imported method through Studio, selected the original module line, stepped over, stepped out and continued the actual game.
 Conditional debugger PASS: second parcel pauses on its actual source line, a watch reads the next count, Continue delivers the parcel and the profiler records both module calls.
