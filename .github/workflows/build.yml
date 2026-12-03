@@ -31,6 +31,7 @@ jobs:
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
+      - run: node tests/beta2-radio-room.cjs
       - run: node tests/beta2-dispatch.cjs
       - run: node tests/beta2-scoreboard.cjs
       - run: node tests/beta2-gui-style.cjs
@@ -121,6 +122,8 @@ jobs:
           node tests/packaged-beta2.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-scenes.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-radio-room.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-dispatch.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
