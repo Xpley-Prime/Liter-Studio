@@ -438,7 +438,7 @@
       "priority": "P1",
       "finding": "Мини-карта MidnightShow_1.3 занимает 30% ширины и 40% высоты на 16:9, 4:3 и эмулированном телефоне. Проверены касание и выбор камеры через декоративный слой, оформление и маски, координаты и масштабирование. В игровом табло проверены пользовательский шрифт, наследование, изображение глифов, нативное поле и автономный HTML.",
       "source": "index.html (renderUI, guiStyles15, widgetFont31, decodeFont31)",
-      "test": "verification/midnight-map.cjs; tests/beta2-gui.cjs; tests/beta2-gui-style.cjs; tests/beta2-scoreboard.cjs",
+      "test": "verification/midnight-map.cjs; tests/beta2-gui.cjs; tests/beta2-gui-style.cjs; tests/beta2-scoreboard.cjs; tests/beta2-dispatch.cjs",
       "acceptance_passed": true,
       "verification": "verification/dev27-midnight-map.json; verification/scoreboard.log; verification/gui.log; verification/gui-style.log"
     },
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.31",
+  "build": "1.0.0-beta.2.dev.32",
   "counts": {
     "partial": 54,
     "verified": 14,
