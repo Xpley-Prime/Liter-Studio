@@ -1,0 +1,51 @@
+{
+  "sourceSha256": "f52ed890fc0c0062640a552f18762b9d57bc439fd6b156daf47b9470c0282891",
+  "sha": "ead82a91f10e5319c1c741a0a158bfd0d9d8f125",
+  "renderer": "Chromium WebGL SwiftShader",
+  "games": [
+    {
+      "name": "AetherBlade",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "1faa8b21c1e8895d84d09e73115f3d48ff1ddaf587993696cb8e28c20a23cb53",
+      "scenario": "Клавиша Q израсходовала выносливость на рывок.",
+      "running": true,
+      "frames": 21,
+      "objects": 233,
+      "mode": "WebGL"
+    },
+    {
+      "name": "MidnightShow_1.3",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "53658a2facc4a9536baf1b592b4705d866a1dd03625cb2619631539f5880f1b0",
+      "scenario": "Через меню начата ночь, кнопка двери изменила её состояние.",
+      "running": true,
+      "frames": 26,
+      "objects": 203,
+      "mode": "WebGL"
+    },
+    {
+      "name": "Station09",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "5373953679511cc1efc15939b6de6784393760bd00e13c359b0510dc9f92bde6",
+      "scenario": "Клавиша F3 переключила отсечение в запущенной сцене.",
+      "running": true,
+      "frames": 21,
+      "objects": 449,
+      "mode": "WebGL"
+    },
+    {
+      "name": "Threshold",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "58c11e6ae41ba230d93cd8404e7d55333fd26ae6c5c4cdcfef34c3d219035825",
+      "scenario": "Настройки открыты, звук переключён, возвращено главное меню.",
+      "running": true,
+      "frames": 29,
+      "objects": 42,
+      "mode": "WebGL"
+    }
+  ]
+}
