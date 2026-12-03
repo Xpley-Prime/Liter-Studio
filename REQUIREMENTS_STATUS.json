@@ -14,13 +14,13 @@
       "title": "Необязательная типизация",
       "requirement": "Нет обязательных аннотаций. Сохранять динамические переменные и вводить типизированные локальные, глобальные, поля, параметры и возвращаемые значения; вывод типа для диагностики, но не запрет смены типа у нетипизированных.",
       "acceptance": "Старый скрипт меняет число на строку; аннотированное число отвергает строку с файлом и строкой.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Добавлены runtime-проверки возвращаемых типов; полный статический анализ не реализован.",
-      "source": "index.html:298",
-      "test": "tests/beta2-language.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Аннотации у глобальных, локальных переменных, аргументов, результатов и полей. Кнопка «Проверить код» обнаруживает доказуемые несовпадения без запуска. Проверены присваивания, массивы, параметры, возвращаемые значения и наследуемые поля. Неаннотированная переменная меняет тип. Оба игровых файла исправлены в Studio переходом к строке сообщения.",
+      "source": "index.html (checkTypes36, projectDiagnostics36, bind10, check10)",
+      "test": "tests/foundation10.test.cjs; tests/beta2-values-browser.cjs; tests/beta2-type-diagnostics.cjs; tests/beta2-sorting.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/sorting.log; verification/unit.log; verification/language-values.log; EXAMPLES/SORTING_LINE.terproj"
     },
     {
       "id": "LANG-02",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.35",
+  "build": "1.0.0-beta.2.dev.36",
   "counts": {
-    "partial": 52,
-    "verified": 16,
+    "partial": 51,
+    "verified": 17,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }
