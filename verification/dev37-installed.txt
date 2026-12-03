@@ -1,0 +1,11 @@
+https://github.com/Xpley-Prime/Liter-Studio/actions/runs/47173202066
+7055dcf8073f1922d06b4ddb369801e25f3d018c
+2026-12-03T18:28:07.0082814Z Packaged Windows EXE: isolated renderer, interactive 3D GUI, corrupt catalog entry recovered via preload into separate editable project.
+2026-12-03T18:28:12.0371079Z Scene package PASS: Studio, round trip, exported HTML, two real transitions, task cancellation, syntax failure and stop during loading.
+2026-12-03T18:28:15.4671996Z Sorting line PASS: two static diagnostics before execution, exact source selections in included and imported files, editing, correct result in Studio and exported game.
+2026-12-03T18:28:21.3971562Z Pump station PASS: a 3D valve closes on success, an operator cancellation, a pressure fault and Studio Stop. Standalone HTML reports the cause and starts a fresh cycle.
+2026-12-03T18:28:29.8981902Z TV station PASS: {"original":{"flat":0.06097560975609756,"colors":12320,"level":127.32871396895787,"crc":811193928},"pixelated":{"flat":0.8719512195121951,"colors":264,"level":129.86067997043608,"crc":1292826288},"quantized":{"flat":0.893569844789357,"colors":8,"level":127.02882483370288,"crc":2098632288}}; all visual effects changed captured pixels; inherited override, independent hit testing, animation replacement, editor seek, export and cleanup.
+2026-12-03T18:28:35.1080775Z Radio room PASS: menu choices, keyboard and pointer opening, accessible focus trap, cancellation, explicit confirmation, modeless window, visual editor and HTML export.
+2026-12-03T18:28:40.4109748Z Dispatch PASS: mouse, keyboard, ARIA tab panels, notifications, focus and hover tooltips, emulated touch hold and movement, editor, undo, redo, exported game.
+2026-12-03T18:28:44.2154883Z Scene assets PASS: deferred decoding, editor import and removal, isolated same-name OBJ resources, pinned model, cleanup, failed load, scene preview and standalone export.
+2026-12-03T18:28:52.4709022Z Windows ShellExecute PASS: initial TER, Cyrillic path with spaces, dirty cancellation, TERPROJ, separate addon consent, real model import, correct save target, one Studio window.
