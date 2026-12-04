@@ -344,13 +344,13 @@
       "title": "Камеры",
       "requirement": "Несколько камер, свойства и переключение, render-to-texture с отдельным resolution/FPS, вывод в GUI, без рекурсивных зависимостей.",
       "acceptance": "Монитор CCTV показывает другую комнату при неизменной основной камере; resize и отключение освобождают GPU.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Добавлены независимые GUI viewport, две проекции и disposal; world render targets не завершены.",
-      "source": "index.html:419",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Независимая камера GUI показывает собственный мир или живой слой главной сцены. Внеэкранные камеры выводят текстуру на UV реальных объектов. Вложенность 0–1 исключает бесконечный цикл. В CCTV-сцене изменился сигнал в другой комнате при неизменной позиции основной камеры. На аппаратном WebGL проверены смена разрешения, лимит FPS, удаление старой текстуры и потеря контекста удалённой камеры.",
+      "source": "index.html (shareLayer41, drawScene41, updateTargets41, textureFrame41, dropTargetFrames41)",
+      "test": "tests/beta2-viewport.cjs; tests/beta2-cargo-camera.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/cargo-camera.log; verification/cargo-camera-hardware-dev41.log; EXAMPLES/CARGO_CAMERA.terproj; EXAMPLES/SECURITY_POST.terproj"
     },
     {
       "id": "ENG-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.40",
+  "build": "1.0.0-beta.2.dev.41",
   "counts": {
-    "partial": 49,
-    "verified": 19,
+    "partial": 48,
+    "verified": 20,
     "implemented_pending_acceptance": 0,
     "not_started": 10
   }

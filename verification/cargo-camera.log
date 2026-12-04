@@ -1,0 +1,6 @@
+{"surface":"Edge","mode":"CPU 3D","red":[179,28,28],"empty":[0,0,0],"blue":[25,42,179],"green":[24,179,34]}
+World surfaces {"red":[192,24,24],"green":[24,192,43],"loop":[0,0,0],"restored":[194,194,194]}
+{"surface":"Edge","mode":"WebGL","red":[181,25,25],"empty":[0,0,0],"blue":[25,41,181],"green":[25,181,33]}
+World surfaces {"red":[197,25,25],"green":[25,197,41],"loop":[0,0,0],"restored":[197,197,197]}
+Render target lifecycle PASS: {"freed":1,"duration":1069.80000000596,"frames":4}
+Cargo camera PASS: visible pixels of a moving world object, live reassignment, removal, independent camera and private scene restored in Studio and exported HTML.

@@ -60,6 +60,7 @@ jobs:
       - run: node tests/beta2-profiler-browser.cjs
       - run: node tests/beta2-instancing.cjs
       - run: node tests/beta2-capacity.cjs
+      - run: node tests/beta2-cargo-camera.cjs
       - run: node tests/beta2-viewport.cjs
       - run: node tests/beta2-api.cjs
       - run: npm run test:build
@@ -127,6 +128,8 @@ jobs:
           node tests/packaged-beta2.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-scenes.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-cargo-camera.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-debugger-game.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

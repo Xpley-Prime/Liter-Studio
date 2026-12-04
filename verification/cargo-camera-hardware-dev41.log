@@ -1,0 +1,5 @@
+Hardware adapter: ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)
+{"mode":"WebGL","red":[181,25,25],"empty":[0,0,0],"blue":[25,41,181],"green":[25,181,33]}
+World surfaces {"red":[197,25,25],"green":[25,197,41],"loop":[0,0,0],"restored":[197,197,197]}
+Render target lifecycle PASS: {"freed":1,"duration":1051.7000000178814,"frames":4}
+Cargo camera PASS: visible pixels of a moving world object, live reassignment, removal, independent camera and private scene restored in Studio and exported HTML.
