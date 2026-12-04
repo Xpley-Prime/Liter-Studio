@@ -841,9 +841,9 @@
       "acceptance": "Создать две сцены, расставить объекты с snap, собрать cutscene camera+sound+event и перейти между сценами.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Timeline и сцена частичные; scene assets и полноценный монтаж не завершены.",
-      "source": "index.html:1174",
-      "test": "tests/browser09.cjs",
+      "finding": "Проверены манипуляторы перемещения, вращения и масштаба, привязка к поверхности, монтаж ключа Безье и аудиоклипа, вызов события и переходы между двумя сценами. Расширенный инспектор компонентов и весь набор дорожек остаются открытыми.",
+      "source": "index.html (drawHandles42, preparePreview42, syncClips42, tlData09)",
+      "test": "tests/beta2-level-gizmos.cjs; tests/beta2-watch-shift.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
     },
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.41",
+  "build": "1.0.0-beta.2.dev.42",
   "counts": {
     "partial": 48,
     "verified": 20,

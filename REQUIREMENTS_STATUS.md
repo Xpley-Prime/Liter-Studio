@@ -1,6 +1,6 @@
 # Аудит 78 требований Beta 1 — рабочий срез Beta 2
 
-Срез dev.41 по 78 требованиям. Полностью проверены 20, ждут полной приёмки 0, частично реализованы 48, работа над 10 не начата.
+Срез dev.42 по 78 требованиям. Полностью проверены 20, ждут полной приёмки 0, частично реализованы 48, работа над 10 не начата.
 
 Ни один составной пункт не объявляется закрытым только по наличию части функций. Точный исходный критерий и ограничения — в REQUIREMENTS_STATUS.json.
 
@@ -61,7 +61,7 @@
 | ED-08 | Анимации | Ключи и скелет частичные; blending/веса/полный Timeline не закрыты. | index.html:338 | Только исходники |
 | ED-09 | Звук | Управляемый preview реализован; waveform/cut/fade/export не завершены. | index.html:931 | tests/beta2-browser.cjs |
 | ED-10 | GUI | Визуальный GUI: hierarchy/layout/native controls/Undo, состояния/маски/nine-slice. Всё ТЗ редактора, viewport authoring и полный игровой сценарий не приняты. | index.html: guiRender14 / guiCode / guiValidate14 | tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs |
-| ED-11 | Сцена и катсцены | Timeline и сцена частичные; scene assets и полноценный монтаж не завершены. | index.html:1174 | tests/browser09.cjs |
+| ED-11 | Сцена и катсцены | Частично реализовано | index.html (drawHandles42, preparePreview42, syncClips42, tlData09) | tests/beta2-level-gizmos.cjs; tests/beta2-watch-shift.cjs |
 | ED-12 | Согласованность редакторов | Нет единого undo и stable asset IDs для всех редакторов. | index.html:1042 | Только исходники |
 | SDK-01 | Формат .teraddon | Чтение ZIP, проверка manifest, версии, разрешений, точек входа, целостности и лимитов. Подключение пакета ресурсов после подтверждения. Исполняемые точки входа только отображаются. | desktop/addon-package.cjs | tests/beta2-file-open.cjs |
 | SDK-02 | Менеджер | Пользователь может подключить ресурсы в проект. Удаление, зависимости, обновление и управление разрешениями остаются открытыми. | index.html (inspectFileAddon26, addPackage26) | tests/beta2-file-open.cjs |

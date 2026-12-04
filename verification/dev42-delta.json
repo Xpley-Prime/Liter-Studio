@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0-beta.2.dev.42",
+  "indexLF_SHA256": "8a51c2a602f32006e33f7f543f2a4e26f5a8b1d24cf746e4d3c8a3b51a1b160f",
+  "scope": "Локальные проверки изменений. Полный предыдущий локальный прогон хранится в results.json для dev.41. Результаты новой общей регрессии публикует GitHub Actions.",
+  "tests": [
+    {
+      "command": "node tests/beta2-level-gizmos.cjs",
+      "exitCode": 0,
+      "output": "Group snap PASS: group contacts the first visible mesh along +X, retains spacing and undoes in one step.\nLevel gizmos PASS: sloping triangle snap, pointer translation, cancel, undo/redo, axis ring rotation, local scaling and local translation persist into the game."
+    },
+    {
+      "command": "node tests/beta2-watch-shift.cjs",
+      "exitCode": 0,
+      "output": "Watch shift PASS: editor block reopened, Bezier key edited, event dragged, real audio decoded and advanced at clip rate, pause/seek released audio, two scene transitions in Studio and exported HTML."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "output": "API compatibility: 219 existing names retained; 99 new commands have runtime metadata"
+    }
+  ]
+}
