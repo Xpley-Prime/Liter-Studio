@@ -734,13 +734,13 @@
       "title": "Текстуры: 2D рисование",
       "requirement": "Canvas с nearest-neighbor preview, слои, opacity/blend, кисть, ластик, заливка, пипетка, выделение/transform, палитра, сетка, undo/redo, импорт/экспорт PNG с alpha.",
       "acceptance": "Создать 64×64 текстуру, три слоя, undo заливки, экспорт с прозрачностью, перезагрузка editable asset.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Кисть/заливка/undo проверены; слои и editable assets не завершены.",
-      "source": "index.html:1216",
-      "test": "tests/studio10.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Слои, наложение, палитра, сетка, фигуры, выделение и трансформации; три слоя 64×64, прозрачность скачанного PNG, отмена заливки и повторное открытие.",
+      "source": "index.html (composePaint43, loadPaint10, updateRegion43)",
+      "test": "tests/beta2-pixel-workshop.cjs; tests/beta2-surface-paint.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка (реальный указатель, пиксели, сохранение и открытие ресурсов; ED-04 также локальный runtime Electron)."
     },
     {
       "id": "ED-05",
@@ -749,13 +749,13 @@
       "title": "Текстуры: UV и 3D",
       "requirement": "UV острова, выделение/transform, рисование по поверхности с UV mapping, seamless preview, tile mode, фильтры/ретро; не уничтожать исходник при эффектах.",
       "acceptance": "Нарисовать метку на грани, увидеть в UV, сохранить и открыть модель; шов tile проверен.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Редактор UV и рисование по поверхности не реализованы.",
-      "source": "index.html:1006",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "UV-острова по общим рёбрам и UV. На CPU и WebGL нанесена метка на модель, проверена в PNG, остров перемещён и восстановлен через Undo/Redo, создан новый OBJ с сохранёнными геометрией и нормалями, проверен бесшовный повтор. Фильтры обратимы.",
+      "source": "index.html (charts43, transformChart43, brushUV43, emitOBJ43)",
+      "test": "tests/beta2-surface-paint.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка (реальный указатель, пиксели, сохранение и открытие ресурсов; ED-04 также локальный runtime Electron)."
     },
     {
       "id": "ED-06",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.42",
+  "build": "1.0.0-beta.2.dev.43",
   "counts": {
-    "partial": 48,
-    "verified": 20,
+    "partial": 47,
+    "verified": 22,
     "implemented_pending_acceptance": 0,
-    "not_started": 10
+    "not_started": 9
   }
 }

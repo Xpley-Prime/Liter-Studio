@@ -51,6 +51,8 @@ jobs:
       - run: node tests/beta2-prefabs.cjs
       - run: node tests/beta2-level-hierarchy.cjs
       - run: node tests/beta2-level-gizmos.cjs
+      - run: node tests/beta2-surface-paint.cjs
+      - run: node tests/beta2-pixel-workshop.cjs
       - run: node tests/beta2-watch-shift.cjs
       - run: node tests/beta2-hierarchy-browser.cjs
       - run: node tests/beta2-player-course.cjs
@@ -130,6 +132,8 @@ jobs:
           node tests/packaged-beta2.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-scenes.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-pixel-workshop.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-level-gizmos.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

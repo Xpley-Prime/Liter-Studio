@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0-beta.2.dev.43",
+  "scope": "Локальная приёмка изменений редактора (для старого полного набора см. results.json dev.41). Полная регрессия выполняется через Actions.",
+  "filesLF": {
+    "index.html": "68b356f5dafc9bf300aa8c6d334959d6ed48a892ab040714f9e0e994cf380440",
+    "tests/beta2-pixel-workshop.cjs": "5efa5196ec484ad3aa872beebee6ffc137f0599a0ded33d04b8e011c624ea18a",
+    "tests/beta2-surface-paint.cjs": "50088fdc5ba914772ee0a8caf584e737796f7127e962e026b4aeef107e74e2cb"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-pixel-workshop.cjs --desktop",
+      "exitCode": 0,
+      "finding": "64x64, 3 editable layers, palette/grid/region tools, PNG alpha, frame cycling in standalone HTML. Electron download verified through native will-download, PNG opened from disk."
+    },
+    {
+      "command": "node tests/beta2-surface-paint.cjs",
+      "exitCode": 0,
+      "finding": "CPU and WebGL: marked triangle, PNG, UV island transform, seams, undo, blend, layers, filters, independent resource and project reopen."
+    },
+    {
+      "command": "node tests/studio10.cjs",
+      "exitCode": 0,
+      "finding": "Original texture fill/undo/save and Studio regression."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 original names retained, 100 new commands with runtime metadata."
+    }
+  ]
+}
