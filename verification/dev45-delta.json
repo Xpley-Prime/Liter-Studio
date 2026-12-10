@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0-beta.2.dev.45",
+  "scope": "Локальные интеграционные проверки. Dev.45 сохранена как исходный этап перед следующим объединённым CI-релизом.",
+  "filesLF": {
+    "index.html": "0e515efad5497eb1bba31dc7325e69a70612d978c42530cc94827a1c8e9d0777",
+    "tests/beta2-planar-gallery.cjs": "a681478887b60a6cc538843427a63f11ce180e9da81adf61a632e77db329b76c",
+    "EXAMPLES/PLANAR_GALLERY.terproj": "24bb3766c10de2d4d4f06f60182c2b381ece7a5e3aa77b9ce2ba9842ac0e82e9",
+    "EXAMPLES/PORTAL_RELAY.terproj": "97663b60f22b646dc614a3eacadca432b56f6fe253640e78bf1b205f0e972b18"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-planar-gallery.cjs",
+      "exitCode": 0,
+      "finding": "CPU, WebGL: mirror .8123→.7162, portal .6561→.5623, zero green pixels behind planes, nested view red 0→552; both games driven by UI in Studio and HTML."
+    },
+    {
+      "command": "node tests/beta2-cargo-camera.cjs",
+      "exitCode": 0,
+      "finding": "Existing camera and viewport rendering, nested CCTV, resize, FPS limit and disposal."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 original names retained, 109 additional commands with runtime metadata."
+    }
+  ]
+}

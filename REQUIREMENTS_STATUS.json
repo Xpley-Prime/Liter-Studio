@@ -346,9 +346,9 @@
       "acceptance": "Монитор CCTV показывает другую комнату при неизменной основной камере; resize и отключение освобождают GPU.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Независимая камера GUI показывает собственный мир или живой слой главной сцены. Внеэкранные камеры выводят текстуру на UV реальных объектов. Вложенность 0–1 исключает бесконечный цикл. В CCTV-сцене изменился сигнал в другой комнате при неизменной позиции основной камеры. На аппаратном WebGL проверены смена разрешения, лимит FPS, удаление старой текстуры и потеря контекста удалённой камеры.",
-      "source": "index.html (shareLayer41, drawScene41, updateTargets41, textureFrame41, dropTargetFrames41)",
-      "test": "tests/beta2-viewport.cjs; tests/beta2-cargo-camera.cjs",
+      "finding": "Независимая камера GUI показывает собственный мир или живой слой главной сцены. Внеэкранные камеры выводят текстуру на UV реальных объектов. Вложенность 0–1 исключает бесконечный цикл. В CCTV-сцене изменился сигнал в другой комнате при неизменной позиции основной камеры. На аппаратном WebGL проверены смена разрешения, лимит FPS, удаление старой текстуры и потеря контекста удалённой камеры. В dev.45 геометрические зеркала и порталы: внеосевая проекция, plane clipping, вложенность 0/1; проверены пиксели при перемещении наблюдателя, два игровых проекта и освобождение цели.",
+      "source": "index.html (planarProjection45, nestedProjection45, captureProjection45, renderBase, renderCPU)",
+      "test": "tests/beta2-cargo-camera.cjs; tests/beta2-planar-gallery.cjs",
       "acceptance_passed": true,
       "verification": "verification/cargo-camera.log; verification/cargo-camera-hardware-dev41.log; EXAMPLES/CARGO_CAMERA.terproj; EXAMPLES/SECURITY_POST.terproj"
     },
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.44",
+  "build": "1.0.0-beta.2.dev.45",
   "counts": {
     "partial": 46,
     "verified": 23,
