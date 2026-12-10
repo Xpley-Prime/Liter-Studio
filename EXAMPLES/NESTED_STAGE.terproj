@@ -1,0 +1,344 @@
+{
+  "version": 2,
+  "name": "Монтаж сцены.ter",
+  "code": "# Две шкалы: вложенная управляет фазой скелетного клипа, звуком и событием.\n# Родительская переключает камеру и воспроизводит вложенный монтаж.\nкамера(0,0,0)\nобзор(60)\nсвет(0)\nфон(\"#17212c\")\nробот=модель(\"робот\",\"сервопривод.obj\",0,0,4,2,\"#66cc88\")\nметка=шар(\"метка\",0,0,4,.2,\"оранжевый\")\nк_кости(метка,робот,\"кисть\")\nнаблюдение=новая_камера(\"наблюдение\",2,1,0,0,0,60)\nслой_аниматора(робот,\"основной\",\"взмах\",1,пусто,нет,0)\nсигналов=0\nменю(да)\nгуи_кнопка(\"запуск\",\"Начать монтаж\",4,82,42,12,\"зелёный\")\nгуи_кнопка(\"камера\",\"Перейти к наблюдению\",51,82,46,12,\"синий\")\nпри \"гуи:запуск\"\n    играй_шкалу(\"монтаж\")\nконец\nпри \"гуи:камера\"\n    переход_камеры(\"наблюдение\",.4)\nконец\nпри событие_шкалы(\"внутренняя\",\"сигнал\")\n    сигналов=сигналов+1\nконец\n\n# >>> ЛИТЕР ШКАЛА child-stage-47\n# ДАННЫЕ ШКАЛЫ {\"version\":1,\"name\":\"внутренняя\",\"duration\":2,\"speed\":1,\"loop\":false,\"auto\":false,\"rows\":[{\"name\":\"кости:робот\",\"prop\":\"фаза:основной\",\"time\":0,\"value\":0,\"curve\":\"линейно\"},{\"name\":\"кости:робот\",\"prop\":\"фаза:основной\",\"time\":2,\"value\":1},{\"name\":\"сигнал\",\"prop\":\"событие\",\"time\":0.6,\"value\":\"\"},{\"name\":\"звонок.wav\",\"prop\":\"аудио\",\"time\":0.3,\"value\":1,\"gain\":0.3,\"offset\":0.1}]}\nшкала(\"внутренняя\", [[\"кости:робот\", \"фаза:основной\", [[0,0,\"линейно\"],[2,1]],да]], [[.6,\"сигнал\"]], нет, [[.3,\"звонок.wav\",1,.3,.1]], 2)\nскорость_шкалы(\"внутренняя\",1)\n# <<< ЛИТЕР ШКАЛА child-stage-47\n\n# >>> ЛИТЕР ШКАЛА parent-stage-47\n# ДАННЫЕ ШКАЛЫ {\"version\":1,\"name\":\"монтаж\",\"duration\":2.5,\"speed\":1,\"loop\":false,\"auto\":false,\"rows\":[{\"name\":\"внутренняя\",\"prop\":\"вложенная\",\"time\":0.5,\"value\":1,\"offset\":0.25,\"speed\":1.5},{\"name\":\"наблюдение\",\"prop\":\"переход\",\"time\":0.5,\"value\":1,\"from\":\"игрок\"}]}\nшкала(\"монтаж\", [], [], нет, [], 2.5, [[.5,\"внутренняя\",1,.25,1.5]], [[.5,\"игрок\",\"наблюдение\",1]])\nскорость_шкалы(\"монтаж\",1)\n# <<< ЛИТЕР ШКАЛА parent-stage-47\n",
+  "scripts": [],
+  "controls": [],
+  "assets": [
+    {
+      "name": "сервопривод.obj",
+      "kind": "model",
+      "data": "# Servo model\nv -.5 -.1 0\nv -.5 .1 0\nv -.1 -.1 0\nv -.1 .1 0\nv .5 -.1 0\nv .5 .1 0\nf 1 2 4\nf 1 4 3\nf 3 4 6\nf 3 6 5",
+      "rig": {
+        "bones": [
+          {
+            "name": "корень",
+            "parent": -1,
+            "p": [
+              -0.4,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "плечо",
+            "parent": 0,
+            "p": [
+              -0.1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "кисть",
+            "parent": 1,
+            "p": [
+              0.3,
+              0,
+              0
+            ]
+          }
+        ],
+        "clips": {
+          "покой": [
+            {
+              "b": 0,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 0,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 2,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 2,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "бег": [
+            {
+              "b": 0,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "p": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 0,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "p": [
+                0.4,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "b": 1,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                90
+              ]
+            },
+            {
+              "b": 2,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 2,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "удар": [
+            {
+              "b": 1,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                -90
+              ]
+            },
+            {
+              "b": 1,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                -90
+              ]
+            },
+            {
+              "b": 0,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 0,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 2,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 2,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "ходьба": [
+            {
+              "b": 0,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "p": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 0,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ],
+              "p": [
+                0.15,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "взмах": [
+            {
+              "b": 1,
+              "t": 0,
+              "a": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "b": 1,
+              "t": 1,
+              "a": [
+                0,
+                0,
+                90
+              ]
+            }
+          ]
+        },
+        "events": {
+          "удар": [
+            [
+              0.4,
+              "контакт"
+            ]
+          ]
+        },
+        "weights": [
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "звонок.wav",
+      "kind": "audio",
+      "data": "data:audio/wav;base64,UklGRgQvAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YeAuAACAgICAgIGBgICAf359fX19fX5/gYKDhISEg4KAfnx6eXl5enx/gYSGiIiIhoSBfnp4dnV1d3p9gYWJi4yMioeCfnl1c3FydHd8gYaLjpCPjYmEfnlzcG1ucHR6gIeMkZOTkY2Hf3hybWpqbHF3f4eOk5eXlZCJgXhxamdmaG10fYaPlpqbmZSMg3lwaGNiZGlxe4WPmJ2fnZiQhnpwZ2BeX2VteISPmaCjop2UiXxwZV5aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3OAjJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3OAjJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3OAjJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc4CMmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIx/c2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzgIyYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjH9zZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3OAjJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMf3NnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3OAjJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfWlpeZnJ+i5egpaWhmo+CdWlgW1pdZW98iZWepKWim5GEd2thW1pcY216h5Odo6ajnZOHem1jXFpbYWt3hJGboqWknpWJfG9lXVpbYGl1go+aoaWloJeLfnJmXlpaX2dzf4yYoKWloZmNgXRoX1paXmVwfYqWn6SlopqQg3ZqYVtaXWRue4iUnqSlo5yShXhsYlxaXGJseIWSnKOlpJ6UiHtuZF1aW2FqdoOQmqKlpJ+Win1wZV5aWl9odIGNmaGlpaCYjIBzZ19aWl5mcn6Ll6ClpaGaj4J1aWBbWl1lb3yJlZ6kpaKbkYR3a2FbWlxjbXqHk52jpqOdk4d6bWNcWltha3eEkZuipaSelYl8b2VdWltgaXWCj5qhpaWgl4t+cmZeWlpfZ3N/jJigpaWhmY2BdGhfWlpeZXB9ipafpKWimpCDdmphW1pdZG57iJSepKWjnJKFeGxiXFpcYmx4hZKco6WknpSIe25kXVpbYWp2g5CaoqWkn5aKfXBlXlpaX2h0gY2ZoaWloJiMgHNnX1paXmZyfouXoKWloZqPgnVpYFtaXWVvfImVnqSlopuRhHdrYVtaXGNteoeTnaOmo52Th3ptY1xaW2Frd4SRm6KlpJ6ViXxvZV1aW2BpdYKPmqGlpaCXi35yZl5aWl9nc3+MmKClpaGZjYF0aF9aWl5lcH2Klp+kpaKakIN2amFbWl1kbnuIlJ6kpaOckoV4bGJcWlxibHiFkpyjpaSelIh7bmRdWlthanaDkJqipaSflop9cGVeWlpfaHSBjZmhpaWgmIyAc2dfW1tfZ3J+i5aeo6OgmI6CdmtiXV1gZ3F8iJOboKGfmI+EeG5lYF9hZ3B6hpCYnZ+dmI+Fe3FoY2FjaG95g42Vm52cl5CHfXNrZmNkaG94gYqSmJqalpCIf3ZuaWZmaW93f4iPlZiYlZCIgHhxa2hoa3B2foaNkpWWlI+JgnpzbmtqbHB2fYSKkJOUko6Jg3x2cW5tbnF2fIKIjZCRkI2Jg314c3BvcHJ2e4GGi46PjoyIhH96dXNxcnR3e4CFiIuNjIuIhH97eHV0dHV4e3+DhomKiomHhIB9end2dnd5fH+ChYeIiIeGg4F+e3l4eHl6fH6Bg4WGhoWEg4F/fXt7ent8fX6AgoODhIODgoB/fn19fX19fn+AgIGBgYGBgIB/f39/f39/f38="
+    }
+  ]
+}

@@ -839,13 +839,13 @@
       "title": "Сцена и катсцены",
       "requirement": "Иерархия, инспектор компонентов, prefab assets, scene management, placement, transform gizmos, preview/play separation; существующий timeline расширять камерой/звуком/событиями.",
       "acceptance": "Создать две сцены, расставить объекты с snap, собрать cutscene camera+sound+event и перейти между сценами.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Проверены манипуляторы перемещения, вращения и масштаба, привязка к поверхности, монтаж ключа Безье и аудиоклипа, вызов события и переходы между двумя сценами. Расширенный инспектор компонентов и весь набор дорожек остаются открытыми.",
-      "source": "index.html (drawHandles42, preparePreview42, syncClips42, tlData09)",
-      "test": "tests/beta2-level-gizmos.cjs; tests/beta2-watch-shift.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "В редакторе уровней прошли иерархия, группы, префабы, 3D-манипуляторы, привязка и инспектор компонентов: физика, материал, свет, слои, теги и словари. Монтаж камеры+звука+события и переключение двух сцен проверены; шкала имеет отдельные дорожки, вложенность и скелетные ключи.",
+      "source": "index.html (levelComponentCommands47, appendComponents47, sampleTree47, levelCode, sceneEntries28)",
+      "test": "tests/beta2-level-components.cjs; tests/beta2-nested-stage.cjs; tests/beta2-level-gizmos.cjs; tests/beta2-watch-shift.cjs",
+      "acceptance_passed": true,
+      "verification": "Составная автоматизированная интеграционная приёмка: level-gizmos, watch-shift, nested-stage и level-components; реальные проекты, Studio и HTML."
     },
     {
       "id": "ED-12",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.46",
+  "build": "1.0.0-beta.2.dev.47",
   "counts": {
-    "partial": 44,
-    "verified": 25,
+    "partial": 43,
+    "verified": 26,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }

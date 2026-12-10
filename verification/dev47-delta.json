@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0-beta.2.dev.47",
+  "scope": "Локальная интеграция. Этап исходников до следующей объединённой сборки.",
+  "filesLF": {
+    "index.html": "5c0a7abe9dbda769fa4c6c20f056a7042ff2efb3c5c749ead200a2c72d7c8475",
+    "tests/beta2-nested-stage.cjs": "69335a6d5f3106bba9fcd476413b33abff66ff09e7c83ba43c3ed86b7d627efe",
+    "tests/beta2-level-components.cjs": "7c83c30b07011918fbded9a685da1cae1ff5e2fdd02f7388263d4faead071fc2",
+    "EXAMPLES/NESTED_STAGE.terproj": "e7c866a00487a8bb6c11705c3fb78e7ddaea202f3691c747b70d07e934c9e0ac",
+    "EXAMPLES/COMPONENT_WORKSHOP.terproj": "31917181eb57d20c0cf90a9089bd432d55a3b58a8018fbb4053e8d2da6af8e01"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-nested-stage.cjs",
+      "exitCode": 0,
+      "finding": "Separate visual lanes, edited nested offset saved, skeletal scrub 42.75°, camera interpolated, actual nested audio at 1.5x, pause/resume, event once, cycle/rate guards, exported HTML."
+    },
+    {
+      "command": "node tests/beta2-nested-stage.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Same functional integration in local Electron before timeline lanes addition."
+    },
+    {
+      "command": "node tests/beta2-level-components.cjs --desktop --write-example",
+      "exitCode": 0,
+      "finding": "Inspector, saved components and prefab independence, actual dynamic bodies in HTML."
+    },
+    {
+      "command": "node tests/beta2-watch-shift.cjs",
+      "exitCode": 0,
+      "finding": "Original timeline and transition between two scenes maintained after nested editor changes."
+    },
+    {
+      "command": "node tests/beta2-prefabs.cjs",
+      "exitCode": 0,
+      "finding": "Original hierarchy and layers/prefab roundtrip retained."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 original names retained, 126 new commands."
+    }
+  ]
+}
