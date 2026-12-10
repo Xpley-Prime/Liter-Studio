@@ -779,13 +779,13 @@
       "title": "Частицы",
       "requirement": "Визуальный emitter, shape/rate/burst/lifetime, color/size/velocity curves, gravity, drag, texture/blend, local/world, preview play/pause/seed, budgets; reusable assets, runtime API сохранять.",
       "acceptance": "Сделать дым, искры, магический эффект; сохранённый asset запускается из кода и в HTML, capped count.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Runtime эмиттеры есть; визуальный редактор отсутствует.",
-      "source": "index.html:399",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Редактор формы, размера области, направления, потока и всплесков, параметров движения, кривых цвета/альфы/масштаба/скорости, текстур, наложения, локального пространства и seed. Дым, искры, магия, пиксели 3D, столкновения и лимит подтверждены; сохранённый ресурс работает в Studio и HTML.",
+      "source": "index.html (particleConfig44, tickParticle44, openParticles44)",
+      "test": "tests/beta2-particle-forge.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка в CPU/WebGL и локальном Electron; проверены экспорт и взаимодействие в игре."
     },
     {
       "id": "ED-08",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.43",
+  "build": "1.0.0-beta.2.dev.44",
   "counts": {
-    "partial": 47,
-    "verified": 22,
+    "partial": 46,
+    "verified": 23,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }

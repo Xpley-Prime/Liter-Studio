@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0-beta.2.dev.44",
+  "scope": "Локальные интеграционные проверки изменений. Общая регрессия выполняется через Actions.",
+  "filesLF": {
+    "index.html": "1719291e52881fb2be721f29527cfbff14871f78cc20ceae72645316406357c4",
+    "tests/beta2-particle-forge.cjs": "9e6694fafa1e5ea85a0bee5200907efd756e7a7c4b4a70a72de0a04678b1a30d",
+    "tests/beta2-surface-paint.cjs": "629b79605d76a83d6dd07f8f7898c3cff9015d3e32af7b6e51da22753b0085f9"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-particle-forge.cjs",
+      "exitCode": 0,
+      "finding": "CPU and WebGL; editor curve, textures, seed and pause; rendered pixels, local/world attachment, collision sparks, cap, project roundtrip and real HTML game."
+    },
+    {
+      "command": "node tests/beta2-particle-forge.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Local Electron (also standalone Web browser), same game scenario and rendered pixels."
+    },
+    {
+      "command": "node tests/beta2-surface-paint.cjs",
+      "exitCode": 0,
+      "finding": "CPU and WebGL; revised multiply color assertion and corrected previous dev.43 CI case verified locally."
+    },
+    {
+      "command": "node tests/beta2-capacity.cjs",
+      "exitCode": 0,
+      "finding": "10,000 objects, cap and batching still function."
+    },
+    {
+      "command": "node tests/browser09.cjs",
+      "exitCode": 0,
+      "finding": "Legacy runtime and browser compatibility."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 original names retained; 106 additional commands documented in runtime API."
+    }
+  ]
+}

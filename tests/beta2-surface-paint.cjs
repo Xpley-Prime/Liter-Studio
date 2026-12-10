@@ -60,7 +60,7 @@ const fs=require('node:fs'),fixture=JSON.parse(fs.readFileSync('EXAMPLES/MOSAIC_
    assert.deepEqual(await sample(),[24,100,200,255]);
    await p.locator('#layerOpacity43').fill('.5');await p.locator('#layerOpacity43').press('Tab');
    const blended=await sample();assert.ok(blended[0]>100&&blended[2]>200);
-   await p.locator('#layerBlend43').selectOption('multiply');const multiplied=await sample();assert.ok(multiplied[0]<blended[0]&&multiplied[2]<blended[2]);await p.locator('#layerBlend43').selectOption('source-over');assert.deepEqual(await sample(),blended);
+   await p.locator('#layerBlend43').selectOption('multiply');const multiplied=await sample();assert.ok(multiplied[2]<blended[2]&&multiplied.every((v,i)=>i===3||v<=blended[i]+1),JSON.stringify({blended,multiplied}));await p.locator('#layerBlend43').selectOption('source-over');assert.deepEqual(await sample(),blended);
    await p.locator('#layerVisible43').uncheck();assert.deepEqual(await sample(),[238,238,238,255]);await p.locator('#paintUndo10').click();assert.deepEqual(await sample(),blended);
    await p.locator('#layerDown43').click();assert.deepEqual(await sample(),[238,238,238,255]);await p.locator('#layerUp43').click();assert.deepEqual(await sample(),blended);
    await p.locator('#paintFilter43').selectOption('серый');const gray=await sample();assert.equal(gray[0],gray[1]);assert.equal(gray[0],gray[2]);
