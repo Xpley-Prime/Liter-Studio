@@ -55,6 +55,7 @@ jobs:
       - run: node tests/beta2-pixel-workshop.cjs
       - run: node tests/beta2-particle-forge.cjs
       - run: node tests/beta2-planar-gallery.cjs
+      - run: node tests/beta2-servo-rig.cjs
       - run: node tests/beta2-watch-shift.cjs
       - run: node tests/beta2-hierarchy-browser.cjs
       - run: node tests/beta2-player-course.cjs
@@ -134,6 +135,8 @@ jobs:
           node tests/packaged-beta2.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-scenes.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-servo-rig.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-planar-gallery.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

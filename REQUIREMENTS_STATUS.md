@@ -1,6 +1,6 @@
 # Аудит 78 требований Beta 1 — рабочий срез Beta 2
 
-Срез dev.45 по 78 требованиям. Полностью проверены 23, ждут полной приёмки 0, частично реализованы 46, работа над 9 не начата.
+Срез dev.46 по 78 требованиям. Полностью проверены 25, ждут полной приёмки 0, частично реализованы 44, работа над 9 не начата.
 
 Ни один составной пункт не объявляется закрытым только по наличию части функций. Точный исходный критерий и ограничения — в REQUIREMENTS_STATUS.json.
 
@@ -30,7 +30,7 @@
 | ENG-04 | Геометрия и коллизии | Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта. | engine/rigid-simulation.mjs, index.html (movingContact26) | tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs |
 | ENG-05 | Камеры | Проверено: Независимая камера GUI показывает собственный мир или живой слой главной сцены. Внеэкранные камеры выводят текстуру на UV реальных объектов. Вложенность 0–1 исключает бесконечный цикл. В CCTV-сцене изменился сигнал в другой комнате при неизменной позиции основной камеры. На аппаратном WebGL проверены смена разрешения, лимит FPS, удаление старой текстуры и потеря контекста удалённой камеры. В dev.45 геометрические зеркала и порталы: внеосевая проекция, plane clipping, вложенность 0/1; проверены пиксели при перемещении наблюдателя, два игровых проекта и освобождение цели. | index.html (planarProjection45, nestedProjection45, captureProjection45, renderBase, renderCPU) | tests/beta2-cargo-camera.cjs; tests/beta2-planar-gallery.cjs |
 | ENG-06 | Графика PS1 | Исправлены проверенные UV куба и непрозрачный OBJ-шов; прозрачность/сортировка требуют отдельных тестов. | index.html:405 | tests/beta2-uv.cjs |
-| ENG-07 | Анимация | Skinning и клипы есть; blending/weights/events не закрыты. | index.html:338 | Только исходники |
+| ENG-07 | Анимация | Проверено: Плавный переход ходьба→Blend Tree→бег с движением модели; независимый слой атаки, маска и однократное событие. Две модели с одним ресурсом имеют разные позы; reverse, IK, root motion и HTML проверены. | index.html (updateAnimator46, rigMatrices46, weightedSkin46, ikPose46) | tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs |
 | ENG-08 | Звук | HRTF/occlusion/reverb/groups проверены; полноценные шины и зоны не завершены. | index.html:542 | tests/webgl-audio09.cjs |
 | ENG-09 | Ввод | Физический ввод и edge проверены; released и все устройства ещё не закрыты. | index.html:932 | tests/beta2-browser.cjs |
 | ENG-10 | Мобильный ввод | Pointer capture есть; физическое мультитач-устройство не проверялось. | index.html:932 | Только исходники |
@@ -58,7 +58,7 @@
 | ED-05 | Текстуры: UV и 3D | Проверено: UV-острова по общим рёбрам и UV. На CPU и WebGL нанесена метка на модель, проверена в PNG, остров перемещён и восстановлен через Undo/Redo, создан новый OBJ с сохранёнными геометрией и нормалями, проверен бесшовный повтор. Фильтры обратимы. | index.html (charts43, transformChart43, brushUV43, emitOBJ43) | tests/beta2-surface-paint.cjs |
 | ED-06 | Ландшафт | Базовый terrain есть; полный набор кистей/LOD/roads не закрыт. | index.html:272 | Только исходники |
 | ED-07 | Частицы | Проверено: Редактор формы, размера области, направления, потока и всплесков, параметров движения, кривых цвета/альфы/масштаба/скорости, текстур, наложения, локального пространства и seed. Дым, искры, магия, пиксели 3D, столкновения и лимит подтверждены; сохранённый ресурс работает в Studio и HTML. | index.html (particleConfig44, tickParticle44, openParticles44) | tests/beta2-particle-forge.cjs |
-| ED-08 | Анимации | Ключи и скелет частичные; blending/веса/полный Timeline не закрыты. | index.html:338 | Только исходники |
+| ED-08 | Анимации | Проверено: В визуальном редакторе созданы три кости и два клипа с нуля, изменён существующий rig: вес вершины, ключи, scrub, смесь двух клипов в модели, событие и новый OBJ. Проект вновь открыт; событие атаки сработало один раз. Трансформации, GUI и катсцены реализованы через шкалу времени. | index.html (rigMetadata46, rigEditorPose46, applyRigWeight46, timeline) | tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs |
 | ED-09 | Звук | Управляемый preview реализован; waveform/cut/fade/export не завершены. | index.html:931 | tests/beta2-browser.cjs |
 | ED-10 | GUI | Визуальный GUI: hierarchy/layout/native controls/Undo, состояния/маски/nine-slice. Всё ТЗ редактора, viewport authoring и полный игровой сценарий не приняты. | index.html: guiRender14 / guiCode / guiValidate14 | tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs |
 | ED-11 | Сцена и катсцены | Частично реализовано | index.html (drawHandles42, preparePreview42, syncClips42, tlData09) | tests/beta2-level-gizmos.cjs; tests/beta2-watch-shift.cjs |

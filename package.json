@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.45",
+  "version": "1.0.0-beta.2.dev.46",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",

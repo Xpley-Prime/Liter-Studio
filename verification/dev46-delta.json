@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0-beta.2.dev.46",
+  "scope": "Локальная приёмка изменений и объединённый CI-релиз dev.45–46.",
+  "filesLF": {
+    "index.html": "7ef7ef46f1bc98d4593f39daa85dc169c7e6e61da191b9947f49c9c1d92616a7",
+    "tests/beta2-servo-rig.cjs": "33b15bfaf537fd13a7a42cb701d0f233fad87ae5feb21d24720d6234caa3f0de",
+    "EXAMPLES/SERVO_RIG.terproj": "74145fa94d56a18ecf389ead037844fdaeaee21fd2b6106b511df44c16226f99"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-servo-rig.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Electron and WebGL; authored a new 3-bone rig with two clips, edited weights/events, blend preview, game transitions, event once, independent peers, reverse, rootMotion=0.4, IK target reached, manual rotation, HTML."
+    },
+    {
+      "command": "node tests/beta2-hierarchy-browser.cjs",
+      "exitCode": 0,
+      "finding": "Legacy bone linkage and object hierarchy retained after runtime API initialization fix."
+    },
+    {
+      "command": "node tests/beta2-viewport.cjs",
+      "exitCode": 0,
+      "finding": "CPU and WebGL independent viewports retained."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 original names retained, 124 additional registered commands."
+    }
+  ]
+}

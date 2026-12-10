@@ -260,9 +260,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.45</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.46</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="exportGame">HTML</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Частицы" id="particles44">Частицы</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.45
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.46
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="draftList35"></div><div id="projectList10" data-private10></div><p id="projectMessage10" role="status"></p></dialog>
@@ -277,7 +277,7 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 конец</pre></dialog><input id="assetFiles" type="file" multiple accept=".obj,image/*,audio/*,.ogg,.wav,.mp3,.m4a,.flac,.ttf,.otf,.woff,.woff2" hidden><input id="projectFile" type="file" accept=".terproj,.json" hidden>
 <dialog id="guiDialog" class="dialog levelDialog"><div class="lvhead"><div><h2>Редактор GUI</h2><p>Перетаскивай элементы на экране. Кнопки вызывают событие при «гуи:имя».</p></div><button id="guiClose">Закрыть</button></div><div class="lvtools"><select id="guiType"><option>текст</option><option>кнопка</option><option>панель</option><option>полоса</option><option>картинка</option></select><button id="guiAdd">+ Элемент</button><button id="guiDel">Удалить</button></div><div class="lvbody"><div class="lvlist" id="guiList"></div><div class="lvcenter"><div id="guiPreview"></div></div><div class="lvprops" id="guiProps"></div></div><div class="lvhead"><span id="guiMsg">Код записывается отдельным блоком.</span><button id="guiApply">Вставить в код</button></div></dialog><dialog id="scriptDialog" class="dialog"><div class="lvhead"><h2>Скрипты проекта</h2><button id="scriptClose">Закрыть</button></div><p>В главном файле: <code>подключи "логика.ter"</code>. Подключения выполняются один раз.</p><button id="scriptNew">Новый .ter</button><button id="scriptImport">Импорт</button><button id="scriptDelete">Удалить активный</button><fieldset><legend>Сцены проекта</legend><select id="projectScenes28" aria-label="Сцены проекта"></select><button id="editScene28">Открыть сцену</button><button id="playScene28">Запустить сцену</button><button id="newScene28">Создать</button><button id="copyScene28">Дублировать</button><button id="renameScene28">Переименовать</button><button id="deleteScene28">Удалить сцену</button><div id="sceneAssets30" hidden><label>Ресурсы сцены <select id="sceneAsset30"></select></label><button id="sceneImport30">Импорт ресурсов</button><button id="sceneRemove30">Убрать ресурс</button><input id="sceneFiles30" type="file" multiple accept=".obj,image/*,audio/*,.ogg,.flac,.m4a,.ttf,.otf,.woff,.woff2" hidden></div></fieldset><div id="scriptList"></div><input id="scriptFiles" type="file" multiple accept=".ter" hidden></dialog>
 <dialog id="deviceDialog" class="dialog"><div class="lvhead"><h2>Устройства ввода</h2><button id="controlApply">Применить / закрыть</button></div><p>Клавиша, X/Y и W/H в процентах, pad — индекс кнопки геймпада (-1 отключено). Изображения из ресурсов автоматически стилизуются.</p><label><input id="touchToggle" type="checkbox"> Показывать сенсорные кнопки</label><button id="controlAdd">Добавить кнопку</button><div id="controlList"></div></dialog>
-<dialog id="modelDialog" class="dialog levelDialog"><div class="lvhead"><h2>Геометрия / скелет</h2><button id="modelClose">Закрыть</button></div><div class="lvtools"><button id="modelCube">Куб</button><label>Имя <input id="modelName" value="model.obj"></label><select id="modelTex"></select><button id="modelSave">В ресурсы</button><button id="modelExport">OBJ ↓</button><label>Масштаб <input id="modelZoom" type="range" min="50" max="550" value="270"></label></div><div class="modelgrid"><div><canvas id="modelCanvas" width="680" height="480"></canvas><p id="modelInfo"></p><p>ЛКМ — грань, перетаскивание — орбита. E — выдавить мышью, ЛКМ — подтвердить, Esc — отменить. Колесо — масштаб.</p></div><div class="modeltools"><h3>Выдавливание</h3><input id="extrudeDist" type="number" step="0.05" value="0.2"><button id="extrude">Выдавить числом</button><button id="extrudeMouse">Выдавить мышью (E)</button><h3>Метасферы</h3><div class="smallfields"><label>X<input id="mx" type="number" value="0" step=".1"></label><label>Y<input id="my" type="number" value="0" step=".1"></label><label>Z<input id="mz" type="number" value="0" step=".1"></label><label>R<input id="mr" type="number" value=".4" step=".1"></label></div><button id="metaAdd">Добавить / перестроить</button><button id="metaClear">Сброс списка</button><span id="metaCount"></span><h3>Кости</h3><input id="boneName" value="root"><select id="boneParent"><option value="-1">Нет родителя</option></select><div class="smallfields"><label>X<input id="bx" type="number" value="0" step=".1"></label><label>Y<input id="by" type="number" value="0" step=".1"></label><label>Z<input id="bz" type="number" value="0" step=".1"></label></div><button id="boneAdd">Добавить кость</button><h3>Ключи анимации</h3><input id="clipName" value="idle"><select id="boneSelect"></select><label>Секунда<input id="boneTime" type="number" value="0" min="0" step=".1"></label><div class="smallfields"><label>RX<input id="rx" type="number" value="0"></label><label>RY<input id="ry" type="number" value="0"></label><label>RZ<input id="rz" type="number" value="0"></label></div><button id="keyAdd">Записать ключ</button><span id="keyCount"></span><label><input id="rigPreview" type="checkbox"> Поза в момент времени</label></div></div></dialog>
+<dialog id="modelDialog" class="dialog levelDialog"><div class="lvhead"><h2>Геометрия / скелет</h2><button id="modelClose">Закрыть</button></div><div class="lvtools"><button id="modelCube">Куб</button><label>Имя <input id="modelName" value="model.obj"></label><select id="modelTex"></select><button id="modelSave">В ресурсы</button><button id="modelExport">OBJ ↓</button><label>Масштаб <input id="modelZoom" type="range" min="50" max="550" value="270"></label></div><div class="modelgrid"><div><canvas id="modelCanvas" width="680" height="480"></canvas><p id="modelInfo"></p><p>ЛКМ — грань, перетаскивание — орбита. E — выдавить мышью, ЛКМ — подтвердить, Esc — отменить. Колесо — масштаб.</p></div><div class="modeltools"><h3>Выдавливание</h3><input id="extrudeDist" type="number" step="0.05" value="0.2"><button id="extrude">Выдавить числом</button><button id="extrudeMouse">Выдавить мышью (E)</button><h3>Метасферы</h3><div class="smallfields"><label>X<input id="mx" type="number" value="0" step=".1"></label><label>Y<input id="my" type="number" value="0" step=".1"></label><label>Z<input id="mz" type="number" value="0" step=".1"></label><label>R<input id="mr" type="number" value=".4" step=".1"></label></div><button id="metaAdd">Добавить / перестроить</button><button id="metaClear">Сброс списка</button><span id="metaCount"></span><h3>Кости</h3><input id="boneName" value="root"><select id="boneParent"><option value="-1">Нет родителя</option></select><div class="smallfields"><label>X<input id="bx" type="number" value="0" step=".1"></label><label>Y<input id="by" type="number" value="0" step=".1"></label><label>Z<input id="bz" type="number" value="0" step=".1"></label></div><button id="boneAdd">Добавить кость</button><h3>Ключи анимации</h3><input id="clipName" value="idle"><select id="boneSelect"></select><label>Секунда<input id="boneTime" type="number" value="0" min="0" step=".1"></label><div class="smallfields"><label>RX<input id="rx" type="number" value="0"></label><label>RY<input id="ry" type="number" value="0"></label><label>RZ<input id="rz" type="number" value="0"></label></div><div class="smallfields"><label>TX<input id="rtx46" type="number" value="0" step=".05"></label><label>TY<input id="rty46" type="number" value="0" step=".05"></label><label>TZ<input id="rtz46" type="number" value="0" step=".05"></label></div><button id="keyAdd">Записать ключ</button><span id="keyCount"></span><label><input id="rigPreview" type="checkbox"> Поза в момент времени</label><label>Второй клип <select id="rigBlendClip46"></select></label><label>Вес смешивания <input id="rigBlendWeight46" type="range" min="0" max="1" step=".01" value="0"></label><fieldset><legend>События клипа</legend><label>Имя <input id="rigEventName46"></label><button id="rigEventAdd46">Событие в текущий момент</button><select id="rigEventList46" size="3"></select><button id="rigEventRemove46">Удалить событие</button></fieldset><fieldset><legend>Веса костей</legend><label>Вершина (с 1) <input id="rigVertex46" type="number" min="1" value="1"></label><label>Вес выбранной кости <input id="rigWeight46" type="number" min="0" max="1" step=".05" value="1"></label><button id="rigWeightApply46">Назначить вершине</button><button id="rigWeightFace46">Назначить выделенной грани</button><button id="rigWeightAuto46">Автовеса вершины</button><p id="rigWeights46"></p></fieldset></div></div></dialog>
 <dialog id="debugDialog09" class="dialog toolsFinal09"><div class="lvhead"><h2>Отладка</h2><button id="dbgClose09">Закрыть</button></div><div class="line"><label><input id="dbgEnable09" type="checkbox"> Отладчик при запуске</label><button id="dbgMark09">Точка на текущей строке (F9)</button><button id="dbgPause09">Пауза на строке</button><button id="dbgStep09">Далее (F10)</button><button id="dbgInto40">Войти (F11)</button><button id="dbgOut40">Выйти (Shift+F11)</button><button id="dbgContinue09">Продолжить</button></div><div class="line"><input id="dbgCondition39" aria-label="Условие точки на текущей строке" placeholder="Условие точки на текущей строке"><button id="dbgConditionApply39">Задать точку</button></div><div class="line"><input id="dbgWatch39" aria-label="Выражение для наблюдения" placeholder="Выражение для наблюдения"><button id="dbgWatchAdd39">Наблюдать</button></div><div id="dbgWatchRows39"></div><p id="dbgStatus09"></p><pre id="dbgVars09"></pre><button id="dbgSource40" disabled>К строке остановки</button><pre id="dbgStack39"></pre><pre id="dbgFunctions39"></pre><pre id="dbgActivity40"></pre><div class="line"><select id="dbgObject09"></select><select id="dbgProp09"><option>х</option><option>у</option><option>з</option><option>поворот</option><option>ширина</option><option>высота</option><option>глубина</option><option>прозрачность</option></select><input id="dbgValue09" type="number" step=".1" value="0"><button id="dbgApply09">Изменить свойство</button></div><pre id="dbgInspect09"></pre><pre id="dbgAudio09"></pre><div class="line"><button id="dbgBackup09">Резервная копия проекта</button></div></dialog>
 <dialog id="timelineDialog09" class="dialog toolsFinal09"><div class="lvhead"><h2>Временная шкала</h2><button id="tlClose09">Закрыть</button></div><div class="line"><label>Шкала <select id="tlSaved42"></select></label><label>Скорость <input id="tlSpeed42" type="number" min=".1" max="4" step=".1" value="1"></label><label>Имя <input id="tlName09" value="сцена"></label><label>Длительность <input type="number" min=".1" step=".1" id="tlDuration09" value="3"></label><label><input type="checkbox" id="tlLoop09"> Цикл</label><button id="tlAdd09">Добавить ключ</button><button id="tlEvent09">Добавить событие</button><button id="tlAudio42">Добавить аудиоклип</button></div><table><thead><tr><th>Объект / событие</th><th>Свойство</th><th>Секунда</th><th>Значение / длина</th><th>Кривая / звук</th><th></th></tr></thead><tbody id="tlRows09"></tbody></table><div class="bar" id="tlBar09"></div><input id="tlSeek09" type="range" min="0" max="3" step=".01" value="0" style="width:100%"><div class="line"><button id="tlPreview09">Показать время в запущенной игре</button><button id="tlInsert09">Вставить код</button><button id="tlPlay09">Проиграть в запущенной игре</button></div><pre id="tlMsg09">Добавь ключи от 0 до конца. Объекты указываются по имени. События на шкале вызывают блоки при.</pre></dialog>
 <script id="liter-rigid-runtime">
@@ -331,7 +331,7 @@ function* objGeometry34(text){
    const polygon=values.map(value=>{
     const [p,t,n]=value.split('/'),point=lookup(p,vertices);
     if(!point)throw Error('Неверный индекс вершины OBJ');
-    return {p:point,t:lookup(t,uv)||[0,0],n:lookup(n,normals)};
+    return {p:point,vi:Number(p)<0?vertices.length+Number(p):Number(p)-1,t:lookup(t,uv)||[0,0],n:lookup(n,normals)};
    });
    for(let i=1;i<polygon.length-1;i++)faces.push([polygon[0],polygon[i],polygon[i+1]]);
   }
@@ -343,7 +343,7 @@ function* objGeometry34(text){
   const face=faces[k],p=face.map(v=>v.p.map((x,i)=>(x-(lo[i]+hi[i])/2)/scale));
   const a=p[1].map((x,i)=>x-p[0][i]),b=p[2].map((x,i)=>x-p[0][i]);
   const normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],length=Math.hypot(...normal)||1;
-  triangles.push({p,n:face.map(v=>v.n||normal.map(x=>x/length)),uv:face.map(v=>v.t)});
+  triangles.push({p,vi:face.map(v=>v.vi),n:face.map(v=>v.n||normal.map(x=>x/length)),uv:face.map(v=>v.t)});
  }
  return {size:size.map(x=>Math.max(.001,x/scale)),triangles};
 }
@@ -1389,7 +1389,112 @@ function composeWorld30(o,q,base){
 }
 
 function rigTransforms30(asset,time,clip,loop=true){const rig=asset.rig;if(!rig?.bones?.length)return null;let bones=rig.bones,frames=rig.clips?.[clip]||[],duration=Math.max(0,...frames.map(f=>f.t)),t=duration?(loop?((time%duration)+duration)%duration:Math.min(duration,time)):0;let matrices=[];const rot=(p,a)=>{let [x,y,z]=p;for(let i=0;i<3;i++){let c=Math.cos(a[i]*Math.PI/180),s=Math.sin(a[i]*Math.PI/180);if(i===0)[y,z]=[y*c-z*s,y*s+z*c];if(i===1)[x,z]=[x*c+z*s,-x*s+z*c];if(i===2)[x,y]=[x*c-y*s,x*s+y*c]}return [x,y,z]};for(let i=0;i<bones.length;i++){let b=bones[i],ks=frames.filter(f=>f.b===i).sort((a,b)=>a.t-b.t),a=[0,0,0];if(ks.length){let l=ks[0],r=ks.at(-1);for(let j=1;j<ks.length;j++)if(ks[j].t>=t){l=ks[j-1];r=ks[j];break}let u=r.t===l.t?0:Math.max(0,Math.min(1,(t-l.t)/(r.t-l.t)));a=l.a.map((v,k)=>v+(r.a[k]-v)*u)}let parent=matrices[b.parent];matrices.push((p,normal=false)=>{let v=normal?rot(p,a):rot(p.map((x,k)=>x-b.p[k]),a).map((x,k)=>x+b.p[k]);return parent?parent(v,normal):v})}return matrices}
-function rigPose(asset,time,clip,loop=true){const bones=asset.rig?.bones,matrices=rigTransforms30(asset,time,clip,loop);if(!matrices)return null;function skin(p,n){let ws=bones.map((b,i)=>({i,w:1/Math.pow(.025+Math.hypot(...p.map((x,k)=>x-b.p[k])),4)})).sort((a,b)=>b.w-a.w).slice(0,2),sum=ws.reduce((a,b)=>a+b.w,0),P=[0,0,0],N=[0,0,0];for(let q of ws){let v=matrices[q.i](p),m=matrices[q.i](n,true);for(let k=0;k<3;k++){P[k]+=v[k]*q.w/sum;N[k]+=m[k]*q.w/sum}}let len=Math.hypot(...N)||1;return [P,N.map(x=>x/len)]}return asset.model.triangles.map(tr=>{let v=tr.p.map((p,i)=>skin(p,tr.n[i]));return {p:v.map(x=>x[0]),n:v.map(x=>x[1]),uv:tr.uv}})}
+function rigPose(asset,time,clip,loop=true){const matrices=rigTransforms30(asset,time,clip,loop);return matrices?weightedSkin46(asset,matrices):null}
+const rigIdentity46=()=>({q:[0,0,0,1],p:[0,0,0]});
+const qmul46=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+const qinv46=q=>[-q[0],-q[1],-q[2],q[3]];
+const qnorm46=q=>{const length=Math.hypot(...q)||1;return q.map(v=>v/length)};
+function qangles46(a){
+ const [x,y,z]=a.map(v=>v*Math.PI/360);
+ return qmul46(qmul46([0,0,Math.sin(z),Math.cos(z)],[0,Math.sin(y),0,Math.cos(y)]),[Math.sin(x),0,0,Math.cos(x)]);
+}
+function qrot46(q,v){return qmul46(qmul46(q,[...v,0]),qinv46(q)).slice(0,3)}
+function qblend46(a,b,w){
+ const d=a.reduce((n,v,i)=>n+v*b[i],0);if(d<0)b=b.map(v=>-v);
+ const dot=Math.min(1,Math.abs(d));if(dot>.9995)return qnorm46(a.map((v,i)=>v+(b[i]-v)*w));
+ const angle=Math.acos(dot),den=Math.sin(angle);
+ return a.map((v,i)=>(v*Math.sin(angle*(1-w))+b[i]*Math.sin(angle*w))/den);
+}
+function blendBone46(a,b,w){return {q:qblend46(a.q,b.q,w),p:a.p.map((v,i)=>v+(b.p[i]-v)*w)}}
+const rigClipCache46=new WeakMap();
+function clipData46(asset,name){
+ let cache=rigClipCache46.get(asset);if(!cache){cache=new Map();rigClipCache46.set(asset,cache)}
+ if(cache.has(name))return cache.get(name);
+ const rig=asset.rig,frames=Object.hasOwn(rig.clips||{},name)?rig.clips[name]:null;if(!Array.isArray(frames)||!frames.length)throw Error('Нет клипа: '+name);
+ const bones=rig.bones.map(()=>[]);let duration=0;
+ for(const f of frames){
+  if(!Number.isInteger(f.b)||!bones[f.b]||!Number.isFinite(f.t)||f.t<0||!Array.isArray(f.a)||f.a.length!==3||!f.a.every(Number.isFinite)||f.p!==undefined&&(!Array.isArray(f.p)||f.p.length!==3||!f.p.every(Number.isFinite)))throw Error('Некорректный ключ клипа');
+  bones[f.b].push({t:f.t,q:qangles46(f.a),p:f.p?.slice()||[0,0,0]});duration=Math.max(duration,f.t);
+ }
+ const events=(rig.events?.[name]||[]).map(([t,event])=>{if(!Number.isFinite(t)||t<0||typeof event!=='string'||!event)throw Error('Некорректное событие клипа');duration=Math.max(duration,t);return [t,event]}).sort((a,b)=>a[0]-b[0]);
+ for(const track of bones)track.sort((a,b)=>a.t-b.t);
+ const result={bones,duration:Math.max(.0001,duration),events};cache.set(name,result);return result;
+}
+function trackBone46(keys,t){
+ if(!keys.length)return rigIdentity46();
+ if(t<=keys[0].t)return {q:keys[0].q.slice(),p:keys[0].p.slice()};
+ if(t>=keys.at(-1).t){const a=keys.at(-1);return {q:a.q.slice(),p:a.p.slice()}}
+ let i=1;while(keys[i].t<t)i++;
+ return blendBone46(keys[i-1],keys[i],(t-keys[i-1].t)/(keys[i].t-keys[i-1].t));
+}
+function cycle46(t,loop){return loop?((t%1)+1)%1:Math.max(0,Math.min(1,t))}
+function sampleClip46(asset,name,phase,loop){
+ const clip=clipData46(asset,name),time=cycle46(phase,loop)*clip.duration;
+ return clip.bones.map(keys=>trackBone46(keys,time));
+}
+function rootDelta46(asset,name,from,to,loop){
+ const clip=clipData46(asset,name),track=clip.bones[0],a=trackBone46(track,0).p,b=trackBone46(track,clip.duration).p;
+ const at=p=>{const v=trackBone46(track,cycle46(p,loop)*clip.duration).p,n=loop?Math.floor(p):0;return v.map((x,i)=>x+(b[i]-a[i])*n)};
+ const start=at(from),finish=at(to);return finish.map((v,i)=>v-start[i]);
+}
+function rigMatrices46(asset,pose){
+ const matrices=[];
+ for(const [i,b] of asset.rig.bones.entries()){
+  const a=pose[i]||rigIdentity46(),parent=matrices[b.parent],q=parent?qmul46(parent.q,a.q):a.q;
+  const pivot=qrot46(a.q,b.p),local=b.p.map((v,k)=>v+a.p[k]-pivot[k]),d=parent?parent(local):local;
+  const f=(v,normal=false)=>{const r=qrot46(q,v);return normal?r:r.map((x,k)=>x+d[k])};
+  f.q=q;matrices.push(f);
+ }
+ return matrices;
+}
+function qbetween46(a,b){
+ const al=Math.hypot(...a),bl=Math.hypot(...b);if(al<1e-8||bl<1e-8)return [0,0,0,1];
+ a=a.map(v=>v/al);b=b.map(v=>v/bl);
+ const d=dot30(a,b),cross=crossParticle44(a,b);
+ if(d<-.9999){const k=unit44(crossParticle44(a,Math.abs(a[0])>.9?[0,1,0]:[1,0,0]));return [...k,0]}
+ return qnorm46([...cross,1+d]);
+}
+function ikPose46(asset,pose,chains){
+ const bones=asset.rig.bones;
+ for(const chain of chains){
+  if(!chain.weight)continue;
+  const before=pose.map(b=>({q:b.q.slice(),p:b.p.slice()})),target=chain.target;let matrices=rigMatrices46(asset,pose);
+  for(let n=0;n<8;n++){
+   const end=matrices[chain.tip](bones[chain.tip].p);if(Math.hypot(...end.map((v,i)=>v-target[i]))<.0005)break;
+   for(let j=bones[chain.tip].parent;j>=0;j=bones[j].parent){
+    const origin=matrices[j](bones[j].p),tip=matrices[chain.tip](bones[chain.tip].p);
+    const delta=qbetween46(tip.map((v,i)=>v-origin[i]),target.map((v,i)=>v-origin[i])),parent=matrices[bones[j].parent];
+    const local=parent?qmul46(qmul46(qinv46(parent.q),delta),parent.q):delta;
+    pose[j].q=qnorm46(qmul46(local,pose[j].q));matrices=rigMatrices46(asset,pose);
+    if(j===chain.root)break;
+   }
+  }
+  for(let j=bones[chain.tip].parent;j>=0;j=bones[j].parent){pose[j].q=qblend46(before[j].q,pose[j].q,chain.weight);if(j===chain.root)break}
+ }
+ return pose;
+}
+const skinCache46=new WeakMap();
+function weightedSkin46(asset,matrices){
+ let weights=skinCache46.get(asset);
+ if(!weights){weights=new Map();skinCache46.set(asset,weights)}
+ const bones=asset.rig.bones;
+ function skin(p,n,index){
+  const key=index!==undefined?'v'+index:p.join(',');let ws=weights.get(key);
+  if(!ws){
+   const explicit=asset.rig.weights?.[index];
+   if(Array.isArray(explicit)&&explicit.length&&explicit.every(w=>Array.isArray(w)&&bones[w[0]]&&Number.isFinite(w[1])&&w[1]>0))ws=explicit.map(([i,w])=>({i,w}));
+   else ws=bones.map((b,i)=>({i,w:1/Math.pow(.025+Math.hypot(...p.map((v,k)=>v-b.p[k])),4)})).sort((a,b)=>b.w-a.w).slice(0,2);
+   const sum=ws.reduce((a,b)=>a+b.w,0);ws=ws.map(({i,w})=>({i,w:w/sum}));weights.set(key,ws);
+  }
+  const P=[0,0,0],N=[0,0,0];
+  for(const {i,w} of ws){const v=matrices[i](p),m=matrices[i](n,true);for(let k=0;k<3;k++){P[k]+=v[k]*w;N[k]+=m[k]*w}}
+  const len=Math.hypot(...N)||1;return [P,N.map(x=>x/len)];
+ }
+ return asset.model.triangles.map(tr=>{const v=tr.p.map((p,i)=>skin(p,tr.n[i],tr.vi?.[i]));return {p:v.map(x=>x[0]),n:v.map(x=>x[1]),uv:tr.uv}});
+}
+function skinPose46(asset,pose){return weightedSkin46(asset,rigMatrices46(asset,pose))}
+
+
 </script><script>'use strict';
 // Canvas antialiases each triangle clip separately. Offset opaque clip edges
 // by 0.75 physical pixels while retaining the original affine UV transform.
@@ -1478,7 +1583,11 @@ const grid22=new LiterGrid22(),physicsClock23=new LiterPhysicsClock23();function
 function eligibleInstance21(o){return instanceEnabled21&&instancing21&&belongsToRender41(o)&&!screen41(o)&&!o.ресурс&&['куб','шар','цилиндр'].includes(o.тип)&&!o.изображение&&!o.текстура&&o.прозрачность===1&&!lights.size&&!shadowPower09&&!(o.свечение??materials09.get(o)?.emission??0)}
 function drawInstances21(list,m,draw){if(list.length<4){for(let o of list)draw(o);return}let data=new Float32Array(list.length*12);for(let [i,o] of list.entries()){data.set([o.х,o.у,o.з,Math.max(.001,o.ширина),Math.max(.001,o.высота),Math.max(.001,o.глубина),rad(o.наклон),rad(o.поворот),rad(o.крен),...color(o.цвет)],i*12);renderCounts20.objects++;if(frustum20(o,m))renderCounts20.visible++}gl.uniform1f(u.instanced,1);gl.uniform1f(u.pattern,0);gl.uniform1f(u.emission,0);gl.uniform1f(u.shadowStrength,0);gl.uniform1f(u.alpha,1);gl.uniform1f(u.hasImage,0);gl.uniform4fv(u.lampPos,new Float32Array(16));gl.uniform3fv(u.lampColor,new Float32Array(12));gl.uniform4fv(u.lampCone,new Float32Array(16));gl.bindBuffer(gl.ARRAY_BUFFER,m.b);at.forEach((v,i)=>{gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,i===2?2:3,gl.FLOAT,false,32,i*12)});gl.bindBuffer(gl.ARRAY_BUFFER,instanceBuffer21);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);instanceAttributes21.forEach((v,i)=>{gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,3,gl.FLOAT,false,48,i*12);instancing21.vertexAttribDivisorANGLE(v,1)});try{instancing21.drawArraysInstancedANGLE(gl.TRIANGLES,0,m.count,list.length);renderCounts20.drawCalls++;renderCounts20.triangles+=m.count/3*list.length;renderCounts20.instances+=list.length}finally{for(let v of instanceAttributes21){instancing21.vertexAttribDivisorANGLE(v,0);gl.disableVertexAttribArray(v)}gl.uniform1f(u.instanced,0)}}
 
-function mesh(build){let a=[];const tri=(p,q,r,n,uv=[[0,0],[1,0],[1,1]])=>{[p,q,r].forEach((v,i)=>a.push(...v,...(Array.isArray(n[0])?n[i]:n),...uv[i]))};const quad=(a,b,c,d,n)=>{tri(a,b,c,n);tri(a,c,d,n,[[0,0],[1,1],[0,1]])};build(tri,quad);let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return {b,count:a.length/8,data:a}}
+function mesh(build,previous=null){let a=[];const tri=(p,q,r,n,uv=[[0,0],[1,0],[1,1]])=>{[p,q,r].forEach((v,i)=>a.push(...v,...(Array.isArray(n[0])?n[i]:n),...uv[i]))};const quad=(a,b,c,d,n)=>{tri(a,b,c,n);tri(a,c,d,n,[[0,0],[1,1],[0,1]])};build(tri,quad);let b=previous?.b||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+ const data=new Float32Array(a);
+ if(previous?.b&&previous.count===a.length/8)gl.bufferSubData(gl.ARRAY_BUFFER,0,data);
+ else gl.bufferData(gl.ARRAY_BUFFER,data,previous?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+ return {b,count:a.length/8,data:a}}
 const billboard44=mesh((t,q)=>q([-.5,-.5,0],[.5,-.5,0],[.5,.5,0],[-.5,.5,0],[0,0,-1]));
 const tintedParticles44=new Map();
 function textureParticle44(image,color){
@@ -1605,7 +1714,147 @@ function coll(x,y,z,r,h,ignore,pairMode=false){for(let o of candidates22(x-r,z-r
 function resolveAsset30(name){if(options.editorAsset43){const resource=options.editorAsset43(name);if(resource)return resource}return options.source41?options.source41.asset(name):residentSceneAssets30.get(name)||LiterAssets.get(name)}
 function asset(n,k){let a=resolveAsset30(String(n));if(!a||a.kind!==k)throw Error('Нет ресурса «'+n+'» ('+k+')');return a}
 const rigMeshes=new Map(),rigAnims=new Map();
-function getMesh(o){if(o.тип==='частица'||o.тип==='экран45')return billboard44;if(o.тип==='местность')return terrainMesh(o);if(o.ресурс){borrowedAssets41?.add(o.ресурс);let a=asset(o.ресурс,'model'),anim=options.source41?options.source41.rig(o):rigAnims.get(o);if(anim&&a.rig){let t=Math.floor(((options.source41?options.source41.time():elapsed)-anim.start)*24)/24,m=rigMeshes.get(o);if(!m||m.t!==t||m.anim!==anim){if(m)gl?.deleteBuffer(m.b);let tris=rigPose(a,t,anim.clip,anim.loop);m=mesh(t=>{for(let v of tris)t(...v.p,v.n,v.uv)});m.t=t;m.anim=anim;rigMeshes.set(o,m)}return m}let m=importedMeshes.get(a.name);if(!m||m.asset!==a){if(m)gl?.deleteBuffer(m.b);m=mesh(t=>{for(let v of a.model.triangles)t(...v.p,v.n,v.uv)});m.asset=a;importedMeshes.set(a.name,m)}return m}return o.тип==='шар'?sphere:o.тип==='цилиндр'?cylinder:cube}
+function animatorAsset46(o){
+ if(!o.ресурс)throw Error('Animator требует модель OBJ');
+ const a=asset(o.ресурс,'model');if(!a.rig?.bones?.length)throw Error('В модели нет скелета');
+ return a;
+}
+function boneIndex46(asset,name){
+ const index=typeof name==='number'?name:asset.rig.bones.findIndex(b=>b.name===name);
+ if(!Number.isInteger(index)||!asset.rig.bones[index])throw Error('Нет кости «'+name+'»');return index;
+}
+function ensureAnimator46(value){
+ const o=obj(value),asset=animatorAsset46(o),old=rigAnims.get(o);
+ if(old?.modern46)return {o,asset,anim:old};
+ if(asset.rig.bones.length>128||asset.rig.bones.some((b,i)=>!b||typeof b.name!=='string'||!Array.isArray(b.p)||b.p.length!==3||!b.p.every(Number.isFinite)||!Number.isInteger(b.parent)||b.parent<-1||b.parent>=i))throw Error('Некорректная структура скелета');
+ const anim={modern46:true,rev:0,layers:[],states:[],transitions:[],params:[],state:null,manual:[],ik:[],root:false,pose:asset.rig.bones.map(rigIdentity46)};
+ if(old){
+  const clip=clipData46(asset,old.clip);anim.pose=sampleClip46(asset,old.clip,(elapsed-old.start)/clip.duration,old.loop);
+  anim.layers.push({name:'основной',definition:old.clip,loop:old.loop,speed:1,phase:(elapsed-old.start)/clip.duration,weight:1,mask:null,first:false,fade:null});
+ }
+ rigAnims.set(o,anim);return {o,asset,anim};
+}
+function animParam46(anim,key){return anim.params.find(p=>p[0]===key)?.[1]??0}
+function definition46(asset,value){
+ if(typeof value==='string'){clipData46(asset,value);return value}
+ if(!value||typeof value.параметр!=='string'||!value.параметр||!Array.isArray(value.узлы)||value.узлы.length<2||value.узлы.length>16)throw Error('Blend Tree: {параметр, узлы: [[значение, клип], ...]}');
+ const nodes=value.узлы.map(n=>{if(!Array.isArray(n)||n.length!==2||!Number.isFinite(n[0])||typeof n[1]!=='string')throw Error('Некорректный узел Blend Tree');clipData46(asset,n[1]);return n.slice()}).sort((a,b)=>a[0]-b[0]);
+ if(nodes.some((n,i)=>i&&n[0]===nodes[i-1][0]))throw Error('Узлы Blend Tree должны различаться');
+ return {параметр:value.параметр,узлы:nodes};
+}
+function layerClips46(anim,definition){
+ if(typeof definition==='string')return [[definition,1]];
+ const nodes=definition.узлы,p=animParam46(anim,definition.параметр);
+ if(typeof p!=='number'||!Number.isFinite(p))throw Error('Параметр Blend Tree должен быть числом');
+ if(p<=nodes[0][0])return [[nodes[0][1],1]];if(p>=nodes.at(-1)[0])return [[nodes.at(-1)[1],1]];
+ let i=1;while(nodes[i][0]<p)i++;const [lo,a]=nodes[i-1],[hi,b]=nodes[i],w=(p-lo)/(hi-lo);
+ return [[a,1-w],[b,w]];
+}
+function layerDuration46(asset,clips){return clips.reduce((n,[clip,w])=>n+clipData46(asset,clip).duration*w,0)}
+function layerPose46(asset,anim,layer){
+ const clips=layerClips46(anim,layer.definition),first=sampleClip46(asset,clips[0][0],layer.phase,layer.loop);
+ if(clips.length===1)return first;
+ const second=sampleClip46(asset,clips[1][0],layer.phase,layer.loop);
+ return first.map((bone,i)=>blendBone46(bone,second[i],clips[1][1]));
+}
+function emitClipEvents46(o,clip,from,to,loop,first){
+ for(const [time,name] of clip.events){
+  const key=time/clip.duration;
+  let crossed;
+  if(to>=from)crossed=loop?Math.floor(to-key+1e-9)>Math.floor(from-key+1e-9):key>from&&key<=to;
+  else crossed=loop?Math.ceil(to-key-1e-9)<Math.ceil(from-key-1e-9):key<from&&key>=to;
+  if(crossed||first&&Math.abs(key-cycle46(from,false))<1e-8)pressed.add('кости:'+o.имя+':'+name);
+ }
+}
+function advanceLayer46(o,asset,anim,layer,dt,events=true){
+ const clips=layerClips46(anim,layer.definition),duration=layerDuration46(asset,clips),from=layer.phase;
+ const to=layer.speed?from+dt*layer.speed/duration:from;layer.phase=layer.loop?to:Math.max(0,Math.min(1,to));
+ const delta=[0,0,0];
+ for(const [name,w] of clips)if(w>0){
+  if(events)emitClipEvents46(o,clipData46(asset,name),from,layer.phase,layer.loop,layer.first);
+  const diff=rootDelta46(asset,name,from,layer.phase,layer.loop);for(let k=0;k<3;k++)delta[k]+=diff[k]*w;
+ }
+ if(events)layer.first=false;
+ const pose=layerPose46(asset,anim,layer);
+ if(layer.fade){
+  const fade=layer.fade;fade.elapsed+=Math.abs(dt);
+  const w=Math.min(1,fade.elapsed/fade.duration);
+  let previous=fade.pose,oldDelta=[0,0,0];
+  if(fade.from){const old=advanceLayer46(o,asset,anim,fade.from,dt,false);previous=old.pose;oldDelta=old.delta}
+  for(let i=0;i<pose.length;i++)pose[i]=blendBone46(previous[i],pose[i],w);
+  for(let i=0;i<3;i++)delta[i]=oldDelta[i]*(1-w)+delta[i]*w;
+  if(w===1)layer.fade=null;
+ }
+ return {pose,delta};
+}
+function validateAnimNumber46(n,lo,hi,message){if(!Number.isFinite(n)||n<lo||n>hi)throw Error(message);return n}
+function setAnimatorLayer46(ctx,name,definition,weight=1,mask=null,loop=true,speed=1,fade=0){
+ const {asset,anim}=ctx;
+ if(typeof name!=='string'||!name.trim()||name.length>160)throw Error('Некорректное имя слоя');
+ if(anim.layers.length>=8&&!anim.layers.some(x=>x.name===name))throw Error('До 8 слоёв Animator');
+ definition=definition46(asset,definition);if(typeof definition!=='string'&&typeof animParam46(anim,definition.параметр)!=='number')throw Error('Параметр Blend Tree должен быть числом');validateAnimNumber46(weight,0,1,'Вес 0–1');validateAnimNumber46(speed,-4,4,'Скорость от -4 до 4');validateAnimNumber46(fade,0,20,'Переход 0–20 секунд');
+ if(mask!==null&&(!Array.isArray(mask)||!mask.length))throw Error('Маска — массив имён костей');
+ const indexes=mask===null?null:[...new Set(mask.map(n=>boneIndex46(asset,n)))];
+ const i=anim.layers.findIndex(x=>x.name===name),old=anim.layers[i];
+ const layer={name,definition,weight,mask:indexes,loop:!!loop,speed,phase:speed<0?(loop?1-1e-10:1):0,first:true,fade:null};
+ if(old&&fade>0){
+  layer.fade={elapsed:0,duration:fade};
+  if(old.fade)layer.fade.pose=anim.pose.map(b=>({q:b.q.slice(),p:b.p.slice()}));
+  else layer.fade.from={...copy092(old),fade:null,first:false};
+ }
+ if(i>=0)anim.layers[i]=layer;else if(name==='основной')anim.layers.unshift(layer);else anim.layers.push(layer);
+ return layer;
+}
+function selectAnimatorState46(ctx,name,fade=0){
+ const state=ctx.anim.states.find(s=>s.name===name);if(!state)throw Error('Нет состояния Animator: '+name);
+ setAnimatorLayer46(ctx,'основной',state.definition,1,null,state.loop,state.speed,fade);ctx.anim.state=name;
+}
+function testCondition46(value,operator,expected){
+ if(operator==='==')return value===expected;if(operator==='!=')return value!==expected;
+ if(typeof value!=='number'||typeof expected!=='number')return false;
+ if(operator==='>')return value>expected;if(operator==='>=')return value>=expected;if(operator==='<')return value<expected;return value<=expected;
+}
+function updateAnimator46(o,asset,anim,dt,emit=true){
+ if(emit){
+  const transition=anim.transitions.find(t=>(t.from===anim.state||t.from==='*')&&t.to!==anim.state&&testCondition46(animParam46(anim,t.param),t.operator,t.value));
+  if(transition)selectAnimatorState46({o,asset,anim},transition.to,transition.fade);
+ }
+ let pose=asset.rig.bones.map(rigIdentity46),rootDelta=[0,0,0];
+ for(const layer of anim.layers){
+  const result=advanceLayer46(o,asset,anim,layer,dt,emit&&layer.weight>0);
+  for(let i=0;i<pose.length;i++)if(layer.mask===null||layer.mask.includes(i))pose[i]=blendBone46(pose[i],result.pose[i],layer.weight);
+  if(layer.name==='основной')rootDelta=result.delta.map(v=>v*layer.weight);
+ }
+ if(anim.root){
+  const frame=pose30(o),offset=apply30(frame.axes,rootDelta.map((v,i)=>v*frame.scale[i]));
+  if(!links.has(o)){api.двигай(o,...offset);pose[0].p=[0,0,0]}else anim.root=false;
+ }
+ for(const mod of anim.manual){
+  pose[mod.b].q=qblend46(pose[mod.b].q,qangles46(mod.a),mod.weight);
+  if(mod.p)pose[mod.b].p=pose[mod.b].p.map((v,i)=>v+(mod.p[i]-v)*mod.weight);
+ }
+ const chains=anim.ik.map(c=>{
+  if(!c.world)return c;const f=pose30(o),delta=c.target.map((v,i)=>v-f.position[i]);
+  return {...c,target:f.axes.map((v,i)=>dot30(v,delta)/f.scale[i])};
+ });
+ if(chains.length)ikPose46(asset,pose,chains);
+ const unchanged=anim.pose.length===pose.length&&pose.every((b,i)=>b.q.every((v,k)=>Math.abs(v-anim.pose[i].q[k])<1e-8)&&b.p.every((v,k)=>Math.abs(v-anim.pose[i].p[k])<1e-8));
+ if(!unchanged){anim.pose=pose;anim.rev++}
+
+}
+function tickAnimators46(dt){
+ for(const [o,a] of rigAnims){
+  if(!aliveEntity(o)){rigAnims.delete(o);continue}
+  if(a.modern46){try{updateAnimator46(o,animatorAsset46(o),a,dt)}catch(error){log('Animator '+o.имя+': '+error.message);api.стоп_костей(o)}}
+ }
+}
+function animatorLayer46(ctx,name){
+ const layer=ctx.anim.layers.find(x=>x.name===name);if(!layer)throw Error('Нет слоя Animator: '+name);return layer;
+}
+
+
+
+function getMesh(o){if(o.тип==='частица'||o.тип==='экран45')return billboard44;if(o.тип==='местность')return terrainMesh(o);if(o.ресурс){borrowedAssets41?.add(o.ресурс);let a=asset(o.ресурс,'model'),anim=options.source41?options.source41.rig(o):rigAnims.get(o);if(anim&&a.rig){let t=anim.modern46?anim.rev:Math.floor(((options.source41?options.source41.time():elapsed)-anim.start)*24)/24,m=rigMeshes.get(o);if(!m||m.t!==t||m.anim!==anim||m.asset!==a){let tris=anim.modern46?skinPose46(a,anim.pose):rigPose(a,t,anim.clip,anim.loop);m=mesh(t=>{for(let v of tris)t(...v.p,v.n,v.uv)},m);m.t=t;m.anim=anim;m.asset=a;rigMeshes.set(o,m)}return m}const prior=rigMeshes.get(o);if(prior){gl.deleteBuffer(prior.b);rigMeshes.delete(o)}let m=importedMeshes.get(a.name);if(!m||m.asset!==a){if(m)gl?.deleteBuffer(m.b);m=mesh(t=>{for(let v of a.model.triangles)t(...v.p,v.n,v.uv)});m.asset=a;importedMeshes.set(a.name,m)}return m}return o.тип==='шар'?sphere:o.тип==='цилиндр'?cylinder:cube}
 function getTexture(n){borrowedAssets41?.add(n);let a=asset(n,'image'),t=importedTextures.get(n);if(!t||t.asset!==a){if(t)gl.deleteTexture(t.tex);let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a.image);for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);t={asset:a,tex};importedTextures.set(n,t)}return t.tex}
 const api={},docs=[];function add(n,s,d,fn){api[n]=fn;docs.push({n,s,d,...(['куб','шар','цилиндр','пол','стена','модель','копия','плоский_экран'].includes(n)?{resultMembers:['имя','тип','х','у','з','ширина','высота','глубина','цвет','поворот','наклон','крен','текстура','твердый','видимый','прозрачность']}:{}),assetArguments:({модель:{1:'model'},картинка:{1:'image'},гуи_картинка:{1:'image'},аудио:{0:'audio'},стоп_аудио:{0:'audio'}})[n]})}
 add('куб','куб(имя, х, у, з, ширина, высота, глубина, цвет)','Создать параллелепипед; возвращает объект.',(...a)=>create('куб',...a));add('шар','шар(имя, х, у, з, диаметр, цвет)','Создать низкополигональный шар.',(n,x,y,z,d=1,c='#aab4ae')=>create('шар',n,x,y,z,d,d,d,c));add('цилиндр','цилиндр(имя, х, у, з, диаметр, высота, цвет)','Создать цилиндр.',(n,x,y,z,d=1,h=1,c='#aab4ae')=>create('цилиндр',n,x,y,z,d,h,d,c));add('пол','пол(имя, х, у, з, ширина, глубина, цвет)','Плоскость с коллизией.',(n,x,y,z,w=10,d=10,c='#777777')=>{let o=create('куб',n,x,y-.05,z,w,.1,d,c);o.твердый=true;return o});add('стена','стена(имя, х, у, з, ширина, высота, глубина, цвет)','Твердый куб.',(...a)=>{let o=create('куб',...a);o.твердый=true;return o});add('объект','объект(имя)','Получить объект или камеру по имени или ссылке.',entity);add('есть','есть(имя)','Существует ли объект.',n=>typeof n==='string'?objects.has(n)||cameras.has(n)||n==='камера'||n==='игрок':!!n&&aliveEntity(n));add('удали','удали(объект)','Удалить объект.',o=>{o=obj(o);let m=terrainCache.get(o);if(m)gl?.deleteBuffer(m.b);terrainCache.delete(o);tracks.delete(o);remove092(o);rigid.remove(o);grid22.remove(o);for(const [id,spring] of springs24)if(spring.a===o||spring.b===o)springs24.delete(id);bindSurface41(o,null);assignRenderLayer41(o,'основной');return objects.delete(o.имя)});add('копия','копия(объект, имя)','Клонировать объект.',(o,n)=>{o=obj(o);let c=create(o.тип,n,o.х,o.у,o.з,o.ширина,o.высота,o.глубина,o.цвет);Object.assign(c,o,{имя:String(n)});if(o.тип==='местность')c.вершины=o.вершины.slice();const layer=renderMembership41.get(o);if(layer)assignRenderLayer41(c,layer);const camera=surfaces41.get(o);if(camera&&!camera.planar45)bindSurface41(c,camera);return c});add('позиция','позиция(объект, х, у, з)','Установить координаты.',(o,x,y,z)=>Object.assign(entity(o),{х:num(x?.__вектор10===3?x.х:x),у:num(x?.__вектор10===3?x.у:y),з:num(x?.__вектор10===3?x.з:z)}));add('двигай','двигай(объект, х, у, з)','Сместить объект.',(o,x,y,z)=>{o=entity(o);o.х+=num(x?.__вектор10===3?x.х:x);o.у+=num(x?.__вектор10===3?x.у:y);o.з+=num(x?.__вектор10===3?x.з:z)});add('вращай','вращай(объект, угол, наклон, крен)','Добавить углы в градусах.',(o,a=0,b=0,c=0)=>{o=obj(o);o.поворот+=num(a);o.наклон+=num(b);o.крен+=num(c)});add('размер','размер(объект, ширина, высота, глубина)','Размер объекта.',(o,x,y=x,z=x)=>Object.assign(obj(o),{ширина:Math.max(.001,num(x)),высота:Math.max(.001,num(y)),глубина:Math.max(.001,num(z))}));add('крась','крась(объект, цвет)','Изменить цвет.',(o,c)=>{color(c);obj(o).цвет=c});add('текстура','текстура(объект, вид)','0/гладкая, 1/клетка, 2/кирпич, 3/шум.',(o,k)=>obj(o).текстура=({'гладкая':0,'клетка':1,'кирпич':2,'шум':3})[k]??clamp(num(k),0,3));add('твердый','твердый(объект, да/нет)','Включить коллизию.',(o,v=true)=>obj(o).твердый=!!v);add('видимость','видимость(объект, да/нет)','Скрыть или показать.',(o,v)=>obj(o).видимый=!!v);add('расстояние','расстояние(а, б)','Расстояние между объектами или камерой.',(a,b)=>{a=entity(a);b=entity(b);return Math.hypot(a.х-b.х,a.у-b.у,a.з-b.з)});add('касание','касание(а, б)','Пересечение невращенных габаритов.',(a,b)=>{a=obj(a);b=obj(b);return Math.abs(a.х-b.х)<=(a.ширина+b.ширина)/2&&Math.abs(a.у-b.у)<=(a.высота+b.высота)/2&&Math.abs(a.з-b.з)<=(a.глубина+b.глубина)/2});
@@ -1887,7 +2136,7 @@ add('гуи_текст','гуи_текст(имя, текст, х, у, шири�
 const guiViewports12=new Map();
 function viewAPI41(child,valid){
  const api=Object.create(null);
- const allowed='куб стена пол шар цилиндр модель картинка объект есть удали позиция вращай размер камера глаз обзор фон свет солнце лампа прожектор материал тени анимация_костей стоп_анимация_костей родитель локальная_позиция'.split(' ');
+ const allowed='куб стена пол шар цилиндр модель картинка объект есть удали позиция вращай размер камера глаз обзор фон свет солнце лампа прожектор материал тени анимация_костей стоп_кости слой_аниматора переход_костей вес_аниматора скорость_аниматора время_аниматора удалить_слой параметр_аниматора состояние_аниматора условие_перехода запусти_состояние текущее_состояние поза_кости ик_кости корневое_движение событие_костей родитель локальная_позиция'.split(' ');
  for(const key of allowed)if(typeof child.api[key]==='function')api[key]=(...args)=>{if(!valid())throw Error('3D viewport уже удалён');return child.api[key](...args)};
  return api;
 }
@@ -2942,12 +3191,12 @@ function reference30(link){
  const model=asset(link.b.ресурс,'model'),bone=model.rig?.bones?.[link.bone];
  if(!bone)throw Error('Кость недоступна');
  const animation=rigAnims.get(link.b);
- const t=animation?Math.floor((elapsed-animation.start)*24)/24:0;
+ const t=animation?(animation.modern46?animation.rev:Math.floor((elapsed-animation.start)*24)/24):0;
  let map=null;
  if(animation){
   let cached=boneFrames30.get(link.b);
   if(!cached||cached.animation!==animation||cached.t!==t||cached.rig!==model.rig){
-   cached={animation,t,rig:model.rig,frames:rigTransforms30(model,t,animation.clip,animation.loop)};boneFrames30.set(link.b,cached);
+   cached={animation,t,rig:model.rig,frames:animation.modern46?rigMatrices46(model,animation.pose):rigTransforms30(model,t,animation.clip,animation.loop)};boneFrames30.set(link.b,cached);
   }
   map=cached.frames[link.bone];
  }
@@ -3101,15 +3350,51 @@ add('ближний_бой','ближний_бой(стрелок, цель, у�
 add('враг','враг(объект, цель, урон, дальность, задержка)','NPC атакует указанную цель в ближнем бою с задержкой. Движение задаётся через следуй.',(o,t='игрок',d=10,r=2,delay=1)=>{o=obj(o);combatant(o);t=entity(t);combatant(t);enemies.set(o,{t,d:Math.max(0,num(d)),r:Math.max(.1,num(r)),delay:Math.max(.1,num(delay)),next:0})});
 function gameplayUpdate(){updateLinks();updateCut();for(let w of weapons.values())if(w.конец_перезарядки&&elapsed>=w.конец_перезарядки){let n=Math.min(w.емкость-w.патроны,w.запас);w.патроны+=n;w.запас-=n;w.конец_перезарядки=0;pressed.add('перезарядка:'+w.имя)}for(let [o,e] of enemies){if(!aliveEntity(o)||!aliveEntity(e.t)){enemies.delete(o);continue}if(!fighters.get(o)?.мертв&&!fighters.get(e.t)?.мертв&&elapsed>=e.next){if(api.ближний_бой(o,e.t,e.d,e.r))e.next=elapsed+e.delay}}}
 
-add('анимация_костей','анимация_костей(объект, клип, повтор)','Проиграть скелетный клип модели.',(o,n,loop=true)=>{o=obj(o);let a=asset(o.ресурс,'model');if(!a.rig?.clips?.[n]?.length||!a.rig.bones.length)throw Error('Нет клипа: '+n);rigAnims.set(o,{clip:String(n),loop:!!loop,start:elapsed})});
+add('анимация_костей','анимация_костей(объект, клип, повтор)','Проиграть скелетный клип модели.',(o,n,loop=true)=>{o=obj(o);let a=asset(o.ресурс,'model');if(!a.rig?.clips?.[n]?.length||!a.rig.bones.length)throw Error('Нет клипа: '+n);if(a.rig.events?.[n]?.length||a.rig.clips[n].some(f=>f.p)){const ctx=ensureAnimator46(o);ctx.anim.state=null;setAnimatorLayer46(ctx,'основной',String(n),1,null,loop,1,0);updateAnimator46(ctx.o,ctx.asset,ctx.anim,0,false)}else rigAnims.set(o,{clip:String(n),loop:!!loop,start:elapsed})});
 add('стоп_костей','стоп_костей(объект)','Вернуть исходную позу.',o=>{o=obj(o);rigAnims.delete(o);let m=rigMeshes.get(o);if(m)gl?.deleteBuffer(m.b);rigMeshes.delete(o)});
+add('слой_аниматора','слой_аниматора(объект, имя, клип_или_дерево, вес, маска, цикл, скорость, переход)','Независимый слой Animator, маска — имена или индексы костей. Дерево: {параметр, узлы:[[значение,клип],...]}.',(o,n,d,w=1,m=null,l=true,s=1,f=0)=>{const ctx=ensureAnimator46(o);setAnimatorLayer46(ctx,n,d,w,m,l,s,f);if(n==='основной')ctx.anim.state=null;updateAnimator46(ctx.o,ctx.asset,ctx.anim,0,false);return n});
+add('переход_костей','переход_костей(объект, клип, секунды, цикл, скорость)','Плавный переход основного слоя к клипу, скорость может быть отрицательной.',(o,n,f=.2,l=true,s=1)=>{const ctx=ensureAnimator46(o);ctx.anim.state=null;setAnimatorLayer46(ctx,'основной',n,1,null,l,s,f);updateAnimator46(ctx.o,ctx.asset,ctx.anim,0,false)});
+add('вес_аниматора','вес_аниматора(объект, слой, вес?)','Прочитать или задать вес 0–1.',(o,n,w)=>{const c=ensureAnimator46(o),l=animatorLayer46(c,n);if(w!==undefined){l.weight=validateAnimNumber46(w,0,1,'Вес 0–1');updateAnimator46(c.o,c.asset,c.anim,0,false)}return l.weight});
+add('скорость_аниматора','скорость_аниматора(объект, слой, скорость?)','Прочитать или задать скорость -4–4. Ноль приостанавливает слой.',(o,n,s)=>{const l=animatorLayer46(ensureAnimator46(o),n);if(s!==undefined)l.speed=validateAnimNumber46(s,-4,4,'Скорость от -4 до 4');return l.speed});
+add('время_аниматора','время_аниматора(объект, слой, доля?)','Прочитать или установить нормализованную фазу 0–1 без событий.',(o,n,t)=>{const c=ensureAnimator46(o),l=animatorLayer46(c,n);if(t!==undefined){l.phase=validateAnimNumber46(t,0,1,'Фаза 0–1');l.fade=null;l.first=false;updateAnimator46(c.o,c.asset,c.anim,0,false)}return cycle46(l.phase,l.loop)});
+add('удалить_слой','удалить_слой(объект, имя)','Удалить указанный слой Animator.',(o,n)=>{const c=ensureAnimator46(o),i=c.anim.layers.findIndex(x=>x.name===n);if(i<0)return false;c.anim.layers.splice(i,1);if(n==='основной')c.anim.state=null;updateAnimator46(c.o,c.asset,c.anim,0,false);return true});
+add('параметр_аниматора','параметр_аниматора(объект, имя, значение?)','Параметр состояния или Blend Tree: число или логика.',(o,n,v)=>{const a=ensureAnimator46(o).anim;let p=a.params.find(p=>p[0]===n);if(v!==undefined){
+ if(typeof n!=='string'||!n||n.length>160||typeof v!=='boolean'&&!Number.isFinite(v))throw Error('Параметр: число или логика');
+ if(typeof v!=='number'&&[...a.layers,...a.states].some(x=>x.definition?.параметр===n))throw Error('Параметр Blend Tree должен быть числом');
+ if(!p){if(a.params.length>=64)throw Error('До 64 параметров');p=[n,v];a.params.push(p)}else p[1]=v;
+ }return p?.[1]??0});
+add('состояние_аниматора','состояние_аниматора(объект, имя, клип_или_дерево, цикл, скорость)','Определить именованное состояние.',(o,n,d,l=true,s=1)=>{const c=ensureAnimator46(o),a=c.anim;if(typeof n!=='string'||!n||n==='*'||n.length>160)throw Error('Некорректное состояние');
+ const def=definition46(c.asset,d),i=a.states.findIndex(x=>x.name===n);if(i<0&&a.states.length>=32)throw Error('До 32 состояний');
+ const q={name:n,definition:def,loop:!!l,speed:validateAnimNumber46(s,-4,4,'Скорость от -4 до 4')};if(i<0)a.states.push(q);else a.states[i]=q;return n});
+add('условие_перехода','условие_перехода(объект, из, в, параметр, сравнение, значение, секунды)','Переход состояния при сравнении. Операторы: ==, !=, >, >=, <, <=; из * — любое.',(o,from,to,p,op,value,fade=.2)=>{
+ const c=ensureAnimator46(o),a=c.anim;if(from!=='*'&&!a.states.some(s=>s.name===from)||!a.states.some(s=>s.name===to)||!['==','!=','>','>=','<','<='].includes(op)||typeof p!=='string'||!p||typeof value!=='boolean'&&!Number.isFinite(value))throw Error('Некорректное условие состояния');
+ if(a.transitions.length>=64)throw Error('До 64 переходов');a.transitions.push({from,to,param:p,operator:op,value,fade:validateAnimNumber46(fade,0,20,'Переход 0–20 секунд')});
+});
+add('запусти_состояние','запусти_состояние(объект, имя, переход)','Активировать состояние Animator.',(o,n,f=0)=>{const c=ensureAnimator46(o);selectAnimatorState46(c,n,f);updateAnimator46(c.o,c.asset,c.anim,0,false)});
+add('текущее_состояние','текущее_состояние(объект)','Имя активного состояния или пусто.',o=>ensureAnimator46(o).anim.state);
+add('поза_кости','поза_кости(объект, кость, углы?, смещение?, вес?)','Задать управляемую позу кости: углы XYZ в градусах, смещение в координатах модели. Пусто снимает ручную позу.',(o,b,a,p=null,w=1)=>{
+ const c=ensureAnimator46(o),i=boneIndex46(c.asset,b);
+ if(a===undefined){const f=rigMatrices46(c.asset,c.anim.pose)[i];return {точка:f(c.asset.rig.bones[i].p),поворот:angles30([[1,0,0],[0,1,0],[0,0,1]].map(v=>f(v,true)))}}
+ if(a!==null){const angles=point18(a),offset=p===null?null:point18(p);validateAnimNumber46(w,0,1,'Вес 0–1');c.anim.manual=c.anim.manual.filter(m=>m.b!==i);c.anim.manual.push({b:i,a:angles,p:offset,weight:w})}
+ else c.anim.manual=c.anim.manual.filter(m=>m.b!==i);
+ updateAnimator46(c.o,c.asset,c.anim,0,false);
+});
+add('ик_кости','ик_кости(объект, конец, корень, цель, вес, мировая?)','CCD для цепочки до 12 суставов; цель в координатах модели либо мировых. Пусто отключает IK.',(o,tip,root,target,w=1,world=false)=>{
+ const c=ensureAnimator46(o),bones=c.asset.rig.bones,t=boneIndex46(c.asset,tip);if(target===null){c.anim.ik=c.anim.ik.filter(x=>x.tip!==t);updateAnimator46(c.o,c.asset,c.anim,0,false);return}
+ const r=boneIndex46(c.asset,root);let j=bones[t].parent,count=0;while(j>=0&&j!==r){j=bones[j].parent;count++}if(j!==r||count>=12)throw Error('Корень должен быть предком конца (до 12 суставов)');
+ const q={tip:t,root:r,target:point18(target),weight:validateAnimNumber46(w,0,1,'Вес 0–1'),world:!!world};
+ c.anim.ik=c.anim.ik.filter(x=>x.tip!==t);if(c.anim.ik.length>=4)throw Error('До 4 цепочек IK');c.anim.ik.push(q);updateAnimator46(c.o,c.asset,c.anim,0,false);
+});
+add('корневое_движение','корневое_движение(объект, включить)','Применять смещение первой корневой кости основного слоя к позиции независимой модели.',(o,v=true)=>{const c=ensureAnimator46(o);if(v&&links.has(c.o))throw Error('Root Motion требует независимого объекта');c.anim.root=!!v;updateAnimator46(c.o,c.asset,c.anim,0,false)});
+add('событие_костей','событие_костей(объект, имя)','Имя события для блока при; события задаются в клипе модели.',(o,n)=>'кости:'+obj(o).имя+':'+String(n));
+
 add('гуи_в_мире','гуи_в_мире(имя, x, y, z, ширина, высота)','GUI-плоскость в мире, обращённая к камере; без перекрытия геометрией.',(n,x,y,z,w=1,h=.4)=>{let o=api.гуи(n);o.мир=[num(x),num(y),num(z),num(w),num(h)]});
 add('гуи_текстура','гуи_текстура(имя, файл)','Пиксельная текстура для фона любого GUI-элемента.',(n,f)=>{asset(f,'image');api.гуи(n).изображение=String(f)});
 add('гуи_объем','гуи_объем(имя, x, y, z, ширина, высота, глубина, цвет)','Настоящая 3D-панель в сцене с глубиной и освещением; возвращает объект для текстуры и поворота.',(n,x,y,z,w=1,h=.4,d=.03,c='#ffffff')=>{let o=api.куб(n,x,y,z,w,h,d,c);api.твердый(o,false);return o});
 add('гуи_угол','гуи_угол(имя, x, y, z)','Поворот экранного элемента в перспективе (градусы).',(n,x=0,y=0,z=0)=>{api.гуи(n).угол=[num(x),num(y),num(z)]});
 add('меч','меч(имя, урон, дальность, задержка)','Создать оружие ближнего боя без патронов.',(n,d=25,r=2,delay=.5)=>api.оружие(n,d,r,delay,0,0,0));
 add('взмах','взмах(оружие, цель, боец)','Удар мечом по цели; если цель не задана — луч из камеры. Учитывает задержку, дальность и стены.',(v,t=null,s='игрок')=>{let w=weapon(v);if(elapsed<w.готово)return false;w.готово=elapsed+w.задержка;t=t??api.луч(w.дальность);if(!t)return false;let target;try{target=entity(t)}catch(e){return false}if(!fighters.has(target))return false;return api.ближний_бой(s,t,w.урон,w.дальность)});
-function update(dt){physicsMs20=0;updatePlayer(dt);gameplayUpdate();updateThird09();update09(dt);update092(dt);updateFinal09(dt);for(let [o,m] of rigMeshes)if(objects.get(o.имя)!==o){gl?.deleteBuffer(m.b);rigMeshes.delete(o);rigAnims.delete(o)}}
+function update(dt){physicsMs20=0;updatePlayer(dt);gameplayUpdate();updateThird09();update09(dt);update092(dt);updateFinal09(dt);tickAnimators46(dt);for(let [o,m] of rigMeshes)if(objects.get(o.имя)!==o){gl?.deleteBuffer(m.b);rigMeshes.delete(o);rigAnims.delete(o)}}
 function render(){updateLinks();updateThird09();updateTargets41();renderPost09();let main=cam;if(activeCamera==='игрок')viewFX(renderBase);else{try{cam=cameraBy(activeCamera);renderBase();renderUI()}finally{cam=main}return}renderUI()}
 // 0.9: interaction, triggers, positional audio and readable retro text.
 const interactions09=new Map(),zones09=new Map(),audio09=new Set();let focused09=null,hold09=0,textFX09=.6;
@@ -4200,16 +4485,84 @@ $('exportGame').onclick=()=>{try{exportGame()}catch(e){alert(e.message)}};
 let md={v:[],f:[],bones:[],clips:{},texture:'',name:'model.obj'},mf=-1,ma=35,mb=20,mdrag=null,mpts=[],mfaces=[],ballList=[],modelAsset=null;
 const mcanvas=$('modelCanvas'),mc=mcanvas.getContext('2d');
 function meshCube(){return {v:[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],f:[[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,4,7],[0,7,3],[1,2,6],[1,6,5],[0,1,5],[0,5,4],[3,7,6],[3,6,2]]}}
-function modelFrom(a){let v=[],f=[],m=new Map();for(let tr of a.model.triangles){f.push(tr.p.map(p=>{let k=p.join(',');if(!m.has(k)){m.set(k,v.length);v.push(p.slice())}return m.get(k)}))}return {v,f}}
-function openModel(a=null){modelAsset=a;let data=a?modelFrom(a):meshCube();md={...data,name:a?.name||'model.obj',texture:a?.texture||'',bones:clone(a?.rig?.bones||[]),clips:clone(a?.rig?.clips||{})};mf=-1;ballList=[];$('modelName').value=md.name;$('modelTex').replaceChildren(new Option('Без текстуры',''));for(let v of LiterAssets.values())if(v.kind==='image')$('modelTex').append(new Option(v.name,v.name));$('modelTex').value=md.texture;$('modelDialog').showModal();boneRows();modelDraw()}
+function modelFrom(a){let v=[],f=[],weights=[],m=new Map();for(let tr of a.model.triangles){f.push(tr.p.map((p,i)=>{
+ const source=tr.vi?.[i],weight=a.rig?.weights?.[source],key=p.join(',')+(weight?'@'+JSON.stringify(weight):'');
+ if(!m.has(key)){m.set(key,v.length);if(weight)weights[v.length]=clone(weight);v.push(p.slice())}return m.get(key)
+ }))}return {v,f,weights}}
+function openModel(a=null){modelAsset=a;let data=a?modelFrom(a):meshCube();md={...data,name:a?.name||'model.obj',texture:a?.texture||'',bones:clone(a?.rig?.bones||[]),clips:clone(a?.rig?.clips||{}),events:clone(a?.rig?.events||{}),weights:data.weights||[]};mf=-1;ballList=[];$('modelName').value=md.name;$('modelTex').replaceChildren(new Option('Без текстуры',''));for(let v of LiterAssets.values())if(v.kind==='image')$('modelTex').append(new Option(v.name,v.name));$('modelTex').value=md.texture;$('modelDialog').showModal();boneRows();modelDraw()}
 function projectM(p){let a=ma*Math.PI/180,b=mb*Math.PI/180,x=p[0]*Math.cos(a)-p[2]*Math.sin(a),z=p[0]*Math.sin(a)+p[2]*Math.cos(a),y=p[1]*Math.cos(b)-z*Math.sin(b),d=p[1]*Math.sin(b)+z*Math.cos(b),s=+ $('modelZoom').value;return [mcanvas.width/2+x*s,mcanvas.height/2-y*s,d]}
-function modelDraw(){mc.fillStyle='#101014';mc.fillRect(0,0,mcanvas.width,mcanvas.height);let av=md.v;if($('rigPreview').checked&&md.bones.length){try{let a={model:parseOBJ(modelOBJ()),rig:{bones:md.bones,clips:md.clips}},ts=rigPose(a,+$('boneTime').value,$('clipName').value,false);if(ts){av=[];mfaces=ts.map(t=>t.p.map(p=>{av.push(p);return av.length-1}))}}catch(e){}}else mfaces=md.f; if(av===md.v)mfaces=md.f;mpts=av.map(projectM);let tex=LiterAssets.get($('modelTex').value)?.image;let order=mfaces.map((f,i)=>({f,i,z:f.reduce((s,j)=>s+mpts[j][2],0)/f.length})).sort((a,b)=>a.z-b.z);for(let {f,i} of order){let p=f.map(j=>mpts[j]);mc.beginPath();mc.moveTo(...p[0].slice(0,2));p.slice(1).forEach(q=>mc.lineTo(...q.slice(0,2)));mc.closePath();mc.fillStyle=i===mf?'#b87a3b':'#626e79';mc.fill();if(tex){mc.save();mc.clip();let x=Math.min(...p.map(a=>a[0])),y=Math.min(...p.map(a=>a[1])),w=Math.max(...p.map(a=>a[0]))-x,h=Math.max(...p.map(a=>a[1]))-y;mc.imageSmoothingEnabled=false;mc.drawImage(tex,x,y,w||1,h||1);mc.restore()}mc.strokeStyle=i===mf?'#ffd477':'#232830';mc.stroke()}for(let [i,b] of md.bones.entries()){let p=projectM(b.p);if(b.parent>=0){let q=projectM(md.bones[b.parent].p);mc.strokeStyle='#e2aa54';mc.lineWidth=2;mc.beginPath();mc.moveTo(...q.slice(0,2));mc.lineTo(...p.slice(0,2));mc.stroke();mc.lineWidth=1}mc.fillStyle='#f6d074';mc.fillRect(p[0]-4,p[1]-4,8,8);mc.fillText(b.name,p[0]+7,p[1])} $('modelInfo').textContent=`${md.v.length} вершин / ${md.f.length} треуг. / ${md.bones.length} костей / грань ${mf<0?'—':mf+1}`;mfaces=order}
+function modelDraw(){mc.fillStyle='#101014';mc.fillRect(0,0,mcanvas.width,mcanvas.height);let av=md.v;if($('rigPreview').checked&&md.bones.length){try{let a={model:parseOBJ(modelOBJ()),rig:rigMetadata46()},ts=skinPose46(a,rigEditorPose46(a,+$('boneTime').value,$('clipName').value));if(ts){av=[];mfaces=ts.map(t=>t.p.map(p=>{av.push(p);return av.length-1}))}}catch(e){}}else mfaces=md.f; if(av===md.v)mfaces=md.f;mpts=av.map(projectM);let tex=LiterAssets.get($('modelTex').value)?.image;let order=mfaces.map((f,i)=>({f,i,z:f.reduce((s,j)=>s+mpts[j][2],0)/f.length})).sort((a,b)=>a.z-b.z);for(let {f,i} of order){let p=f.map(j=>mpts[j]);mc.beginPath();mc.moveTo(...p[0].slice(0,2));p.slice(1).forEach(q=>mc.lineTo(...q.slice(0,2)));mc.closePath();mc.fillStyle=i===mf?'#b87a3b':'#626e79';mc.fill();if(tex){mc.save();mc.clip();let x=Math.min(...p.map(a=>a[0])),y=Math.min(...p.map(a=>a[1])),w=Math.max(...p.map(a=>a[0]))-x,h=Math.max(...p.map(a=>a[1]))-y;mc.imageSmoothingEnabled=false;mc.drawImage(tex,x,y,w||1,h||1);mc.restore()}mc.strokeStyle=i===mf?'#ffd477':'#232830';mc.stroke()}for(let [i,b] of md.bones.entries()){let p=projectM(b.p);if(b.parent>=0){let q=projectM(md.bones[b.parent].p);mc.strokeStyle='#e2aa54';mc.lineWidth=2;mc.beginPath();mc.moveTo(...q.slice(0,2));mc.lineTo(...p.slice(0,2));mc.stroke();mc.lineWidth=1}mc.fillStyle='#f6d074';mc.fillRect(p[0]-4,p[1]-4,8,8);mc.fillText(b.name,p[0]+7,p[1])} $('modelInfo').textContent=`${md.v.length} вершин / ${md.f.length} треуг. / ${md.bones.length} костей / грань ${mf<0?'—':mf+1}`;mfaces=order}
 function modelOBJ(){let out=['# Liter Studio 0.8 mesh',...md.v.map(v=>'v '+v.join(' '))];let uv=[];for(let f of md.f){let p=f.map(i=>md.v[i]),a=p[1].map((x,i)=>x-p[0][i]),b=p[2].map((x,i)=>x-p[0][i]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],axis=n.map(Math.abs).indexOf(Math.max(...n.map(Math.abs))),axes=[0,1,2].filter(i=>i!==axis);uv.push(...p.map(q=>axes.map(i=>q[i]+.5)))}out.push(...uv.map(v=>'vt '+v.join(' ')));out.push(...md.f.map((f,i)=>'f '+f.map((j,k)=>`${j+1}/${i*3+k+1}`).join(' ')));return out.join('\n')+'\n'}
 function extrude(){if(mf<0)return alert('Выбери грань');let f=md.f[mf],p=f.map(i=>md.v[i]),a=p[1].map((x,i)=>x-p[0][i]),b=p[2].map((x,i)=>x-p[0][i]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(...n)||1,d=+$('extrudeDist').value,q=p.map(v=>{md.v.push(v.map((x,i)=>x+d*n[i]/l));return md.v.length-1});md.f[mf]=q;for(let i=0;i<3;i++){let j=(i+1)%3;md.f.push([f[i],f[j],q[j]],[f[i],q[j],q[i]])}modelDraw()}
-function metaMesh(){if(!ballList.length)return alert('Добавь метасферу');let lo=[0,1,2].map(i=>Math.min(...ballList.map(b=>b[i]-b[3]*1.8))),hi=[0,1,2].map(i=>Math.max(...ballList.map(b=>b[i]+b[3]*1.8))),N=17,pts=[],vals=[],id=(x,y,z)=>x+(N+1)*(y+(N+1)*z);for(let z=0;z<=N;z++)for(let y=0;y<=N;y++)for(let x=0;x<=N;x++){let p=[x,y,z].map((v,i)=>lo[i]+(hi[i]-lo[i])*v/N);pts.push(p);vals.push(ballList.reduce((s,b)=>s+b[3]**2/(.0001+p.reduce((r,v,i)=>r+(v-b[i])**2,0)),0)-1.6)}let v=[],f=[],cache=new Map(),edge=(a,b)=>{let key=[Math.min(a,b),Math.max(a,b)].join(':');if(cache.has(key))return cache.get(key);let t=vals[a]/(vals[a]-vals[b]),p=pts[a].map((x,i)=>x+(pts[b][i]-x)*t);v.push(p);cache.set(key,v.length-1);return v.length-1};function tri(a,b,c,inside){let p=v[a],q=v[b],r=v[c],u=q.map((x,i)=>x-p[i]),w=r.map((x,i)=>x-p[i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];if(n.reduce((s,x,i)=>s+x*(inside[i]-p[i]),0)>0)f.push([a,c,b]);else f.push([a,b,c])}for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){let c=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(p=>id(x+p[0],y+p[1],z+p[2]));for(let t of [[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]]){let a=t.map(i=>c[i]),ins=a.filter(i=>vals[i]>=0),outs=a.filter(i=>vals[i]<0);if(ins.length===1){let e=outs.map(j=>edge(ins[0],j));tri(...e,pts[ins[0]])}else if(ins.length===3){let e=ins.map(j=>edge(outs[0],j));tri(...e,pts[ins[0]])}else if(ins.length===2){let [a,b]=ins,[c,d]=outs,p=edge(a,c),q=edge(a,d),r=edge(b,c),s=edge(b,d);tri(p,q,s,pts[a]);tri(p,s,r,pts[a])}}}if(!f.length)return alert('Нет поверхности');md.v=v;md.f=f;mf=-1;modelDraw()}
-function boneRows(){let b=$('boneSelect');let old=b.value;b.replaceChildren();md.bones.forEach((v,i)=>b.append(new Option(v.name,i)));b.value=old||'0';$('boneParent').replaceChildren(new Option('Нет родителя',-1));md.bones.forEach((v,i)=>$('boneParent').append(new Option(v.name,i)));modelDraw()}
-$('modeler').onclick=()=>openModel();$('modelClose').onclick=()=>$('modelDialog').close();$('modelCube').onclick=()=>{Object.assign(md,meshCube());mf=-1;modelDraw()};$('extrude').onclick=extrude;$('modelZoom').oninput=$('modelTex').onchange=$('rigPreview').onchange=$('boneTime').oninput=modelDraw;$('metaAdd').onclick=()=>{let a=['mx','my','mz','mr'].map(k=>+$(k).value);a[3]=Math.max(.05,a[3]);ballList.push(a);$('metaCount').textContent=ballList.length+' сфер';metaMesh()};$('metaClear').onclick=()=>{ballList=[];$('metaCount').textContent='0 сфер'};$('boneAdd').onclick=()=>{let n=$('boneName').value.trim();if(!n||md.bones.some(b=>b.name===n))return alert('Уникальное имя кости');md.bones.push({name:n,p:['bx','by','bz'].map(k=>+$(k).value),parent:+$('boneParent').value});boneRows()};$('keyAdd').onclick=()=>{if(!md.bones.length)return alert('Создай кость');let n=$('clipName').value.trim()||'idle',b=+$('boneSelect').value,t=Math.max(0,+$('boneTime').value),a=['rx','ry','rz'].map(k=>+$(k).value);md.clips[n]??=[];md.clips[n]=md.clips[n].filter(f=>f.b!==b||f.t!==t);md.clips[n].push({b,t,a});$('keyCount').textContent=md.clips[n].length+' ключей';modelDraw()};$('modelSave').onclick=async()=>{try{let n=$('modelName').value.trim();if(!n.endsWith('.obj'))n+='.obj';if(LiterAssets.has(n)&&LiterAssets.get(n)!==modelAsset&&!confirm('Заменить ресурс?'))return;let a=await decodeAsset(n,'model',modelOBJ());a.texture=$('modelTex').value;a.rig={bones:md.bones,clips:md.clips};LiterAssets.set(n,a);modelAsset=a;$('modelName').value=n;log('Модель сохранена: '+n);$('modelInfo').textContent+=' / сохранено'}catch(e){alert(e.message)}};$('modelExport').onclick=()=>download(modelOBJ(),$('modelName').value,'text/plain');
+function metaMesh(){if(!ballList.length)return alert('Добавь метасферу');let lo=[0,1,2].map(i=>Math.min(...ballList.map(b=>b[i]-b[3]*1.8))),hi=[0,1,2].map(i=>Math.max(...ballList.map(b=>b[i]+b[3]*1.8))),N=17,pts=[],vals=[],id=(x,y,z)=>x+(N+1)*(y+(N+1)*z);for(let z=0;z<=N;z++)for(let y=0;y<=N;y++)for(let x=0;x<=N;x++){let p=[x,y,z].map((v,i)=>lo[i]+(hi[i]-lo[i])*v/N);pts.push(p);vals.push(ballList.reduce((s,b)=>s+b[3]**2/(.0001+p.reduce((r,v,i)=>r+(v-b[i])**2,0)),0)-1.6)}let v=[],f=[],cache=new Map(),edge=(a,b)=>{let key=[Math.min(a,b),Math.max(a,b)].join(':');if(cache.has(key))return cache.get(key);let t=vals[a]/(vals[a]-vals[b]),p=pts[a].map((x,i)=>x+(pts[b][i]-x)*t);v.push(p);cache.set(key,v.length-1);return v.length-1};function tri(a,b,c,inside){let p=v[a],q=v[b],r=v[c],u=q.map((x,i)=>x-p[i]),w=r.map((x,i)=>x-p[i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];if(n.reduce((s,x,i)=>s+x*(inside[i]-p[i]),0)>0)f.push([a,c,b]);else f.push([a,b,c])}for(let z=0;z<N;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){let c=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(p=>id(x+p[0],y+p[1],z+p[2]));for(let t of [[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]]){let a=t.map(i=>c[i]),ins=a.filter(i=>vals[i]>=0),outs=a.filter(i=>vals[i]<0);if(ins.length===1){let e=outs.map(j=>edge(ins[0],j));tri(...e,pts[ins[0]])}else if(ins.length===3){let e=ins.map(j=>edge(outs[0],j));tri(...e,pts[ins[0]])}else if(ins.length===2){let [a,b]=ins,[c,d]=outs,p=edge(a,c),q=edge(a,d),r=edge(b,c),s=edge(b,d);tri(p,q,s,pts[a]);tri(p,s,r,pts[a])}}}if(!f.length)return alert('Нет поверхности');md.v=v;md.f=f;md.weights=[];mf=-1;inspectWeights46();modelDraw()}
+function boneRows(){let b=$('boneSelect');let old=b.value;b.replaceChildren();md.bones.forEach((v,i)=>b.append(new Option(v.name,i)));b.value=old||'0';$('boneParent').replaceChildren(new Option('Нет родителя',-1));md.bones.forEach((v,i)=>$('boneParent').append(new Option(v.name,i)));refreshRigClip46();inspectWeights46();modelDraw()}
+$('modeler').onclick=()=>openModel();$('modelClose').onclick=()=>$('modelDialog').close();$('modelCube').onclick=()=>{Object.assign(md,meshCube());mf=-1;modelDraw()};$('extrude').onclick=extrude;$('modelZoom').oninput=$('modelTex').onchange=$('rigPreview').onchange=$('boneTime').oninput=modelDraw;$('metaAdd').onclick=()=>{let a=['mx','my','mz','mr'].map(k=>+$(k).value);a[3]=Math.max(.05,a[3]);ballList.push(a);$('metaCount').textContent=ballList.length+' сфер';metaMesh()};$('metaClear').onclick=()=>{ballList=[];$('metaCount').textContent='0 сфер'};$('boneAdd').onclick=()=>{let n=$('boneName').value.trim();if(!n||md.bones.some(b=>b.name===n))return alert('Уникальное имя кости');if(md.bones.length>=128)return alert('До 128 костей');md.bones.push({name:n,p:['bx','by','bz'].map(k=>+$(k).value),parent:+$('boneParent').value});boneRows()};$('keyAdd').onclick=()=>{if(!md.bones.length)return alert('Создай кость');let n=$('clipName').value.trim()||'idle',b=+$('boneSelect').value,t=Math.max(0,+$('boneTime').value),a=['rx','ry','rz'].map(k=>+$(k).value);if(!Object.hasOwn(md.clips,n))Object.defineProperty(md.clips,n,{value:[],writable:true,enumerable:true,configurable:true});
+ md.clips[n]=md.clips[n].filter(f=>f.b!==b||f.t!==t);md.clips[n].push({b,t,a,p:['rtx46','rty46','rtz46'].map(k=>+$(k).value)});refreshRigClip46();modelDraw()};$('modelSave').onclick=async()=>{try{let n=$('modelName').value.trim();if(!n.endsWith('.obj'))n+='.obj';if(LiterAssets.has(n)&&LiterAssets.get(n)!==modelAsset&&!confirm('Заменить ресурс?'))return;let a=await decodeAsset(n,'model',modelOBJ());a.texture=$('modelTex').value;a.rig=clone(rigMetadata46());validateRig46(a.rig);LiterAssets.set(n,a);changed();refreshTree10();modelAsset=a;$('modelName').value=n;log('Модель сохранена: '+n);$('modelInfo').textContent+=' / сохранено'}catch(e){alert(e.message)}};$('modelExport').onclick=()=>download(modelOBJ(),$('modelName').value,'text/plain');
 mcanvas.onpointerdown=e=>{mcanvas.setPointerCapture(e.pointerId);mdrag={x:e.clientX,y:e.clientY,a:ma,b:mb,moved:false}};mcanvas.onpointermove=e=>{if(!mdrag)return;let dx=e.clientX-mdrag.x,dy=e.clientY-mdrag.y;if(Math.abs(dx)+Math.abs(dy)>4)mdrag.moved=true;if(mdrag.moved){ma=mdrag.a+dx*.6;mb=Math.max(-89,Math.min(89,mdrag.b+dy*.6));modelDraw()}};mcanvas.onpointerup=e=>{if(mdrag&&!mdrag.moved&&!$('rigPreview').checked){let r=mcanvas.getBoundingClientRect(),x=(e.clientX-r.left)*mcanvas.width/r.width,y=(e.clientY-r.top)*mcanvas.height/r.height;mf=-1;for(let {f,i} of mfaces){let [a,b,c]=f.map(j=>mpts[j]),cross=(p,q)=>(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0]),s=[cross(a,b),cross(b,c),cross(c,a)];if(s.every(v=>v>=0)||s.every(v=>v<=0))mf=i}modelDraw()}mdrag=null};
+function rigMetadata46(){
+ return {bones:md.bones,clips:md.clips,events:md.events||{},weights:md.weights||[]};
+}
+function refreshRigClip46(){
+ const select=$('rigBlendClip46'),old=select.value;select.replaceChildren(new Option('Без смешивания',''));
+ for(const key of Object.keys(md.clips))select.add(new Option(key,key));
+ if(Object.hasOwn(md.clips,old))select.value=old;
+ const name=$('clipName').value.trim()||'idle',box=$('rigEventList46');box.replaceChildren();
+ for(const [i,[t,event]] of (md.events?.[name]||[]).entries())box.add(new Option(t+' с · '+event,String(i)));
+ $('keyCount').textContent=(md.clips[name]?.length||0)+' ключей';
+}
+function rigEditorPose46(a,time,name){
+ const first=clipData46(a,name),phase=Math.min(1,Math.max(0,time/first.duration));
+ const pose=sampleClip46(a,name,phase,false),second=$('rigBlendClip46').value,w=+$('rigBlendWeight46').value;
+ if(second&&Object.hasOwn(a.rig.clips,second)&&w>0){
+  const another=sampleClip46(a,second,phase,false);
+  return pose.map((b,i)=>blendBone46(b,another[i],w));
+ }
+ return pose;
+}
+function editorWeights46(index){
+ const current=md.weights?.[index];if(current?.length)return current.map(v=>v.slice());
+ const position=md.v[index];if(!position||!md.bones.length)return [];
+ const weights=md.bones.map((b,i)=>[i,1/Math.pow(.025+Math.hypot(...position.map((v,k)=>v-b.p[k])),4)]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+ const sum=weights.reduce((n,v)=>n+v[1],0);return weights.map(([i,w])=>[i,w/sum]);
+}
+function inspectWeights46(){
+ const index=$('rigVertex46').valueAsNumber-1,weights=editorWeights46(index);
+ $('rigWeights46').textContent=weights.length?weights.map(([i,w])=>(md.bones[i]?.name||i)+': '+Number(w.toFixed(3))).join(' · '):'Укажите вершину и кость';
+ $('rigVertex46').max=String(md.v.length);
+}
+function applyRigWeight46(indices){
+ const bone=Number($('boneSelect').value),w=$('rigWeight46').valueAsNumber;
+ if(!md.bones[bone]||!Number.isFinite(w)||w<0||w>1){$('modelInfo').textContent='Укажите кость и вес 0–1';return}
+ md.weights??=[];
+ for(const index of indices){
+  if(!md.v[index])continue;
+  let rest=editorWeights46(index).filter(([i])=>i!==bone).sort((a,b)=>b[1]-a[1]).slice(0,w>0?3:4);
+  if(!rest.length&&w<1){
+   const another=md.bones.findIndex((_,i)=>i!==bone);if(another>=0)rest=[[another,1]];
+  }
+  const norm=rest.reduce((n,x)=>n+x[1],0),result=norm?rest.map(([i,v])=>[i,v*(1-w)/norm]):[];
+  if(w>0||!norm)result.push([bone,norm?w:1]);
+  md.weights[index]=result.filter(x=>x[1]>1e-8);
+ }
+ inspectWeights46();modelDraw();
+}
+$('rigVertex46').onchange=inspectWeights46;
+$('rigWeightApply46').onclick=()=>applyRigWeight46([$('rigVertex46').valueAsNumber-1]);
+$('rigWeightFace46').onclick=()=>{if(mf>=0&&md.f[mf])applyRigWeight46(md.f[mf]);else $('modelInfo').textContent='Выберите грань'};
+$('rigWeightAuto46').onclick=()=>{const i=$('rigVertex46').valueAsNumber-1;if(md.weights&&md.v[i])delete md.weights[i];inspectWeights46();modelDraw()};
+$('rigBlendClip46').onchange=$('rigBlendWeight46').oninput=modelDraw;
+$('clipName').onchange=()=>{refreshRigClip46();modelDraw()};
+$('rigEventAdd46').onclick=()=>{
+ const name=$('clipName').value.trim()||'idle',event=$('rigEventName46').value.trim(),time=$('boneTime').valueAsNumber;
+ if(!md.clips[name]?.length||!event||event.length>160||!Number.isFinite(time)||time<0){$('modelInfo').textContent='Сначала создайте клип и укажите время и имя события';return}
+ md.events??={};const list=Object.hasOwn(md.events,name)?md.events[name]:[];
+ if(list.length>=128){$('modelInfo').textContent='До 128 событий в клипе';return}
+ if(!list.some(v=>v[0]===time&&v[1]===event))Object.defineProperty(md.events,name,{value:list.concat([[time,event]]).sort((a,b)=>a[0]-b[0]),writable:true,enumerable:true,configurable:true});
+ refreshRigClip46();
+};
+$('rigEventRemove46').onclick=()=>{const name=$('clipName').value.trim()||'idle',i=$('rigEventList46').selectedIndex;if(i>=0&&md.events?.[name]){md.events[name].splice(i,1);refreshRigClip46()}};
+
+
 </script><script>'use strict';
 const wikiGroups={
 'Основы и математика':'пиши случай случайное длина добавь вынь текст число сид шум время',
@@ -4739,6 +5092,33 @@ function unit44(v){const m=Math.hypot(...v)||1;return v.map(x=>x/m)}
 function crossParticle44(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
 
 
+function validateRig46(rig){
+ if(!rig||!Array.isArray(rig.bones)||rig.bones.length>128||!rig.clips||typeof rig.clips!=='object'||Array.isArray(rig.clips)||Object.keys(rig.clips).length>128)throw Error('Некорректный скелет');
+ const names=new Set();
+ for(const [i,b] of rig.bones.entries()){
+  if(!b||typeof b.name!=='string'||!b.name||b.name.length>160||names.has(b.name)||!Array.isArray(b.p)||b.p.length!==3||!b.p.every(Number.isFinite)||!Number.isInteger(b.parent)||b.parent<-1||b.parent>=i)throw Error('Некорректная кость');
+  names.add(b.name);
+ }
+ for(const [name,frames] of Object.entries(rig.clips)){
+  if(!name||name.length>160||!Array.isArray(frames)||!frames.length||frames.length>20000)throw Error('Некорректный клип');
+  const used=new Set();
+  for(const f of frames){
+   if(!f||!Number.isInteger(f.b)||!rig.bones[f.b]||!Number.isFinite(f.t)||f.t<0||f.t>3600||!Array.isArray(f.a)||f.a.length!==3||!f.a.every(Number.isFinite)||f.p!==undefined&&(!Array.isArray(f.p)||f.p.length!==3||!f.p.every(Number.isFinite)))throw Error('Некорректный ключ');
+   const key=f.b+':'+f.t;if(used.has(key))throw Error('Повторный ключ кости');used.add(key);
+  }
+ }
+ if(rig.events!==undefined){
+  if(!rig.events||typeof rig.events!=='object'||Array.isArray(rig.events)||Object.keys(rig.events).length>128)throw Error('Некорректные события');
+  for(const [name,events] of Object.entries(rig.events))if(!Object.hasOwn(rig.clips,name)||!Array.isArray(events)||events.length>128||!events.every(v=>Array.isArray(v)&&v.length===2&&Number.isFinite(v[0])&&v[0]>=0&&v[0]<=3600&&typeof v[1]==='string'&&v[1]&&v[1].length<=160))throw Error('Некорректное событие');
+ }
+ if(rig.weights!==undefined){
+  if(!Array.isArray(rig.weights)||rig.weights.length>60000)throw Error('Некорректные веса');
+  for(const weights of rig.weights){
+   if(weights==null)continue;
+   if(!Array.isArray(weights)||!weights.length||weights.length>4||new Set(weights.map(v=>v?.[0])).size!==weights.length||!weights.every(v=>Array.isArray(v)&&v.length===2&&Number.isInteger(v[0])&&rig.bones[v[0]]&&Number.isFinite(v[1])&&v[1]>0&&v[1]<=1)||Math.abs(weights.reduce((n,v)=>n+v[1],0)-1)>1e-5)throw Error('Некорректные веса вершины');
+  }
+ }
+}
 function validateClips43(clips,assets){
  if(!Array.isArray(clips)||clips.length>256)throw Error('До 256 клипов текстуры');const names=new Set();
  for(const c of clips){
@@ -4758,7 +5138,7 @@ function validatePaint43(doc){
  }
  return bytes;
 }
-function validateProject10(p){if(!p||![1,2].includes(p.version)||typeof p.code!=='string'||p.code.length>2000000||!Array.isArray(p.assets)||p.assets.length>1000||!Array.isArray(p.scripts||[])||!Array.isArray(p.controls||[]))throw Error('Некорректный или неподдерживаемый .terproj');if(p.levelPrefabs!==undefined)checkPrefabLibrary32(p.levelPrefabs);let seen=new Set(),total=p.code.length+JSON.stringify(p.levelPrefabs||[]).length;for(let a of p.assets){if(!a||typeof a.name!=='string'||!a.name||a.name.length>200||seen.has(a.name)||!['model','image','audio','font'].includes(a.kind)||typeof a.data!=='string'||a.data.length>32*1024*1024)throw Error('Некорректный или повторный ресурс');seen.add(a.name);total+=a.data.length;if(a.paintDocument!==undefined){if(a.kind!=='image')throw Error('Слои допустимы только для изображения');total+=validatePaint43(a.paintDocument)}}seen.clear();for(let q of p.scripts||[]){if(!Array.isArray(q)||q.length!==2||typeof q[0]!=='string'||q[0].length>200||typeof q[1]!=='string'||seen.has(q[0]))throw Error('Некорректный или повторный скрипт');seen.add(q[0]);total+=q[1].length}if(p.particleEffects!==undefined){validateParticleAssets44(p.particleEffects,new Map(p.assets.map(a=>[a.name,a])));total+=JSON.stringify(p.particleEffects).length}if(p.textureClips!==undefined){validateClips43(p.textureClips,new Map(p.assets.map(a=>[a.name,a])));total+=JSON.stringify(p.textureClips).length}validateScenes28(p.sceneLibrary,seen);total+=validateSceneAssets30(p.sceneLibrary,p.assets);if(total>96*1024*1024)throw Error('Проект превышает лимит 96 МБ данных');for(let c of p.controls||[]){if(!c||typeof c.key!=='string'||!['x','y','w','h'].every(k=>Number.isFinite(c[k])))throw Error('Некорректное управление')}return p}
+function validateProject10(p){if(!p||![1,2].includes(p.version)||typeof p.code!=='string'||p.code.length>2000000||!Array.isArray(p.assets)||p.assets.length>1000||!Array.isArray(p.scripts||[])||!Array.isArray(p.controls||[]))throw Error('Некорректный или неподдерживаемый .terproj');if(p.levelPrefabs!==undefined)checkPrefabLibrary32(p.levelPrefabs);let seen=new Set(),total=p.code.length+JSON.stringify(p.levelPrefabs||[]).length;for(let a of p.assets){if(!a||typeof a.name!=='string'||!a.name||a.name.length>200||seen.has(a.name)||!['model','image','audio','font'].includes(a.kind)||typeof a.data!=='string'||a.data.length>32*1024*1024)throw Error('Некорректный или повторный ресурс');seen.add(a.name);total+=a.data.length;if(a.rig&&(a.rig.events!==undefined||a.rig.weights!==undefined)){if(a.kind!=='model')throw Error('Скелет допустим для модели');validateRig46(a.rig);total+=JSON.stringify(a.rig).length}if(a.paintDocument!==undefined){if(a.kind!=='image')throw Error('Слои допустимы только для изображения');total+=validatePaint43(a.paintDocument)}}seen.clear();for(let q of p.scripts||[]){if(!Array.isArray(q)||q.length!==2||typeof q[0]!=='string'||q[0].length>200||typeof q[1]!=='string'||seen.has(q[0]))throw Error('Некорректный или повторный скрипт');seen.add(q[0]);total+=q[1].length}if(p.particleEffects!==undefined){validateParticleAssets44(p.particleEffects,new Map(p.assets.map(a=>[a.name,a])));total+=JSON.stringify(p.particleEffects).length}if(p.textureClips!==undefined){validateClips43(p.textureClips,new Map(p.assets.map(a=>[a.name,a])));total+=JSON.stringify(p.textureClips).length}validateScenes28(p.sceneLibrary,seen);total+=validateSceneAssets30(p.sceneLibrary,p.assets);if(total>96*1024*1024)throw Error('Проект превышает лимит 96 МБ данных');for(let c of p.controls||[]){if(!c||typeof c.key!=='string'||!['x','y','w','h'].every(k=>Number.isFinite(c[k])))throw Error('Некорректное управление')}return p}
 const themeData10={Classic:['#121713','#1c241e','#354338','#d2d9d3','#839087','#a5ce8b','#202a22','#354732','#a6d4c3'],Graphite:['#17191c','#22262b','#3b4149','#e0e3e7','#a1a8b2','#aec1d6','#292e34','#414b59','#c5d3e2'],Amber:['#1b1712','#282117','#493c28','#e9ddc9','#ad9980','#e8bd70','#2d2519','#514025','#f0d7a4'],Midnight:['#111726','#1a2235','#35415a','#d7dfee','#8b9bb9','#9db9fb','#202b42','#34456d','#bad6ff'],Paper:['#f5f3ed','#e6e5dc','#a6afa3','#252c25','#546457','#3a692e','#e0e5db','#cadbc6','#254d40']};
 const settingDefaults10={theme:'Classic',font:'Consolas',fontSize:13,uiScale:100,autosave:true,focus:true,treeWidth:210,codeWidth:null,workspace:'Код'};
 let settings10={...settingDefaults10};try{Object.assign(settings10,JSON.parse(localStorage.getItem('liter.studio10.settings')||'{}'))}catch{}

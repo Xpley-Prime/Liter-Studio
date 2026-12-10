@@ -374,13 +374,13 @@
       "title": "Анимация",
       "requirement": "Скелет, skinning, веса, blending, transitions, looping, события, независимые клипы, transform animation.",
       "acceptance": "Ходьба→бег плавно, две модели с одним rig не делят состояние; экспорт воспроизводит.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Skinning и клипы есть; blending/weights/events не закрыты.",
-      "source": "index.html:338",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Плавный переход ходьба→Blend Tree→бег с движением модели; независимый слой атаки, маска и однократное событие. Две модели с одним ресурсом имеют разные позы; reverse, IK, root motion и HTML проверены.",
+      "source": "index.html (updateAnimator46, rigMatrices46, weightedSkin46, ikPose46)",
+      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт."
     },
     {
       "id": "ENG-08",
@@ -794,13 +794,13 @@
       "title": "Анимации",
       "requirement": "Дерево костей, rig и веса, timeline с keys, easing, interpolation, playback, scrub, clips, blend/transition, events, animation of transforms/GUI; катсцены используют существующую шкалу.",
       "acceptance": "Сделать rig с 3 костями и два клипа, смешать, scrub и сохранение, событие выполняется один раз.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Ключи и скелет частичные; blending/веса/полный Timeline не закрыты.",
-      "source": "index.html:338",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "В визуальном редакторе созданы три кости и два клипа с нуля, изменён существующий rig: вес вершины, ключи, scrub, смесь двух клипов в модели, событие и новый OBJ. Проект вновь открыт; событие атаки сработало один раз. Трансформации, GUI и катсцены реализованы через шкалу времени.",
+      "source": "index.html (rigMetadata46, rigEditorPose46, applyRigWeight46, timeline)",
+      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт."
     },
     {
       "id": "ED-09",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.45",
+  "build": "1.0.0-beta.2.dev.46",
   "counts": {
-    "partial": 46,
-    "verified": 23,
+    "partial": 44,
+    "verified": 25,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }
