@@ -23,3 +23,7 @@ EXAMPLES/NATIVE_EXPORT_SHOWCASE.terproj — редактируемый v3 про
 ## Фактический CI dev.64
 
 [Windows game artifact](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48713373511/artifacts/16486424285) от точного 501c6fe8f677154168a0c6ae3241992e3bac88e4: native-windows success, EXE 94 818 619 байт, actual UI+IPC build/play/icon/minimize/security. native-android не дошёл до APK (setup-android default устаревший tools); emulator skipped. В dev.65 указан platform-tools явно. Не считать Android принятым.
+
+## Фактический native CI dev.65
+
+[Android debug APK](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16488640786), [Windows game](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16487707596). APK 510024 bytes, SHA-256 8698a2db0eaa24e2bca14d0985c6a489b147c69d164b1319a1d5d515597c6373. V2 signature Android Debug verified, aapt metadata, actual icon PNG pixels and compiled adaptive launcher, exact embedded HTML checked. Emulator did not reach install (binary not found by PATH); dev.66 uses SDK absolute path and detects process startup failure immediately. Physical device not tested.

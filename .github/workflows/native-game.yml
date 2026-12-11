@@ -113,8 +113,15 @@ jobs:
           echo no | avdmanager create avd --force -n liter_native -k "system-images;android-35;google_apis;x86_64" -d pixel_5
           if [ ! -e /dev/kvm ]; then echo "KVM unavailable; emulator acceptance not performed"; exit 1; fi
           sudo chmod 666 /dev/kvm
-          emulator -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
-          echo $! > emulator.pid
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          emu="$sdk/emulator/emulator"
+          test -x "$emu" || { echo "Android emulator binary not installed at $emu"; exit 1; }
+          "$emu" -version
+          "$emu" -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
+          pid=$!
+          echo "$pid" > emulator.pid
+          sleep 3
+          if ! kill -0 "$pid" 2>/dev/null; then cat emulator.log; exit 1; fi
           timeout 300 adb wait-for-device
           timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 3; done'
           adb shell input keyevent 82

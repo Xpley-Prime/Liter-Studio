@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0-beta.2.dev.66",
+  "scope": "local unit, browser Studio and exported HTTP actual gameplay; exact native dev.65 artifact evidence; CI dev.66 pending",
+  "filesLF": {
+    "index.html": "863bb720e86cbc089ceabbf7f5c80c58a757210e977eaed01a0976189c2dbc34",
+    "engine/game-data.cjs": "3aab491c633a45865ec898cb6d4b7e19f0c8a50d8ab148ba88efde245e300d7d",
+    "tools/embed-game-data.cjs": "21f111f98cc2fe7897a14bf4c8bb6f4af6f2a17edd8f957ef385649331518c65",
+    "tests/beta2-game-data-unit.cjs": "1b1cf5d033ae542ef8181e0fa24f82cebe9d370493f857b8c2e3fd6d25235455",
+    "tests/beta2-game-data.cjs": "d6f0dc613075d63eaea42d160e0cf062843ad8adeeb5c4a157f20b1420fc4c36",
+    "EXAMPLES/GAME_DATA_CHECKPOINTS.terproj": "75032e597940b59c57ebb336ec9d69954d8a20bc3c5797b87e7b7ab3d3254a84",
+    ".github/workflows/build.yml": "a7bc05534681b7dd873331907b887477ed8be8006af62b468412f6f96386dade",
+    ".github/workflows/native-game.yml": "87ed68713075daab08e7ed62d50f45d17c5b738f84c59072ebceafbecf9fe078"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-game-data-unit.cjs",
+      "exitCode": 0,
+      "finding": "3/3 isolated namespaces, quotas/atomic failure, legacy consent, corruption, safe structure, localization/achievement/settings"
+    },
+    {
+      "command": "node tests/beta2-game-data.cjs",
+      "exitCode": 0,
+      "finding": "Studio and two same-origin actual HTTP exported games, A=7 B=99 after reload, checkpoint, inventory, scene continuity, localization GUI, achievement event once, corrupted slot refusal and legacy explicit consent, v3 copy ID"
+    },
+    {
+      "command": "node tests/browser09.cjs",
+      "exitCode": 0,
+      "finding": "25 examples, quest saves/inventory, old game dialogue/physics/scripts/UI/export regression"
+    },
+    {
+      "command": "node tests/beta2-project-v3.cjs",
+      "exitCode": 0,
+      "finding": "Actual v3 save/reopen and corruption refusal"
+    },
+    {
+      "command": "node tests/beta2-project-manager.cjs",
+      "exitCode": 0,
+      "finding": "Actual UI projects, copy/trash/restore and persisted catalog"
+    },
+    {
+      "command": "node tests/beta2-data-rpg.cjs",
+      "exitCode": 0,
+      "finding": "Actual treasure game, seed, CSV/JSON and API"
+    },
+    {
+      "command": "node tests/beta2-pwa.cjs",
+      "exitCode": 0,
+      "finding": "Actual installability, PWA ZIP, offline run/update/scope isolation"
+    }
+  ],
+  "nativeCI": {
+    "sha": "bfc939e9683aa6f9609356c242c1c864b42e6f4f",
+    "run": 48715390618,
+    "workflowStatus": "failure",
+    "jobs": {
+      "native-windows": "success",
+      "native-android": "success",
+      "android-emulator": "failure"
+    },
+    "windowsGame": {
+      "artifactId": 16487707596,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16487707596",
+      "zipBytes": 94834679,
+      "zipSha256": "0ad4c22725829bc77e2e6bcb92f335b5aeabb36072a5d50349700134a273014e",
+      "finding": "actual build and play passed"
+    },
+    "androidGame": {
+      "artifactId": 16488640786,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16488640786",
+      "zipBytes": 505354,
+      "zipSha256": "fd24e6ce126ac8713c42afae76385b40d5d2c857304491c855df70f4bad3a242",
+      "apkBytes": 510024,
+      "apkSha256": "8698a2db0eaa24e2bca14d0985c6a489b147c69d164b1319a1d5d515597c6373",
+      "gameHtmlSha256": "87be11326aab78b8196c721a22731d0d16b92bf4fe71f666609b0e6ddb8f7c10",
+      "generatedIconSha256": "81802f10431fec4ffca4af8bac24707b30b97bbc1ce79aaac6e19570060ddde5",
+      "signature": "apksigner verified APK Signature Scheme v2, Android Debug certificate",
+      "badging": [
+        "package: name='org.liter.exportshowcase' versionCode='20301' versionName='2.3.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+        "sdkVersion:'24'",
+        "targetSdkVersion:'35'",
+        "application-label:'Контрольная игра Литер'",
+        "application-icon-160:'res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+        "application-icon-65534:'res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+        "application: label='Контрольная игра Литер' icon='res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+        "application-debuggable",
+        "launchable-activity: name='org.liter.game.MainActivity'  label='' icon=''",
+        "feature-group: label=''",
+        "  uses-feature: name='android.hardware.faketouch'"
+      ],
+      "actualIconPixels": {
+        "res/drawable/liter_game_icon.png": [
+          [
+            18,
+            40,
+            50,
+            255
+          ],
+          [
+            255,
+            193,
+            59,
+            255
+          ],
+          [
+            22,
+            72,
+            46,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "res/mipmap/liter_game_launcher.png": [
+          [
+            18,
+            40,
+            50,
+            255
+          ],
+          [
+            255,
+            193,
+            59,
+            255
+          ],
+          [
+            22,
+            72,
+            46,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ]
+      },
+      "finding": "Actual Studio APK build, signature, metadata, compiled adaptive and legacy launcher resources, exact HTML and custom PNG pixels verified; no APK execution/device acceptance."
+    },
+    "emulator": {
+      "artifactId": 16488373296,
+      "failedStep": "Prepare Android 35 emulator",
+      "error": "emulator: command not found; adb wait timed out exit 124",
+      "finding": "Android APK built; emulator binary installed but not on PATH. Explicit SDK absolute binary + immediate process failure detection in next commit."
+    }
+  }
+}

@@ -1,3 +1,9 @@
+## dev.66 — изолированные игровые данные, контрольные точки, настройки и локализация
+
+Старые save/load команды теперь используют persistent project game UUID, экспорт с тем же ID, независимый catalog copy с новым. Bounded plain-safe snapshots, атомарная запись localStorage, 64 слота/512 КиБ/2 МиБ на игру, явный legacy migration consent без перезаписи. Checkpoints с последней действительной точкой, данные + inventory/quests/story/meta; отдельный профиль настроек/языка/достижений, locale tables/fallback/placeholders, achievements progress/event once, scene continuity. Actual gameplay Studio and same HTTP origin A=7/B=99, reload, corrupt record refused, legacy consent, v3 copy, GUI locale text. Regression browser09/game data RPG/PWA/project manager/v3.
+
+Dev.65 native-android success: actual debug APK 510024 bytes with V2 signature, metadata, embedded game HTML and real 256px icon pixels. native-windows success. EXP-05 accepted across PE/HTML/PWA/APK; device execution not claimed. Emulator failed before install because installed binary not in PATH; explicit SDK binary and fail-fast in dev.66. Dev.64 Studio+installed Windows CI success, artifacts recorded; exact archived old game run last dev.63.
+
 ## dev.65 — физические edge-состояния, настоящий сенсорный джойстик и безопасный SVG
 
 Единое InputState с независимыми sources keyboard/mouse/pad/touch, first/last edges, отпущена(), действие_отпущено(), событие отпущена:<key>, состояние доступно каждому обработчику и кадру. Left/right modifiers, autorepeat, focus reset + gamepad neutral, pause/lock reset. До четырёх контроллеров; реальные браузерные клавиши F6, actual mouse/pointer lock, virtual gamepad и Electron. Optional мобильный_джойстик()/ось_джойстика() с реальной аналоговой силой игрока; default arrows совместимы. CDP 900×600/390×844: две и три точки одновременно (movement/joystick, look, E), speed 2.05→4.00, cancel очищает ввод. ENG-09 принят; ENG-10 physical device ещё открыт.

@@ -226,7 +226,7 @@
       "acceptance": "Положительные и отрицательные тесты capability; браузер не получает произвольный FS; неверный архив не выходит за каталог.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Ограниченный desktop bridge есть; общий capability API отсутствует.",
+      "finding": "Isolated game-ID localStorage slots, bounded safe plain data, atomic single-record saves, explicit consent-only legacy migration, checkpoint and settings profile across scenes, actual same-origin games and negative tests. Existing limited desktop bridge, authenticated network arena SDK. Generic capability file/archives/HTTP/WebSocket/crypto and documented matrix remain partial.",
       "source": "index.html:1039",
       "test": null,
       "acceptance_passed": false,
@@ -1021,11 +1021,11 @@
       "acceptance": "Установить APK на реальном Android, иконка игры, touch, pause/resume; не заявлять release без подписи.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Android kit передаёт name/versionCode/versionName/orientation/fullscreen и пользовательскую PNG; manifest/gradle/activity и файл иконки проверены. Настоящий APK и физическое устройство ещё не приняты. Dev.64: legacy+adaptive launcher, modern system bar safe areas/immersive, fixed local runtime background script on native focus and lifecycle, validate real APK binary/HTML if produced; separate GitHub Actions native build/apksigner/aapt/emulator test added. No APK or actual device acceptance yet.",
+      "finding": "Actual Studio-generated APK dev.65 (510024 bytes), apksigner v2 verified Android Debug signature; aapt correct package/name/version, min24/target35, compiled adaptive and legacy icon pixels, exact embedded game HTML, no Internet permission. Windows native-android job success. Emulator failed before installation because emulator binary not on PATH; explicit absolute SDK emulator path and fail-fast in dev.66. Physical Android not tested; release APK not claimed.",
       "source": "desktop/builder.cjs; android-template/app/src/main/java/org/liter/game/MainActivity.java; .github/workflows/native-game.yml",
       "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --android (CI pending); tests/beta2-native-android.py (emulator pending)",
       "acceptance_passed": false,
-      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
+      "verification": "verification/dev65-native-actions.json; NATIVE_EXPORT_DEV.md"
     },
     {
       "id": "EXP-04",
@@ -1049,13 +1049,13 @@
       "title": "Собственные иконки игр",
       "requirement": "Импорт PNG/SVG (без исполнения скриптов), preview/crop/padding, генерация ICO/PNG/PWA/Android, сохранение в проекте, отсутствие принудительного логотипа Studio; отдельная обложка проекта.",
       "acceptance": "Одна иконка проходит Windows/HTML/Android/PWA; reset и invalid input обрабатываются; основной логотип Studio не меняется.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "PNG/SVG real icon picker: static allowlisted SVG transformed into raster PNG with local reference/complexity quotas, no script/foreignObject/external resources. Shared asset decode also canonicalizes SVG; valid gradient and local use real pixel proof, 13 unsafe SVG and invalid PNG refused with no remote request, duplicate non-overwrite, pad/crop, v3 restore, real favicon, PWA 192/512 and matching portable/Android kit PNG. Actual Windows PE icon verified dev.64 CI. Android compiled/emulator and physical icon acceptance still pending.",
+      "finding": "PNG/SVG real icon picker: static allowlisted SVG transformed into raster PNG with local reference/complexity quotas, no script/foreignObject/external resources. Shared asset decode also canonicalizes SVG; valid gradient and local use real pixel proof, 13 unsafe SVG and invalid PNG refused with no remote request, duplicate non-overwrite, pad/crop, v3 restore, real favicon, PWA 192/512 and matching portable/Android kit PNG. Actual Windows PE icon verified dev.64 CI. Dev.65 real APK compiled, apksigner v2 verified, aapt custom application adaptive icon, actual 256x256 drawable and legacy launcher PNG pixels match all four regions of the custom icon; exact HTML embedded. One icon passes real Windows PE / HTML / PWA / Android APK. Physical launcher rendering not separately tested.",
       "source": "engine/svg-icon.cjs; index.html (importExportIcon65, decodeAsset, exportIcon58); desktop/builder.cjs",
       "test": "tests/beta2-svg-icon.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --win",
-      "acceptance_passed": false,
-      "verification": "verification/dev65-delta.json; verification/dev64-native-actions.json"
+      "acceptance_passed": true,
+      "verification": "verification/dev65-delta.json; verification/dev64-native-actions.json; verification/dev65-native-actions.json"
     },
     {
       "id": "EXP-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.65",
+  "build": "1.0.0-beta.2.dev.66",
   "counts": {
-    "partial": 27,
-    "verified": 51,
+    "partial": 26,
+    "verified": 52,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

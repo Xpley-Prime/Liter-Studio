@@ -1,0 +1,102 @@
+{
+  "sha": "bfc939e9683aa6f9609356c242c1c864b42e6f4f",
+  "run": 48715390618,
+  "workflowStatus": "failure",
+  "jobs": {
+    "native-windows": "success",
+    "native-android": "success",
+    "android-emulator": "failure"
+  },
+  "windowsGame": {
+    "artifactId": 16487707596,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16487707596",
+    "zipBytes": 94834679,
+    "zipSha256": "0ad4c22725829bc77e2e6bcb92f335b5aeabb36072a5d50349700134a273014e",
+    "finding": "actual build and play passed"
+  },
+  "androidGame": {
+    "artifactId": 16488640786,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16488640786",
+    "zipBytes": 505354,
+    "zipSha256": "fd24e6ce126ac8713c42afae76385b40d5d2c857304491c855df70f4bad3a242",
+    "apkBytes": 510024,
+    "apkSha256": "8698a2db0eaa24e2bca14d0985c6a489b147c69d164b1319a1d5d515597c6373",
+    "gameHtmlSha256": "87be11326aab78b8196c721a22731d0d16b92bf4fe71f666609b0e6ddb8f7c10",
+    "generatedIconSha256": "81802f10431fec4ffca4af8bac24707b30b97bbc1ce79aaac6e19570060ddde5",
+    "signature": "apksigner verified APK Signature Scheme v2, Android Debug certificate",
+    "badging": [
+      "package: name='org.liter.exportshowcase' versionCode='20301' versionName='2.3.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "sdkVersion:'24'",
+      "targetSdkVersion:'35'",
+      "application-label:'Контрольная игра Литер'",
+      "application-icon-160:'res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+      "application-icon-65534:'res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+      "application: label='Контрольная игра Литер' icon='res/mipmap-anydpi-v26/liter_game_launcher.xml'",
+      "application-debuggable",
+      "launchable-activity: name='org.liter.game.MainActivity'  label='' icon=''",
+      "feature-group: label=''",
+      "  uses-feature: name='android.hardware.faketouch'"
+    ],
+    "actualIconPixels": {
+      "res/drawable/liter_game_icon.png": [
+        [
+          18,
+          40,
+          50,
+          255
+        ],
+        [
+          255,
+          193,
+          59,
+          255
+        ],
+        [
+          22,
+          72,
+          46,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ],
+      "res/mipmap/liter_game_launcher.png": [
+        [
+          18,
+          40,
+          50,
+          255
+        ],
+        [
+          255,
+          193,
+          59,
+          255
+        ],
+        [
+          22,
+          72,
+          46,
+          255
+        ],
+        [
+          255,
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    "finding": "Actual Studio APK build, signature, metadata, compiled adaptive and legacy launcher resources, exact HTML and custom PNG pixels verified; no APK execution/device acceptance."
+  },
+  "emulator": {
+    "artifactId": 16488373296,
+    "failedStep": "Prepare Android 35 emulator",
+    "error": "emulator: command not found; adb wait timed out exit 124",
+    "finding": "Android APK built; emulator binary installed but not on PATH. Explicit SDK absolute binary + immediate process failure detection in next commit."
+  }
+}
