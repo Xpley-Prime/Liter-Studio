@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0-beta.2.dev.58",
+  "scope": "Local integrated validation, grouped CI next stage",
+  "filesLF": {
+    "index.html": "a562d745e20135828987e063f43d91213c42c3d0aca42403e45bc0c34b61b427",
+    "engine/addon-contract.cjs": "6c98bedc3962f4260c025547f4b596f474dd1ac09f8aad3313ca0035e7759312",
+    "engine/export-contract.cjs": "a30e6b96b7272762d126bac7ad2bd858388a66391e3e13d2add8f5a59172ddad",
+    "desktop/builder.cjs": "43cc84e9009a0a2df273ab972256cb4d3061ea3a62e3afd59d6ccefb06c465e1",
+    "android-template/app/build.gradle": "08871fc63f9039788e74791d7a7134b30cded69bec1321c8cbb0c50b09a44eed",
+    "android-template/app/src/main/AndroidManifest.xml": "49b4f20193149eea89eeb2cdb8292c2c852c45f35755b4da466749603a1a80f2",
+    "android-template/app/src/main/java/org/liter/game/MainActivity.java": "15d30008147d500f6326475610ca280cb75fab28647d80c1f8498cf6c374de28",
+    "tests/beta2-export-profiles.cjs": "ee1d300caf0338faca93f54be568ec49e8892924d378adae1d40fa33dff56339",
+    "tests/beta2-addon-sdk-starter.cjs": "8c23bddd4379ce907fa8683b308d3e71d0e3a9f018a2ef9f8d82177a9c31544c",
+    "tools/build-sdk-starters.cjs": "7aff4e9af84c670ba808d47024a0654ee9a51b670eb3486a4844e3d9ea297223"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-export-profiles.cjs",
+      "exitCode": 0,
+      "finding": "JS/Liter profiles, invalid/refused patch, persisted settings, actual downloaded HTML, render width 240, aspect 4:3, title/version/favicon/loading, conditional real fullscreen, crop/pad alpha, actual native kit files and icon."
+    },
+    {
+      "command": "node tests/beta2-addon-sdk-starter.cjs",
+      "exitCode": 0,
+      "finding": "Built independent documented JS/Liter source examples, identical archives, installed, Help and real panels and game commands."
+    },
+    {
+      "command": "node --test tests/build.test.cjs",
+      "exitCode": 0,
+      "finding": "3 native build-kit/validation/failure regressions."
+    },
+    {
+      "command": "node tests/beta2-addon-panels.cjs",
+      "exitCode": 0,
+      "finding": "Previously implemented real panel/menu UI/export regression."
+    }
+  ],
+  "measurements": {
+    "sdkRequirementsVerified": 8,
+    "starterGameResults": [
+      6,
+      20
+    ],
+    "starterPanelResult": 16,
+    "iconPadCropAlpha": [
+      0,
+      255
+    ],
+    "lowRenderWidth": 240,
+    "fixedAspect": 1.3333333333333333
+  },
+  "limitations": [
+    "Actual Windows EXE/Android APK not built in this stage. No physical device or PWA/Yandex validation. Initial graphics quality is not full performance profile acceptance."
+  ]
+}

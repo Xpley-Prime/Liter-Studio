@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "1",
+  "id": "example.starter-js",
+  "name": "Смета JS",
+  "version": "1.0.0",
+  "engine": ">=1.0.0-beta.2 <2.0.0",
+  "namespace": "СтартJS",
+  "entrypoints": {
+    "runtime": {
+      "language": "javascript",
+      "path": "runtime.js"
+    },
+    "editor": {
+      "language": "javascript",
+      "path": "editor.js"
+    }
+  },
+  "dependencies": {},
+  "exports": {
+    "web": true,
+    "windows": true,
+    "android": true
+  },
+  "permissions": [
+    "runtime.commands",
+    "editor.tools",
+    "editor.panels",
+    "editor.profiles"
+  ],
+  "assets": [],
+  "commands": [
+    {
+      "name": "итого",
+      "description": "Стоимость нескольких предметов",
+      "params": [
+        {
+          "name": "цена",
+          "type": "число"
+        },
+        {
+          "name": "штук",
+          "type": "число",
+          "default": 2
+        }
+      ],
+      "returns": "число"
+    }
+  ],
+  "tools": [
+    {
+      "name": "смета",
+      "label": "Смета",
+      "description": "Подсчитать стоимость в панели"
+    }
+  ],
+  "panels": [
+    {
+      "name": "смета",
+      "label": "Смета JS",
+      "description": "Введите цену",
+      "fields": [
+        {
+          "name": "цена",
+          "label": "Цена",
+          "type": "число",
+          "default": 3
+        },
+        {
+          "name": "штук",
+          "label": "Количество",
+          "type": "число",
+          "default": 2
+        }
+      ],
+      "actions": [
+        {
+          "name": "расчёт",
+          "label": "Рассчитать",
+          "tool": "смета"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "compact",
+      "label": "Компактный HTML JS",
+      "target": "web",
+      "description": "Небольшое окно и низкая начальная ширина рендера"
+    }
+  ]
+}

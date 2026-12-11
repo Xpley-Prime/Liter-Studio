@@ -914,13 +914,13 @@
       "title": "Единый API",
       "requirement": "Версионированный registry/EngineContext, checked handles, команды, компоненты, события, resources, scenes, editor panels/tools, export profiles, network; обе языковые оболочки, metadata и документация.",
       "acceptance": "Эквивалентные аддоны на Литере и JS регистрируют команду и панель; совместимость API проверяется.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Общий версионированный registry, checked handles, commands/components/events/resources/scenes, docked panels/menu/typed inspectors, JS/Liter tools и custom resource import/export. Dev.57: проверенные network.read/send/context и события обоих языков на реальном сервере в Studio/HTML. Остались платформенные профили сборки.",
-      "source": "engine/addon-contract.cjs; index.html (addon56/57, addonNetworkCapability57)",
-      "test": "tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs; tests/beta2-addon-network.cjs",
-      "acceptance_passed": false,
-      "verification": "Частично проверенная интеграция; остальное открыто."
+      "finding": "Версионированный общий registry/API, checked handles, commands/components/events/resources/scenes, editor workspace/panel/tool/menu/inspector, custom converters, network context, platform export profiles. Эквивалентные самостоятельные JS/Liter пакеты с typed command/panel/profile собраны, установлены и исполняются; namespace и permissions проверяются, metadata в Help, HTML удаляет editor data.",
+      "source": "engine/addon-contract.cjs; engine/export-contract.cjs; index.html (addon53–58)",
+      "test": "tests/beta2-addon-sdk-starter.cjs; tests/beta2-export-profiles.cjs; tests/beta2-addon-network.cjs; tests/beta2-addon-editor-extensions.cjs",
+      "acceptance_passed": true,
+      "verification": "Локальная интеграция обоих языков, реальные редакторские действия и HTML; SDK starter воспроизводимый."
     },
     {
       "id": "SDK-05",
@@ -959,13 +959,13 @@
       "title": "Отдельный справочник",
       "requirement": "Liter Addon SDK: API, типы, разрешения, manifest, lifecycle, примеры для обоих языков, migration/versioning, export compatibility, troubleshooting.",
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "ADDON_SDK_DEV.md описывает реализацию обоих языков, lifecycle, разрешения, manifest, сеть, редакторские расширения и примеры. Остаток — профили игровых сборок и самостоятельный полный reference.",
-      "source": "ADDON_SDK_DEV.md; server/README.md",
-      "test": "tests/beta2-addon-network.cjs; tests/beta2-addon-editor-extensions.cjs",
-      "acceptance_passed": false,
-      "verification": "Частично проверенная интеграция; остальное открыто."
+      "finding": "Отдельный фактический ADDON_SDK_DEV.md: manifest/API/типы/permissions, обе оболочки, lifecycle/migrations/upgrade/rollback, экспортные ограничения/troubleshooting, полные source starters и готовые ZIP. Независимый тест повторно собрал byte-identical пакеты, установил, нашёл команды в основном Help, исполнил панели и команды.",
+      "source": "ADDON_SDK_DEV.md; EXAMPLES/SDK_STARTER_JS; EXAMPLES/SDK_STARTER_LITER; tools/build-sdk-starters.cjs",
+      "test": "tests/beta2-addon-sdk-starter.cjs; tests/beta2-export-profiles.cjs",
+      "acceptance_passed": true,
+      "verification": "Локальная интеграция обоих языков, реальные редакторские действия и HTML; SDK starter воспроизводимый."
     },
     {
       "id": "SDK-08",
@@ -991,11 +991,11 @@
       "acceptance": "Собрать игру на Windows, открыть, проверить название/иконку, cancel не оставляет orphan process.",
       "status": "partial",
       "priority": "P1",
-      "finding": "BuildManager есть; собранный EXE игры в этой сессии не проверен.",
-      "source": "index.html:263",
-      "test": "tests/build.test.cjs",
+      "finding": "Существующий BuildManager/portable kit сохранён; параметры name/version/icon/width/height/fullscreen и metadata теперь передаются в реальные native исходники Windows. Тест kit проверяет значения и PNG, не сборку EXE игры. Реальная portable игра и cancel process ещё требуют приёмки.",
+      "source": "desktop/builder.cjs; engine/export-contract.cjs; index.html (export58)",
+      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
     },
     {
       "id": "EXP-02",
@@ -1006,11 +1006,11 @@
       "acceptance": "Запустить экспорт offline и в HTTP server, favicon корректен, PWA install при HTTPS/localhost если включено.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Standalone HTML проверен; PWA/favicon не завершены.",
-      "source": "index.html:263",
-      "test": "tests/browser09.cjs",
+      "finding": "Самодостаточный HTML с embedded assets и favicon PNG, title/version/description, загрузка и fixed aspect, fullscreen и initial quality проверены настоящим скачиванием и запуском. PWA manifest/SW/HTTP install ещё открыты.",
+      "source": "engine/export-contract.cjs; index.html (applyExportEnvelope58)",
+      "test": "tests/beta2-export-profiles.cjs; tests/browser09.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
     },
     {
       "id": "EXP-03",
@@ -1021,11 +1021,11 @@
       "acceptance": "Установить APK на реальном Android, иконка игры, touch, pause/resume; не заявлять release без подписи.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Android build kit есть; APK на физическом устройстве не проверен.",
-      "source": "index.html:263",
-      "test": "tests/build.test.cjs",
+      "finding": "Android kit передаёт name/versionCode/versionName/orientation/fullscreen и пользовательскую PNG; manifest/gradle/activity и файл иконки проверены. Настоящий APK и физическое устройство ещё не приняты.",
+      "source": "desktop/builder.cjs; android-template/",
+      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
     },
     {
       "id": "EXP-04",
@@ -1051,11 +1051,11 @@
       "acceptance": "Одна иконка проходит Windows/HTML/Android/PWA; reset и invalid input обрабатываются; основной логотип Studio не меняется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Полный pipeline пользовательских иконок не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Иконка из ресурсов с preview/reset, crop/pad и canonical PNG 256×256; тест alpha 0/255, favicon в реальном HTML и одинаковые PNG в Windows/Android kit. Настоящие бинарники/PWA и полный multi-platform pipeline ещё не проверены.",
+      "source": "engine/export-contract.cjs; index.html (exportIcon58); desktop/builder.cjs",
+      "test": "tests/beta2-export-profiles.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
     },
     {
       "id": "EXP-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.57",
+  "build": "1.0.0-beta.2.dev.58",
   "counts": {
-    "partial": 33,
-    "verified": 43,
+    "partial": 31,
+    "verified": 45,
     "implemented_pending_acceptance": 0,
     "not_started": 2
   }
