@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.67",
+  "version": "1.0.0-beta.2.dev.68",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -43,7 +43,8 @@
       "engine/export-contract.cjs",
       "engine/project-codec.cjs",
       "engine/capabilities.cjs",
-      "engine/capability-archive.cjs"
+      "engine/capability-archive.cjs",
+      "engine/voxel-world.cjs"
     ],
     "extraResources": [
       {

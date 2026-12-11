@@ -121,7 +121,8 @@ jobs:
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
           emu="$sdk/emulator/emulator"
           test -x "$emu" || { echo "Android emulator binary not installed at $emu"; exit 1; }
-          if ldd "$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64" | grep -F "not found"; then echo "Missing emulator shared library"; exit 1; fi
+          # The launcher configures bundled Qt/emulator libraries; raw ldd without that environment was a false preflight failure.
+          "$emu" -accel-check
           "$emu" -version
           "$emu" -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
           pid=$!

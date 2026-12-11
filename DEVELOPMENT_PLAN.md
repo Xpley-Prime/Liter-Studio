@@ -153,3 +153,7 @@
 
 - Dev.66 Studio CI 48717161143 (Windows installed + web) и четыре точных архивных проекта passed. Native jobs Windows+APK dev66 also passed, emulator хостовая библиотека libpulse → fix dev67.
 - Dev.67 actual capability file/ZIP/HTTP/WS/crypto, platform matrix; LANG-15/EXP-07 accepted. Далее: универсальный object pooling и воксельные чанки (surface extraction, dirty rebuild, serialization, collision), тяжёлые stress/LOD/streaming, сравнительный 0.9 benchmark, оставшиеся language/editor/security requirements, реальные игры и полный справочник. Не считать emulator/physical/production platform принятыми без фактического результата.
+
+## После dev.68
+
+- Воксели и пулы проверены; 54/78 исходного аудита сохраняются (новые требования Beta2). Далее сравнительный интерпретатор/0.9, security/runtime edge cases, editor/UI/public contract, physics/graphics regressions и полная documentation acceptance.

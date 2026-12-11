@@ -1,0 +1,44 @@
+{
+  "id": 48719989751,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751",
+  "head_sha": "3d25500309077c8ae4104695e2d6f74311205047",
+  "conclusion": "failure",
+  "status": "completed",
+  "jobs": [
+    {
+      "name": "native-android",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-windows",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "android-emulator",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16490351914,
+      "name": "Liter-Native-Windows-Game",
+      "bytes": 94850160,
+      "expired": false,
+      "digest": "sha256:591427583e615e2802fcc82197711ca190621b0730d915420a5abb910ceffc01",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751/artifacts/16490351914"
+    },
+    {
+      "id": 16489532237,
+      "name": "Liter-Native-Android-Game",
+      "bytes": 532008,
+      "expired": false,
+      "digest": "sha256:a60b63c75cbb47aba8b236d952562336fcc87160f3c8e4d6cf382854210783c3",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751/artifacts/16489532237"
+    }
+  ],
+  "finding": "Windows and signed APK jobs success. Emulator preflight raw ldd lacked bundled Qt/emulator library environment and exited before boot; actual emulator gameplay not accepted. Dev68 launches wrapper with accel-check."
+}

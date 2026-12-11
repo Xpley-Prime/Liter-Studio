@@ -1,0 +1,125 @@
+{
+  "version": "1.0.0-beta.2.dev.68",
+  "scope": "Local acceptance, CI dev.68 pending. Dev.67 Studio both jobs passed; native builds passed, emulator preflight failed before boot.",
+  "filesLF": {
+    "index.html": "507a03da4d21c06fb08765d137ff42ab0e319c0eca8c4214c929350894b28130",
+    "engine/voxel-world.cjs": "56242c31b608f2ceb7d1781103c94c02e1edc6452757659d8aced6e831f430fe",
+    "tools/embed-voxel.cjs": "09f9592327c7b677809ecfdae09a450261c075175c1910b4ac16ccf83acd940d",
+    "tests/beta2-voxel-world.cjs": "d7d9232f9c7521c7ad5d3db564ebbe41567ab7285842c8697bc39d5b3dd85ec9",
+    "tests/beta2-voxel-game.cjs": "f02abfea54299ac381c41054c4fb8a5c420c6808e879970dd38a01c9337ec67b",
+    "tests/beta2-object-pool.cjs": "266b2824837012784e2f41a0dd323f7fc60d403a436a98301ce7c790c5daf8ed",
+    "EXAMPLES/VOXEL_WORKSHOP.terproj": "2017e991fc19dc9e6b2e2b78d61d6a7fd63d811d772b22db1b3177e0d658151d",
+    "EXAMPLES/OBJECT_POOL_WORKSHOP.terproj": "68c5661082110f3a9baf1d78e25002889549dfd91127a09f775941fb0089e8e5",
+    ".github/workflows/build.yml": "37236820352aa484926445ecf92f6128de01ed04dc6dc7002528bebc9191c45e",
+    ".github/workflows/native-game.yml": "02f483145bee7fb0d1c0e636b7ad60d11068718de5a56ee2812e0548710f5971",
+    "package.json": "a92388bd9db6656785264f5ba58008bcf93dc2c5dcd9d9d065e722a3b0b3aaac"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-voxel-world.cjs",
+      "exitCode": 0,
+      "finding": "5/5 cross-chunk faces, UV/winding/triangle split, atomic batch/capacity, negative coordinates, RLE, DDA/cylinder/ground"
+    },
+    {
+      "command": "node tests/beta2-voxel-game.cjs",
+      "exitCode": 0,
+      "finding": "CPU and WebGL SwiftShader Studio + exported HTML; 12288 cells 3 mesh objects 28 triangles, actual pixels, placement, removal, snapshot/stream, WASD collision and cleanup"
+    },
+    {
+      "command": "node tests/beta2-object-pool.cjs",
+      "exitCode": 0,
+      "finding": "Studio/HTML 1003 leases 1001 reuse, empty and cleanup, stale reference isolated, 1000 iterations"
+    },
+    {
+      "command": "node tests/studio10.cjs",
+      "exitCode": 0,
+      "finding": "Editor input, keyboard, catalog/texture/theme regression"
+    }
+  ],
+  "ciDev67": {
+    "sha": "3d25500309077c8ae4104695e2d6f74311205047",
+    "run": 48719989776,
+    "status": "success",
+    "attempt": 1,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989776",
+    "artifacts": [
+      {
+        "id": 16490975291,
+        "name": "Liter-Studio-Installer",
+        "bytes": 96718485,
+        "expired": false,
+        "digest": "sha256:eec3b11c0166ade05d75aad0e7a136fd5f5efc85f675ec81091f58e6e6c2f9d5",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989776/artifacts/16490975291"
+      },
+      {
+        "id": 16490765760,
+        "name": "Liter-Studio-Web",
+        "bytes": 471231,
+        "expired": false,
+        "digest": "sha256:621f3c08922c4e9bbff2b30501cbfccf04a6b2d0ee558494b89ef1fe17212c82",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989776/artifacts/16490765760"
+      },
+      {
+        "id": 16490373615,
+        "name": "Liter-Network-Server",
+        "bytes": 34773,
+        "expired": false,
+        "digest": "sha256:20af9473fd76ab5f18449df606231cfa93ea334f33deabf1637cab4ef252ef03",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989776/artifacts/16490373615"
+      },
+      {
+        "id": 16488944379,
+        "name": "Liter-Studio-UI-Verification",
+        "bytes": 4774066,
+        "expired": false,
+        "digest": "sha256:5620c2e0b4095466a9dcc5db517a220659986f1abb71d98dea5acab3dd7ed759",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989776/artifacts/16488944379"
+      }
+    ],
+    "legacyGameRegression": "Last exact archived regression dev.66; grouped, not repeated for dev.67."
+  },
+  "nativeDev67": {
+    "id": 48719989751,
+    "attempt": 1,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751",
+    "head_sha": "3d25500309077c8ae4104695e2d6f74311205047",
+    "conclusion": "failure",
+    "status": "completed",
+    "jobs": [
+      {
+        "name": "native-android",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "native-windows",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "android-emulator",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16490351914,
+        "name": "Liter-Native-Windows-Game",
+        "bytes": 94850160,
+        "expired": false,
+        "digest": "sha256:591427583e615e2802fcc82197711ca190621b0730d915420a5abb910ceffc01",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751/artifacts/16490351914"
+      },
+      {
+        "id": 16489532237,
+        "name": "Liter-Native-Android-Game",
+        "bytes": 532008,
+        "expired": false,
+        "digest": "sha256:a60b63c75cbb47aba8b236d952562336fcc87160f3c8e4d6cf382854210783c3",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48719989751/artifacts/16489532237"
+      }
+    ],
+    "finding": "Windows and signed APK jobs success. Emulator preflight raw ldd lacked bundled Qt/emulator library environment and exited before boot; actual emulator gameplay not accepted. Dev68 launches wrapper with accel-check."
+  }
+}

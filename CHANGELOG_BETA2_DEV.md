@@ -1,3 +1,7 @@
+## Dev.68 — блочные миры и пулы объектов
+
+Sparse chunks: batch/fill, greedy mesh, cross-chunk face removal, RLE save/stream, exact DDA, FPS cell collision, tested in CPU/WebGL Studio+HTML. 12 288 cells rendered with 3 objects/28 triangles. 1000 pool reuse cycles and stale reference isolation. Dev.67 Studio CI both passed, native Windows/APK builds passed, emulator host preflight corrected.
+
 ## dev.67 — ограниченный I/O, ZIP, HTTP/WebSocket и WebCrypto
 
 Возможности игры: explicit v3 policy, exact origin allowlist and user consent per run, no arbitrary host file/network proxy. HTTP CORS credentials omit/redirect error, ≤1 МиБ, timeout/cancel/quotas; generic WS text/binary queue, scoped handles, rate/max sockets, Stop cleanup. Native Studio actual user-chosen read/write IPC with atomic write, no filesystem paths to game, browser modal File input and real download (status requested, not false save). Safe bounded ZIP pack/unpack with CRC/headers/traversal/symlink/dup/overlap/UTF8+Base64, no extraction to disk. WebCrypto SHA256/HMAC/random and platform matrix. Actual local servers, deny-before-network, real GET/POST/WS, file/ZIP download and reopen, Electron real file bytes and invalid IPC refusal, editable example. LANG-15 и EXP-07 приняты.
