@@ -1,7 +1,7 @@
 'use strict';
 const semver=require('semver');
 const reserved=new Set(['__proto__','prototype','constructor','да','нет','пусто','пи','сам','база','локально','константа','если','иначе','конец','при','функция','ожидай','верни','класс','регистрируй']);
-const permissions=new Set(['runtime.commands','runtime.call','editor.tools','editor.code','log']);
+const permissions=new Set(['runtime.commands','runtime.call','runtime.events','runtime.objects.read','runtime.objects.write','runtime.components','runtime.resources','runtime.scenes','editor.tools','editor.code','storage','log']);
 const typeNames=new Set(['число','строка','логика','массив','словарь','любой','пусто']);
 const dictionary=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const identifier=v=>typeof v==='string'&&v.length<=72&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(v)&&!reserved.has(v);
@@ -49,11 +49,22 @@ function manifest(m,engineVersion){
   });return {name:c.name,description:c.description,params,returns:c.returns}
  });
  seen=new Set();const cleanTools=tools.map(t=>{if(!dictionary(t)||!identifier(t.name)||seen.has(t.name))throw Error('Некорректный инструмент аддона');seen.add(t.name);boundedString(t.label,120,'название инструмента');boundedString(t.description,1000,'описание инструмента');return {name:t.name,label:t.label,description:t.description}});
- return {schemaVersion:1,apiVersion:'1',id:m.id,name:m.name,version:m.version,engine:m.engine,namespace,entrypoints,dependencies,exports:exportTargets,permissions:m.permissions.slice(),assets:m.assets.slice(),commands:cleanCommands,tools:cleanTools}
+ const eventRows=m.events??[];if(!Array.isArray(eventRows)||eventRows.length>32||eventRows.length&&(!entrypoints.runtime||!m.permissions.includes('runtime.events')))throw Error('События требуют runtime.events');
+ let eventNames=new Set(),events=eventRows.map(e=>{if(!dictionary(e)||!identifier(e.name)||eventNames.has(e.name))throw Error('Некорректная подписка аддона');eventNames.add(e.name);boundedString(e.event,120,'имя события');return {name:e.name,event:e.event}});
+ const lifecycle=Object.create(null);if(m.lifecycle!==undefined&&!dictionary(m.lifecycle))throw Error('Некорректный lifecycle');
+ for(let [role,rows] of Object.entries(m.lifecycle||{})){if(!entrypoints[role]||!Array.isArray(rows)||rows.some(n=>!['activate','deactivate','dispose'].includes(n))||new Set(rows).size!==rows.length)throw Error('Некорректный lifecycle '+role);lifecycle[role]=rows.slice()}
+ const componentRows=m.components??[];if(!Array.isArray(componentRows)||componentRows.length>32||componentRows.length&&(!entrypoints.runtime||!m.permissions.includes('runtime.components')))throw Error('Компоненты требуют runtime.components');
+ let componentNames=new Set(),components=componentRows.map(c=>{if(!dictionary(c)||!identifier(c.name)||componentNames.has(c.name)||!Array.isArray(c.fields)||c.fields.length>32)throw Error('Некорректный компонент');componentNames.add(c.name);boundedString(c.description,1000,'описание компонента');let seen=new Set(),fields=c.fields.map(f=>{if(!dictionary(f)||!identifier(f.name)||seen.has(f.name)||!validType(f.type))throw Error('Некорректное поле компонента');seen.add(f.name);let out={name:f.name,type:f.type};if(Object.hasOwn(f,'default')){out.default=data(f.default);if(!typeOk(f.type,out.default))throw Error('Неверный default компонента')}return out});return {name:c.name,description:c.description,fields}});
+ let storage=null;if(m.storage!==undefined&&m.storage!==null){let v=m.storage;if(!m.permissions.includes('storage')||!dictionary(v)||!Number.isInteger(v.version)||v.version<1||v.version>1000||!dictionary(v.defaults)||v.migrate!==undefined&&typeof v.migrate!=='boolean')throw Error('Некорректная схема storage');storage={version:v.version,defaults:data(v.defaults),migrate:!!v.migrate}}
+ if(m.permissions.includes('storage')&&!storage)throw Error('Разрешение storage требует схемы storage');
+ return {schemaVersion:1,apiVersion:'1',id:m.id,name:m.name,version:m.version,engine:m.engine,namespace,entrypoints,dependencies,exports:exportTargets,permissions:m.permissions.slice(),assets:m.assets.slice(),commands:cleanCommands,tools:cleanTools,events,lifecycle,storage,components}
 }
 function sources(m,src){if(!dictionary(src))throw Error('Нет кода аддона');let out=Object.create(null);for(let [role,e] of Object.entries(m.entrypoints)){let row=src[role];if(!dictionary(row)||row.language!==e.language||typeof row.code!=='string'||row.code.length>262144||row.code.includes('\0'))throw Error('Некорректный код аддона '+role);out[role]={language:row.language,code:row.code}}if(Object.keys(src).some(r=>!Object.hasOwn(m.entrypoints,r)))throw Error('Необъявленный модуль аддона');return out}
 function args(command,input){if(!Array.isArray(input)||input.length>command.params.length)throw Error('Неверное число аргументов '+command.name);let result=[];for(let [i,p] of command.params.entries()){let v=i<input.length?data(input[i]):Object.hasOwn(p,'default')?data(p.default):undefined;if(v===undefined||!typeOk(p.type,v))throw Error('Параметр '+p.name+': ожидался '+p.type);result.push(v)}return data(result)}
 function result(command,value){value=data(value);if(!typeOk(command.returns,value))throw Error('Команда '+command.name+': ожидался результат '+command.returns);return value}
+function componentData(component,input){if(!dictionary(input))throw Error('Данные компонента должны быть словарём');let value=data(input),out=Object.create(null),known=new Set(component.fields.map(f=>f.name));for(let k of Object.keys(value))if(!known.has(k))throw Error('Неизвестное поле компонента: '+k);
+ for(let f of component.fields){let v=Object.hasOwn(value,f.name)?value[f.name]:Object.hasOwn(f,'default')?data(f.default):undefined;if(v===undefined||!typeOk(f.type,v))throw Error('Поле '+f.name+': ожидался '+f.type);out[f.name]=v}return data(out)
+}
 function ordered(lock,{enabledOnly=true}={}){
  const ids=Object.keys(lock),out=[],visiting=new Set(),done=new Set();if(ids.length>32)throw Error('До 32 пакетов аддонов проекта');
  function visit(id){if(done.has(id))return;if(visiting.has(id))throw Error('Цикл зависимостей аддонов');const row=lock[id];if(!row||!packageId(id))throw Error('Нет зависимости '+id);if(enabledOnly&&row.kind==='code'&&!row.enabled)throw Error('Зависимость отключена: '+id);visiting.add(id);
@@ -62,4 +73,4 @@ function ordered(lock,{enabledOnly=true}={}){
  }
  for(let id of ids)if(!enabledOnly||lock[id].kind!=='code'||lock[id].enabled)visit(id);return out
 }
-module.exports={manifest,sources,args,result,data,ordered,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true}),compareVersions:(a,b)=>semver.compare(a,b)};
+module.exports={manifest,sources,args,result,data,componentData,ordered,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true}),compareVersions:(a,b)=>semver.compare(a,b)};

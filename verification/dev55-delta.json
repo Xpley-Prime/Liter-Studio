@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0-beta.2.dev.55",
+  "scope": "Локальная приёмка dev.55, итоговая CI не завершена",
+  "filesLF": {
+    "index.html": "65b11552de5295acc49786e4410ff2f7e0fe50de6728678df48b11542639b20c",
+    "engine/addon-contract.cjs": "1803836a86c0341dfbdd7c36d76b3d539e804fa2475285ff1511f970d8143084",
+    "tests/beta2-addon-lifecycle.cjs": "51565d2d2644eaa185fe2ddf4f3de3d0898c920a7f86a40c405a21e0a9c6bde4",
+    "tests/beta2-addon-objects.cjs": "4132f5883c98bf95b06c19f09ba27005ced0c0c3133eb5245919eb6204195862"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-addon-lifecycle.cjs",
+      "exitCode": 0,
+      "finding": "10 cycles, independent JS/Liter storage/event, activation and shutdown counts, migration/rollback, distinct exported game storage."
+    },
+    {
+      "command": "node tests/beta2-addon-objects.cjs",
+      "exitCode": 0,
+      "finding": "Actual scene objects, typed component, protected deletion, foreign/stale handle rejection, asset metadata, scene transition and cleanup."
+    },
+    {
+      "command": "node tests/beta2-addon-sandbox.cjs",
+      "exitCode": 0,
+      "finding": "Isolation and quota regression."
+    },
+    {
+      "command": "node tests/beta2-addon-market.cjs --browser",
+      "exitCode": 0,
+      "finding": "Existing real packages and standalone HTML regression."
+    },
+    {
+      "command": "node tests/beta2-addon-update.cjs",
+      "exitCode": 0,
+      "finding": "Update, rollback and safe-mode regression."
+    },
+    {
+      "command": "node tests/beta2-addon-devmode.cjs",
+      "exitCode": 0,
+      "finding": "Local Electron addon developer workspace regression."
+    }
+  ],
+  "measurements": {
+    "enableDisableCycles": 10,
+    "remainingFramesAfterStop": 0,
+    "activeWorkersAfterStop": 0,
+    "storagePerRoleMaxBytesApprox": 65536
+  },
+  "limitations": [
+    "No hard heap limit. Metadata only for resources; no arbitrary asset bytes. Object fields and creation types limited. Editor panels, menu, inspectors, import/export and network extensions open."
+  ]
+}

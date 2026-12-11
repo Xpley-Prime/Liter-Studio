@@ -916,11 +916,11 @@
       "acceptance": "Эквивалентные аддоны на Литере и JS регистрируют команду и панель; совместимость API проверяется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Проверено: общий registry команд и инструментов с типами/defaults, JS/Liter одинаковый RPC и editor insertion. Компоненты, checked engine handles, events, resources/scenes, произвольные панели, import/export и network extensions ещё открыты.",
-      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
-      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "finding": "Общий registry JS/Liter, команды/инструменты/типы, checked object handles, ограниченные read/write/create/delete, scoped events, типизированные компоненты, resource metadata, сценарные переходы через реальный игровой API. Произвольные панели, menu/inspector, custom import/export и network пока открыты.",
+      "source": "engine/addon-contract.cjs; index.html (AddonSandbox53, addonEventDispatch55, addonObjectCapability55, addonResourcesCapability55, addonScenesCapability55)",
+      "test": "tests/beta2-addon-objects.cjs; tests/beta2-addon-market.cjs; tests/beta2-addon-sandbox.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
+      "verification": "Частично проверенная интеграция, остальное открыто."
     },
     {
       "id": "SDK-05",
@@ -944,13 +944,13 @@
       "title": "Жизненный цикл",
       "requirement": "Install metadata без исполнения, activate/deactivate/dispose, scoped subscriptions/resources, idempotent hot disable, storage namespace, versioned migrations.",
       "acceptance": "10 циклов enable/disable без утечки listeners, отключённый аддон не получает события, данные другого недоступны.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Install metadata не исполняет код; разрешение требуется при запуске runtime/editor, stop/disable/uninstall/project restore освобождают workers, timeout прекращает зависание. Scoped storage, callbacks событий, миграции и 10-цикловый тест ещё открыты.",
-      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
-      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
+      "finding": "Install не исполняет код; activate/deactivate/dispose, scoped events/objects/components, идемпотентное закрытие Worker, изолированное хранилище по пакету/роли, schema version и миграция, rollback восстанавливает storage. 10 реальных циклов enable/play/stop/disable, без оставшихся iframe, выключенные пакеты не получают события, данные других недоступны; проверено сохранение HTML и раздельные игры.",
+      "source": "engine/addon-contract.cjs; index.html (AddonSandbox53, addonEventDispatch55, addonObjectCapability55, addonResourcesCapability55, addonScenesCapability55)",
+      "test": "tests/beta2-addon-lifecycle.cjs; tests/beta2-addon-objects.cjs; tests/beta2-addon-sandbox.cjs",
+      "acceptance_passed": true,
+      "verification": "Реальные .teraddon, Studio/browser game, десять циклов lifecycle, миграция и экспорт HTML."
     },
     {
       "id": "SDK-07",
@@ -961,11 +961,11 @@
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
       "status": "partial",
       "priority": "P1",
-      "finding": "ADDON_SDK_DEV.md описывает фактический API, типы, разрешения, оба языка, update/rollback/safe mode и dev-mode build. Полный справочник после компонентов/events/storage/migrations/panels/import/export.",
-      "source": "index.html (commitAddonReplacement54, rollbackAddon54, showAddonFailure54, openAddonDev54); desktop/addon-package.cjs (buildAddon)",
-      "test": "tests/beta2-addon-update.cjs; tests/beta2-addon-devmode.cjs",
+      "finding": "ADDON_SDK_DEV.md документирует фактически работающий RPC, два языка, версии/rollback/dev-mode, lifecycle, scoped storage/events, handles, components/resources/scenes. Полная документация после расширений editor/export/network.",
+      "source": "engine/addon-contract.cjs; index.html (AddonSandbox53, addonEventDispatch55, addonObjectCapability55, addonResourcesCapability55, addonScenesCapability55)",
+      "test": "tests/beta2-addon-lifecycle.cjs; tests/beta2-addon-objects.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная локальная документация."
+      "verification": "Частично проверенная интеграция, остальное открыто."
     },
     {
       "id": "SDK-08",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.54",
+  "build": "1.0.0-beta.2.dev.55",
   "counts": {
-    "partial": 34,
-    "verified": 41,
+    "partial": 33,
+    "verified": 42,
     "implemented_pending_acceptance": 0,
     "not_started": 3
   }
