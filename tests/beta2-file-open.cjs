@@ -1,4 +1,5 @@
 const path=require('node:path'),os=require('node:os'),fs=require('node:fs/promises'),assert=require('node:assert/strict');
+const Codec=require('../engine/project-codec.cjs');
 const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:util'),{_electron:electron}=require('playwright-core');
 (async()=>{
  const root=path.resolve(__dirname,'..'),temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-open-'));
@@ -8,7 +9,7 @@ const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:u
  const args=[...(source?[root]:[]),...(shell?[]:['--user-data-dir='+path.join(temp,'profile')])];
  const textFile=path.join(temp,'русский скрипт.ter'),projectFile=path.join(temp,'новая игра.terproj'),packageFile=path.join(temp,'пример маяка.teraddon');
  const project={version:2,name:'база.ter',code:'пиши 51',scripts:[],controls:[],assets:[]};
- await fs.writeFile(textFile,'пиши 41');await fs.writeFile(projectFile,JSON.stringify(project));await fs.copyFile(path.join(root,'EXAMPLES','Маяк.teraddon'),packageFile);
+ await fs.writeFile(textFile,'пиши 41');await fs.writeFile(projectFile,Codec.encode(project).text);await fs.copyFile(path.join(root,'EXAMPLES','Маяк.teraddon'),packageFile);
  let app;
  async function open(file){
   if(shell){
@@ -30,7 +31,7 @@ const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:u
   try{await p.waitForFunction(()=>code.value==='пиши 51'&&document.activeElement===code)}
   catch(error){
    const state=await p.evaluate(()=>({code:code.value,focus:document.activeElement?.id,busy:workspaceBusy12,
-    handling:handlingFile26,pending:fileNotice26,modals:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),log:document.getElementById('log').innerText}));
+    error:document.getElementById("workspaceError12")?.innerText,modals:[...document.querySelectorAll('dialog[open]')].map(d=>d.id),log:document.getElementById('log').innerText}));
    throw Error('Повторное открытие после отмены: '+JSON.stringify({prompts,...state}),{cause:error});
   }
   assert.equal(await p.evaluate(()=>running),false);
@@ -52,8 +53,8 @@ const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:u
    await q.waitForFunction(()=>running&&engine.api.есть('башня'));
   }finally{await browser.close()}
   await p.keyboard.press('Control+s');
-  let saved;for(let i=0;i<90;i++){saved=JSON.parse(await fs.readFile(projectFile,'utf8'));if(saved.addonLock)break;await new Promise(r=>setTimeout(r,70))}
-  assert.equal(saved.addonLock['liter.example.beacon'].sha256,stats.hash);assert.ok(prompts>=2);assert.equal(app.windows().length,1);
+  let saved;for(let i=0;i<90;i++){const file=JSON.parse(await fs.readFile(projectFile,'utf8'));assert.equal(file.version,3);saved=Codec.decode(file);if(saved.addonLock?.['liter.example.beacon'])break;await new Promise(r=>setTimeout(r,70))}
+  assert.equal(saved.addonLock['liter.example.beacon'].sha256,stats.hash);assert.ok(saved.code.includes('liter.example.beacon/маяк.obj'));assert.ok(prompts>=2);assert.equal(app.windows().length,1);
   console.log((shell?'Windows ShellExecute':'Second-instance argv')+' PASS: initial TER, Cyrillic path with spaces, dirty cancellation, TERPROJ, separate addon consent, real model import, correct save target, one Studio window.');
  }finally{try{await app?.close()}finally{await fs.rm(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200})}}
 })().catch(error=>{console.error(error);process.exitCode=1});

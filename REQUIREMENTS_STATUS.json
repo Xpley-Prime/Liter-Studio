@@ -1034,13 +1034,13 @@
       "title": "Яндекс Игры",
       "requirement": "Отдельный профиль HTML ZIP, host SDK init/ready/gameplay lifecycle, visibility/pause ads, auth/cloud saves, language, leaderboards/purchases при использовании, mock adapter, graceful errors; сверить действующие официальные правила при реализации.",
       "acceptance": "ZIP открывается в платформенном тестовом окружении, SDK mock tests, реклама не оставляет звук/ввод активным, внешние правила проверены перед публикацией.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Интеграция Яндекс Игр не реализована.",
-      "source": null,
-      "test": null,
+      "finding": "Real Yandex ZIP with root index.html and relative SDK; strict init/LoadingAPI/gameplay, nested pauses and pointer lock release, auth/cloud save, ads/reward callbacks, purchase token lifecycle, current leaderboard namespace and rate limits. Studio and standalone browser SDK test double pass, desktop clock pass. Official dev proxy 0.0.2 served HTTP 200 via local HTTPS direct requests; browser navigation blocked by host certificate checker HTTP 499. No platform draft, real ads, payments, cloud, leaderboard or moderation verified.",
+      "source": "engine/yandex-bridge.cjs; index.html (initYandex63, yandexApi63, downloadYandex63, gameClockApi63)",
+      "test": "tests/beta2-yandex-unit.cjs; tests/beta2-yandex.cjs; tests/beta2-yandex.cjs --desktop-clock",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev63-delta.json; YANDEX_DEV.md"
     },
     {
       "id": "EXP-05",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.62",
+  "build": "1.0.0-beta.2.dev.63",
   "counts": {
-    "partial": 28,
+    "partial": 29,
     "verified": 49,
     "implemented_pending_acceptance": 0,
-    "not_started": 1
+    "not_started": 0
   }
 }

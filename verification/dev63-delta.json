@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0-beta.2.dev.63",
+  "scope": "local integration and unit; CI pending",
+  "filesLF": {
+    "index.html": "517305e3449eeda2ae7e4f375728f463d0529d6abc87d60830e1c82b096549f7",
+    "engine/yandex-bridge.cjs": "f2f141a7d050a034d1fc147915f0c63d3f0b19ea799766f967409c9a1099e10a",
+    "engine/export-contract.cjs": "b33ba3469a2f16091a5fb8ecf82b800fc6aec98a9e54a654949be42b983c7571",
+    "engine/addon-contract.cjs": "20e4a47ee7592c39e1c5e062bb17abe95ec00970b23b92fe37781f910c1627a2",
+    "tests/beta2-yandex-unit.cjs": "c42e405a6a9ab61f02929342a17ef849e947fb5bddfc176a50fbe19a340011b3",
+    "tests/beta2-yandex.cjs": "09a505d52d26f82c7922866685b3ed1b7bc7aa679661059c3543f292774728a4",
+    "tests/beta2-file-open.cjs": "8f93925feb604804e0bf7f688179163f9f7f43c6d1647cd5e887b78d9814072e",
+    "tools/embed-yandex.cjs": "8f351415f14214f7e9875396499d6d6ca9acfdf71f7f73cc20541c7529668766"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-yandex-unit.cjs",
+      "exitCode": 0,
+      "finding": "4/4: lifecycle, nested pause, actual reward callback, modal lock, timeouts; cloud/purchase/leaderboard quota and authorization."
+    },
+    {
+      "command": "node tests/beta2-yandex.cjs",
+      "exitCode": 0,
+      "finding": "Browser actual clock, movement, real looping WAV; exported ZIP and HTTP mock SDK, including missing SDK refusal, lifecycle, auth, ads, cloud, purchase and leaderboard. Mock not production."
+    },
+    {
+      "command": "node tests/beta2-yandex.cjs --desktop-clock",
+      "exitCode": 0,
+      "finding": "Electron actual GUI clock, pause and resume WAV, scale 0/.5, real time, stop resets."
+    },
+    {
+      "command": "node tests/beta2-file-open.cjs --source",
+      "exitCode": 0,
+      "finding": "Actual second-instance argv and saved v3 lock/code, dirty cancel, distinct addon consent, actual project/export model."
+    },
+    {
+      "command": "node tests/beta2-hot-reload.cjs",
+      "exitCode": 0,
+      "finding": "Actual existing hot reload regression passes with global clock/audio introduced."
+    },
+    {
+      "command": "node tests/beta2-audio-mixer.cjs",
+      "exitCode": 0,
+      "finding": "Mixer regression passes with global clock/audio introduced."
+    }
+  ],
+  "external": [
+    {
+      "command": "npx --yes @yandex-games/sdk-dev-proxy -p ../yandex-dev63-export --dev-mode=true --port 18763 --log=false",
+      "result": "Official proxy 0.0.2 running, curl direct localhost HTTPS index.html and sdk.js HTTP 200; browser Edge & Chrome HTTPS HTTP 499 host certificate checker. No production acceptance."
+    }
+  ]
+}

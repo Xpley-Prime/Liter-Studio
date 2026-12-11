@@ -43,6 +43,8 @@ jobs:
       - run: node tests/beta2-project-manager.cjs
       - run: node --test tests/beta2-hot-reload-unit.cjs
       - run: node tests/beta2-hot-reload.cjs
+      - run: node --test tests/beta2-yandex-unit.cjs
+      - run: node tests/beta2-yandex.cjs
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-crash-draft.cjs
@@ -190,6 +192,8 @@ jobs:
           node tests/beta2-project-manager.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-hot-reload.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-yandex.cjs --desktop-clock
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-level-components.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

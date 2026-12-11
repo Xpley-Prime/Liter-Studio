@@ -1,0 +1,12 @@
+{
+  "run": 48707684819,
+  "sha": "60b5aa18f1528f0c1e9c38be7668eb650b3d7dde",
+  "status": "failure",
+  "jobs": {
+    "studio-windows": "success",
+    "installed-windows": "failure"
+  },
+  "failedStep": "Install and exercise Studio on a fresh Windows runner",
+  "log": "TypeError: Cannot read properties of undefined (reading liter.example.beacon) at tests/beta2-file-open.cjs:56:31",
+  "diagnosis": "Test opened v2 and then expected v2 top-level addonLock and overwrite of legacy source; new v3 migration intentionally saves copy. Updated association test to actual canonical v3 and decoded lock+code. Source argv test passed after correction. Not accepted release."
+}

@@ -11,7 +11,7 @@ function settings(raw={},base=defaults){
  if(!Number.isInteger(out.versionCode)||out.versionCode<1||out.versionCode>2100000000)throw Error('Неверный Android versionCode');
  if(typeof out.id!=='string'||out.id.length>120||!/^([a-z][a-z0-9_]*\.)+[a-z][a-z0-9_]*$/.test(out.id))throw Error('Android ID: например org.liter.game');
  if(!Number.isInteger(out.width)||out.width<320||out.width>3840||!Number.isInteger(out.height)||out.height<200||out.height>2160)throw Error('Разрешение 320..3840 × 200..2160');
- if(typeof out.fullscreen!=='boolean'||typeof out.fixedAspect!=='boolean'||typeof out.pwa!=='boolean'||!['landscape','portrait','unspecified'].includes(out.orientation)||!['low','standard','high'].includes(out.quality)||!['web','win','android','kit'].includes(out.target))throw Error('Неверный экран, качество или платформа');
+ if(typeof out.fullscreen!=='boolean'||typeof out.fixedAspect!=='boolean'||typeof out.pwa!=='boolean'||!['landscape','portrait','unspecified'].includes(out.orientation)||!['low','standard','high'].includes(out.quality)||!['web','yandex','win','android','kit'].includes(out.target))throw Error('Неверный экран, качество или платформа');
  if(!['pad','crop'].includes(out.iconMode))throw Error('Неизвестный режим иконки');if(out.icon!==null&&!safe(out.icon,1,200))throw Error('Неверный ресурс иконки');return out
 }
 function profilePatch(raw,base,target){
