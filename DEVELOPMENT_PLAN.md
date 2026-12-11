@@ -161,3 +161,7 @@
 ## После dev.69
 
 - LANG-17 прошёл (55/78); raw сравнение 0.9 с одинаковыми workload/scene и assertions. Реальное отсечение и AST cache. Следующий этап: K03/K06–K10/K12, stale properties, nonfinite arithmetic, negative security/runtime tests, API inventory 0.9 и документация.
+
+## Дополнение от владельца после dev.70
+
+MULTIPLAYER_BETA2_ADDENDUM.md: Host & Play Windows EXE, LAN auto room discovery, async room API, Internet direct/relay/codes, dynamic authority/server Liter, host migration, platform matrix and 15 actual tests. Preserve dev.57 protocol compatibility and sandbox. Prioritize staged Host & Play; no Rust/WGPU.

@@ -241,11 +241,11 @@
       "acceptance": "K03,K06–K10,K12 из KNOWN_ISSUES проверены; строка с = парсится, stale handle диагностирован, зависший скрипт останавливается.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Есть ошибки и квоты; полный аудит K03/K06–K10/K12 не завершён.",
-      "source": "index.html:293",
-      "test": "tests/foundation10.test.cjs",
+      "finding": "K03/K06–K10/K12 проверены через runtime/реальную игру. Защищённые константы, stale direct member/API, проверка записи и атомарность, конечные числа, NPC target overload, изменяемый JSON dictionary, file/line/statement column/stack, action/recursion/task/value limits и cancel/dispose, восстановление после бесконечного цикла. Общий лимит reachable script heap и полный стресс безопасности остаются открыты.",
+      "source": "index.html (reservedConstant70, finiteValue70, checkedWrite33, validateMember70, compileSource35, errorDetails35)",
+      "test": "tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-errors.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "K03/K06–K10/K12 и остановка зависшего скрипта подтверждены; полный memory/hostile audit не завершён."
     },
     {
       "id": "LANG-17",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.69",
+  "build": "1.0.0-beta.2.dev.70",
   "counts": {
     "partial": 23,
     "verified": 55,

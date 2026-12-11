@@ -1,0 +1,39 @@
+{
+  "build": "1.0.0-beta.2.dev.70",
+  "scope": "Local runtime safety accepted by specific tests, aggregate script memory quota and addendum still open.",
+  "filesLF": {
+    "index.html": "ade042cd6a537b0d7fee9724f42ea6ec972f60a6681516542e8f32fdfec23059",
+    "package.json": "e632d081a6cbcb4ab219d610e6268a7a1a93fb7131de8b82419f86b44be11337",
+    ".github/workflows/build.yml": "ea2e24ac34e4a3c8924ae691c43f1f56b729b41d13524b1491fffda2cfeba8ff",
+    "tests/beta2-runtime-safety.cjs": "f8dcf36e80ecef62139874d5507eb880fb27ef7e0c789d98d9b5b3f0cb524ab0",
+    "tests/beta2-runtime-safety-game.cjs": "36dfe96faea9d953b38c7479ad4a7ddb4b6cdd5345e4c9ba1255aed63253912c",
+    "MULTIPLAYER_BETA2_ADDENDUM.md": "de3fdc67a518d871b4b642ea9ae5af71cd27a735911aca49bc8c60e4fbb8ba16"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-runtime-safety.cjs",
+      "exitCode": 0,
+      "result": "5/5 K03/K10/K12, proto, runaway/action/array/task/string/recursion limits, cancel, source column/stack"
+    },
+    {
+      "command": "node tests/beta2-runtime-safety-game.cjs",
+      "exitCode": 0,
+      "result": "Studio and standalone HTML actual K06/K07/K08/K09/K10, NPC movement, atomic write, runaway Stop and restart"
+    },
+    {
+      "command": "node --test tests/language09.test.cjs tests/beta2-language.cjs tests/beta2-errors.cjs tests/beta2-class-members.cjs tests/beta2-compile-cache.cjs tests/beta2-hot-reload-unit.cjs",
+      "exitCode": 0,
+      "result": "44/44 regression"
+    },
+    {
+      "command": "node tests/studio10.cjs",
+      "exitCode": 0,
+      "result": "initial editor input, F6 and local projects"
+    },
+    {
+      "command": "node tests/beta2-legacy-projects.cjs ../Beta1-reference/10_TESTING/fixtures ../dev70-precommit-games.json",
+      "exitCode": 0,
+      "result": "4 original archived games passed before final minor location/metadata update; not exact commit acceptance"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+## Dev.70 — защита выполнения и расширенное ТЗ мультиплеера
+
+Verified original K03, K06–K10, K12 behavior, direct stale identity guards, finite numeric semantics, protected multidimensional writes, NPC target overload, source columns and runtime quotas/stop recovery. Actual Studio and standalone exported game. Added full owner Host & Play/LAN/relay/migration specification and separate open checklist, no unimplemented commands advertised.
+
 ## Dev.69 — реальное отсечение и сравнительные замеры
 
 CPU/WebGL culling, instancing filters, new actual submitted counters, exact same-pixel test, cached isolated AST, faster assignment, raw 0.9 comparison. LANG-17 accepted; 55/78 original. Native emulator AVD discovery corrected (dev.68 KVM usable but AVD not found before boot).

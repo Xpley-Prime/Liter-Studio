@@ -53,7 +53,8 @@ jobs:
       - run: node --test tests/beta2-capability-archive.cjs tests/beta2-capabilities-unit.cjs
       - run: node tests/beta2-capability-archive-game.cjs
       - run: node tests/beta2-capabilities-game.cjs
-      - run: node --test tests/beta2-voxel-world.cjs tests/beta2-compile-cache.cjs
+      - run: node --test tests/beta2-voxel-world.cjs tests/beta2-compile-cache.cjs tests/beta2-runtime-safety.cjs
+      - run: node tests/beta2-runtime-safety-game.cjs
       - run: node tests/beta2-frustum-render.cjs
       - run: node tests/beta2-voxel-game.cjs
       - run: node tests/beta2-object-pool.cjs
