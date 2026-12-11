@@ -1,7 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
-const fixtureDir=process.argv[2],reportFile=process.argv[3];
+const fixtureDir=process.argv[2],reportFile=process.argv[3],migrate=process.argv.includes('--migrate-v3');
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+const digest=v=>crypto.createHash('sha256').update(JSON.stringify(canonical(v))).digest('hex');
 if(!fixtureDir)throw Error('Укажите каталог исходных игровых .terproj');
 const cases={
  AetherBlade:async page=>{
@@ -49,7 +51,18 @@ const cases={
     await page.waitForFunction(()=>typeof engine!=='undefined'&&engine);
     const bytes=fs.readFileSync(path.resolve(fixtureDir,name+'.terproj'));
     entry.projectSha256=crypto.createHash('sha256').update(bytes).digest('hex');
-    const html=await page.evaluate(async p=>{await restoreProject(p);return gameHTML()},JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,'')));
+    const raw=JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''));let html;
+    if(migrate){
+     const text=await page.evaluate(async p=>{await restoreProject(p);return encodeProjectDisk60(pack(),null,true).text},raw),disk=JSON.parse(text),migrated=path.join(directory,name+'-v3.terproj');
+     fs.writeFileSync(migrated,text);assert.equal(disk.version,3);const decoded=require('../engine/project-codec.cjs').decode(JSON.parse(fs.readFileSync(migrated,'utf8')));
+     assert.equal(decoded.code,raw.code,'main script exact');assert.equal(digest(decoded.scripts),digest((raw.scripts||[]).filter(r=>r[0])),'secondary scripts exact');assert.equal(digest(decoded.assets),digest(raw.assets),'assets exact');assert.equal(digest(decoded.controls),digest(raw.controls||[]),'controls exact');
+     for(let key of ['sceneLibrary','levelPrefabs','particleEffects','textureClips','audioEdits50','audioDraft50','addonLock'])if(Object.hasOwn(raw,key))assert.equal(digest(decoded[key]),digest(raw[key]),key);
+     const info=await page.evaluate(async file=>{await restoreProject(file);let next=encodeProjectDisk60(pack(),null,true).file;return {projectUid:next.project.uid,entryUid:next.entryScriptUid,assets:next.assets.map(a=>a.uid),scripts:next.scripts.map(a=>a.uid),scenes:next.scenes.map(a=>a.uid)}},disk);
+     assert.equal(info.projectUid,disk.project.uid);assert.equal(info.entryUid,disk.entryScriptUid);assert.deepEqual(info.assets,disk.assets.map(a=>a.uid));assert.deepEqual(info.scripts,disk.scripts.map(a=>a.uid));assert.deepEqual(info.scenes,disk.scenes.map(a=>a.uid));
+     assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.resolve(fixtureDir,name+'.terproj'))).digest('hex'),entry.projectSha256);
+     entry.migration={from:raw.version,to:3,scripts:disk.scripts.length,assets:disk.assets.length,controls:decoded.controls.length,scenes:disk.scenes.length,stableIds:true,byteExactCode:true,assetsHash:digest(decoded.assets),originalUnchanged:true};
+     html=await page.evaluate(()=>gameHTML())
+    }else html=await page.evaluate(async p=>{await restoreProject(p);return gameHTML()},raw);
     const filename=path.join(directory,name+'.html');fs.writeFileSync(filename,html);
     await page.goto(pathToFileURL(filename).href);await page.locator('#gameStart').click();
     await page.waitForFunction(()=>running&&profiler20.snapshot().samples>=20,null,{timeout:45000});

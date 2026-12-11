@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0-beta.2.dev.60",
+  "scope": "Local integrated v3 and migration verification; version metadata changed afterwards, CI pending",
+  "filesLF": {
+    "index.html": "4632aee2af2648b9c229adcb07340b60a651c4673cc5eed573cd2483fcbc5b29",
+    "engine/project-codec.cjs": "f9831280d09a65c553f0d1da0526d7c8ee8c6816cc3999cca2821de27546568c",
+    "desktop/projects.cjs": "32b6cd56a6fe627ef88e9a3a59d3e6f6224db063cad76fd8983fccaa02331865",
+    "desktop/main.cjs": "51ea444fa05d27059b57098204220528172ac407cd489d7d36e403ca8b107bdb",
+    "tests/beta2-project-codec.cjs": "3f028a289bbb700bd497e78c0ffdb1405fcbe09e045dcad5f1ff6ca6b86daa66",
+    "tests/beta2-project-v3.cjs": "9676a71f35f84b730bf94c3d70991b466dc2c77aea5be30696d31f6cd91693ea",
+    "tests/beta2-legacy-projects.cjs": "620208df95421b5b4c49ed9773e531b809694a90e69345824ebf978e3e51975e",
+    "tests/beta2-addon-sdk-starter.cjs": "3b6ef9356adcfca42c047b1b251beedb7d5bc2aec24c856dc6e3611d7bc04c4b",
+    "tests/foundation10.test.cjs": "82e13ece4532fdb635bf884c6b8cf55f478eb00fbc1c5805cdb08b81a7e6738c",
+    "tests/packaged-beta2.cjs": "2a49ef91bd95ce8858075b276cce5996a3f743719cab7107914a3c27ba1a08c6"
+  },
+  "testedMigrationSourceSha256": "2ea5f4fdd4d1d53792c1d27a4af28800a41eba14ebce1d680906c355890d7048",
+  "tests": [
+    {
+      "command": "node --test tests/beta2-project-codec.cjs",
+      "exitCode": 0,
+      "finding": "3 tests: v1/v2, exact managed scripts/unknown fields, material/clip/UUID refs and malformed schema, native catalog/backups."
+    },
+    {
+      "command": "node tests/beta2-project-v3.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Real browser GUI save/download/reopen, materials/timeline/prefab/particles/scenes, stable IDs on rename, game and atomic invalid ref rejection; native external v1 Save As v3 copy."
+    },
+    {
+      "command": "node tests/beta2-legacy-projects.cjs ../Beta1-reference/10_TESTING/fixtures ../dev60-migration-games.json --migrate-v3",
+      "exitCode": 0,
+      "finding": "Four original projects migrated and reopened, exact scripts/assets/controls, stable IDs/unchanged source and interactive gameplay; report included."
+    },
+    {
+      "command": "node --test tests/foundation10.test.cjs tests/beta2-save.test.cjs",
+      "exitCode": 0,
+      "finding": "11 tests: catalog/copy/backup, serialized saves/paths and language regression."
+    },
+    {
+      "command": "node tests/beta2-workspace-recovery.cjs",
+      "exitCode": 0,
+      "finding": "Old IndexedDB upgrade and independent recovery, responsive OBJ loading."
+    },
+    {
+      "command": "node tests/beta2-crash-draft.cjs",
+      "exitCode": 0,
+      "finding": "Real renderer crash/restart and complete draft recovery."
+    },
+    {
+      "command": "node tests/packaged-beta2.cjs --source",
+      "exitCode": 0,
+      "finding": "Local Electron isolation and corrupt catalog recovery into v3."
+    },
+    {
+      "command": "node tests/beta2-addon-sdk-starter.cjs",
+      "exitCode": 0,
+      "finding": "Fixed cross-zlib content comparison, actual packages and Help."
+    }
+  ],
+  "measurements": {
+    "legacyGamesPassed": 4,
+    "originalAssets": [
+      41,
+      34,
+      26,
+      23
+    ],
+    "invalidSchemaCases": 9,
+    "stableIds": true
+  },
+  "limitations": [
+    "Internal game runtime snapshot remains v2; v3 only persistence boundary. Complete editor undo/dirty close and final acceptance still open. Missing original Protocol00/LiterCraft fixtures not tested."
+  ]
+}

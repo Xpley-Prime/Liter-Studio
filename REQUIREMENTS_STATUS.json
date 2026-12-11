@@ -586,11 +586,11 @@
       "acceptance": "Создать и открыть 2 проекта, перезапуск сохраняет список, импорт старого .terproj не перезаписывает оригинал.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Каталог, roundtrip и фокус проверены; весь менеджер ещё не принят.",
-      "source": "index.html:1232",
-      "test": "tests/beta2-browser.cjs",
+      "finding": "Каталог native/browser сохраняет v3, отображает disk version, stable IDs, новый/импорт/открытие/rename/backup/recovery и portable Save As copy. Реальные тесты восстановления и пересохранения. Обложки/полная приёмка менеджера ещё открыты.",
+      "source": "desktop/projects.cjs; index.html (library10, drawCatalog10, encodeProjectDisk60)",
+      "test": "tests/foundation10.test.cjs; tests/studio10.cjs; tests/beta2-project-v3.cjs --desktop",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Частично проверенная реализация."
     },
     {
       "id": "UI-07",
@@ -616,11 +616,11 @@
       "acceptance": "Прервать запись, открыть последнюю валидную копию; undo изменения модели/GUI; не потерять несохранённый скрипт.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Проверены атомарная запись, отказ импорта, каталог резервных копий и восстановление кода, активного скрипта и ресурсов после падения процесса редактора. Общий undo для всех редакторов остаётся открытым.",
-      "source": "index.html:1221",
-      "test": "tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs",
+      "finding": "Атомарная запись v3, предыдущие байты .bak, независимая recovery copy, отказ повреждённого ref без применения, crash draft persistence (main/secondary/assets), save-as старого проекта без изменения оригинала, per-editor undo есть. Общая проверка всех редакторов и dirty close ещё открыта.",
+      "source": "desktop/projects.cjs; desktop/save-session.cjs; index.html (restoreProject, projectData)",
+      "test": "tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs; tests/beta2-project-v3.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Частично проверенная реализация."
     },
     {
       "id": "UI-09",
@@ -961,11 +961,11 @@
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Отдельный фактический ADDON_SDK_DEV.md: manifest/API/типы/permissions, обе оболочки, lifecycle/migrations/upgrade/rollback, экспортные ограничения/troubleshooting, полные source starters и готовые ZIP. Независимый тест повторно собрал byte-identical пакеты, установил, нашёл команды в основном Help, исполнил панели и команды.",
+      "finding": "Отдельный фактический SDK, manifest/API обеих оболочек, lifecycle/migration/export/troubleshooting, source starters. Тест собирает repeatable ZIP в одной среде, сверяет canonical manifest и source с готовым пакетом независимо от версии zlib, устанавливает, находит команды в Help и выполняет панели/игру.",
       "source": "ADDON_SDK_DEV.md; EXAMPLES/SDK_STARTER_JS; EXAMPLES/SDK_STARTER_LITER; tools/build-sdk-starters.cjs",
-      "test": "tests/beta2-addon-sdk-starter.cjs; tests/beta2-export-profiles.cjs",
+      "test": "tests/beta2-addon-sdk-starter.cjs",
       "acceptance_passed": true,
-      "verification": "Локальная интеграция обоих языков, реальные редакторские действия и HTML; SDK starter воспроизводимый."
+      "verification": "Локальная browser/Electron интеграция, точный код и данные, реальные игровые сценарии; CI следующего dev."
     },
     {
       "id": "SDK-08",
@@ -1124,13 +1124,13 @@
       "title": "Миграция проектов",
       "requirement": ".ter UTF-8, .terproj v1/v2 read, новый schema v3 предложен, atomic migration copy, сохранить assets/scripts/controls/rig, unknown fields или явная диагностика, stable IDs; no silent data loss.",
       "acceptance": "Открыть четыре fixtures, save as v3, reopen; сравнить количество скриптов/ресурсов/контролов и визуальное/игровое поведение.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "v1/v2 читаются; v3 и полная миграция отсутствуют.",
-      "source": "index.html:989",
-      "test": "tests/studio10.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": ".terproj v1/v2 read и v3 write, нормализованный schema/UUID refs, отдельные scenes/scripts/resources/settings/addons/extensions; сохранение exact managed/manual text, assets/controls/rig/unknown. Четыре исходные игры сохранены в копии v3, исходники не изменены, counts/hash и stable IDs after reopen, прежние игровые действия прошли. Electron external v1 → Save As v3 copy; browser/native catalog и backups; malformed refs не заменяют проект.",
+      "source": "engine/project-codec.cjs; index.html (encodeProjectDisk60, restoreProject); desktop/projects.cjs; desktop/main.cjs",
+      "test": "tests/beta2-project-codec.cjs; tests/beta2-project-v3.cjs --desktop; tests/beta2-legacy-projects.cjs --migrate-v3; verification/dev60-migration-games.json",
+      "acceptance_passed": true,
+      "verification": "Локальная browser/Electron интеграция, точный код и данные, реальные игровые сценарии; CI следующего dev."
     },
     {
       "id": "ARC-04",
@@ -1141,11 +1141,11 @@
       "acceptance": "Повреждённый JSON/OBJ/PNG/ZIP не вешает приложение; sandbox отрицательные тесты; отказ записи не портит исходник.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Валидация/atomic save/IPC есть; полный негативный аудит не завершён.",
-      "source": "index.html:989",
-      "test": "tests/beta2-save.test.cjs",
+      "finding": "v3 codec проверяет уникальность UUID и typed refs, scope/owner, unconsumed refs, поля, размеры, опасные extension keys; отказ до применения. Atomic catalog/backup и Save As копии, прежние проверки ZIP, Worker/IPC. Полный итоговый негативный аудит открытый.",
+      "source": "engine/project-codec.cjs; desktop/projects.cjs; index.html",
+      "test": "tests/beta2-project-codec.cjs; tests/beta2-project-v3.cjs; tests/beta2-save.test.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Частично проверенная реализация."
     },
     {
       "id": "ARC-05",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.59",
+  "build": "1.0.0-beta.2.dev.60",
   "counts": {
-    "partial": 30,
-    "verified": 46,
+    "partial": 29,
+    "verified": 47,
     "implemented_pending_acceptance": 0,
     "not_started": 2
   }

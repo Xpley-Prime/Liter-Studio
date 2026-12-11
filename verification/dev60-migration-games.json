@@ -1,0 +1,102 @@
+{
+  "sourceSha256": "2ea5f4fdd4d1d53792c1d27a4af28800a41eba14ebce1d680906c355890d7048",
+  "renderer": "Chromium WebGL SwiftShader",
+  "games": [
+    {
+      "name": "AetherBlade",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "1faa8b21c1e8895d84d09e73115f3d48ff1ddaf587993696cb8e28c20a23cb53",
+      "migration": {
+        "from": 2,
+        "to": 3,
+        "scripts": 1,
+        "assets": 41,
+        "controls": 11,
+        "scenes": 1,
+        "stableIds": true,
+        "byteExactCode": true,
+        "assetsHash": "853decf04e2f3a27b14e7dca7e94eeea5d6d682a1a861163b57177d7fd344474",
+        "originalUnchanged": true
+      },
+      "scenario": "Клавиша Q израсходовала выносливость на рывок.",
+      "running": true,
+      "frames": 21,
+      "objects": 233,
+      "mode": "WebGL"
+    },
+    {
+      "name": "MidnightShow_1.3",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "53658a2facc4a9536baf1b592b4705d866a1dd03625cb2619631539f5880f1b0",
+      "migration": {
+        "from": 2,
+        "to": 3,
+        "scripts": 1,
+        "assets": 34,
+        "controls": 0,
+        "scenes": 1,
+        "stableIds": true,
+        "byteExactCode": true,
+        "assetsHash": "fba7319aae4ac510bf930b0398ecd1c91b64557330b389fe3416e72305a2929a",
+        "originalUnchanged": true
+      },
+      "scenario": "Через меню начата ночь, кнопка двери изменила её состояние.",
+      "running": true,
+      "frames": 26,
+      "objects": 203,
+      "mode": "WebGL"
+    },
+    {
+      "name": "Station09",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "5373953679511cc1efc15939b6de6784393760bd00e13c359b0510dc9f92bde6",
+      "migration": {
+        "from": 2,
+        "to": 3,
+        "scripts": 1,
+        "assets": 26,
+        "controls": 0,
+        "scenes": 1,
+        "stableIds": true,
+        "byteExactCode": true,
+        "assetsHash": "8694628ffa2e6e6515a68ade7edf3ac59f18919b4d02042c688c9267dff80bcf",
+        "originalUnchanged": true
+      },
+      "scenario": "Клавиша F3 переключила отсечение в запущенной сцене.",
+      "running": true,
+      "frames": 21,
+      "objects": 449,
+      "mode": "WebGL"
+    },
+    {
+      "name": "Threshold",
+      "errors": [],
+      "pass": true,
+      "projectSha256": "58c11e6ae41ba230d93cd8404e7d55333fd26ae6c5c4cdcfef34c3d219035825",
+      "migration": {
+        "from": 2,
+        "to": 3,
+        "scripts": 1,
+        "assets": 23,
+        "controls": 0,
+        "scenes": 1,
+        "stableIds": true,
+        "byteExactCode": true,
+        "assetsHash": "c991e761ac2329b2f84f62ff0eb4f4e66e35625be53cc1929541ddc8ab034755",
+        "originalUnchanged": true
+      },
+      "scenario": "Настройки открыты, звук переключён, возвращено главное меню.",
+      "running": true,
+      "frames": 29,
+      "objects": 42,
+      "mode": "WebGL"
+    }
+  ],
+  "testedWorkingTree": true,
+  "baseCommit": "dd95f12111418c0b182afde9410af15a1abb9fee",
+  "releaseSourceSha256": "4632aee2af2648b9c229adcb07340b60a651c4673cc5eed573cd2483fcbc5b29",
+  "difference": "Только метаданные номера dev.59 → dev.60 после теста."
+}

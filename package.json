@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.59",
+  "version": "1.0.0-beta.2.dev.60",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -40,7 +40,8 @@
       "build/icon.png",
       "server/liter-server.cjs",
       "engine/net-protocol.cjs",
-      "engine/export-contract.cjs"
+      "engine/export-contract.cjs",
+      "engine/project-codec.cjs"
     ],
     "extraResources": [
       {

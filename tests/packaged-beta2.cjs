@@ -39,13 +39,13 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
   await p.keyboard.press('Control+End');await p.keyboard.insertText('\nпиши 3');
   assert.match(await p.locator('#code').inputValue(),/пиши 3$/);
   assert.equal(await fs.readFile(path.join(library,id+'.terproj'),'utf8'),'{');
-  assert.equal(JSON.parse(await fs.readFile(path.join(library,id+'.terproj.bak'),'utf8')).code,'пиши 1');
+  const backupDisk=JSON.parse(await fs.readFile(path.join(library,id+'.terproj.bak'),'utf8'));assert.equal(backupDisk.version,3);assert.equal(require('../engine/project-codec.cjs').decode(backupDisk).code,'пиши 1');
   const recoveredId=await p.evaluate(()=>managedId10);assert.notEqual(recoveredId,id);
   await p.evaluate(()=>{settings10.autosave=false;clearTimeout(savePending10)});
   await app.evaluate(({dialog})=>{dialog.showSaveDialog=async()=>{throw Error('Unexpected Save As for a catalog project')}});
   await p.keyboard.press('Control+s');
   const end=Date.now()+5000;
-  while(JSON.parse(await fs.readFile(path.join(library,recoveredId+'.terproj'),'utf8')).code!=='пиши 1\nпиши 3'){
+  while(require('../engine/project-codec.cjs').decode(JSON.parse(await fs.readFile(path.join(library,recoveredId+'.terproj'),'utf8'))).code!=='пиши 1\nпиши 3'){
    if(Date.now()>end)throw Error('Ctrl+S did not save the recovered project');await new Promise(resolve=>setTimeout(resolve,30));
   }
   assert.equal(await fs.readFile(path.join(library,id+'.terproj'),'utf8'),'{');

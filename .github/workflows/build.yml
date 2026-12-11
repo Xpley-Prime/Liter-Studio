@@ -38,6 +38,8 @@ jobs:
       - run: node tests/beta2-export-profiles.cjs
       - run: node tests/beta2-addon-sdk-starter.cjs
       - run: node tests/beta2-pwa.cjs
+      - run: node --test tests/beta2-project-codec.cjs
+      - run: node tests/beta2-project-v3.cjs
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-crash-draft.cjs
@@ -179,6 +181,8 @@ jobs:
           node tests/beta2-addon-devmode.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-network.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-project-v3.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-level-components.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

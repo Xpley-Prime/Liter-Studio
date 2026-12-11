@@ -1,0 +1,9 @@
+{
+  "sha": "dd95f12",
+  "run": 48703630410,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48703630410",
+  "status": "failure",
+  "job": "studio-windows",
+  "step": "Run node tests/beta2-addon-sdk-starter.cjs",
+  "finding": "AssertionError comparing compressed ZIP bytes produced by different Node/zlib environments. CI stopped before PWA/build artifacts. Local functional test passed. dev.60 compares canonical manifest/source and repeatable ZIP within one environment."
+}
