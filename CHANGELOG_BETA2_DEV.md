@@ -1,3 +1,11 @@
+## dev.65 — физические edge-состояния, настоящий сенсорный джойстик и безопасный SVG
+
+Единое InputState с независимыми sources keyboard/mouse/pad/touch, first/last edges, отпущена(), действие_отпущено(), событие отпущена:<key>, состояние доступно каждому обработчику и кадру. Left/right modifiers, autorepeat, focus reset + gamepad neutral, pause/lock reset. До четырёх контроллеров; реальные браузерные клавиши F6, actual mouse/pointer lock, virtual gamepad и Electron. Optional мобильный_джойстик()/ось_джойстика() с реальной аналоговой силой игрока; default arrows совместимы. CDP 900×600/390×844: две и три точки одновременно (movement/joystick, look, E), speed 2.05→4.00, cancel очищает ввод. ENG-09 принят; ENG-10 physical device ещё открыт.
+
+Файл→Параметры экспорта: import PNG/static SVG, безопасный XML allowlist, только локальные refs и bounded expansion, без внешних ресурсов/скриптов, raster ≤512. Общий decodeAsset тоже преобразует SVG в PNG; destination не перезаписывается, select preview, v3. Реальные пиксели gradient/use, 13 вредных/некорректных SVG и неверный PNG отказаны без сетевых запросов, HTML/PWA и native kit. EXP-05 partially (Android binary/device acceptance).
+
+Dev.64 native-windows exact CI passed, game artifact 16486424285. native-android job failed before build in setup-android@v3 (default obsolete package tools), emulator skipped; set explicit current platform-tools for both platforms. No fake APK claim.
+
 ## dev.64 — настоящий Windows EXE игры, нативное выделение платформ и Android acceptance pipeline
 
 Локальный Windows game builder исправлен: новый pinned electron-builder 26.18.0 / Windows ZIP toolset 1.1.0 вместо cross-platform archive с macOS symlinks, обычная Windows без elevation. Настоящий portable 94 813 045 байт запущен с пользовательской PE-иконкой (4 контрольных цвета), названием, версией, 960×600. Реальные клики переместили груз x=2 и изменили счёт 2; minimize заморозил время, restore продолжил игру. Sandbox/contextIsolation/webSecurity и nodeIntegration=false подтверждены на настоящем EXE. Permission request/check ограничены fullscreen и pointer lock. Верификация PE/APK перед атомарным выходным файлом, SHA-256, реальный cancel process tree, неблокирующая диагностика tools. Windows/Android paths создают только разрешённую платформу, kit обеих — отдельный режим. Экспортный пример v3.

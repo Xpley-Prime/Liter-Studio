@@ -404,13 +404,13 @@
       "title": "Ввод",
       "requirement": "Отдельные held/pressed/released состояния на кадр; edge доступен всем обработчикам и кадр, focus/blur сбрасывают состояния; разрешить F6 и прочие игровые клавиши, когда фокус игры; Stop через Studio.",
       "acceptance": "K01: одно нажатие видно в при и кадр, на следующем кадре false; F6 в игре не завершает тест; потеря фокуса не оставляет движение.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Физический ввод и edge проверены; released и все устройства ещё не закрыты.",
-      "source": "index.html:932",
-      "test": "tests/beta2-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Independent keyboard/mouse/gamepad/touch sources with first/last edge; pressed/released persist across every event/frame; actual F6 not ending game; physical KeyW with simulated Russian key; real browser mouse/pointer lock, repeated keydown, left/right modifiers, keyboard+virtual pad union, focus reset and controller neutral in browser/Electron. Legacy API compatible. Physical controller/OS layout hardware separately not accepted.",
+      "source": "engine/input-state.cjs; index.html (input65, physicalKey12, actionDown09, pollPad, loop)",
+      "test": "tests/beta2-input-state.cjs; tests/beta2-input-devices.cjs; tests/beta2-input-devices.cjs --desktop; tests/studio10.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev65-delta.json; INPUT_DEV.md"
     },
     {
       "id": "ENG-10",
@@ -421,11 +421,11 @@
       "acceptance": "Два пальца одновременно двигают и вращают камеру; кнопка не выделяет текст; landscape и portrait.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Pointer capture есть; физическое мультитач-устройство не проверялось.",
-      "source": "index.html:932",
-      "test": null,
+      "finding": "Optional real positionable analog joystick and old arrow controls, independent touch pointer capture for movement/look/action, true analog FPS speed, safe-area positioning and text selection suppression. Actual exported HTML using CDP touch input 900×600 and 390×844: two simultaneous touch points moved/rotated camera; three touch points joystick+look+E, speed 2.05→4.00, cancel released action and zero axis. Emulation not physical Android/iOS; physical device acceptance remains.",
+      "source": "index.html (stickSettings65, stickCoords65, actionStrength65, touchLook10, applyControls); engine/input-state.cjs",
+      "test": "tests/beta2-input-devices.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev65-delta.json; INPUT_DEV.md"
     },
     {
       "id": "ENG-11",
@@ -991,7 +991,7 @@
       "acceptance": "Собрать игру на Windows, открыть, проверить название/иконку, cancel не оставляет orphan process.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Real native Studio-generated portable EXE (94,813,045 bytes) built in Windows without symbolic-link privileges using game builder 26.18.0/toolset 1.1.0. Launched the exact EXE and played the game (two clicks, score=2 and object x=2; native minimize/restore continued third action). Windows associated icon pixels and VersionInfo matched custom PNG/title; 960x600, version 2.3.1, all renderer security flags verified. Actual build process+child cancellation. Final per-platform source isolation tested separately; exact CI build pending.",
+      "finding": "Real native Studio-generated portable EXE (94,813,045 bytes) built in Windows without symbolic-link privileges using game builder 26.18.0/toolset 1.1.0. Launched the exact EXE and played the game (two clicks, score=2 and object x=2; native minimize/restore continued third action). Windows associated icon pixels and VersionInfo matched custom PNG/title; 960x600, version 2.3.1, all renderer security flags verified. Actual build process+child cancellation. Final per-platform source isolation tested separately; exact CI build pending. Exact dev.64 native GitHub Actions windows job passed, separate downloadable game EXE artifact 16486424285.",
       "source": "desktop/builder.cjs; index.html (native build UI); tests/native-portable-run.cjs",
       "test": "tests/beta2-native-game.cjs --win; tests/build.test.cjs",
       "acceptance_passed": true,
@@ -1051,11 +1051,11 @@
       "acceptance": "Одна иконка проходит Windows/HTML/Android/PWA; reset и invalid input обрабатываются; основной логотип Studio не меняется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "PNG icon preview/reset, crop/pad (alpha 0/255), HTML favicon, Windows/Android kit PNG и PWA реальные 192/512 icons/manifest/installability. Нативные бинарники с этой иконкой и физическое устройство ещё не проверены. Dev.64: actual portable Windows EXE associated icon 32px confirmed four color regions from custom PNG, legacy/adaptive Android launcher generated. SVG import and actual Android icon/device acceptance still open.",
-      "source": "engine/export-contract.cjs; index.html (exportIcon58, pwaPNG59); desktop/builder.cjs",
-      "test": "tests/beta2-pwa.cjs; tests/beta2-export-profiles.cjs",
+      "finding": "PNG/SVG real icon picker: static allowlisted SVG transformed into raster PNG with local reference/complexity quotas, no script/foreignObject/external resources. Shared asset decode also canonicalizes SVG; valid gradient and local use real pixel proof, 13 unsafe SVG and invalid PNG refused with no remote request, duplicate non-overwrite, pad/crop, v3 restore, real favicon, PWA 192/512 and matching portable/Android kit PNG. Actual Windows PE icon verified dev.64 CI. Android compiled/emulator and physical icon acceptance still pending.",
+      "source": "engine/svg-icon.cjs; index.html (importExportIcon65, decodeAsset, exportIcon58); desktop/builder.cjs",
+      "test": "tests/beta2-svg-icon.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --win",
       "acceptance_passed": false,
-      "verification": "Частично проверенный pipeline; native binaries pending."
+      "verification": "verification/dev65-delta.json; verification/dev64-native-actions.json"
     },
     {
       "id": "EXP-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.64",
+  "build": "1.0.0-beta.2.dev.65",
   "counts": {
-    "partial": 28,
-    "verified": 50,
+    "partial": 27,
+    "verified": 51,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

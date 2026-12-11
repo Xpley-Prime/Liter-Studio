@@ -19,3 +19,7 @@ Debug APK проходит проверку ZIP/DEX/бинарного мани�
 ## Проверяемый пример
 
 EXAMPLES/NATIVE_EXPORT_SHOWCASE.terproj — редактируемый v3 проект, выбранная собственная иконка и test metadata. tests/beta2-native-game.cjs создаёт ту же игровую сцену и проверяет её в Studio до сборки; затем запускает реальный output. tests/build.test.cjs проверяет ошибки, валидность generated main, ограничение платформ, реальный cancel process tree. tests/beta2-native-android.py — приёмка на эмуляторе; physical device в этот тест не входит.
+
+## Фактический CI dev.64
+
+[Windows game artifact](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48713373511/artifacts/16486424285) от точного 501c6fe8f677154168a0c6ae3241992e3bac88e4: native-windows success, EXE 94 818 619 байт, actual UI+IPC build/play/icon/minimize/security. native-android не дошёл до APK (setup-android default устаревший tools); emulator skipped. В dev.65 указан platform-tools явно. Не считать Android принятым.

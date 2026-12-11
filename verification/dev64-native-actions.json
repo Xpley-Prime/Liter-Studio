@@ -1,0 +1,23 @@
+{
+  "sha": "501c6fe8f677154168a0c6ae3241992e3bac88e4",
+  "run": 48713373511,
+  "workflowStatus": "failure",
+  "jobs": {
+    "native-windows": "success",
+    "native-android": "failure",
+    "android-emulator": "skipped"
+  },
+  "windowsGame": {
+    "artifactId": 16486424285,
+    "zipBytes": 94829168,
+    "zipSha256": "f05d1e477016bd072f6c5d100862aab7f0c7c75f27e46f1541225b494fad3674",
+    "exeBytes": 94818619,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48713373511/artifacts/16486424285",
+    "finding": "Exact source actual Studio UI/IPC build; portable EXE launched, icon pixels and VersionInfo, minimize/restore, score and position, renderer sandbox."
+  },
+  "android": {
+    "failedStep": "Run android-actions/setup-android@v3",
+    "error": "Warning: Failed to find package 'tools'; sdkmanager.bat exit 1",
+    "finding": "Before APK build; explicit packages platform-tools replaces default. No APK/emulator acceptance."
+  }
+}

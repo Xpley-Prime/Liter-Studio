@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0-beta.2.dev.65",
+  "scope": "local unit/browser/Electron; exact dev.64 native Windows CI evidence; dev.65 CI pending",
+  "filesLF": {
+    "index.html": "298fbb2901a8db5572cb9e815906d51d1ceb66191fad583582f784fddffd2d6c",
+    "engine/input-state.cjs": "540f5bd3bdc1d38e158a08fd00ffe100f420a90d372bf9ead06fad7d94b2083d",
+    "engine/svg-icon.cjs": "a999c4b6359fcfd414004ebe4ecdf0dcb5110c43adc331b76d40157f58fa2be6",
+    "tools/embed-input.cjs": "b70d02c87e6ab9d1a5024ed0783f83df1b9b1005c6d7c43ab1e89fb832054e67",
+    "tools/embed-svg-icon.cjs": "8dc3879088f1dc608f96e91a92cff15e1554a247b6e5d33070c4871ae37ba38d",
+    "tests/beta2-input-state.cjs": "992e454af906270e1f330c276ec768ea85df2c6f3214e35f45fc67375b1078eb",
+    "tests/beta2-input-devices.cjs": "fc4ef2b5a2606e53c89a5c0f98e344e7bc2316aef4c0a76bd645f4b8e1bec8b3",
+    "tests/beta2-svg-icon.cjs": "725056fb9afae1549aab2e8c1410e0d811c6bacb059452fee52af07031a5d71f",
+    ".github/workflows/build.yml": "92ec7f17f8b061a5a2ed244709e37d52e816a9d5e405d0e5a8e2efc49e5791bb",
+    ".github/workflows/native-game.yml": "b9877858726c5dac13e2fba7b45b4c064878117e27f50677de5e0b50efd61758"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-input-state.cjs",
+      "exitCode": 0,
+      "finding": "3/3 first/last source edges, both edges in quick tap, multiple modifiers and touch reset"
+    },
+    {
+      "command": "node tests/beta2-input-devices.cjs",
+      "exitCode": 0,
+      "finding": "Browser key event and frame edge, simulated Russian key value and actual F6, pointer lock mouse, virtual controller + keyboard source union, focus neutral, default and analog multi-touch on 900×600 and 390×844; three touch points speed 2.05→4.00. Emulated physical devices."
+    },
+    {
+      "command": "node tests/beta2-input-devices.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Electron actual keyboard/virtual gamepad source integration and reset"
+    },
+    {
+      "command": "node tests/beta2-svg-icon.cjs",
+      "exitCode": 0,
+      "finding": "Actual SVG gradient/local use pixels, PNG, 13 unsafe SVGs and invalid PNG denied, no external requests, shared asset SVG canonicalization, crop/pad, v3/HTML/PWA/native kit"
+    },
+    {
+      "command": "node tests/studio10.cjs",
+      "exitCode": 0,
+      "finding": "Existing keyboard/F6, catalog, texture/undo/save and theme regression"
+    },
+    {
+      "command": "node tests/beta2-yandex.cjs",
+      "exitCode": 0,
+      "finding": "Existing pause, clock, media and SDK-double integration after input state patch"
+    },
+    {
+      "command": "node tests/beta2-gui.cjs",
+      "exitCode": 0,
+      "finding": "Existing GUI pointer drag, Escape, anchors, native fields, preview character regressions"
+    },
+    {
+      "command": "node tests/beta2-export-profiles.cjs",
+      "exitCode": 0,
+      "finding": "Existing export profiles and kit metadata regression"
+    }
+  ],
+  "nativeCI": {
+    "sha": "501c6fe8f677154168a0c6ae3241992e3bac88e4",
+    "run": 48713373511,
+    "workflowStatus": "failure",
+    "jobs": {
+      "native-windows": "success",
+      "native-android": "failure",
+      "android-emulator": "skipped"
+    },
+    "windowsGame": {
+      "artifactId": 16486424285,
+      "zipBytes": 94829168,
+      "zipSha256": "f05d1e477016bd072f6c5d100862aab7f0c7c75f27e46f1541225b494fad3674",
+      "exeBytes": 94818619,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48713373511/artifacts/16486424285",
+      "finding": "Exact source actual Studio UI/IPC build; portable EXE launched, icon pixels and VersionInfo, minimize/restore, score and position, renderer sandbox."
+    },
+    "android": {
+      "failedStep": "Run android-actions/setup-android@v3",
+      "error": "Warning: Failed to find package 'tools'; sdkmanager.bat exit 1",
+      "finding": "Before APK build; explicit packages platform-tools replaces default. No APK/emulator acceptance."
+    }
+  },
+  "unverified": [
+    "physical controllers and mobile devices",
+    "Android APK/emulator pipeline restarted with updated SDK package list",
+    "production Yandex draft",
+    "remaining audit entries"
+  ]
+}

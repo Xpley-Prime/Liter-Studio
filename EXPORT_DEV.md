@@ -1,4 +1,4 @@
-# Экспорт игр — фактические возможности dev.64
+# Экспорт игр — фактические возможности dev.65
 
 Это промежуточный справочник. EXE/APK не считаются собранными только потому, что получены исходники сборки.
 
@@ -42,3 +42,7 @@ tests/beta2-pwa.cjs проверил настоящий ZIP, PNG 192/512, localh
 ## Нативный export dev.64
 
 Настоящий portable Windows EXE проверен, Windows builder без symlink privilege; Android pipeline ожидает фактического результата. Подробности [NATIVE_EXPORT_DEV.md](NATIVE_EXPORT_DEV.md).
+
+## Безопасный SVG/PNG (dev.65)
+
+В настройках экспорта «Импорт PNG / безопасного SVG» добавляет новый общий PNG ресурс и выбирает его, не заменяя существующий. PNG до 8 МиБ, 1..4096 на входе, raster max512. SVG до 256 КиБ: поддержаны статические формы/группы, path, gradient, clip/mask, text, локальный use и whitelist presentation/style. Запрещены script/event attrs, внешние URL/images, animation/filter, foreignObject, DTD/entities, stylesheet, неизвестные/циклические refs, excessive nodes/path/expansion. В проект не сохраняется исходный SVG, только raster PNG; общая загрузка SVG image data также canonicalizes с сохранением имени ресурса. Неподдерживаемый SVG импортируйте как предварительно экспортированный PNG. Проверены реальные gradient/use pixels, 13 refusal scenarios, отсутствие remote requests, crop/pad, v3, favicon/PWA и native kit.
