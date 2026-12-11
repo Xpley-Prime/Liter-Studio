@@ -1,0 +1,9 @@
+{
+  "sha": "6018a441d85b0288ab26a65e3bb2f6446bf88c61",
+  "run": 48680974790,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48680974790",
+  "job": "studio-windows",
+  "step": "node tests/beta2-workspace-recovery.cjs",
+  "finding": "Geometry identical but new polygon IDs 0 and 19999 were compared for equality. Corrected test to verify distinct IDs and compare geometry independently; local regression passed. Artifact not produced; installed job skipped."
+}

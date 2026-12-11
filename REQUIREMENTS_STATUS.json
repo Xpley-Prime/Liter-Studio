@@ -764,13 +764,13 @@
       "title": "Ландшафт",
       "requirement": "Height/flatten/smooth/raise/lower brushes с radius/strength/falloff, материалы/splat, растительность, seeded генерация, chunk LOD, undo, collider rebuild; дороги/реки, пещеры отдельной геометрией либо voxel реализацией с честным ограничением.",
       "acceptance": "Создать холм, реку/дорогу и проход в пещеру, игрок следует рельефу, сохранение и экспорт, дальние чанки освобождаются.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Базовый terrain есть; полный набор кистей/LOD/roads не закрыт.",
-      "source": "index.html:272",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверено: кисти подъёма/опускания, сглаживания и выравнивания с радиусом, силой и спадом, undo/redo, seeded высоты с общими краями, до 4 смешиваемых цвето-текстурных слоёв, растительность, редактор дорожек/русел, LOD с сохранением границ и немедленное обновление heightfield/точного raycast. Игрок прошёл отдельное каменное укрытие и поднялся на склон; 9 чанков подгрузились, старые выгружены. Вода — отдельные объекты без коллизии; полости в heightfield не поддерживаются, используются отдельные модели/стены.",
+      "source": "index.html (terrainTools49, terrainMesh, terrainFrame49, terrainInspector49, landUpdate49)",
+      "test": "tests/beta2-terrain.cjs; EXAMPLES/TERRAIN_EXPEDITION.terproj",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграция: браузер и локальная Electron, реальный ввод W, HTML, CPU и программный WebGL, пиксели, LOD 2048→280, точный raycast, seam=0. Установщик CI ожидается."
     },
     {
       "id": "ED-07",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.48",
+  "build": "1.0.0-beta.2.dev.49",
   "counts": {
-    "partial": 40,
-    "verified": 29,
+    "partial": 39,
+    "verified": 30,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }

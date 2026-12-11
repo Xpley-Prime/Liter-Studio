@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0-beta.2.dev.49",
+  "scope": "Локальная приёмка dev.49, объединённая CI dev.47–49 ожидается",
+  "filesLF": {
+    "index.html": "a9d7d75e492fab3b69d9fbf22b115a37a39d04d01ee11303ed88b6d52d5804ae",
+    "tests/beta2-terrain.cjs": "5e0832c1df27a6cf2a04ca8632480e29ca4775b417be90bf7b04467442f708da",
+    "tests/beta2-workspace-recovery.cjs": "ffd9b3b0d10cfb480868338ef57ac22405cc83e8e081ae8e05c51f482b019c15",
+    "EXAMPLES/TERRAIN_EXPEDITION.terproj": "52198f3c8e502ebe2c00aafd4389f1edc7c53ab273d648d31799752f667514dc"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-terrain.cjs --write-example",
+      "exitCode": 0,
+      "finding": "Editor seed, brush, splat and PNG, route+water, vegetation, LOD, save/reopen, actual W walk and slope, ray, chunk unload; CPU and software WebGL."
+    },
+    {
+      "command": "node tests/beta2-terrain.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Local Electron and exported HTML; before final metadata validation refactor, same terrain features and assertions."
+    },
+    {
+      "command": "node tests/beta2-level-components.cjs",
+      "exitCode": 0,
+      "finding": "Component inspector and prefab regression"
+    },
+    {
+      "command": "node tests/beta2-workspace-recovery.cjs",
+      "exitCode": 0,
+      "finding": "Distinct polygon IDs, 20k OBJ workspace reopening"
+    },
+    {
+      "command": "node tests/beta2-scenes.cjs",
+      "exitCode": 0,
+      "finding": "Scene transitions and failure rollback"
+    }
+  ],
+  "measurements": {
+    "commonEdgeHeightDelta": 0,
+    "nearTriangles": 2048,
+    "farTriangles": 280,
+    "rayHeightDelta": 9e-16,
+    "playerRise": 0.512,
+    "playerHeightError": 0,
+    "chunksBefore": 9,
+    "chunksAfter": 9,
+    "oldChunkRemoved": true,
+    "cpuColorPixels": [
+      53777,
+      57451
+    ],
+    "gpuColorPixels": [
+      48372,
+      56581
+    ],
+    "cpuTexturePixels": [
+      5628,
+      86528
+    ],
+    "gpuTexturePixels": [
+      35367,
+      86337
+    ]
+  },
+  "limitations": [
+    "Heightfield has no overhangs or holes; cave geometry is separate. Water surface does not imply swim physics. Vegetation is bounded by scene capacity; no arbitrary high-density instancing. Full solver dynamic terrain contacts are not separately accepted; tested player, legacy height sampling, exact ray."
+  ]
+}

@@ -44,7 +44,7 @@ const {chromium}=require('playwright-core');
    try{await restoreProject(JSON.parse(JSON.stringify(saved)))}finally{clearInterval(timer)}
    return {ticks,count:LiterAssets.get('предел.obj').model.triangles.length,first:first.triangles[0],last:first.triangles.at(-1),stages:stages34,focus:document.activeElement===code};
   });
-  assert.equal(check.count,20000);assert.deepEqual(check.first,check.last);assert.ok(check.ticks>0);assert.ok(check.focus);
+  assert.equal(check.count,20000);assert.equal(check.first.polygon,0);assert.equal(check.last.polygon,19999);const {polygon:firstPolygon,...first}=check.first,{polygon:lastPolygon,...last}=check.last;assert.deepEqual(first,last);assert.ok(check.ticks>0);assert.ok(check.focus);
   assert.ok(check.stages.some(s=>s.includes('неверный.obj')&&s.includes('50%')));
   assert.ok(check.stages.some(s=>s.includes('Добавление ресурсов')&&s.includes('100%')));
   console.log('Workspace PASS: real IndexedDB v1 upgrade, independent recovery copy, keyboard input, atomic multi-file import, actual per-file progress and responsive reopening of 20,000-triangle OBJ.');
