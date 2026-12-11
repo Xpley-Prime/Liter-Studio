@@ -1,5 +1,6 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literDesktop',{
+ buildAddon:request=>ipcRenderer.invoke('liter:buildAddon',request),
  inspectAddon:bytes=>ipcRenderer.invoke('liter:inspectAddon',bytes),
  nextFile:()=>ipcRenderer.invoke('liter:nextFile'),
  finishFile:(ticket,opened)=>ipcRenderer.invoke('liter:finishFile',ticket,opened),

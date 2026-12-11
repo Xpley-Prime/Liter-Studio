@@ -26,6 +26,7 @@ jobs:
       - run: node tests/beta2-data-rpg.cjs
       - run: node tests/beta2-addon-sandbox.cjs
       - run: node tests/beta2-addon-market.cjs --browser
+      - run: node tests/beta2-addon-update.cjs
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-crash-draft.cjs
@@ -158,6 +159,8 @@ jobs:
           node tests/beta2-audio-mixer.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-addon-market.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-addon-devmode.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-level-components.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -884,13 +884,13 @@
       "title": "Менеджер",
       "requirement": "Install/enable/disable/update/uninstall, dependencies, конфликты, версии, permission diff, безопасный режим при startup failure, rollback.",
       "acceptance": "Установить зависимый аддон, отказать разрешению, обновить и откатить, отключить сломанный без потери проекта.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Проверено: install/enable/disable/uninstall, dependency order и semver, запрет отключения необходимого пакета, явное подтверждение прав и повторное согласие после открытия. Update/rollback, permission diff и полноценный safe mode при startup failure ещё открыты.",
-      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
-      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
+      "finding": "Проверено: реальные версии install/update/rollback/uninstall с атомарной заменой ресурсов, SemVer-ограничениями зависимостей, diff разрешений и отказом, резервной версией в проекте, startup failure safe mode (отключение сбойного и зависимых без потери кода), открытие несовместимого проекта без выполнения.",
+      "source": "index.html (commitAddonReplacement54, rollbackAddon54, showAddonFailure54, openAddonDev54); desktop/addon-package.cjs (buildAddon)",
+      "test": "tests/beta2-addon-update.cjs; tests/beta2-addon-devmode.cjs",
+      "acceptance_passed": true,
+      "verification": "Браузерная интеграция версий/сбойного и несовместимого плагина; локальная Electron desktop dev mode, реальный ZIP и игра."
     },
     {
       "id": "SDK-03",
@@ -899,13 +899,13 @@
       "title": "Режим разработчика",
       "requirement": "Выключен по умолчанию, настройки desktop, workspace с деревом, редактором .ter/.js, manifest properties, разрешениями, console/test/build, sandbox preview, export .teraddon. В web отсутствует dev workspace.",
       "acceptance": "Включить, создать проект аддона, собрать и установить, отключить режим; на сайте отсутствуют dev controls.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Режим разработки аддонов не реализован.",
-      "source": null,
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверено: выключенный по умолчанию desktop-only dev mode, отдельная настройка и рабочее пространство, дерево manifest/runtime/editor/assets, поля manifest и разрешения, реально исполняемые Liter/JS previews, черновик, настоящий ZIP .teraddon build и установка, вызов команды в игре, выключение режима/Worker. В web отсутствуют controls.",
+      "source": "index.html (commitAddonReplacement54, rollbackAddon54, showAddonFailure54, openAddonDev54); desktop/addon-package.cjs (buildAddon)",
+      "test": "tests/beta2-addon-update.cjs; tests/beta2-addon-devmode.cjs",
+      "acceptance_passed": true,
+      "verification": "Браузерная интеграция версий/сбойного и несовместимого плагина; локальная Electron desktop dev mode, реальный ZIP и игра."
     },
     {
       "id": "SDK-04",
@@ -961,11 +961,11 @@
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Добавлен ADDON_SDK_DEV.md с фактическим API, типами, разрешениями, примерами JS/Liter, install/export/ограничениями. Полный справочник после расширения SDK и migration/versioning.",
-      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
-      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "finding": "ADDON_SDK_DEV.md описывает фактический API, типы, разрешения, оба языка, update/rollback/safe mode и dev-mode build. Полный справочник после компонентов/events/storage/migrations/panels/import/export.",
+      "source": "index.html (commitAddonReplacement54, rollbackAddon54, showAddonFailure54, openAddonDev54); desktop/addon-package.cjs (buildAddon)",
+      "test": "tests/beta2-addon-update.cjs; tests/beta2-addon-devmode.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
+      "verification": "Частичная локальная документация."
     },
     {
       "id": "SDK-08",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.53",
+  "build": "1.0.0-beta.2.dev.54",
   "counts": {
-    "partial": 35,
-    "verified": 39,
+    "partial": 34,
+    "verified": 41,
     "implemented_pending_acceptance": 0,
-    "not_started": 4
+    "not_started": 3
   }
 }

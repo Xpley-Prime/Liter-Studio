@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright-core'),{zip}=require('./addon-zip-fixture.cjs');
+const base={schemaVersion:1,apiVersion:'1',id:'test.update',name:'Версионный пакет',engine:'>=1.0.0-beta.2 <2.0.0',namespace:'ВерсияАддона',entrypoints:{runtime:{language:'javascript',path:'main.js'}},dependencies:{},exports:{web:true,windows:true},assets:['shape.obj'],commands:[{name:'значение',params:[],returns:'число',description:'Версия теста'}],tools:[]};
+function build(version,value,{broken=false,permissions=['runtime.commands'],dependent=false}={}){let m={...base,version,permissions};if(dependent)m={...m,id:'test.follow',name:'Зависимый пакет',namespace:'Зависимый',dependencies:{'test.update':'^1.0.0'},assets:[]};let code=broken?'LiterAddon.command("неверная",()=>0);':'LiterAddon.command("значение",()=>'+value+');',entries=[{name:'manifest.json',data:JSON.stringify(m)},{name:'main.js',data:code}];if(!dependent)entries.push({name:'shape.obj',data:'v 0 0 0\nv '+value+' 0 0\nv 0 1 0\nf 1 2 3\n'});return zip(entries)}
+const source='# Проверка версий. Исходник должен сохраниться при ошибке аддона.\nитог=0\nменю(да)\nгуи_кнопка("тест","Версия",15,70,70,15,"зелёный")\nпри "гуи:тест"\n    итог=ожидай(ВерсияАддона.значение(),2)\nконец\n';
+(async()=>{
+ const temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-addon-upgrade-')),b=await chromium.launch({channel:'msedge',args:['--disable-webgl']});
+ try{
+  const p=await b.newPage({viewport:{width:1450,height:920}}),errors=[],dialogs=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>{dialogs.push(d.message());d.accept()});p.setDefaultTimeout(12000);
+  await p.goto(pathToFileURL(path.resolve('index.html')).href);await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
+  const files={one:build('1.0.0',1),two:build('1.1.0',2,{permissions:['runtime.commands','log']}),major:build('2.0.0',3),bad:build('1.2.0',4,{broken:true}),dep:build('1.0.0',8,{dependent:true})};
+  for(let [name,data] of Object.entries(files))await fs.writeFile(path.join(temp,name+'.teraddon'),data);
+  const card=n=>p.locator('#addonList53 section').filter({hasText:n}),button=(c,t)=>c.getByRole('button',{name:t,exact:true});
+  async function install(n,update=false,diff=null){await p.locator('#addonFile53').setInputFiles(path.join(temp,n+'.teraddon'));const d=p.locator('#addonOpen26');await d.waitFor({state:'visible'});if(diff)assert.match(await d.innerText(),diff);await d.getByRole('button',{name:update?'Обновить и разрешить аддон':'Установить и разрешить аддон',exact:true}).click();await d.waitFor({state:'detached'});await p.waitForFunction(()=>!workspaceBusy12)}
+  const manager=()=>p.evaluate(()=>activateWork11('Аддоны'));
+  await p.evaluate(s=>load(s,'версия.ter'),source);await manager();
+  await install('one');await p.waitForFunction(()=>addonLock53()['test.update']?.version==='1.0.0');await install('dep');await p.waitForFunction(()=>addonLock53()['test.follow']?.enabled);
+  async function game(expected){await p.evaluate(()=>activateWork11('Код',false));await p.locator('#run').click();await p.waitForFunction(()=>running&&addonRun53.workers.size===2);await p.locator('[data-widget="тест"]').click();await p.waitForFunction(n=>rt.globals.итог===n,expected);await p.locator('#stop').click();assert.equal(await p.evaluate(()=>addonRun53.workers.size),0);await manager()}
+  await game(1);
+  await p.locator('#addonFile53').setInputFiles(path.join(temp,'two.teraddon'));await p.locator('#addonOpen26').waitFor({state:'visible'});assert.match(await p.locator('#addonOpen26').innerText(),/Добавляемые разрешения: log/);await p.locator('#addonOpen26').getByRole('button',{name:'Закрыть',exact:true}).click();await p.locator('#addonOpen26').waitFor({state:'detached'});assert.equal(await p.evaluate(()=>addonLock53()['test.update'].version),'1.0.0');assert.equal(await p.evaluate(()=>!!addonBackups54()['test.update']),false);
+  await install('two',true,/Добавляемые разрешения: log/);await p.waitForFunction(()=>addonLock53()['test.update'].version==='1.1.0');let v=await p.evaluate(()=>({backup:addonBackups54()['test.update'].row.version,data:LiterAssets.get('test.update/shape.obj').data}));assert.equal(v.backup,'1.0.0');assert.match(v.data,/v 2 0 0/);await game(2);
+  await install('major',true);await p.waitForFunction(()=>$('addonStatus53').textContent.includes('зависимость'));assert.equal(await p.evaluate(()=>addonLock53()['test.update'].version),'1.1.0');
+  await button(card('Версионный пакет'),'Вернуть 1.0.0').click();await p.waitForFunction(()=>addonLock53()['test.update'].version==='1.0.0');assert.match(await p.evaluate(()=>LiterAssets.get('test.update/shape.obj').data),/v 1 0 0/);await game(1);
+  await button(card('Версионный пакет'),'Вернуть 1.1.0').click();await p.waitForFunction(()=>addonLock53()['test.update'].version==='1.1.0');
+  await install('bad',true);await p.waitForFunction(()=>addonLock53()['test.update'].version==='1.2.0');await p.evaluate(()=>activateWork11('Код',false));await p.locator('#run').click();
+  const fail=p.locator('#addonFailure54');await fail.waitFor({state:'visible'});assert.match(await fail.innerText(),/test.update/);await fail.getByRole('button',{name:'Отключить сбойный и зависимые',exact:true}).click();
+  await p.waitForFunction(()=>!addonLock53()['test.update'].enabled&&!addonLock53()['test.follow'].enabled);
+  assert.equal(await p.evaluate(()=>code.value),source);assert.equal(await p.evaluate(()=>addonRun53.workers.size),0);
+  await button(card('Версионный пакет'),'Вернуть 1.1.0').click();await p.waitForFunction(()=>addonLock53()['test.update'].version==='1.1.0');
+  await button(card('Зависимый пакет'),'Включить / разрешить').click();await p.waitForFunction(()=>addonLock53()['test.follow'].enabled);await game(2);
+  const saved=await p.evaluate(()=>pack());assert.equal(saved.addonBackups54['test.update'].row.version,'1.2.0');await p.evaluate(async q=>{await restoreProject(q);activateWork11('Аддоны')},saved);
+  assert.equal(await p.evaluate(()=>addonBackups54()['test.update'].row.version),'1.2.0');assert.match(await card('Версионный пакет').innerText(),/требует подтверждения/);
+  const incompatible=JSON.parse(JSON.stringify(saved));incompatible.addonLock['test.update'].manifest.engine='>=9.0.0';await p.evaluate(async q=>{await restoreProject(q);activateWork11('Аддоны')},incompatible);assert.match(await card('Версионный пакет').innerText(),/несовместимая версия движка/);
+  await p.evaluate(()=>activateWork11('Код',false));await p.locator('#run').click();await fail.waitFor({state:'visible'});assert.match(await fail.innerText(),/test.update/);await fail.getByRole('button',{name:'Открыть код без запуска',exact:true}).click();assert.equal(await p.evaluate(()=>code.value),source);assert.equal(await p.evaluate(()=>addonRun53.workers.size),0);assert.deepEqual(errors,[]);
+  console.log('Addon update PASS: real versioned packages, permission diff, atomic dependency rejection, asset rollback and restore, startup failure safe mode without code loss, backup survives project reopen.',JSON.stringify({dialogs:dialogs.length,version:saved.addonLock['test.update'].version,backup:saved.addonBackups54['test.update'].row.version}));
+ }finally{await b.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:4,retryDelay:100})}
+})().catch(e=>{console.error(e);process.exitCode=1});
+

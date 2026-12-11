@@ -1,6 +1,6 @@
 'use strict';
 const path=require('node:path');
-const {crc32}=require('node:zlib');
+const {crc32,deflateRawSync}=require('node:zlib');
 const {createHash}=require('node:crypto');
 const contract=require('../engine/addon-contract.cjs');
 const yauzl=require('yauzl');
@@ -47,4 +47,26 @@ async function inspectAddon(buffer,version){
  return {id:m.id,name:m.name,version:m.version,kind:roles.length?'code':'resources',manifest:m,sources,permissions:m.permissions,entrypoints:roles.map(([role,e])=>role+' — '+e.path),
   dependencies:m.dependencies,platforms:m.exports,assetNames:m.assets,installable:true,assets,sha256:createHash('sha256').update(buffer).digest('hex')};
 }
-module.exports={inspectAddon};
+
+async function buildAddon(input,version){
+ if(!input||typeof input!=='object'||!Array.isArray(input.assets||[]))throw Error('Некорректный проект аддона');
+ const m=contract.manifest(input.manifest,version),sources=contract.sources(m,input.sources),assets=input.assets||[],entries=[],names=new Set();let total=0;
+ function add(name,bytes){if(!validPath(name)||names.has(name.toLowerCase()))throw Error('Повторный путь в проекте аддона: '+name);names.add(name.toLowerCase());if(bytes.length>(name==='manifest.json'?65536:20*mib)||(total+=bytes.length)>32*mib)throw Error('Проект аддона превышает лимит ZIP');entries.push({name,bytes})}
+ add('manifest.json',Buffer.from(JSON.stringify(m,null,2),'utf8'));
+ for(const [role,e] of Object.entries(m.entrypoints))add(e.path,Buffer.from(sources[role].code,'utf8'));
+ for(const name of m.assets){const a=assets.find(v=>v?.path===name),type=fileTypes[path.posix.extname(name).toLowerCase()];if(!a||!type||a.kind!==(type==='model'?'model':type.split('/')[0])||typeof a.data!=='string'||a.data.length>32*mib)throw Error('Некорректный ресурс '+name);
+  let bytes;if(type==='model')bytes=Buffer.from(a.data,'utf8');else{const match=/^data:([^;,]+);base64,([A-Za-z0-9+/]*={0,2})$/.exec(a.data);if(!match||match[1]!==type)throw Error('Неверный тип ресурса '+name);bytes=Buffer.from(match[2],'base64');if(bytes.toString('base64')!==match[2])throw Error('Повреждён base64 ресурса '+name)}add(name,bytes)
+ }
+ if(assets.length!==m.assets.length)throw Error('Необъявленный или повторный ресурс');
+ const local=[],central=[];let offset=0;
+ for(const {name,bytes} of entries){const filename=Buffer.from(name,'utf8'),compressed=deflateRawSync(bytes),crc=crc32(bytes),l=Buffer.alloc(30),c=Buffer.alloc(46);
+  l.writeUInt32LE(0x04034b50);l.writeUInt16LE(20,4);l.writeUInt16LE(0x800,6);l.writeUInt16LE(8,8);l.writeUInt32LE(crc,14);l.writeUInt32LE(compressed.length,18);l.writeUInt32LE(bytes.length,22);l.writeUInt16LE(filename.length,26);
+  c.writeUInt32LE(0x02014b50);c.writeUInt16LE((3<<8)|20,4);c.writeUInt16LE(20,6);c.writeUInt16LE(0x800,8);c.writeUInt16LE(8,10);c.writeUInt32LE(crc,16);c.writeUInt32LE(compressed.length,20);c.writeUInt32LE(bytes.length,24);c.writeUInt16LE(filename.length,28);c.writeUInt32LE((0o100644<<16)>>>0,38);c.writeUInt32LE(offset,42);
+  local.push(l,filename,compressed);central.push(c,filename);offset+=l.length+filename.length+compressed.length
+ }
+ const dir=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(dir.length,12);end.writeUInt32LE(offset,16);
+ const result=Buffer.concat([...local,dir,end]);if(result.length>32*mib)throw Error('Готовый ZIP больше 32 МБ');await inspectAddon(result,version);return result
+}
+
+
+module.exports={inspectAddon,buildAddon};

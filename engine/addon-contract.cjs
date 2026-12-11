@@ -62,4 +62,4 @@ function ordered(lock,{enabledOnly=true}={}){
  }
  for(let id of ids)if(!enabledOnly||lock[id].kind!=='code'||lock[id].enabled)visit(id);return out
 }
-module.exports={manifest,sources,args,result,data,ordered,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true})};
+module.exports={manifest,sources,args,result,data,ordered,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true}),compareVersions:(a,b)=>semver.compare(a,b)};

@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0-beta.2.dev.54",
+  "scope": "Локальная приёмка dev.54, объединённая CI следующей версии",
+  "filesLF": {
+    "index.html": "026ffef8e3dcd106f9b0303b99a9665cb5d72900a776dc74150301a90024b059",
+    "engine/addon-contract.cjs": "52573447a41a2d7b8779404e5d1da53449c9474c2238ca558bd0d38c5e2d567f",
+    "desktop/addon-package.cjs": "3cffa492053175524abaa4d229f382620bcdfec498adf2d2c0652c7cb7a5a03e",
+    "desktop/main.cjs": "c6555849219ac6144e34c396c7a1a92baf4567d2ffa5e4cc1e540c815974d550",
+    "desktop/preload.cjs": "72252190dc3e10b2c65223d0732ca361950dfa4800974e26e47303e26109bb85",
+    "tests/beta2-addon-update.cjs": "0f8da81a12bf8167936c46a1d992ef4534246414d29d15ae60442f6afd3cb718",
+    "tests/beta2-addon-devmode.cjs": "9436784d6f35e37e820729af4815d2feeed4549c0998127d7b1e92fa73f69e26"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-addon-update.cjs",
+      "exitCode": 0,
+      "finding": "Actual package versions, rejected permission consent, atomic dependency/version gates, OBJ data replacement/rollback, safe mode on missing registration, incompatible engine metadata opening, preserved source and persistent previous version."
+    },
+    {
+      "command": "node tests/beta2-addon-devmode.cjs",
+      "exitCode": 0,
+      "finding": "Local Electron opt-in workspace; authored Liter and JS, real worker test, resource, native build+inspect ZIP, installed and played command, opt-out cleanup. Browser dev UI absent."
+    },
+    {
+      "command": "node tests/beta2-addon-market.cjs --browser",
+      "exitCode": 0,
+      "finding": "Regression dual-language installers/runtime/editor and stripped HTML."
+    }
+  ],
+  "measurements": {
+    "literPreview": 20,
+    "jsPreviewAndGame": 19,
+    "rollbackCurrent": "1.1.0",
+    "storedBackup": "1.2.0"
+  },
+  "limitations": [
+    "One previous version per package; storage of editor draft follows browser/local profile quota. Preview reverse call to active game is intentionally unavailable. Scoped storage, events, typed components, panels and importer/exporter still open."
+  ]
+}
