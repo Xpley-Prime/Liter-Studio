@@ -10,14 +10,14 @@ function gameMain(s){
  const options=JSON.stringify({width:s.width,height:s.height,title:s.title,fullscreen:s.fullscreen,backgroundColor:'#181719',webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,webSecurity:true}});
  const backgroundPrefix=JSON.stringify("if(typeof gamePauseReason63==='function')gamePauseReason63('native:background',");
  return [
-  "const {app,BrowserWindow,Menu}=require('electron');const path=require('node:path');",
-  "app.whenReady().then(()=>{Menu.setApplicationMenu(null);const w=new BrowserWindow("+options+");const wc=w.webContents;",
+  "const {app,BrowserWindow,Menu,ipcMain,dialog}=require('electron');const path=require('node:path');let roomIPC=null,shutting=false,shutdownReady=false;",
+  "app.whenReady().then(()=>{Menu.setApplicationMenu(null);const opts="+options+";opts.webPreferences.preload=path.join(__dirname,'desktop','room-preload.cjs');const w=new BrowserWindow(opts);const wc=w.webContents;",
   "const allowed=(c,p,d)=>c===wc&&['pointerLock','fullscreen'].includes(p)&&d?.isMainFrame!==false;",
   "wc.session.setPermissionRequestHandler((c,p,cb,d)=>cb(allowed(c,p,d)));wc.session.setPermissionCheckHandler((c,p,o,d)=>allowed(c,p,d));",
   "wc.setWindowOpenHandler(()=>({action:'deny'}));wc.on('will-navigate',e=>e.preventDefault());",
   "const background=value=>{if(!wc.isDestroyed())wc.executeJavaScript("+backgroundPrefix+"+value+');').catch(()=>{})};",
   "w.on('minimize',()=>background(true));w.on('hide',()=>background(true));w.on('restore',()=>background(false));w.on('show',()=>background(false));",
-  "wc.loadFile(path.join(__dirname,'game.html'))});app.on('window-all-closed',()=>app.quit());"
+  "roomIPC=require('./desktop/room-ipc.cjs').installRoomIPC({ipcMain,dialog,window:w,entryPath:path.join(__dirname,'game.html')});wc.loadFile(path.join(__dirname,'game.html'))});app.on('window-all-closed',()=>app.quit());app.on('before-quit',e=>{if(shutdownReady||!roomIPC)return;e.preventDefault();if(shutting)return;shutting=true;roomIPC.close().catch(()=>{}).finally(()=>{shutdownReady=true;app.quit()})});"
  ].join('\n')+'\n'
 }
 
@@ -25,9 +25,12 @@ async function createKit(r,root,template){
  validate(r);const s=buildSettings(r),icon=iconBytes(r.iconData),desktop=r.target==='android'?null:path.join(root,'windows'),android=r.target==='win'?null:path.join(root,'android');
  if(desktop){
   await fs.mkdir(desktop,{recursive:true});await fs.writeFile(path.join(desktop,'game.html'),r.html);await fs.writeFile(path.join(desktop,'main.cjs'),gameMain(s));
-  const files=['main.cjs','game.html','package.json'];if(icon){files.push('icon.png');await fs.writeFile(path.join(desktop,'icon.png'),icon)}
+  const files=['main.cjs','game.html','package.json','desktop/*.cjs','server/liter-server.cjs','engine/net-protocol.cjs'];
+  for(const relative of ['desktop/room-preload.cjs','desktop/room-host.cjs','desktop/room-ipc.cjs','server/liter-server.cjs','engine/net-protocol.cjs']){
+   const destination=path.join(desktop,relative);await fs.mkdir(path.dirname(destination),{recursive:true});await fs.copyFile(path.join(__dirname,'..',relative),destination)
+  }if(icon){files.push('icon.png');await fs.writeFile(path.join(desktop,'icon.png'),icon)}
   const product=Export.safeProductName(s.title);
-  await fs.writeFile(path.join(desktop,'package.json'),JSON.stringify({name:'liter-game',version:s.version,description:s.description||s.title,private:true,main:'main.cjs',scripts:{'build:win':'electron-builder --win portable --x64 --publish never'},devDependencies:{electron:'40.0.0','electron-builder':'26.18.0'},build:{appId:s.id,productName:product,artifactName:'LiterGame-'+s.version+'-${arch}.${ext}',files,directories:{output:'dist'},toolsets:{winCodeSign:'1.1.0'},win:{target:'portable',...(icon?{icon:'icon.png'}:{})}}},null,2));
+  await fs.writeFile(path.join(desktop,'package.json'),JSON.stringify({name:'liter-game',version:s.version,description:s.description||s.title,private:true,main:'main.cjs',scripts:{'build:win':'electron-builder --win portable --x64 --publish never'},devDependencies:{electron:'40.0.0','electron-builder':'26.18.0'},dependencies:{ws:'8.23.2'},build:{appId:s.id,productName:product,artifactName:'LiterGame-'+s.version+'-${arch}.${ext}',files,directories:{output:'dist'},toolsets:{winCodeSign:'1.1.0'},win:{target:'portable',...(icon?{icon:'icon.png'}:{})}}},null,2));
  }
  if(android){
   await fs.cp(template,android,{recursive:true});await fs.mkdir(path.join(android,'app/src/main/assets'),{recursive:true});await fs.writeFile(path.join(android,'app/src/main/assets/game.html'),r.html);

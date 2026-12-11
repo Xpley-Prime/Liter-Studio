@@ -165,3 +165,7 @@
 ## Дополнение от владельца после dev.70
 
 MULTIPLAYER_BETA2_ADDENDUM.md: Host & Play Windows EXE, LAN auto room discovery, async room API, Internet direct/relay/codes, dynamic authority/server Liter, host migration, platform matrix and 15 actual tests. Preserve dev.57 protocol compatibility and sandbox. Prioritize staged Host & Play; no Rust/WGPU.
+
+## После dev.71
+
+First Host & Play built and tested. Dedicated preserved. Next UDP LAN discovery/code-only + room settings, then authenticated Internet directory/relay, direct NAT traversal, server Liter/dynamic replication, migration and platform acceptance. Keep actual Windows+HTML CI, no claim of physical network acceptance.

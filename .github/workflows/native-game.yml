@@ -5,6 +5,11 @@ on:
     branches: [v1.0-beta2-development]
     paths:
       - desktop/builder.cjs
+      - desktop/room-*.cjs
+      - server/**
+      - engine/net-*.cjs
+      - tests/beta2-room-*.cjs
+      - tests/beta2-native-room-game.cjs
       - android-template/**
       - tests/beta2-native-game.cjs
       - tests/native-portable-run.cjs
@@ -35,6 +40,19 @@ jobs:
           path: |
             native-out/Liter-build-*/LiterGame.exe
             native-out/native-win.json
+          if-no-files-found: error
+      - name: Build and play actual Host & Play portable EXE
+        shell: pwsh
+        run: |
+          $env:LITER_NATIVE_ROOM_OUTPUT = Join-Path $PWD 'native-room-out'
+          node tests/beta2-native-room-game.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Liter-Native-Host-Play-Windows
+          path: |
+            native-room-out/Liter-build-*/LiterGame.exe
+            native-room-out/native-room-win.json
           if-no-files-found: error
   native-android:
     runs-on: windows-latest

@@ -9,13 +9,14 @@ function validateSnapshot(v){
  ids.clear();
  for(let p of v.entities){P.checkFields(p,['id','kind','x','y','z','rotation','animation','properties']);if(!P.idOk(p.id)||ids.has(p.id)||!P.idOk(p.kind)||!P.idOk(p.animation)||!P.plain(p.properties)||!['x','y','z','rotation'].every(k=>P.bounded(p[k],-100000,100000)))throw Error('Неверный объект');P.data(p.properties,{max:1024,nodes:128});ids.add(p.id)}return v
 }
+function validateRoomInfo(v,room){P.checkFields(v,['code','name','maxPlayers','access','passwordRequired','hostId'],['players']);if(v.code!==room||!P.idOk(v.code)||!P.textOk(v.name,48)||!Number.isInteger(v.maxPlayers)||v.maxPlayers<2||v.maxPlayers>32||!['public','private'].includes(v.access)||typeof v.passwordRequired!=='boolean'||v.hostId!==null&&!P.idOk(v.hostId)||v.players!==undefined&&(!Number.isInteger(v.players)||v.players<0||v.players>v.maxPlayers))throw Error('Неверная информация комнаты');return copy(v)}
 class Client{
  constructor({emit=()=>{},WebSocketImpl=globalThis.WebSocket,autoReconnect=true}={}){
-  this.emit=emit;this.WebSocketImpl=WebSocketImpl;this.autoReconnect=autoReconnect;this.status='disconnected';this.id=null;this.resume=null;this.socket=null;this.room=null;this.url=null;this.params=null;this.sequence=0;this.snapshots=[];this.latency=null;this.retry=0;this.timer=null;this.idleTimer=null;this.startedAt=0;this.pings=new Map();this.pingSerial=0;this.lastPing=0;this.lastInput=0;this.tickHz=20;this.snapshotHz=20;this.resumeMs=30000;this.closedByUser=false;this.inputState={dx:0,dz:0,rotation:0};this.error=null;this.lastContact=0;
+  this.emit=emit;this.WebSocketImpl=WebSocketImpl;this.autoReconnect=autoReconnect;this.status='disconnected';this.id=null;this.resume=null;this.socket=null;this.room=null;this.roomInfo=null;this.url=null;this.params=null;this.sequence=0;this.snapshots=[];this.latency=null;this.retry=0;this.timer=null;this.idleTimer=null;this.startedAt=0;this.pings=new Map();this.pingSerial=0;this.lastPing=0;this.lastInput=0;this.tickHz=20;this.snapshotHz=20;this.resumeMs=30000;this.closedByUser=false;this.inputState={dx:0,dz:0,rotation:0};this.error=null;this.lastContact=0;
  }
  connect(url,room,name,token=''){
   url=checkURL(url);P.clientMessage({type:'hello',version:P.VERSION,room,name,token});
-  this.disconnect();this.closedByUser=false;this.url=url;this.room=room;this.params={room,name,token};this.retry=0;this.id=null;this.resume=null;this.snapshots=[];this.sequence=0;this.error=null;this._open(false);return true
+  this.disconnect();this.closedByUser=false;this.url=url;this.room=room;this.roomInfo=null;this.params={room,name,token};this.retry=0;this.id=null;this.resume=null;this.snapshots=[];this.sequence=0;this.error=null;this._open(false);return true
  }
  _open(resuming){
   if(this.closedByUser)return;this.status=resuming?'reconnecting':'connecting';let socket;
@@ -25,7 +26,7 @@ class Client{
   socket.onmessage=e=>{if(this.socket!==socket)return;try{if(typeof e.data!=='string'||e.data.length>P.MAX_SNAPSHOT)throw Error('Неверное сообщение сервера');let m=P.data(JSON.parse(e.data),{max:P.MAX_SNAPSHOT,nodes:10000,depth:16});this.lastContact=now();this._message(m)}catch(err){this._error('invalid_server',err.message);try{socket.close(1002,'Invalid server frame')}catch{}}};
   socket.onerror=()=>{if(this.socket===socket)this._error('connection','Ошибка WebSocket')};
   socket.onclose=e=>{if(this.socket!==socket)return;this.socket=null;this.pings.clear();clearTimeout(this.idleTimer);this.idleTimer=null;if(this.closedByUser)return;
-   this.status='disconnected';this.inputState={dx:0,dz:0,rotation:this.inputState.rotation};this.emit('disconnected',{code:e.code,reason:e.reason||''});if(this.error?.code==='unauthorized'||this.error?.code==='room_full')return;
+   this.status='disconnected';this.inputState={dx:0,dz:0,rotation:this.inputState.rotation};this.emit('disconnected',{code:e.code,reason:e.reason||''});if(['unauthorized','room_full','kicked','room_closed'].includes(this.error?.code)||this.roomInfo&&[4100,4101].includes(e.code)){this.closedByUser=true;return}
    this._retry(!!this.resume)
   };
   clearTimeout(this.idleTimer);this.idleTimer=setTimeout(()=>{if(this.socket===socket&&this.status!=='connected'){this._error('timeout','Сервер не ответил');try{socket.close()}catch{}}},6000)
@@ -40,11 +41,13 @@ class Client{
   switch(m.type){
    case 'welcome':{
     if(this.status==='connected'||m.version!==P.VERSION||!P.idOk(m.id)||!P.idOk(m.resume)||m.room!==this.room||!Number.isInteger(m.tickHz)||!P.bounded(m.tickHz,10,60)||!Number.isInteger(m.snapshotHz)||!P.bounded(m.snapshotHz,5,m.tickHz)||!Number.isSafeInteger(m.seq)||m.seq<0||!P.bounded(m.resumeMs,1000,120000))throw Error('Неверный welcome');
-    let reconnected=this.id===m.id;this.id=m.id;this.resume=m.resume;this.sequence=m.seq;this.tickHz=m.tickHz;this.snapshotHz=m.snapshotHz;this.resumeMs=m.resumeMs;this.snapshots=[];this.latency=null;this.pings.clear();this.lastPing=0;this.lastInput=0;this.status='connected';this.retry=0;this.error=null;clearTimeout(this.idleTimer);this.idleTimer=null;this.emit(reconnected?'reconnected':'connected',{id:this.id,room:this.room,tickHz:this.tickHz,snapshotHz:this.snapshotHz});break
+    let reconnected=this.id===m.id;this.roomInfo=m.roomInfo?validateRoomInfo(m.roomInfo,this.room):null;this.id=m.id;this.resume=m.resume;this.sequence=m.seq;this.tickHz=m.tickHz;this.snapshotHz=m.snapshotHz;this.resumeMs=m.resumeMs;this.snapshots=[];this.latency=null;this.pings.clear();this.lastPing=0;this.lastInput=0;this.status='connected';this.retry=0;this.error=null;clearTimeout(this.idleTimer);this.idleTimer=null;this.emit(reconnected?'reconnected':'connected',{id:this.id,room:this.room,tickHz:this.tickHz,snapshotHz:this.snapshotHz});break
    }
+   case 'room_info':{if(this.status!=='connected')throw Error('Room info без welcome');this.roomInfo=validateRoomInfo(m.info,this.room);this.emit('room_info',copy(this.roomInfo));break}
+   case 'room_closed':{if(m.reason!=='host_closed')throw Error('Неверное закрытие комнаты');this.error={code:'room_closed',message:'Хост закрыл комнату'};this.emit('room_closed',{reason:m.reason,room:this.room});break}
    case 'snapshot':{if(this.status!=='connected')throw Error('Snapshot без welcome');let v=validateSnapshot(m),last=this.snapshots.at(-1);if(last&&v.tick<=last.tick)return;this.snapshots.push({...v,received:now()});if(this.snapshots.length>8)this.snapshots.shift();break}
    case 'pong':{if(!Number.isSafeInteger(m.nonce))throw Error('Неверный pong');let t=this.pings.get(m.nonce);if(t!==undefined){this.pings.delete(m.nonce);let r=now()-t;this.latency=this.latency===null?r:this.latency*.8+r*.2}break}
-   case 'error':if(typeof m.code!=='string'||typeof m.message!=='string')throw Error('Неверная ошибка');this._error(m.code,m.message);if(m.code==='resume_invalid'){this.resume=null;this.id=null;this.sequence=0}break;
+   case 'error':if(typeof m.code!=='string'||typeof m.message!=='string')throw Error('Неверная ошибка');this._error(m.code,m.message);if(m.code==='kicked')this.emit('kicked',{room:this.room,message:m.message});if(m.code==='resume_invalid'){this.resume=null;this.id=null;this.sequence=0}break;
    case 'chat':if(!P.idOk(m.id)||!P.textOk(m.name,48)||!P.textOk(m.text,256))throw Error('Неверный чат');this.emit('chat',{id:m.id,name:m.name,text:m.text,tick:m.tick});break;
    case 'presence':if(!P.idOk(m.id)||typeof m.online!=='boolean'||typeof m.left!=='boolean')throw Error('Неверное присутствие');for(let snap of this.snapshots){if(m.left)snap.players=snap.players.filter(p=>p.id!==m.id);else for(let p of snap.players)if(p.id===m.id)p.online=m.online}this.emit('presence',{id:m.id,online:m.online,left:m.left});break;
    case 'action':if(!P.idOk(m.id)||!P.idOk(m.name)||!P.idOk(m.target))throw Error('Неверное действие');this.emit('action',{id:m.id,name:m.name,target:m.target,tick:m.tick});break;
@@ -80,8 +83,7 @@ class Client{
  }
  disconnect(){
   this.closedByUser=true;clearTimeout(this.timer);clearTimeout(this.idleTimer);this.timer=this.idleTimer=null;if(this.socket){try{this._send({type:'leave'});this.socket.close(1000,'Leave')}catch{}this.socket=null}
-  this.status='disconnected';this.snapshots=[];this.resume=null;this.id=null;this.params=null;this.pings.clear();this.sequence=0;this.inputState={dx:0,dz:0,rotation:0};return true
+  this.status='disconnected';this.snapshots=[];this.resume=null;this.id=null;this.roomInfo=null;this.params=null;this.pings.clear();this.sequence=0;this.inputState={dx:0,dz:0,rotation:0};return true
  }
 }
 module.exports={Client,checkURL,validateSnapshot};
-

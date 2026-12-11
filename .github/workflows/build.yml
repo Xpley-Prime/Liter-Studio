@@ -34,6 +34,8 @@ jobs:
       - run: node --test tests/beta2-net-protocol.cjs
       - run: node tools/package-network-server.cjs
       - run: node tests/beta2-network.cjs --server-bundle
+      - run: node --test tests/beta2-room-host.cjs
+      - run: node tests/beta2-room-game.cjs --kit
       - run: node tests/beta2-addon-network.cjs
       - run: node tests/beta2-export-profiles.cjs
       - run: node tests/beta2-addon-sdk-starter.cjs
@@ -199,6 +201,8 @@ jobs:
           node tests/beta2-addon-devmode.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-network.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-room-game.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-project-v3.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

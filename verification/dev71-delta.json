@@ -1,0 +1,55 @@
+{
+  "build": "1.0.0-beta.2.dev.71",
+  "scope": "Local Host & Play tests, actual Windows EXE built, local two-client scenario passed but final repeated room+application quit acceptance pending, exact CI queued; physical LAN/Internet/migration open",
+  "filesLF": {
+    "index.html": "b97eb5e57eb5f5cd6cb9fb6e2a2ecda19157dde746c95f9c2208cf28c2322884",
+    "desktop/builder.cjs": "e926822972e56d2cf35796b4a24ab2452265dcade67ef0a8fee94c87b07b93c1",
+    "desktop/main.cjs": "fe56581e008d04bd8abe88a8d63e10303291e4c3f8b7a6619f15b19fe2e951ab",
+    "desktop/preload.cjs": "395fdea2999272ba9425cab54a671e11073d19c55a04c940283e9bb4ca556145",
+    "desktop/room-host.cjs": "776686087ce3eed9d877bf5edd087a1cdc8fb34a06617f1bad17cefa5c8f6866",
+    "desktop/room-ipc.cjs": "2d584c5b656b608349eb0b8ccf24f8773a39e358512c7bacdcdd5494a79849a3",
+    "desktop/room-preload.cjs": "308898e788174ec454dbd0f94b04ec0022bacfe409f07cacc9627e7b7dc83e2c",
+    "server/liter-server.cjs": "43557023364e64c4245887159fecbddc028d55d78078c12f4b05e10e6d6c3424",
+    "engine/net-client.cjs": "fc0c203d0f6dcb92066ae08a0c2b0d2f9c67d0ca9ee20eff715af0b53848b916",
+    "tests/beta2-room-host.cjs": "7a27be11e4f02118b2f3f20c757016d6c31ed78cac5519e447724bb28c30624d",
+    "tests/beta2-room-game.cjs": "c6c01a3a5505478256962222a1371e8a913d9306c4b6cb053e03207683d7175c",
+    "tests/beta2-native-room-game.cjs": "7afc67ffd17170c9f186aa4fd2741ac1124628b1198077094bf3778182eb6f9b",
+    "tests/build.test.cjs": "64af6552d996e4fa826a78e4173b36000b529d96f59beb4f98dcbd06f40c76a2",
+    "EXAMPLES/HOST_AND_PLAY_ARENA.terproj": "bc3934595de307688d94e01020ccf63b77ad319369bdf1bc4a19ce435255562c",
+    ".github/workflows/build.yml": "f7089c69515133fae1a7da210f3840fc53226b703678faca90ec09c764562476",
+    ".github/workflows/native-game.yml": "90b53b8df784d3152f6d81ac41f5a689ac68d14fe07e234b2b75e406bea6f4e7",
+    "package.json": "3707d5b0ba4ce5f8a51555f7413eea774e1b4162f5b0dd82f7fbf2ff1b6eeb75"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-room-host.cjs",
+      "exitCode": 0,
+      "finding": "3/3 actual WS/roles/password/kick/resume/port and repeated create/close"
+    },
+    {
+      "command": "node --test tests/build.test.cjs",
+      "exitCode": 0,
+      "finding": "8/8 actual kit includes native room files and pinned WS dependency"
+    },
+    {
+      "command": "node tests/beta2-room-game.cjs",
+      "exitCode": 0,
+      "finding": "Studio+independent browser guest over same-PC real LAN interface, consent denied/accepted, real movement/action/password/kick/reconnect/close"
+    },
+    {
+      "command": "node tests/beta2-room-game.cjs --kit",
+      "exitCode": 0,
+      "finding": "Windows Electron kit native wrapper + independent HTML guest same scenario"
+    },
+    {
+      "command": "node tests/beta2-network.cjs",
+      "exitCode": 0,
+      "finding": "Existing dedicated process and two browser processes, movement, chat, state, reconnect, abuse rejection"
+    }
+  ],
+  "nativePrecommit": {
+    "path": "D:/Codex-Liter-Studio-Work/native-room-dev71/Liter-build-EhChmJ/LiterGame.exe",
+    "bytes": 94889886,
+    "finding": "Real portable EXE assembled via Studio and both EXE processes launched; first exercise passed on retry; remaining repeat+quit assertion being retried. Not exact dev.71 metadata."
+  }
+}

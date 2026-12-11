@@ -3,7 +3,7 @@ const http=require('node:http'),crypto=require('node:crypto'),{WebSocketServer,W
 const clone=v=>JSON.parse(JSON.stringify(v)),token=()=>crypto.randomBytes(24).toString('base64url');
 const playerState=p=>({id:p.id,name:p.name,x:p.x,y:p.y,z:p.z,rotation:p.rotation,animation:p.animation,online:!!p.socket,seq:p.seq});
 function createLiterServer(raw={},hooks={}){
- const cfg=P.config(raw);if(Buffer.byteLength(JSON.stringify(cfg.entities))>36000)throw Error('Сеть: общие объекты превышают бюджет snapshot');
+ const cfg=P.config(raw),policy=hooks.roomPolicy||null;if(Buffer.byteLength(JSON.stringify(cfg.entities))>36000)throw Error('Сеть: общие объекты превышают бюджет snapshot');
  const rooms=new Map(),clients=new Set(),server=http.createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({service:'liter-server',protocol:P.VERSION}))}else{res.writeHead(404);res.end()}});
  const wss=new WebSocketServer({noServer:true,maxPayload:P.MAX_MESSAGE,perMessageDeflate:false,clientTracking:false});
  let tickTimer=null,heartTimer=null,closed=false,started=false,serial=0;
@@ -11,17 +11,18 @@ function createLiterServer(raw={},hooks={}){
  function send(c,message){let ws=c?.ws;if(!ws||ws.readyState!==WebSocket.OPEN)return false;const json=JSON.stringify(message);if(Buffer.byteLength(json)>P.MAX_SNAPSHOT){ws.close(1011,'Snapshot overflow');return false}if(ws.bufferedAmount>256*1024){ws.close(1013,'Client too slow');return false}ws.send(json);return true}
  function broadcast(room,message){for(let p of room.players.values())if(p.socket)send(p.socket,message)}
  function error(c,code,message,invalid=false){send(c,{type:'error',code,message:String(message).slice(0,256)});if(invalid&&++c.invalid>=8)c.ws.close(1008,'Invalid messages')}
- function roomFor(id){let room=rooms.get(id);if(!room){if(rooms.size>=cfg.maxRooms)throw Error('Слишком много комнат');room={id,players:new Map(),sessions:new Map(),entities:new Map(cfg.entities.map(e=>[e.id,clone(e)])),tick:0,snapshotAccum:0};rooms.set(id,room)}return room}
+ function roomFor(id){let room=rooms.get(id);if(!room){if(rooms.size>=cfg.maxRooms)throw Error('Слишком много комнат');room={id,players:new Map(),sessions:new Map(),entities:new Map(cfg.entities.map(e=>[e.id,clone(e)])),tick:0,snapshotAccum:0,hostId:null};rooms.set(id,room)}return room}
  function snapshot(room){return {type:'snapshot',tick:room.tick,players:[...room.players.values()].map(playerState),entities:[...room.entities.values()].map(clone)}}
- function removePlayer(room,p){room.players.delete(p.id);room.sessions.delete(p.token);broadcast(room,{type:'presence',id:p.id,online:false,left:true});if(!room.players.size)rooms.delete(room.id)}
+ function removePlayer(room,p){if(policy&&p.id===room.hostId){room.hostId=null;if(!closed)queueMicrotask(()=>policy.hostGone?.())}room.players.delete(p.id);room.sessions.delete(p.token);broadcast(room,{type:'presence',id:p.id,online:false,left:true});if(!room.players.size)rooms.delete(room.id)}
  function disconnect(c,explicit=false){if(c.detached)return;c.detached=true;clients.delete(c);clearTimeout(c.helloTimer);let p=c.player,room=c.room;if(p&&p.socket===c){p.socket=null;p.dx=p.dz=0;p.lastInput=0;p.expires=Date.now()+cfg.resumeMs;if(explicit)removePlayer(room,p);else broadcast(room,{type:'presence',id:p.id,online:false,left:false})}}
  function handshake(c,v){
-  if(cfg.roomToken&&v.token!==cfg.roomToken){error(c,'unauthorized','Неверный токен комнаты');c.ws.close(1008,'Unauthorized');return}
+  let role=policy?policy.authorize(v):'guest';
+  if(!role||!policy&&cfg.roomToken&&v.token!==cfg.roomToken){error(c,'unauthorized','Неверная комната или пароль');c.ws.close(1008,'Unauthorized');return}
   let room;try{room=roomFor(v.room)}catch(e){error(c,'room_full',e.message);c.ws.close(1013,'Room limit');return}
-  let p=null;if(v.resume!==undefined){p=room.sessions.get(v.resume);if(!p||p.expires<Date.now()||p.socket){error(c,'resume_invalid','Сессия недействительна или уже подключена');c.ws.close(1008,'Resume invalid');if(!room.players.size)rooms.delete(room.id);return}}
-  else{if(room.players.size>=cfg.maxPlayers){error(c,'room_full','Комната заполнена');c.ws.close(1013,'Room full');return}let id='p_'+(++serial).toString(36)+'_'+crypto.randomBytes(6).toString('hex');p={id,name:v.name,...cfg.spawn,rotation:0,animation:cfg.animations[0],seq:0,dx:0,dz:0,lastInput:0,lastChat:0,lastAction:0,lastEvent:0,expires:Infinity,socket:null,token:token()};room.players.set(id,p);room.sessions.set(p.token,p)}
+  let p=null;if(v.resume!==undefined){p=room.sessions.get(v.resume);if(!p||p.expires<Date.now()||p.socket||policy&&role!=='resume'&&p.role!==role){error(c,'resume_invalid','Сессия недействительна или уже подключена');c.ws.close(1008,'Resume invalid');if(!room.players.size)rooms.delete(room.id);return}}
+  else{if(policy&&(role==='guest'&&!room.hostId||role==='host'&&room.hostId)){error(c,'unauthorized','Хост ещё не подключён или уже существует');c.ws.close(1008,'Unauthorized');if(!room.players.size)rooms.delete(room.id);return}if(room.players.size>=cfg.maxPlayers){error(c,'room_full','Комната заполнена');c.ws.close(1013,'Room full');return}let id='p_'+(++serial).toString(36)+'_'+crypto.randomBytes(6).toString('hex');p={id,name:v.name,...cfg.spawn,rotation:0,animation:cfg.animations[0],seq:0,dx:0,dz:0,lastInput:0,lastChat:0,lastAction:0,lastEvent:0,expires:Infinity,socket:null,role,token:token()};room.players.set(id,p);if(policy&&role==='host')room.hostId=id;room.sessions.set(p.token,p)}
   clearTimeout(c.helloTimer);c.player=p;c.room=room;p.socket=c;p.expires=Infinity;p.dx=p.dz=0;p.lastInput=0;
-  send(c,{type:'welcome',version:P.VERSION,id:p.id,resume:p.token,room:room.id,tickHz:cfg.tickHz,snapshotHz:cfg.snapshotHz,tick:room.tick,resumeMs:cfg.resumeMs,seq:p.seq});
+  send(c,{type:'welcome',version:P.VERSION,id:p.id,resume:p.token,room:room.id,tickHz:cfg.tickHz,snapshotHz:cfg.snapshotHz,tick:room.tick,resumeMs:cfg.resumeMs,seq:p.seq,...(policy?{roomInfo:policy.publicInfo(room.hostId)}:{})});
   send(c,snapshot(room));broadcast(room,{type:'presence',id:p.id,online:true,left:false})
  }
  function context(room,p){
@@ -77,8 +78,13 @@ function createLiterServer(raw={},hooks={}){
   started=true;if(closed){await new Promise(resolve=>server.close(()=>resolve()));throw Error('Запуск сервера отменён')}tickTimer=setInterval(tick,1000/cfg.tickHz);heartTimer=setInterval(()=>{for(let c of clients){if(!c.alive)c.ws.terminate();else{c.alive=false;c.ws.ping()}}},10000);
   const addr=server.address();return {host:addr.address,port:addr.port,url:'ws://'+(addr.address.includes(':')?'['+addr.address+']':addr.address)+':'+addr.port+'/liter'}
  }
- async function close(){if(closed)return;closed=true;clearInterval(tickTimer);clearInterval(heartTimer);for(let c of [...clients]){disconnect(c,true);c.ws.terminate()}rooms.clear();wss.close();if(started)await new Promise(resolve=>server.close(()=>resolve()))}
- return Object.freeze({start,close,inspect:()=>({rooms:[...rooms.values()].map(r=>({id:r.id,tick:r.tick,players:r.players.size,online:[...r.players.values()].filter(p=>p.socket).length})),clients:clients.size})})
+ async function close(){if(closed)return;closed=true;clearInterval(tickTimer);clearInterval(heartTimer);
+  if(policy&&clients.size){for(let room of rooms.values())broadcast(room,{type:'room_closed',reason:'host_closed'});for(let c of [...clients])try{c.ws.close(4100,'Host closed room')}catch{};await new Promise(resolve=>setTimeout(resolve,150))}
+  for(let c of [...clients]){disconnect(c,true);c.ws.terminate()}rooms.clear();wss.close();if(started)await new Promise(resolve=>server.close(()=>resolve()))}
+ function roomInfo(){if(!policy)return null;let r=rooms.get(policy.id);return policy.publicInfo(r?.hostId||null,r?.players.size||0)}
+ function updateRoomInfo(){if(!policy)return null;let r=rooms.get(policy.id);if(r)broadcast(r,{type:'room_info',info:policy.publicInfo(r.hostId)});return roomInfo()}
+ function kick(id){if(!policy||!P.idOk(id))return false;let r=rooms.get(policy.id),p=r?.players.get(id);if(!p||p.id===r.hostId)return false;if(p.socket){let c=p.socket;send(c,{type:'error',code:'kicked',message:'Хост исключил вас из комнаты'});disconnect(c,true);c.ws.close(4101,'Kicked')}else removePlayer(r,p);return true}
+ return Object.freeze({start,close,roomInfo,updateRoomInfo,kick,inspect:()=>({rooms:[...rooms.values()].map(r=>({id:r.id,tick:r.tick,players:r.players.size,online:[...r.players.values()].filter(p=>p.socket).length})),clients:clients.size})})
 }
 module.exports={createLiterServer};
 if(require.main===module){
@@ -87,4 +93,3 @@ if(require.main===module){
  server.start({host:get('--host','127.0.0.1'),port:Number(get('--port','8765'))}).then(address=>console.log(JSON.stringify({service:'liter-server',protocol:P.VERSION,...address}))).catch(e=>{console.error(e.message);process.exitCode=1});
  for(let event of ['SIGINT','SIGTERM'])process.on(event,()=>server.close().then(()=>process.exit(0)))
 }
-
