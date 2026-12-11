@@ -24,9 +24,10 @@ function listen(){
   assert.equal(await camera.getByLabel('Исходящая кривая').inputValue(),'bezier');
   await camera.getByLabel('y2').fill('0.8');await camera.getByLabel('y2').press('Tab');
   await timeline.locator('#tlSpeed42').fill('1.25');
-  const event=timeline.locator('.keymark').nth(4),bar=await timeline.locator('#tlBar09').boundingBox();
-  const marker=await event.boundingBox();await p.mouse.move(marker.x+marker.width/2,marker.y+marker.height/2);await p.mouse.down();
-  await p.mouse.move(bar.x+bar.width*.44,bar.y+bar.height/2,{steps:4});await p.mouse.up();
+  const event=timeline.locator('.keymark').nth(4);await event.scrollIntoViewIfNeeded();const bar=await timeline.locator('#tlBar09').boundingBox(),marker=await event.boundingBox();
+  assert.ok(await event.evaluate(el=>{let r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el}),'Timeline marker must be visible and hit-testable before dragging');
+  await p.mouse.move(marker.x+marker.width/2,marker.y+marker.height/2);await p.mouse.down();
+  await p.mouse.move(bar.x+bar.width*.44,marker.y+marker.height/2,{steps:4});await p.mouse.up();await p.waitForFunction(()=>Math.abs(tlRows09[4].time-1.1)<.02);
   await timeline.locator('#tlInsert09').click();
   await p.waitForFunction(()=>!document.getElementById('timelineDialog09').open);
   const project=await p.evaluate(()=>pack());

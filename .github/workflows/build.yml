@@ -63,6 +63,7 @@ jobs:
       - run: node tests/beta2-gltf-import.cjs
       - run: node tests/beta2-terrain.cjs
       - run: node tests/beta2-audio-editor.cjs
+      - run: node tests/beta2-audio-mixer.cjs
       - run: node tests/beta2-watch-shift.cjs
       - run: node tests/beta2-hierarchy-browser.cjs
       - run: node tests/beta2-player-course.cjs
@@ -150,6 +151,8 @@ jobs:
           node tests/beta2-terrain.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-audio-editor.cjs --desktop
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/beta2-audio-mixer.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/beta2-level-components.cjs --desktop
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

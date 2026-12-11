@@ -1,0 +1,44 @@
+{
+  "sha": "17126efa111e65bac2a8e66c8b2b302d549947d4",
+  "run": 48683563524,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48683563524",
+  "studio-windows": "success",
+  "installed-windows": "failure",
+  "attempts": [
+    {
+      "attempt": 1,
+      "finding": "WATCH_SHIFT marker drag saved time differed from 1.1, prior installed checks succeeded including terrain."
+    },
+    {
+      "attempt": 2,
+      "finding": "Same WATCH_SHIFT assertion, no source change between runs."
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16473344703,
+      "name": "Liter-Studio-Web",
+      "bytes": 331412,
+      "expired": false,
+      "digest": "sha256:0fce5d61e3e1c81b17e159f17ded0022c8e76e1cda32925371f8c7554390b25d",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48683563524/artifacts/16473344703"
+    },
+    {
+      "id": 16473208211,
+      "name": "Liter-Studio-UI-Verification",
+      "bytes": 4343867,
+      "expired": false,
+      "digest": "sha256:baa50e95999a330ff8d369d25047f22f6a1f54f1a9cee43cd0509a2d310e7b1a",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48683563524/artifacts/16473208211"
+    },
+    {
+      "id": 16472558561,
+      "name": "Liter-Studio-Installer",
+      "bytes": 96559782,
+      "expired": false,
+      "digest": "sha256:396571b515e987ebd76d5797aa1df6c6cd3caaffd1c623e27fa15e7cf2851f7a",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48683563524/artifacts/16472558561"
+    }
+  ],
+  "fix": "Test explicitly scrolls timeline marker into view, hit-tests center, moves horizontally to exact target and checks live row time before save; local Electron and browser passed. Final acceptance still requires CI dev.51."
+}

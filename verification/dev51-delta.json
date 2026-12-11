@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0-beta.2.dev.51",
+  "scope": "Локальная приёмка dev.51; CI dev.50–51 ожидается",
+  "filesLF": {
+    "index.html": "594b326d8e70f777f188152369a89331839f30bae794d4038360075204f9695f",
+    "tests/beta2-audio-mixer.cjs": "26ca345456c79638f7685fdb9eb3b4859752d5643243cfcd2805f95614790ebd",
+    "tests/beta2-watch-shift.cjs": "7f0173478c640ebbe068442e6964271568f351fed0c591659aa762174feb9690",
+    "EXAMPLES/AUDIO_LAB.terproj": "ea2ef64d56399550ef2a69819ac334c5286c933eec039274d6f406117461a34c"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-audio-mixer.cjs --write-example",
+      "exitCode": 0,
+      "finding": "Actual AudioContext PCM, 2 spatial sources, HRTF state/zone & occlusion, crossfade, matched-phase music, layer gain, bone event, priority cap, pause/seek, cancellation, mismatch guard, legacy and HTMLMediaElement fallback."
+    },
+    {
+      "command": "node tests/beta2-audio-mixer.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Local Electron Studio and browser export; before final fallback refactor, same Web Audio mixer and validation."
+    },
+    {
+      "command": "node tests/webgl-audio09.cjs",
+      "exitCode": 0,
+      "finding": "Legacy WebGL and positional audio regression including groups, occlusion, reverb, pause/disposal."
+    },
+    {
+      "command": "node tests/beta2-audio-editor.cjs",
+      "exitCode": 0,
+      "finding": "Offline edit and spatial export regression"
+    },
+    {
+      "command": "node tests/beta2-nested-stage.cjs",
+      "exitCode": 0,
+      "finding": "Actual nested timeline clip playback and release"
+    },
+    {
+      "command": "node tests/beta2-watch-shift.cjs --desktop; node tests/beta2-watch-shift.cjs",
+      "exitCode": 0,
+      "finding": "Pointer drag visible timeline key, exact position, actual clip rate, pause/seek released media, both scene transitions."
+    }
+  ],
+  "measurements": {
+    "cancelledRMS": 8.593e-06,
+    "layerRMS": 0.17823,
+    "nestedMutedRMS": 8.69e-05,
+    "dopplerFactor": 1.041583,
+    "fallbackVolume": 0.35,
+    "fallbackBlocked": 0.281407,
+    "fallbackOpen": 0.703518
+  },
+  "limitations": [
+    "Measured Web Audio PCM bus RMS, not physical speaker output. Zones are axis-aligned boxes; old API fallback lacks reverb/HRTF and advanced managed voices require Web Audio. Music layers equal decoded length, up to 8, 120s each."
+  ]
+}

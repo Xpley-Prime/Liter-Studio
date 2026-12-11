@@ -389,13 +389,13 @@
       "title": "Звук",
       "requirement": "Единые шины, HRTF, attenuation, occlusion, reverb и зоны помещений; управление источниками, listener; декодирование и fallback.",
       "acceptance": "Два источника в разных позициях, препятствие меняет звук, переключение комнаты/камеры, mute bus.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "HRTF/occlusion/reverb/groups проверены; полноценные шины и зоны не завершены.",
-      "source": "index.html:542",
-      "test": "tests/webgl-audio09.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверено: Web Audio шины с иерархией, измеренным RMS и mute; 2 независимых позиционных источника, HRTF, attenuation, occlusion, комнаты с reverb и listener, Doppler, экземпляры/приоритеты/лимит, crossfade, sample-synced музыкальные слои, звук при событии костей, освобождение. Старые команды проходят через шины; при отсутствии AudioContext старые аудио/звук3д используют HTMLMediaElement (группа, ослабление и приглушение преградами, без HRTF/reverb).",
+      "source": "index.html (soundBuses51, voices51, musicLayers51, mixSound09, mixFallback51)",
+      "test": "tests/beta2-audio-mixer.cjs; tests/webgl-audio09.cjs; EXAMPLES/AUDIO_LAB.terproj",
+      "acceptance_passed": true,
+      "verification": "Браузер и локальная Electron, экспорт HTML, реальные PCM RMS шин, состояние cutoff/wet, синхронная противофаза, фактическое событие костей; fallback проверен браузером без AudioContext; аппаратный аудиовыход физически не измерялся."
     },
     {
       "id": "ENG-09",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.50",
+  "build": "1.0.0-beta.2.dev.51",
   "counts": {
-    "partial": 38,
-    "verified": 31,
+    "partial": 37,
+    "verified": 32,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }
