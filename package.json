@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.56",
+  "version": "1.0.0-beta.2.dev.57",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -15,7 +15,8 @@
     "icon": "node tools/icon09.cjs",
     "test:foundation": "node --test tests/foundation10.test.cjs",
     "test:studio10": "node tests/studio10.cjs",
-    "test:studio-layout": "node tests/layout11.cjs"
+    "test:studio-layout": "node tests/layout11.cjs",
+    "server": "node server/liter-server.cjs"
   },
   "devDependencies": {
     "cannon-es": "0.20.0",
@@ -36,7 +37,9 @@
       "desktop/*.cjs",
       "engine/addon-contract.cjs",
       "package.json",
-      "build/icon.png"
+      "build/icon.png",
+      "server/liter-server.cjs",
+      "engine/net-protocol.cjs"
     ],
     "extraResources": [
       {
@@ -72,6 +75,7 @@
   },
   "dependencies": {
     "semver": "7.8.6",
+    "ws": "8.23.2",
     "yauzl": "3.4.0"
   }
 }

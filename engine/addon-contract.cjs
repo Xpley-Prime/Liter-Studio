@@ -1,7 +1,7 @@
 'use strict';
 const semver=require('semver');
 const reserved=new Set(['__proto__','prototype','constructor','да','нет','пусто','пи','сам','база','локально','константа','если','иначе','конец','при','функция','ожидай','верни','класс','регистрируй']);
-const permissions=new Set(['runtime.commands','runtime.call','runtime.events','runtime.objects.read','runtime.objects.write','runtime.components','runtime.resources','runtime.scenes','editor.tools','editor.code','editor.panels','editor.menu','editor.inspectors','editor.import','editor.export','storage','log']);
+const permissions=new Set(['runtime.commands','runtime.call','runtime.events','runtime.objects.read','runtime.objects.write','runtime.components','runtime.resources','runtime.scenes','runtime.network.read','runtime.network.send','editor.tools','editor.code','editor.panels','editor.menu','editor.inspectors','editor.import','editor.export','storage','log']);
 const typeNames=new Set(['число','строка','логика','массив','словарь','любой','пусто']);
 const dictionary=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const identifier=v=>typeof v==='string'&&v.length<=72&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(v)&&!reserved.has(v);

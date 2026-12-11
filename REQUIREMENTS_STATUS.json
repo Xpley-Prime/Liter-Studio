@@ -479,13 +479,13 @@
       "title": "Мультиплеер",
       "requirement": "Сетевой API, rooms/session, authoritative server, tick, snapshots/replication IDs, input validation, reconnect, интерполяция, тестовый сервер и два клиента; не доверять клиентскому урону.",
       "acceptance": "Два процесса подключаются, видят движение/общий объект, отключение/reconnect, сервер отклоняет неверный payload.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Сервер и репликация не реализованы.",
-      "source": "index.html:265",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Сервер Node (CLI/собранный runtime, комнаты/token/session), desktop loopback IPC с lease, типизированные сообщения/rate/caps, authoritative движение и range/allowlist действия, room-isolated snapshots/replication IDs/properties/animation, интерполяция, RTT, chat/events, reconnect с тем же ID и expiry. Два независимых браузерных процесса (Studio / HTML) реально играют; четыре поддельных действия отклонены, объект не изменился. Дополнительный desktop server + независимый WS клиент.",
+      "source": "engine/net-protocol.cjs; engine/net-client.cjs; server/liter-server.cjs; index.html (network57); desktop/main.cjs; desktop/preload.cjs",
+      "test": "tests/beta2-net-protocol.cjs; tests/beta2-network.cjs --desktop",
+      "acceptance_passed": true,
+      "verification": "Локально: Node protocol/integration, отдельный server process и две независимые Edge, Studio+export, actual Electron loopback server and raw independent client. Не тест физического устройства/production internet."
     },
     {
       "id": "ENG-15",
@@ -916,11 +916,11 @@
       "acceptance": "Эквивалентные аддоны на Литере и JS регистрируют команду и панель; совместимость API проверяется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Общий версионированный registry, checked handles, команды/компоненты/events/resources/scenes, декларативные docked workspace panels/menu и типизированные inspectors, JS/Liter tools и custom import/export ресурсов. Проверено исполнение в обоих языках, реальный результат редактора и HTML. Сетевой контекст и профили экспорта платформ ещё открыты.",
-      "source": "engine/addon-contract.cjs; index.html (syncAddonExtensions56, appendAddonInspectors56, importByAddon56, exportByAddon56)",
-      "test": "tests/beta2-addon-market.cjs; tests/beta2-addon-objects.cjs; tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs",
+      "finding": "Общий версионированный registry, checked handles, commands/components/events/resources/scenes, docked panels/menu/typed inspectors, JS/Liter tools и custom resource import/export. Dev.57: проверенные network.read/send/context и события обоих языков на реальном сервере в Studio/HTML. Остались платформенные профили сборки.",
+      "source": "engine/addon-contract.cjs; index.html (addon56/57, addonNetworkCapability57)",
+      "test": "tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs; tests/beta2-addon-network.cjs",
       "acceptance_passed": false,
-      "verification": "Браузер: real installed packages, docked panels with controls in both languages, menu, validated resource conversion and scene editor inspector, standalone game."
+      "verification": "Частично проверенная интеграция; остальное открыто."
     },
     {
       "id": "SDK-05",
@@ -961,11 +961,11 @@
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
       "status": "partial",
       "priority": "P1",
-      "finding": "ADDON_SDK_DEV.md описывает фактический lifecycle/permissions/manifest/registry/storage/handles и расширения Studio с примерами. Остаток — сеть, профили игровых сборок и самостоятельный полный developer reference.",
-      "source": "engine/addon-contract.cjs; index.html (syncAddonExtensions56, appendAddonInspectors56, importByAddon56, exportByAddon56)",
-      "test": "tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs",
+      "finding": "ADDON_SDK_DEV.md описывает реализацию обоих языков, lifecycle, разрешения, manifest, сеть, редакторские расширения и примеры. Остаток — профили игровых сборок и самостоятельный полный reference.",
+      "source": "ADDON_SDK_DEV.md; server/README.md",
+      "test": "tests/beta2-addon-network.cjs; tests/beta2-addon-editor-extensions.cjs",
       "acceptance_passed": false,
-      "verification": "Браузер: real installed packages, docked panels with controls in both languages, menu, validated resource conversion and scene editor inspector, standalone game."
+      "verification": "Частично проверенная интеграция; остальное открыто."
     },
     {
       "id": "SDK-08",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.56",
+  "build": "1.0.0-beta.2.dev.57",
   "counts": {
     "partial": 33,
-    "verified": 42,
+    "verified": 43,
     "implemented_pending_acceptance": 0,
-    "not_started": 3
+    "not_started": 2
   }
 }

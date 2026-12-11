@@ -3,6 +3,9 @@ const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('n
 const {ProjectLibrary,atomicWrite}=require('./projects.cjs');
 const {BuildManager,validateText,checkTools}=require('./builder.cjs');
 const {SaveSession}=require('./save-session.cjs');const saves=new SaveSession();let win,manager,library;
+let localNetwork57=null;
+async function stopNetwork57(lease=null){const current=localNetwork57;if(!current||lease!==null&&current.lease!==lease)return false;localNetwork57=null;await current.server.close();return true}
+async function startNetwork57(request){if(localNetwork57)throw Error('Локальный сервер уже запущен');if(!request||!Number.isInteger(request.port)||request.port<0||request.port>65535||typeof request.lease!=='string'||!/^[0-9a-f-]{36}$/i.test(request.lease))throw Error('Неверный порт или идентификатор запуска');const server=require('../server/liter-server.cjs').createLiterServer(request.config??{}),current={server,lease:request.lease};localNetwork57=current;try{let result=await server.start({host:'127.0.0.1',port:request.port});if(localNetwork57!==current)throw Error('Запуск отменён');return result}catch(e){if(localNetwork57===current)localNetwork57=null;await server.close();throw e}}
 const verify=e=>{if(!win||e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame)throw Error('Недопустимый источник');};
 function handle(name,fn){ipcMain.handle('liter:'+name,async(e,...args)=>{verify(e);return fn(...args)})}
 const {OpenFiles}=require('./open-files.cjs');
@@ -20,6 +23,7 @@ app.whenReady().then(async()=>{
  manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
  win=new BrowserWindow({width:1550,height:940,minWidth:640,minHeight:400,title:'Liter Studio '+app.getVersion(),backgroundColor:'#141917',icon:path.join(__dirname,'..','build','icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
  Menu.setApplicationMenu(null);win.webContents.on('did-finish-load',()=>{win.focus();win.webContents.focus()});win.webContents.on('before-input-event',(event,input)=>{if(input.type==='keyDown'&&(input.control||input.meta)&&!input.shift&&!input.alt){let action={KeyC:'copy',KeyV:'paste',KeyX:'cut'}[input.code];if(action){event.preventDefault();win.webContents[action]()}}});win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(wc===win.webContents&&['pointerLock','fullscreen'].includes(p)));win.loadFile(path.join(__dirname,'..','index.html'));
+ handle('networkStart',startNetwork57);handle('networkStop',stopNetwork57);
  handle('buildAddon',request=>require('./addon-package.cjs').buildAddon(request,app.getVersion()));
  handle('inspectAddon',bytes=>{if(!(bytes instanceof Uint8Array)||bytes.byteLength>32*1024*1024)throw Error('Некорректный архив аддона');return require('./addon-package.cjs').inspectAddon(Buffer.from(bytes),app.getVersion())});
  handle('nextFile',()=>files.next());
@@ -33,4 +37,4 @@ app.whenReady().then(async()=>{
  handle('cancel',()=>manager.cancel());
 });
 }
-app.on('window-all-closed',()=>{manager?.cancel();app.quit()});
+app.on('window-all-closed',()=>{manager?.cancel();stopNetwork57().catch(()=>{});app.quit()});

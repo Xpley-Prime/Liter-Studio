@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0-beta.2.dev.57",
+  "scope": "Local integration and unit tests; CI pending",
+  "filesLF": {
+    "index.html": "16edf2fbb1f2db4e6860eb4e41e44987fb3795252ad1379d1c0a40b717502058",
+    "engine/net-client.cjs": "51491668190fdbc99779f9f035aec1a559ce609482bb2497a59f4a3aafa0d4ea",
+    "engine/net-protocol.cjs": "b13a2af685b545671a66f8f77d5a80dfeafa9244b3a826c0c0dda983cdb53e28",
+    "engine/addon-contract.cjs": "5a51c37615be78c9ca82282fa2e5b065b1c3f776db64d6d2353a7001e29c52fb",
+    "server/liter-server.cjs": "d4d57857c7ae2cd3163313ddc31a527af3c954e7b95dfd5b06a3bb9458547ecb",
+    "server/network-arena.json": "a666f074aaf1a6504f2e7945d96cdad2c19059d7ee551c1d7dfed4759711bf60",
+    "desktop/main.cjs": "11093ae2404a1bc6454c52ab0e30c68f0e3a31eaa7bb5872e88e2d0601e09102",
+    "desktop/preload.cjs": "b67405ea2a6df7d1da0731ae89c50af65b29fc32d5591aa1de9a37d9768a725e",
+    "tests/beta2-net-protocol.cjs": "d88990b1a2566fe380b309d16f3b23a122b78c335800d4e4495c438acba20106",
+    "tests/beta2-network.cjs": "24fd7d2b84ebdcd5b52a0b254fb857bb4755bd6b58388abd28428d2d2667d227",
+    "tests/beta2-addon-network.cjs": "5a9a329817fe6cf773edb87c038760c931b4ee046d014996700c10b9a269b5f9",
+    "tools/package-network-server.cjs": "212aa553fa79487abe32243e9bb06a7d085859d056083e40ac28cb431606244b"
+  },
+  "tests": [
+    {
+      "command": "node tools/package-network-server.cjs",
+      "exitCode": 0,
+      "finding": "Standalone Node bundle starts real WebSocket listener."
+    },
+    {
+      "command": "node tests/beta2-network.cjs --server-bundle --desktop",
+      "exitCode": 0,
+      "finding": "Two independent Edge processes and dedicated bundled server: real movement and shared beacon, chat, event, animation, reconnect, four denied messages, actual desktop loopback server and independent client stop."
+    },
+    {
+      "command": "node tests/beta2-addon-network.cjs",
+      "exitCode": 0,
+      "finding": "JS/Liter SDK network read/send permission, actual chat/event, denied read-only send, Studio and exported game."
+    },
+    {
+      "command": "node tests/beta2-addon-panels.cjs",
+      "exitCode": 0,
+      "finding": "Existing panels/menu/authorization/export regression."
+    },
+    {
+      "command": "node --test tests/beta2-net-protocol.cjs tests/beta2-addon-contract.cjs tests/build.test.cjs",
+      "exitCode": 0,
+      "finding": "8 tests pass: strict protocol, actual two isolated rooms/token/hooks/expiry/oversized message, addon contract and export validation."
+    }
+  ],
+  "measurements": {
+    "independentBrowserClients": 2,
+    "rejectedPayloads": 4,
+    "lastAuthoritativeX": 1.5000000000000002,
+    "loopbackRttMs": 7.5800000667572025,
+    "unitAndIntegrationTests": 8
+  },
+  "limitations": [
+    "Loopback/localhost only tested; production TLS proxy and network latency beyond localhost not verified. No general physics prediction/rollback or full server-side physics. Max 32 users and 32 shared entities per room. Animation state, not deterministic phase."
+  ]
+}

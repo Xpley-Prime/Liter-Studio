@@ -1,0 +1,64 @@
+{
+  "tickHz": 30,
+  "snapshotHz": 15,
+  "maxPlayers": 8,
+  "maxRooms": 4,
+  "speed": 3,
+  "bounds": {
+    "minX": -8,
+    "maxX": 8,
+    "minY": -2,
+    "maxY": 6,
+    "minZ": -8,
+    "maxZ": 8
+  },
+  "spawn": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "animations": [
+    "idle",
+    "walk",
+    "wave"
+  ],
+  "entities": [
+    {
+      "id": "beacon",
+      "kind": "cube",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "properties": {
+        "on": false,
+        "uses": 0
+      },
+      "animation": "idle"
+    }
+  ],
+  "actions": [
+    {
+      "name": "toggle",
+      "target": "beacon",
+      "range": 1.5,
+      "property": "on",
+      "op": "toggle"
+    },
+    {
+      "name": "count",
+      "target": "beacon",
+      "range": 1.5,
+      "property": "uses",
+      "op": "increment",
+      "value": 1
+    }
+  ],
+  "events": [
+    {
+      "name": "wave",
+      "fields": {
+        "text": "string"
+      }
+    }
+  ]
+}
