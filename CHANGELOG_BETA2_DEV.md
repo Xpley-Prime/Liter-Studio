@@ -1,3 +1,7 @@
+## Dev.69 — реальное отсечение и сравнительные замеры
+
+CPU/WebGL culling, instancing filters, new actual submitted counters, exact same-pixel test, cached isolated AST, faster assignment, raw 0.9 comparison. LANG-17 accepted; 55/78 original. Native emulator AVD discovery corrected (dev.68 KVM usable but AVD not found before boot).
+
 ## Dev.68 — блочные миры и пулы объектов
 
 Sparse chunks: batch/fill, greedy mesh, cross-chunk face removal, RLE save/stream, exact DDA, FPS cell collision, tested in CPU/WebGL Studio+HTML. 12 288 cells rendered with 3 objects/28 triangles. 1000 pool reuse cycles and stale reference isolation. Dev.67 Studio CI both passed, native Windows/APK builds passed, emulator host preflight corrected.

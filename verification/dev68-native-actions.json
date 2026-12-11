@@ -1,0 +1,52 @@
+{
+  "id": 48722503456,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456",
+  "head_sha": "2fa05ff81acca576ebbcf9d1c957ba3e6e4342cf",
+  "conclusion": "failure",
+  "status": "completed",
+  "jobs": [
+    {
+      "name": "native-windows",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-android",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "android-emulator",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16491525100,
+      "name": "Liter-Native-Android-Game",
+      "bytes": 544485,
+      "expired": false,
+      "digest": "sha256:ffa51faffea9f3c5356f26cdff7f5cebc56d65915fa873fa7376c26024e37e26",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16491525100"
+    },
+    {
+      "id": 16491145953,
+      "name": "Liter-Native-Windows-Game",
+      "bytes": 94849731,
+      "expired": false,
+      "digest": "sha256:9874e95c91ae6e189f589872544f79f0295e9c81675ca4f29a6d46b95bd98bd7",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16491145953"
+    },
+    {
+      "id": 16490663269,
+      "name": "Liter-Native-Android-Emulator-Evidence",
+      "bytes": 404,
+      "expired": false,
+      "digest": "sha256:c25f4eda72bf872f2d8e9ee91eeccf7c8358d38c96dd13c873e7443c413c5b42",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16490663269"
+    }
+  ],
+  "finding": "Windows/APK jobs success. Emulator KVM usable, emulator version 37.3.10.0; failed finding AVD before boot. Dev.69 explicit ANDROID_USER_HOME/ANDROID_AVD_HOME, actual config.ini descriptor and list-avds preflight."
+}

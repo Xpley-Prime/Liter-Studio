@@ -254,13 +254,13 @@
       "title": "Производительность",
       "requirement": "Профилировать AST, кешировать компиляцию, оптимизировать hot paths, выделить scheduler; байткод/JS/WASM только при доказанной пользе, не обязательная смена backend.",
       "acceptance": "Сравнительный benchmark 0.9/1.0 на одинаковых сценах, нет потери семантики, приложены raw результаты.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Нет сравнительных raw benchmark 0.9/1.0.",
-      "source": "index.html:299",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Сравнительные raw benchmark 0.9 exact fcb64bf / dev.69, одинаковые 6 AST/scheduler workloads и 2 сцены в Edge CPU, проверены результаты. Bounded AST cache с изоляцией hot reload, быстрый путь присваивания и реальное отсечение. Повторная компиляция и mixed scene быстрее; короткая интерпретация медленнее 0.9, это явно отражено.",
+      "source": "index.html (compileCache69, assign, renderCandidate69, runtime scheduler)",
+      "test": "tests/beta2-comparative-benchmark.cjs; tests/beta2-compile-cache.cjs; verification/benchmark-09-dev69.json; tests/beta2-frustum-render.cjs",
+      "acceptance_passed": true,
+      "verification": "Сравнительный критерий с raw samples и семантическими assertions пройден; не универсальное обещание ускорения."
     },
     {
       "id": "LANG-18",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.68",
+  "build": "1.0.0-beta.2.dev.69",
   "counts": {
-    "partial": 24,
-    "verified": 54,
+    "partial": 23,
+    "verified": 55,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

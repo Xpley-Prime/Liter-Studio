@@ -1,0 +1,115 @@
+{
+  "build": "1.0.0-beta.2.dev.69",
+  "scope": "Local benchmark and targeted acceptance; CI pending.",
+  "filesLF": {
+    "index.html": "b16249aef755be7f2189f6ef9e88625531d9eb117fb2290bb78e69d3eaa45a60",
+    "tests/beta2-comparative-benchmark.cjs": "9188da013c93ded81fac2b47b30dc7fbe039102213ef648ea2007da76d6edc57",
+    "tests/beta2-compile-cache.cjs": "24820e07f6f4f53eb84d5db9244959b7eeb919b09894425267e1c9f77483296e",
+    "tests/beta2-frustum-render.cjs": "febe3c43e1efaeb25476cba65680087d280b9d36109ba28a5e04cfb2fdcad7a7",
+    "tests/beta2-instancing.cjs": "0c2bce401d08283b7a322d5c71d8d5c12509573e319a0c60e395451bf7efa07c",
+    "tests/beta2-profiler-browser.cjs": "580a6d2eae7d5aaafae249b33256886bd9d24024c29538e1cd600397232aea46",
+    ".github/workflows/build.yml": "c3d0bcec0c1d3bad03604b8382de0f50ae33ad3470096d11be4292958964f362",
+    ".github/workflows/native-game.yml": "bbf557cec2244a3d78fd3dd6b17335a97f43d4c973fe8103a820fd502b7b4772",
+    "package.json": "02c7221a197689e18a3628c94d228f9a4285989ca5d8b367dc7d10357d6d5a5d",
+    "verification/benchmark-09-dev69.json": "32ffb2912ecb2069573b67235d5b729bb1a646683ffbdfb943fad8fce98b2ea5"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-comparative-benchmark.cjs verification/benchmark-09-dev69.json",
+      "exitCode": 0,
+      "result": "exact 0.9 source; 6 workloads, 2 equal-resolution scenes, raw samples + assertions"
+    },
+    {
+      "command": "node --test tests/language09.test.cjs tests/beta2-language.cjs tests/beta2-hot-reload-unit.cjs tests/beta2-errors.cjs tests/beta2-class-members.cjs",
+      "exitCode": 0,
+      "result": "42/42"
+    },
+    {
+      "command": "node --test tests/beta2-compile-cache.cjs",
+      "exitCode": 0,
+      "result": "2/2 bounded and cross-runtime/hot reload isolation"
+    },
+    {
+      "command": "node tests/beta2-frustum-render.cjs",
+      "exitCode": 0,
+      "result": "CPU and WebGL SwiftShader exact full-frame pixels, 400 culled, 4836->36 submitted triangles"
+    },
+    {
+      "command": "node tests/beta2-instancing.cjs",
+      "exitCode": 0,
+      "result": "pixel equality/instancing/extension fallback"
+    },
+    {
+      "command": "node tests/beta2-profiler-browser.cjs",
+      "exitCode": 0,
+      "result": "CPU/WebGL counters"
+    },
+    {
+      "command": "node tests/beta2-uv.cjs",
+      "exitCode": 0,
+      "result": "CPU/WebGL textures"
+    },
+    {
+      "command": "node tests/beta2-planar-gallery.cjs",
+      "exitCode": 0,
+      "result": "mirrors/portals CPU/WebGL HTML"
+    },
+    {
+      "command": "node tests/beta2-capacity.cjs",
+      "exitCode": 0,
+      "result": "10000 objects public API and cap"
+    }
+  ],
+  "nativeDev68": {
+    "id": 48722503456,
+    "attempt": 1,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456",
+    "head_sha": "2fa05ff81acca576ebbcf9d1c957ba3e6e4342cf",
+    "conclusion": "failure",
+    "status": "completed",
+    "jobs": [
+      {
+        "name": "native-windows",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "native-android",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "android-emulator",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16491525100,
+        "name": "Liter-Native-Android-Game",
+        "bytes": 544485,
+        "expired": false,
+        "digest": "sha256:ffa51faffea9f3c5356f26cdff7f5cebc56d65915fa873fa7376c26024e37e26",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16491525100"
+      },
+      {
+        "id": 16491145953,
+        "name": "Liter-Native-Windows-Game",
+        "bytes": 94849731,
+        "expired": false,
+        "digest": "sha256:9874e95c91ae6e189f589872544f79f0295e9c81675ca4f29a6d46b95bd98bd7",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16491145953"
+      },
+      {
+        "id": 16490663269,
+        "name": "Liter-Native-Android-Emulator-Evidence",
+        "bytes": 404,
+        "expired": false,
+        "digest": "sha256:c25f4eda72bf872f2d8e9ee91eeccf7c8358d38c96dd13c873e7443c413c5b42",
+        "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48722503456/artifacts/16490663269"
+      }
+    ],
+    "finding": "Windows/APK jobs success. Emulator KVM usable, emulator version 37.3.10.0; failed finding AVD before boot. Dev.69 explicit ANDROID_USER_HOME/ANDROID_AVD_HOME, actual config.ini descriptor and list-avds preflight."
+  }
+}

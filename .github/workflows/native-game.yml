@@ -115,7 +115,15 @@ jobs:
         shell: bash
         run: |
           sdkmanager --install "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
-          echo no | avdmanager create avd --force -n liter_native -k "system-images;android-35;google_apis;x86_64" -d pixel_5
+          export ANDROID_USER_HOME="$RUNNER_TEMP/liter-android-user"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n liter_native -k "system-images;android-35;google_apis;x86_64" -d pixel_5 -p "$ANDROID_AVD_HOME/liter_native.avd"
+          test -s "$ANDROID_AVD_HOME/liter_native.avd/config.ini"
+          # Some cmdline-tools builds write the descriptor in a different user-home.
+          if [ ! -s "$ANDROID_AVD_HOME/liter_native.ini" ]; then
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-35\n' "$ANDROID_AVD_HOME/liter_native.avd" > "$ANDROID_AVD_HOME/liter_native.ini"
+          fi
           if [ ! -e /dev/kvm ]; then echo "KVM unavailable; emulator acceptance not performed"; exit 1; fi
           sudo chmod 666 /dev/kvm
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
@@ -124,6 +132,7 @@ jobs:
           # The launcher configures bundled Qt/emulator libraries; raw ldd without that environment was a false preflight failure.
           "$emu" -accel-check
           "$emu" -version
+          "$emu" -list-avds | grep -Fx liter_native
           "$emu" -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
           pid=$!
           echo "$pid" > emulator.pid
