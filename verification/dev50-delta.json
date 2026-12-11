@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-beta.2.dev.50",
+  "scope": "Локальная приёмка dev.50, объединённая CI следующей сборки",
+  "filesLF": {
+    "index.html": "d9b277860b37b18443299bbd81c94f201a5fe8f8f32f9475467736fc4d2369eb",
+    "tests/beta2-audio-editor.cjs": "423c8b88ac06d87720ce2e593d6980204ab126cfa29f0e1ea82f2981583b2a24",
+    "tests/layout11.cjs": "c678e0c06e87c2a0c65ac7a70d8f93094347c256a20e91a2d27e6412a77568d9",
+    "EXAMPLES/RADIO_MIX.terproj": "380a327cd07a96e35b02971b0c1692b754e4a54a0ba5be4d646276116b73e8af"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-audio-editor.cjs --write-example",
+      "exitCode": 0,
+      "finding": "Real imports, waveform, cut/drag, edit and recovering draft, managed preview, DSP PCM, WAV download and asset export, HTML occlusion."
+    },
+    {
+      "command": "node tests/beta2-audio-editor.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Local Electron + exported browser game; same PCM assertions."
+    },
+    {
+      "command": "node tests/beta2-browser.cjs",
+      "exitCode": 0,
+      "finding": "P0 input, workspace, managed preview replacement and late rejection"
+    },
+    {
+      "command": "node tests/layout11.cjs",
+      "exitCode": 0,
+      "finding": "13 window/DPI combinations; new sound workspace, isolated profile; first attempt without isolated profile could not launch due existing desktop state"
+    }
+  ],
+  "measurements": {
+    "fade": 0.022700037,
+    "leftRMS": 0.197931084,
+    "repeatedRMS": 0.197931084,
+    "rightRMS": 0.1084275,
+    "mutedRMS": 0,
+    "wetTail": 0.004280337,
+    "dryTail": 0,
+    "eqMid12": 0.326586796,
+    "eqFlat": 0.113009823
+  },
+  "limitations": [
+    "Edit length <=120s; tracks <=16, buses <=8, clips <=128. Output PCM stereo 44.1kHz. Split supported for single repeat outside fades; source remains unchanged. 3D obstacle test verifies engine DSP state, not acoustic hardware recording. Runtime mixed audio beyond legacy spatial to follow."
+  ]
+}

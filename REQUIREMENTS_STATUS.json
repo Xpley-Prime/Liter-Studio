@@ -809,13 +809,13 @@
       "title": "Звук",
       "requirement": "Waveform, multitrack, cut/trim/fade, loop, gain/pan/pitch, EQ/reverb, preview, mixer buses, 3D position/attenuation/occlusion, listener, недеструктивный проект и render/export audio.",
       "acceptance": "Импорт WAV, обрезать и зациклить, прослушать в сцене с препятствием, сохранить правки и экспорт.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Управляемый preview реализован; waveform/cut/fade/export не завершены.",
-      "source": "index.html:931",
-      "test": "tests/beta2-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверено: волновая многодорожечная шкала, cut/trim/fade, повтор, gain/pan/pitch, EQ и свёрточная реверберация, мастер и шины монтажа, единый управляемый preview, undo/redo, сохранение исходников и восстановление черновика. Реальный WAV 44,1 кГц stereo PCM создаётся как ресурс или скачивается; игра с этим ресурсом проверила 3D источник, listener и occlusion при удалении двери. Runtime-микшер и расширенные звуковые системы §21 развиваются отдельно.",
+      "source": "index.html (audioTools50, drawSound50, bindSound50, renderSound50, mixSound09)",
+      "test": "tests/beta2-audio-editor.cjs; EXAMPLES/RADIO_MIX.terproj",
+      "acceptance_passed": true,
+      "verification": "Браузер и локальная Electron: измерения реальных PCM-отсчётов (fade, повтор, pan, mute шины, EQ, хвост реверберации), UI, восстановление и HTML; установленная сборка ожидается."
     },
     {
       "id": "ED-10",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.49",
+  "build": "1.0.0-beta.2.dev.50",
   "counts": {
-    "partial": 39,
-    "verified": 30,
+    "partial": 38,
+    "verified": 31,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }
