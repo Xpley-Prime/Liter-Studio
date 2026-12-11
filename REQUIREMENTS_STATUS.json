@@ -659,13 +659,13 @@
       "title": "Горячая перезагрузка",
       "requirement": "Обсуждалась как предложение, не безусловное требование: безопасный hot reload функций/ресурсов с rollback и явным restart при несовместимых изменениях.",
       "acceptance": "Не сбрасывать позицию при правке функции, ошибка компиляции оставляет старую версию; иначе явно предложить restart.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P2",
-      "finding": "Hot reload не реализован; в исходном ТЗ это предложение.",
-      "source": "index.html:931",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Safe hot reload existing top-level function/event/frame bodies, atomic structural validation before mutation, retained function identity/globals/runtime/object/timers/tasks, old suspended tasks finish old bodies. Syntax error and incompatible initializer/signature/module/key/class changes preserve old game and offer explicit restart. Live shared image/audio staged decode, invalid refusal, real displayed pixels and WAV playback, last replacement undo. Browser and Electron actual tests: positions 1→4→7→10 same runtime, explicit restart only on choice.",
+      "source": "index.html (runtime.hotReload62, hotCode62, hotResource62, hotUndoResource62)",
+      "test": "tests/beta2-hot-reload-unit.cjs; tests/beta2-hot-reload.cjs --desktop",
+      "acceptance_passed": true,
+      "verification": "2 unit tests plus actual browser and local Electron gameplay, real image pixels/audio. Debug/language regression 28 tests."
     },
     {
       "id": "UI-12",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.61",
+  "build": "1.0.0-beta.2.dev.62",
   "counts": {
     "partial": 28,
-    "verified": 48,
+    "verified": 49,
     "implemented_pending_acceptance": 0,
-    "not_started": 2
+    "not_started": 1
   }
 }

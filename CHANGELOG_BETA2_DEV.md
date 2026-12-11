@@ -1,3 +1,9 @@
+## dev.62 — горячая замена кода и ресурсов без сброса игры
+
+Runtime строит атомарный план замены тел существующих top-level functions/кадр/при, проверяет неизменность сигнатур и остальной инициализации/модулей, обновляет AST сохраняя function identity и ссылки. Globals, физика/объекты, таймеры и active tasks сохраняются; ожидающие задачи завершают прежнее тело. Синтаксическая ошибка оставляет старую игру, несовместимость предлагает явный restart. UI Правка / Ctrl+Shift+F5. Shared image/audio hot replace с staged decode, version/owner checks, real render и last undo; malformed inputs не применяются; старая и новая аудиодорожка управляются по имени. Browser/Electron: позиции 1→4→7→10, pixels red→blue→red, новый WAV проигрывается и освобождается, restart только по выбору. UI-11 принят.
+
+Dev.60 CI повторно выявила EOL источников starter ZIP: Windows checkout CRLF, сохранённый ZIP LF/mixed. Сборщик примеров теперь нормализует источники в LF перед упаковкой; оба ZIP пересобраны, canonical manifest/source тест проходит. Dev.60 не принята CI; следующий прогон включает dev.58–62.
+
 ## dev.61 — полноценный каталог проектов и безопасная корзина
 
 В существующей зелёной Studio: поиск/сортировка, дата и версия v3, отдельная обложка 320×180 PNG (crop, invalid image отказ, reset, не game icon/asset), rename и выбор native каталога. Изменения текущего managed project сохраняются перед rename/cover/trash. Desktop перемещает real .terproj/.bak в проверенную .trash (если второй rename не удался, возврат первого), browser IndexedDB v4 транзакционно сохраняет запись и backup в trash, восстановление всегда создаёт новую копию с новым project/resource ID. Список последних 100 удалённых записей, без необратимой очистки. UI-06 принят: две игры созданы и сохранены через UI, cover и rename, импорт v1 без изменения оригинала, поиск, physical/IDB trash и restore, код/cover сохранились после Electron restart и browser reload. 13 DPI/layout проверки прошли.

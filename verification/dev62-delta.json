@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0-beta.2.dev.62",
+  "scope": "Local integration and unit tests; CI pending",
+  "filesLF": {
+    "index.html": "28624878ef20d5cf97a60423bd95d5e44e58d21309f1778c1bcdd1a4cf118d1f",
+    "tests/beta2-hot-reload-unit.cjs": "b44fc58254e0a305e60530374069bbf2761ef319f9d0c56f6eddcc8142c266bc",
+    "tests/beta2-hot-reload.cjs": "117282e577703f22c1977190c1b731a7e6962cbf62edcbcd21e5cdb87f195537",
+    "tools/build-sdk-starters.cjs": "3b6d8be8b997f3715a26f4b10cd786208464360af63e5ca72862ea76e22ce1cf",
+    "EXAMPLES/SDK_STARTER_JS.teraddon": "132b6241b1c3be31ae0fa27ec4ad105275ef3997b491d79cf317f031a7bd74fc",
+    "EXAMPLES/SDK_STARTER_LITER.teraddon": "63a2f05a6a9063cf3b3f46181d2f5b52edcae976a37fe94ce2ade3272983c6af"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-hot-reload.cjs",
+      "exitCode": 0,
+      "finding": "Actual browser game, runtime and object identity, pixels, audio, compile/structural refusal and explicit restart."
+    },
+    {
+      "command": "node tests/beta2-hot-reload.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Actual local Electron game, same interactions."
+    },
+    {
+      "command": "node --test tests/beta2-hot-reload-unit.cjs tests/beta2-debug-steps.cjs tests/beta2-language.cjs",
+      "exitCode": 0,
+      "finding": "28 unit tests pass, alias identity, suspended tasks, atomic incompatible refusal, language/debugger regression."
+    },
+    {
+      "command": "node tests/beta2-audio-mixer.cjs",
+      "exitCode": 0,
+      "finding": "Audio mixer real PCM and legacy routing/release regression."
+    },
+    {
+      "command": "node tests/beta2-addon-sdk-starter.cjs",
+      "exitCode": 0,
+      "finding": "LF normalization and rebuilt packages, actual canonical source/Help/panels/game."
+    }
+  ],
+  "measurements": {
+    "sameRuntimePositions": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "imagePixelSequence": [
+      "red",
+      "blue",
+      "red"
+    ],
+    "unitRegressionTests": 28,
+    "activeOldTasksContinued": true
+  },
+  "limitations": [
+    "Classes, module changes, signature/key/initialization changes require explicit restart. Existing nested closures and old suspended tasks retain old body. Shared image/audio only; live model/font/scene-local/addon assets not replaced."
+  ]
+}

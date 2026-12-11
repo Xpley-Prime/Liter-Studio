@@ -1,0 +1,9 @@
+{
+  "sha": "2d3a349",
+  "run": 48705662079,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48705662079",
+  "status": "failure",
+  "job": "studio-windows",
+  "step": "Run node tests/beta2-addon-sdk-starter.cjs",
+  "finding": "Canonical source strings differed only in EOL: Windows checkout CRLF vs stored ZIP LF/mixed. Next build normalizes starter source to LF before packaging and regenerates examples. CI stopped before PWA/v3/artifacts."
+}
