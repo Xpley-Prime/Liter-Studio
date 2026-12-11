@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0-beta.2.dev.59",
+  "scope": "Local real PWA integration; grouped CI pending",
+  "filesLF": {
+    "index.html": "074fa185890d06e2caa83b04f9d0dd5f406c100c8cff277509540ba7aa376fb0",
+    "engine/export-contract.cjs": "aadcd420b4fd9a44ff12a7da3d2c5c8a43b371a07c2fd557f851921379b0f474",
+    "desktop/main.cjs": "b4d3841b4a66f9d2d67ff88b0c4f43558b6405ff8a9876a65c5294da665ec353",
+    "desktop/preload.cjs": "0778a570054910e4c6caf7c01ec6d3d3078401344fd6292e1479030e115d5923",
+    "tests/beta2-pwa.cjs": "aaf555e9bcd8962f0db2402810cafcd5b184daa2db9df37bbcd9a045ef005053"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-pwa.cjs",
+      "exitCode": 0,
+      "finding": "Actual compressed ZIP, localhost installability errors=0, PWA install/getOsAppState/uninstall in isolated browser, offline reload and gameplay, version update and independent manifest/cache scope, file fallback."
+    },
+    {
+      "command": "node tests/beta2-export-profiles.cjs",
+      "exitCode": 0,
+      "finding": "Existing actual HTML export and native kit metadata; SDK profile regression."
+    },
+    {
+      "command": "node tests/beta2-addon-sdk-starter.cjs",
+      "exitCode": 0,
+      "finding": "Existing independent SDK packages and Help."
+    }
+  ],
+  "measurements": {
+    "chromiumInstallabilityErrors": 0,
+    "pwaInstallationApi": "passed and uninstalled",
+    "icons": [
+      192,
+      512
+    ],
+    "independentScopes": 2,
+    "offlineVersionsTested": [
+      "1.0.0",
+      "1.1.0"
+    ],
+    "zipLessThanHalfOfHtmlBytes": true
+  },
+  "limitations": [
+    "No physical mobile device or production HTTPS test. HTML game engine still embeds resources; safe unused-resource pruning not implemented. Native game binaries not accepted."
+  ]
+}

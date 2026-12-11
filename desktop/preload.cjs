@@ -17,6 +17,7 @@ contextBridge.exposeInMainWorld('literDesktop',{
  openProject:()=>ipcRenderer.invoke('liter:open'),
  saveProject:request=>ipcRenderer.invoke('liter:save',request),
  saveHTML:html=>ipcRenderer.invoke('liter:html',html),
+ saveArchive:(bytes,name)=>ipcRenderer.invoke('liter:archive',bytes,name),
  tools:()=>ipcRenderer.invoke('liter:tools'),
  build:request=>ipcRenderer.invoke('liter:build',request),
  cancelBuild:()=>ipcRenderer.invoke('liter:cancel'),

@@ -1,5 +1,5 @@
 'use strict';
-const defaults=Object.freeze({title:'Моя игра',description:'',version:'1.0.0',versionCode:1,id:'org.liter.game',width:1280,height:720,fullscreen:false,fixedAspect:false,orientation:'landscape',quality:'standard',loadingText:'Загрузка игры…',icon:null,iconMode:'pad',target:'web'});
+const defaults=Object.freeze({title:'Моя игра',description:'',version:'1.0.0',versionCode:1,id:'org.liter.game',width:1280,height:720,fullscreen:false,fixedAspect:false,orientation:'landscape',quality:'standard',loadingText:'Загрузка игры…',icon:null,iconMode:'pad',pwa:false,target:'web'});
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
 const safe=(v,min,max)=>typeof v==='string'&&v.trim().length>=min&&v.length<=max&&!/[\x00-\x1f\x7f]/.test(v);
 function settings(raw={},base=defaults){
@@ -11,7 +11,7 @@ function settings(raw={},base=defaults){
  if(!Number.isInteger(out.versionCode)||out.versionCode<1||out.versionCode>2100000000)throw Error('Неверный Android versionCode');
  if(typeof out.id!=='string'||out.id.length>120||!/^([a-z][a-z0-9_]*\.)+[a-z][a-z0-9_]*$/.test(out.id))throw Error('Android ID: например org.liter.game');
  if(!Number.isInteger(out.width)||out.width<320||out.width>3840||!Number.isInteger(out.height)||out.height<200||out.height>2160)throw Error('Разрешение 320..3840 × 200..2160');
- if(typeof out.fullscreen!=='boolean'||typeof out.fixedAspect!=='boolean'||!['landscape','portrait','unspecified'].includes(out.orientation)||!['low','standard','high'].includes(out.quality)||!['web','win','android','kit'].includes(out.target))throw Error('Неверный экран, качество или платформа');
+ if(typeof out.fullscreen!=='boolean'||typeof out.fixedAspect!=='boolean'||typeof out.pwa!=='boolean'||!['landscape','portrait','unspecified'].includes(out.orientation)||!['low','standard','high'].includes(out.quality)||!['web','win','android','kit'].includes(out.target))throw Error('Неверный экран, качество или платформа');
  if(!['pad','crop'].includes(out.iconMode))throw Error('Неизвестный режим иконки');if(out.icon!==null&&!safe(out.icon,1,200))throw Error('Неверный ресурс иконки');return out
 }
 function profilePatch(raw,base,target){

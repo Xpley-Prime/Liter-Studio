@@ -37,6 +37,7 @@ jobs:
       - run: node tests/beta2-addon-network.cjs
       - run: node tests/beta2-export-profiles.cjs
       - run: node tests/beta2-addon-sdk-starter.cjs
+      - run: node tests/beta2-pwa.cjs
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-crash-draft.cjs

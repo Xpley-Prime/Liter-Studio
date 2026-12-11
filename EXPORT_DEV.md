@@ -1,4 +1,4 @@
-# Экспорт игр — фактические возможности dev.58
+# Экспорт игр — фактические возможности dev.59
 
 Это промежуточный справочник. EXE/APK не считаются собранными только потому, что получены исходники сборки.
 
@@ -23,5 +23,14 @@ HTML скачивается как самодостаточная игра с em
 
 Нативная сборка по-прежнему требует установленного toolchain: Windows Electron portable, Android Gradle/JDK/SDK35 debug. desktop/builder.cjs генерирует реальные файлы package.json, main.cjs, AndroidManifest.xml, build.gradle, MainActivity.java и иконку из сохранённых параметров, передаёт их штатным сборщикам. Результат "Готово" для EXE/APK только если файл существует; kit не считается бинарником. Для Windows в main остаются sandbox, contextIsolation, webSecurity, nodeIntegration=false. Android WebView остаётся с блокировкой сетевых загрузок и запрещённым файловым доступом. Платформенная сеть Android отдельно не принята.
 
-Проверено tests/beta2-export-profiles.cjs: реальный HTML download, title/description/version, favicon PNG, загрузка, aspect 4:3 в окне 1000×600, низкий render width, фактический запуск и fullscreen там, где браузер разрешает; alpha паддинга/обрезки 0/255; оба профиля SDK, отказ invalid patch и отказ пользователя, сохранение/переоткрытие. Проверены сгенерированные Windows и Android files и совпадающие PNG. Бинарные EXE/APK именно этого сценария не собраны этим тестом. PWA, Yandex, оптимизация зависимостей и полная приёмка платформ остаются открытыми.
+Проверено tests/beta2-export-profiles.cjs: реальный HTML download, title/description/version, favicon PNG, загрузка, aspect 4:3 в окне 1000×600, низкий render width, фактический запуск и fullscreen там, где браузер разрешает; alpha паддинга/обрезки 0/255; оба профиля SDK, отказ invalid patch и отказ пользователя, сохранение/переоткрытие. Проверены сгенерированные Windows и Android files и совпадающие PNG. Бинарные EXE/APK именно этого сценария не собраны этим тестом. Yandex, оптимизация неиспользуемых ресурсов и полная приёмка нативных платформ остаются открытыми.
 
+
+
+## PWA (dev.59)
+
+В параметрах HTML включите PWA, затем «Экспорт выбранной платформы». Создаётся ZIP приложения: index.html, manifest.webmanifest, icon-192.png, icon-512.png, sw.js, build.json, README.txt. Используется deflate, если браузер поддерживает deflate-raw CompressionStream, иначе ZIP store. Иконка берётся из выбранного изображения с crop/pad; без картинки генерируется нейтральная первая буква названия. Распакуйте целиком в отдельный каталог HTTPS-хоста либо localhost HTTP. Каждый каталог имеет свою manifest identity (start_url) и scope/cache. Установка доступна через UI браузера или появившуюся реальную кнопку при beforeinstallprompt. Не открывайте PWA через file:// для установки: игра работает автономно, но SW не регистрируется.
+
+После первой полной онлайн загрузки worker precache содержит HTML/manifest/icons. При offline reload игра запускается из cache, без сети; внешние сетевые возможности по-прежнему требуют подключения. Для обновления замените весь комплект, затем перезагрузите онлайн; build.json digest меняет SW URL, новый worker сначала кэширует весь комплект и только затем активируется. Старые cache удаляются строго в scope текущего app ID. При неполной загрузке текущая рабочая версия не уничтожается.
+
+tests/beta2-pwa.cjs проверил настоящий ZIP, PNG 192/512, localhost installability errors=0, CDP PWA.install/getOsAppState/uninstall в изолированном временном профиле, file:// без регистрации, HTTP, offline reload и игровое действие, обновление и независимость второго каталога. Production HTTPS и физическое устройство не проверены.
