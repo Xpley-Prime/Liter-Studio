@@ -689,13 +689,13 @@
       "title": "Моделирование: выделение и transform",
       "requirement": "Object/Edit mode, выбор вершин/рёбер/граней, multi-select, gizmos translate/rotate/scale, numeric transform, local/global axes, orbit/pan/zoom, ортографические виды.",
       "acceptance": "Выбрать грань, сдвинуть по оси, ввести точное число, переключить front/top, undo/redo.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Базовый редактор есть; multi-select/vertex-edge/gizmo не завершены.",
-      "source": "index.html:984",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Объект, вершины, рёбра, грани, множественный и рамочный выбор, gizmos перемещения/вращения/масштаба, мировые и локальные оси, точное число, орбита/панорама/масштаб, ортографические виды и Undo/Redo. Реальные жесты и числа проверены.",
+      "source": "index.html (modelGizmo48, modelSelection48, modelTransformVertices48, modelViewBasis48)",
+      "test": "tests/beta2-model-topology.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка: реальные жесты редактора, числовые геометрические проверки, OBJ/графика/HTML; топология также в Electron."
     },
     {
       "id": "ED-02",
@@ -704,13 +704,13 @@
       "title": "Моделирование: операции",
       "requirement": "Extrude, inset, bevel, merge, split, subdivide, loop cut, delete/dissolve, normals, weld, mirror, primitive creation; topology consistency, invalid op rollback.",
       "acceptance": "Из куба сделать дверную раму/деталь, сохранить, повторно открыть, normals корректны и нет orphan vertices.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Extrude проверен; полный набор операций не реализован.",
-      "source": "index.html:1076",
-      "test": "tests/browser09.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Extrude области, Inset, Bevel, Merge, Split, Subdivide, Loop Cut, Delete/Dissolve, Weld, нормали, зеркалирование, примитивы и откат ошибок. После операций замкнутые сетки без вырожденных граней; деталь сохранена и открыта, проверены нормали и отсутствие свободных вершин.",
+      "source": "index.html (extrudeRegion48, bevelEdge48, loopCut48, subdivideFaces48, mergeClusters48, inspectModel48)",
+      "test": "tests/beta2-model-topology.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка: реальные жесты редактора, числовые геометрические проверки, OBJ/графика/HTML; топология также в Electron."
     },
     {
       "id": "ED-03",
@@ -719,13 +719,13 @@
       "title": "Моделирование: точность",
       "requirement": "Pivot, snapping grid/vertex/edge/face, размеры bbox, units, origin, пересечения, UV unwrap, material slots, OBJ import/export, rig metadata в проекте.",
       "acceptance": "Импорт модели, точная длина 2 units, snap двух деталей, UV сохранена при roundtrip.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "OBJ/rig частично есть; UV roundtrip и точный snap не закрыты.",
-      "source": "index.html:1006",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Опорная точка, привязка к сетке/вершине/ребру/грани, авторские единицы, точные габариты, начало, фактические пересечения, UV-острова и UV roundtrip, материалы граней, OBJ и ограниченный статический glTF/GLB, rig-метаданные. Деталь длиной 2, snap, UV и пиксели двух материалов подтверждены.",
+      "source": "index.html (modelBounds48, snapModel48, modelOBJ, meshSlots48, importGLTF48)",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-model-materials.cjs; tests/beta2-gltf-import.cjs; tests/beta2-surface-paint.cjs",
+      "acceptance_passed": true,
+      "verification": "Автоматизированная интеграционная приёмка: реальные жесты редактора, числовые геометрические проверки, OBJ/графика/HTML; топология также в Electron."
     },
     {
       "id": "ED-04",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.47",
+  "build": "1.0.0-beta.2.dev.48",
   "counts": {
-    "partial": 43,
-    "verified": 26,
+    "partial": 40,
+    "verified": 29,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }

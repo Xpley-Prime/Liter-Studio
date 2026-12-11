@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0-beta.2.dev.48",
+  "scope": "Локальная приёмка и объединённая CI-сборка dev.47–48.",
+  "filesLF": {
+    "index.html": "30107e83fca07c45ac158189f577b35176cbb7a10c87ae0858cfc917f48549b6",
+    "tests/beta2-model-topology.cjs": "b52feaf585559c82b41a14a4552347bc55a887a78b0bb6a4f253c101bdda28d7",
+    "tests/beta2-model-materials.cjs": "8bed4753fe89da03c29bca5702a0ee15e251c84da7d42345bf7176fa84d954f6",
+    "tests/beta2-gltf-import.cjs": "b330dd30a06498a98b498cc59883c503f50fc6d2ba50276f0ad95f43fc17b978",
+    "EXAMPLES/MATERIAL_SIGN.terproj": "6c1b4cf4eac804c1ee1ae77178748c981f81baf40668358ae9de02a9750f8c09"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-model-topology.cjs",
+      "exitCode": 0,
+      "finding": "Pointer translate/rotate/local scale, box selection, symmetry, numeric transform, loop/bevel/inset/extrude, split/merge/weld/dissolve, invalid rollback, orphan/normals/intersection, exact 2 units and UV roundtrip."
+    },
+    {
+      "command": "node tests/beta2-model-topology.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Local Electron integration before final layout wrap and invalid-operation assertion; same feature set."
+    },
+    {
+      "command": "node tests/beta2-model-materials.cjs",
+      "exitCode": 0,
+      "finding": "Material assignments via editor, CPU/WebGL pixels, two indexed material draw groups, HTML."
+    },
+    {
+      "command": "node tests/beta2-gltf-import.cjs",
+      "exitCode": 0,
+      "finding": "File input; glTF/GLB, transforms, normals, UV, PNG, bounds and external URI guard, runtime author units."
+    },
+    {
+      "command": "node tests/beta2-surface-paint.cjs",
+      "exitCode": 0,
+      "finding": "UV and layered texture regression in CPU and WebGL."
+    },
+    {
+      "command": "node tests/beta2-scene-assets.cjs",
+      "exitCode": 0,
+      "finding": "Scene resource scoping and asset lifecycle regression."
+    },
+    {
+      "command": "node tests/beta2-api.cjs",
+      "exitCode": 0,
+      "finding": "219 baseline names retained, 128 additional commands."
+    }
+  ]
+}

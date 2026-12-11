@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "name": "двухцветная.ter",
+  "code": "# Вывеска с материалами граней\nкамера(0,0,0)\nсвет(0)\nтуман(0)\nфон(\"#080808\")\nмодель(\"вывеска\",\"двухцветная.obj\",0,0,4,3,\"#ffffff\")\nменю(да)",
+  "active": "",
+  "scripts": [],
+  "controls": [],
+  "assets": [
+    {
+      "name": "панель.obj",
+      "kind": "model",
+      "data": "# Две пластины с раздельными UV-островами.\nv -1 -1 0\nv -1 1 0\nv 0 1 0\nv 0 -1 0\nv 1 1 0\nv 1 -1 0\nvt 0 0\nvt 0 1\nvt .5 1\nvt .5 0\nvt .6 0\nvt .6 1\nvt 1 1\nvt 1 0\nvn 0 0 -1\nf 1/1/1 2/2/1 3/3/1 4/4/1\nf -3/5/1 -4/6/1 -2/7/1 -1/8/1",
+      "texture": "глазурь.png"
+    },
+    {
+      "name": "глазурь.png",
+      "kind": "image",
+      "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABYElEQVR4nO2XMQ7CQAwE86C0FDyBZyAh0eZrPIb3gK6IBIe9OPY1p93C6SZaj5I7e1lP64u5lvY4b9dU7S+p8vfLlqoRvASgBp6PW0lAlPcCNr4iIMK7Ahq8V0bAEd4Lv1dGQJQ3BXzCqAlPwFEehUdNjOB/BFiw14QlIMP/C+81MYL/EoBgq4leQJaPhLeaGMHrC9AZoFtAcwAMWREQ5VHIioAILwESUFwnZy8JaA/6X0ACnIDUcwD1JEi9C1Bvgwi2mugFZPlIeKuJEby+AJ0BugU0B8CQFQFRHoWsCIjwEiABxXVy9pKA9qD/BSTACUg9B1BPgtS7APU2iGCriV5Alo+Et5oYwesL0BmgW0BzAAxZERDlUciKgAgvARJQXCdnLwloD/pfQAKcgNRzAPUkSL0LUG+DCLaa6AVk+Uh4q4kRvL4AnQG6BTQHwJAVAVEehawIiPASIAHFdXL2egNENmXAdhkeUwAAAABJRU5ErkJggg=="
+    },
+    {
+      "name": "двухцветная.obj",
+      "kind": "model",
+      "data": "# Liter Studio mesh (units)\nmtllib двухцветная.mtl\nv -1 -1 0\nv -1 1 0\nv 0 1 0\nv 0 -1 0\nv 1 1 0\nv 1 -1 0\n# liter-poly 0\nusemtl красный\nvt 0 0\nvt 0 1\nvt 0.5 1\nvn 0 0 -1\nvn 0 0 -1\nvn 0 0 -1\nf 1/-3/-3 2/-2/-2 3/-1/-1\n# liter-poly 0\nusemtl красный\nvt 0 0\nvt 0.5 1\nvt 0.5 0\nvn 0 0 -1\nvn 0 0 -1\nvn 0 0 -1\nf 1/-3/-3 3/-2/-2 4/-1/-1\n# liter-poly 1\nusemtl синий\nvt 0.6 0\nvt 0.6 1\nvt 1 1\nvn 0 0 -1\nvn 0 0 -1\nvn 0 0 -1\nf 4/-3/-3 3/-2/-2 5/-1/-1\n# liter-poly 1\nusemtl синий\nvt 0.6 0\nvt 1 1\nvt 1 0\nvn 0 0 -1\nvn 0 0 -1\nvn 0 0 -1\nf 4/-3/-3 5/-2/-2 6/-1/-1\n",
+      "texture": "",
+      "rig": {
+        "bones": [],
+        "clips": {},
+        "events": {},
+        "weights": []
+      },
+      "materials48": [
+        {
+          "name": "красный",
+          "color": "#ff2020",
+          "texture": ""
+        },
+        {
+          "name": "синий",
+          "color": "#2040ff",
+          "texture": ""
+        }
+      ]
+    }
+  ]
+}
