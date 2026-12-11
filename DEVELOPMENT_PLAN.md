@@ -148,3 +148,8 @@
 
 - Dev.65 InputState/released, genuine analog joystick/three-finger touch in both emulated orientations, safe SVG PNG pipeline; ENG-09 accepted, physical input devices still separate. Dev.65 native APK/EXE build accepted, actual icons across platforms EXP-05; emulator launch path corrected in dev.66. Studio CI dev.64 accepted.
 - Dev.66 isolated game save ID, settings, localization, achievements, checkpoint; actual Studio and HTTP same-origin two games, safe migration and corruption refusal. Далее: bounded capability APIs (file user picker, safe ZIP, HTTP/WebSocket explicit permission and crypto), object pools, universal voxel chunks, performance/optimization and remaining original audits. Do not call final Beta 2 until all criteria, real game tests and complete reference are finished.
+
+## Продолжение после dev.67
+
+- Dev.66 Studio CI 48717161143 (Windows installed + web) и четыре точных архивных проекта passed. Native jobs Windows+APK dev66 also passed, emulator хостовая библиотека libpulse → fix dev67.
+- Dev.67 actual capability file/ZIP/HTTP/WS/crypto, platform matrix; LANG-15/EXP-07 accepted. Далее: универсальный object pooling и воксельные чанки (surface extraction, dirty rebuild, serialization, collision), тяжёлые stress/LOD/streaming, сравнительный 0.9 benchmark, оставшиеся language/editor/security requirements, реальные игры и полный справочник. Не считать emulator/physical/production platform принятыми без фактического результата.

@@ -1,6 +1,8 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literDesktop',{
  networkStart:request=>ipcRenderer.invoke('liter:networkStart',request),
+ gameFileRead:extensions=>ipcRenderer.invoke('liter:gameFileRead',extensions),
+ gameFileWrite:(name,bytes)=>ipcRenderer.invoke('liter:gameFileWrite',name,bytes),
  networkStop:lease=>ipcRenderer.invoke('liter:networkStop',lease),
  buildAddon:request=>ipcRenderer.invoke('liter:buildAddon',request),
  inspectAddon:bytes=>ipcRenderer.invoke('liter:inspectAddon',bytes),

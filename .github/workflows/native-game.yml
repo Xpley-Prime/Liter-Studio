@@ -106,6 +106,11 @@ jobs:
         with:
           packages: 'platform-tools'
           log-accepted-android-sdk-licenses: false
+      - name: Install native emulator system libraries
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0 libgl1 libnss3 libxkbcommon0 libxkbcommon-x11-0 libxcb-xinerama0
       - name: Prepare Android 35 emulator
         shell: bash
         run: |
@@ -116,6 +121,7 @@ jobs:
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
           emu="$sdk/emulator/emulator"
           test -x "$emu" || { echo "Android emulator binary not installed at $emu"; exit 1; }
+          if ldd "$sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64" | grep -F "not found"; then echo "Missing emulator shared library"; exit 1; fi
           "$emu" -version
           "$emu" -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
           pid=$!

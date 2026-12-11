@@ -1,0 +1,32 @@
+{
+  "sha": "9cd3ec96c8dfbd9bafbc081bb56805503c5c3c34",
+  "run": 48717161131,
+  "workflowStatus": "failure",
+  "jobs": {
+    "native-windows": "success",
+    "native-android": "success",
+    "android-emulator": "failure"
+  },
+  "windowsGame": {
+    "artifactId": 16487983913,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16487983913",
+    "zipBytes": 94838642,
+    "zipSha256": "424b1fd2b614c299c2dcf366533cdcdc991f83fa0d2c1bf75d182c8ee7772f9c",
+    "finding": "Actual build/play success"
+  },
+  "androidGame": {
+    "artifactId": 16488614221,
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16488614221",
+    "zipBytes": 513143,
+    "zipSha256": "44f47871c885d63641856fda48a8cb7cccefc934b41a1858173bd0d7016abf81",
+    "apkBytes": 517824,
+    "apkSha256": "55ba02ae42a00a746964a68c33cb72dbd34a86ebbce5a754edf759d2926b262c",
+    "gameHtmlSha256": "85c81274b56a8ab0a9db316af665f4ef40444550d289a41d044bbc71e72b09a1",
+    "finding": "Actual Studio build, v2 Android Debug signature, metadata and exact embedded HTML; no install/execution acceptance."
+  },
+  "emulator": {
+    "failedStep": "Prepare Android 35 emulator",
+    "error": "qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file; exit 127",
+    "finding": "Absolute SDK binary found; host library missing before boot/install. Add apt runtime libraries and ldd missing-dependency check in dev.67."
+  }
+}

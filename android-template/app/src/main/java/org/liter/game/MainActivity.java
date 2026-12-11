@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
   web.setBackgroundColor(0xff181719);
   setContentView(web);
   web.getSettings().setJavaScriptEnabled(true);
+  web.getSettings().setUserAgentString(web.getSettings().getUserAgentString()+" LiterAndroid/1.0");
   web.getSettings().setDomStorageEnabled(true);
   web.getSettings().setAllowFileAccess(false);
   web.getSettings().setAllowContentAccess(false);

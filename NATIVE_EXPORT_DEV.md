@@ -27,3 +27,7 @@ EXAMPLES/NATIVE_EXPORT_SHOWCASE.terproj — редактируемый v3 про
 ## Фактический native CI dev.65
 
 [Android debug APK](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16488640786), [Windows game](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48715390618/artifacts/16487707596). APK 510024 bytes, SHA-256 8698a2db0eaa24e2bca14d0985c6a489b147c69d164b1319a1d5d515597c6373. V2 signature Android Debug verified, aapt metadata, actual icon PNG pixels and compiled adaptive launcher, exact embedded HTML checked. Emulator did not reach install (binary not found by PATH); dev.66 uses SDK absolute path and detects process startup failure immediately. Physical device not tested.
+
+## Native CI dev.66
+
+[Android APK](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16488614221), [Windows game](https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16487983913): оба native build job успешно. Emulator binary найден, но qemu не дошёл до запуска из-за отсутствующей host libpulse.so.0, exit 127. Dev.67 добавлена установка Linux runtime libraries и ldd preflight. APK runtime/physical device всё ещё открыто.

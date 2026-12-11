@@ -1,3 +1,9 @@
+## dev.67 — ограниченный I/O, ZIP, HTTP/WebSocket и WebCrypto
+
+Возможности игры: explicit v3 policy, exact origin allowlist and user consent per run, no arbitrary host file/network proxy. HTTP CORS credentials omit/redirect error, ≤1 МиБ, timeout/cancel/quotas; generic WS text/binary queue, scoped handles, rate/max sockets, Stop cleanup. Native Studio actual user-chosen read/write IPC with atomic write, no filesystem paths to game, browser modal File input and real download (status requested, not false save). Safe bounded ZIP pack/unpack with CRC/headers/traversal/symlink/dup/overlap/UTF8+Base64, no extraction to disk. WebCrypto SHA256/HMAC/random and platform matrix. Actual local servers, deny-before-network, real GET/POST/WS, file/ZIP download and reopen, Electron real file bytes and invalid IPC refusal, editable example. LANG-15 и EXP-07 приняты.
+
+Dev.66 Studio CI both jobs passed, four archived games exact commit. Native dev.66 Windows and Android actual build jobs accepted; emulator found absolute binary but missing libpulse.so.0 before boot, apt libraries/ldd preflight in dev.67. Device runtime still not accepted.
+
 ## dev.66 — изолированные игровые данные, контрольные точки, настройки и локализация
 
 Старые save/load команды теперь используют persistent project game UUID, экспорт с тем же ID, независимый catalog copy с новым. Bounded plain-safe snapshots, атомарная запись localStorage, 64 слота/512 КиБ/2 МиБ на игру, явный legacy migration consent без перезаписи. Checkpoints с последней действительной точкой, данные + inventory/quests/story/meta; отдельный профиль настроек/языка/достижений, locale tables/fallback/placeholders, achievements progress/event once, scene continuity. Actual gameplay Studio and same HTTP origin A=7/B=99, reload, corrupt record refused, legacy consent, v3 copy, GUI locale text. Regression browser09/game data RPG/PWA/project manager/v3.

@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0-beta.2.dev.67",
+  "scope": "local unit/browser/Electron actual I/O, exact dev.66 accepted Studio CI and archived games; dev.67 CI pending",
+  "filesLF": {
+    "index.html": "a754c126532d0ba2980ceef9999233ce4b65c0192da6376ef51e4ef7c813a8e9",
+    "engine/capability-archive.cjs": "51750cf66914703bbed979229e9d0f941da262d708b912220a0dc32e7f458b84",
+    "engine/capabilities.cjs": "02cddffe396e64ebafc9b422fd5858a3ecbfeffb2ddd2b8eca6a1d9b17181b37",
+    "desktop/game-files.cjs": "90314b2925ee30daeb8bdc98c7f41f3960f48f69f3798ce8a8cff7870eeb0715",
+    "desktop/main.cjs": "49f20c812411f6b3c0b3cac2927ded132b36c13434bb2925b473eceb077f38f0",
+    "desktop/preload.cjs": "b2776f3aa6ba6b780ce10b8b11426f7e3fff70c2aa7644aa9ba92bb40240e9a2",
+    "android-template/app/src/main/java/org/liter/game/MainActivity.java": "76a988e2ce1641ddf615ae4364abb1a26577f494fc6c730f4f5187aa7ae2c78f",
+    "tools/embed-archive.cjs": "b9d65a021ae530b6e9a09ca87e4e22dd8b503327de7e12f5e82162a577e427bd",
+    "tools/embed-capabilities.cjs": "da1abe33e3a7a8eccc8b61d2d44e0425a2f76e17c870ca0f789d6f8272933f4a",
+    "tests/beta2-capability-archive.cjs": "64d62b8861ab2f8c3afcb66e392164cf14c5a5d91b5d1f7e34fd51829ab2631b",
+    "tests/beta2-capability-archive-game.cjs": "e58f52c2333f1fd323dc089d05497ea06631c802ac4839ee523c05f39a1d1573",
+    "tests/beta2-capabilities-unit.cjs": "b805691ff329f0672d9c53a6fc7dadb7f3a573e34d78276f953215160de79d34",
+    "tests/beta2-capabilities-game.cjs": "dafbcc4c2cb37f8691d00e46d03f536ced3766929b246916e7b3aa87dba5479d",
+    "EXAMPLES/CAPABILITY_ARCHIVE.terproj": "ec89e92a43cc708586254f292af2511831ce357cf1fb9681093dd84cdaa0f1c6",
+    ".github/workflows/build.yml": "ad97e5a83b40969c5d4e53e59b6f3b18b099adfdb1a5c410de724f13729fbd68",
+    ".github/workflows/native-game.yml": "2d7094e6589fe7eea1156fc27b83c36b3bfdd906cdcc4549aa3f98eaaf586c70",
+    "package.json": "07d79e7ebd069e810733e4a2eda46c3149b833624897433a0355ac768d84765a"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-capability-archive.cjs tests/beta2-capabilities-unit.cjs",
+      "exitCode": 0,
+      "finding": "7/7 real local HTTP/WS, negative permissions/headers/redirect/timeout/size/quotas, native user-selected file backend, ZIP safety/CRC/UTF8 and crypto known vectors"
+    },
+    {
+      "command": "node tests/beta2-capability-archive-game.cjs",
+      "exitCode": 0,
+      "finding": "Actual public Liter async ZIP/crypto in Studio and exported HTML; traversal/invalid UTF8 refused; editable example actual download and reopen ZIP"
+    },
+    {
+      "command": "node tests/beta2-capabilities-game.cjs",
+      "exitCode": 0,
+      "finding": "Actual user policy UI, denial before network, real HTTP GET/POST/WS echo and cookies omit, file input/download txt+ZIP, Stop closes WS, web native-build refusal and standalone game"
+    },
+    {
+      "command": "node tests/beta2-capabilities-game.cjs --desktop-files",
+      "exitCode": 0,
+      "finding": "Actual Electron IPC user-selected file read/write, bytes and invalid path/extension refused before dialog; OS choices injected only"
+    },
+    {
+      "command": "node tests/beta2-export-profiles.cjs",
+      "exitCode": 0,
+      "finding": "Existing HTML/native kit metadata/GUI export regression"
+    },
+    {
+      "command": "node tests/beta2-game-data.cjs",
+      "exitCode": 0,
+      "finding": "Existing isolated save/checkpoint/locale/scene/HTTP same-origin game regression"
+    }
+  ],
+  "nativeCI": {
+    "sha": "9cd3ec96c8dfbd9bafbc081bb56805503c5c3c34",
+    "run": 48717161131,
+    "workflowStatus": "failure",
+    "jobs": {
+      "native-windows": "success",
+      "native-android": "success",
+      "android-emulator": "failure"
+    },
+    "windowsGame": {
+      "artifactId": 16487983913,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16487983913",
+      "zipBytes": 94838642,
+      "zipSha256": "424b1fd2b614c299c2dcf366533cdcdc991f83fa0d2c1bf75d182c8ee7772f9c",
+      "finding": "Actual build/play success"
+    },
+    "androidGame": {
+      "artifactId": 16488614221,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48717161131/artifacts/16488614221",
+      "zipBytes": 513143,
+      "zipSha256": "44f47871c885d63641856fda48a8cb7cccefc934b41a1858173bd0d7016abf81",
+      "apkBytes": 517824,
+      "apkSha256": "55ba02ae42a00a746964a68c33cb72dbd34a86ebbce5a754edf759d2926b262c",
+      "gameHtmlSha256": "85c81274b56a8ab0a9db316af665f4ef40444550d289a41d044bbc71e72b09a1",
+      "finding": "Actual Studio build, v2 Android Debug signature, metadata and exact embedded HTML; no install/execution acceptance."
+    },
+    "emulator": {
+      "failedStep": "Prepare Android 35 emulator",
+      "error": "qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file; exit 127",
+      "finding": "Absolute SDK binary found; host library missing before boot/install. Add apt runtime libraries and ldd missing-dependency check in dev.67."
+    }
+  }
+}

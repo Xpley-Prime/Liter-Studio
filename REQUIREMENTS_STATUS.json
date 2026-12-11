@@ -224,13 +224,13 @@
       "title": "Стандартная библиотека: I/O",
       "requirement": "Файлы, архивы, HTTP/WebSocket, системные возможности с ограниченным API, крипто через проверенные реализации, тесты и Studio API; матрица платформ и разрешений.",
       "acceptance": "Положительные и отрицательные тесты capability; браузер не получает произвольный FS; неверный архив не выходит за каталог.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Isolated game-ID localStorage slots, bounded safe plain data, atomic single-record saves, explicit consent-only legacy migration, checkpoint and settings profile across scenes, actual same-origin games and negative tests. Existing limited desktop bridge, authenticated network arena SDK. Generic capability file/archives/HTTP/WebSocket/crypto and documented matrix remain partial.",
-      "source": "index.html:1039",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Actual public Liter capability I/O: user-declared exact origin policy plus per-run consent; limited renderer HTTP/WS, no privileged proxy/implicit HTTP cookies/redirects, quotas and cancellation; user-chosen file read/write through native Studio safe IPC or actual browser file input/download; no arbitrary path/FS. In-memory safe ZIP pack/unpack, traversal/symlink/duplicate/CRC refusal, WebCrypto SHA/HMAC/random, platform introspection/matrix. Browser and standalone HTTP real servers and text/binary sockets, actual downloads and reopen ZIP; Electron actual selected file I/O, negative IPC before dialog. Android offline wrapper explicitly reports unavailable file/network, no fake support.",
+      "source": "engine/capabilities.cjs; engine/capability-archive.cjs; desktop/game-files.cjs; desktop/main.cjs/preload.cjs; index.html (capabilitiesApi67, archiveApi67, openCapabilityDialog67)",
+      "test": "tests/beta2-capabilities-unit.cjs; tests/beta2-capability-archive.cjs; tests/beta2-capability-archive-game.cjs; tests/beta2-capabilities-game.cjs; tests/beta2-capabilities-game.cjs --desktop-files",
+      "acceptance_passed": true,
+      "verification": "verification/dev67-delta.json; CAPABILITIES_DEV.md"
     },
     {
       "id": "LANG-16",
@@ -1021,7 +1021,7 @@
       "acceptance": "Установить APK на реальном Android, иконка игры, touch, pause/resume; не заявлять release без подписи.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Actual Studio-generated APK dev.65 (510024 bytes), apksigner v2 verified Android Debug signature; aapt correct package/name/version, min24/target35, compiled adaptive and legacy icon pixels, exact embedded game HTML, no Internet permission. Windows native-android job success. Emulator failed before installation because emulator binary not on PATH; explicit absolute SDK emulator path and fail-fast in dev.66. Physical Android not tested; release APK not claimed.",
+      "finding": "Actual Studio-generated APK dev.65 (510024 bytes), apksigner v2 verified Android Debug signature; aapt correct package/name/version, min24/target35, compiled adaptive and legacy icon pixels, exact embedded game HTML, no Internet permission. Windows native-android job success. Emulator failed before installation because emulator binary not on PATH; explicit absolute SDK emulator path and fail-fast in dev.66. Physical Android not tested; release APK not claimed. Dev.66 native APK build/signature/metadata also success; emulator binary found after PATH fix but host libpulse.so.0 missing before boot; apt libraries in dev.67.",
       "source": "desktop/builder.cjs; android-template/app/src/main/java/org/liter/game/MainActivity.java; .github/workflows/native-game.yml",
       "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --android (CI pending); tests/beta2-native-android.py (emulator pending)",
       "acceptance_passed": false,
@@ -1079,13 +1079,13 @@
       "title": "Веб-ограничения",
       "requirement": "Сохранять браузерный редактор и общий runtime там, где поддерживается; не обещать native I/O, addon dev, локальный build или недоступные capabilities в web.",
       "acceptance": "Веб UI скрывает native controls, поддерживаемая игра работает одинаково в desktop/web, неподдерживаемые операции объяснены.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Разделение desktop/web есть; полная матрица возможностей не принята.",
-      "source": "index.html:1039",
-      "test": "tests/browser09.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Web Studio works and hides native tools; actual attempted Windows build in web produces explanatory desktop requirement, not artifact. Browser and Electron capability/file platform introspection distinguishes actual save vs browser download; real same-origin standalone gameplay and archive/HTTP/WS, native portable Windows accepted dev.66; offline Android explicitly denies generic file/network rather than claiming support. Documented platform matrix, native wrapper marker and actual export target; physical Android separate.",
+      "source": "index.html (capabilityPlatform67, gameHTML, expExport58); desktop/game-files.cjs; android-template/app/src/main/java/org/liter/game/MainActivity.java",
+      "test": "tests/beta2-capabilities-game.cjs; tests/beta2-capabilities-game.cjs --desktop-files; tests/beta2-native-game.cjs; tests/beta2-export-profiles.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev67-delta.json; CAPABILITIES_DEV.md; verification/dev66-native-actions.json"
     },
     {
       "id": "ARC-01",
@@ -1141,7 +1141,7 @@
       "acceptance": "Повреждённый JSON/OBJ/PNG/ZIP не вешает приложение; sandbox отрицательные тесты; отказ записи не портит исходник.",
       "status": "partial",
       "priority": "P0",
-      "finding": "v3 codec проверяет уникальность UUID и typed refs, scope/owner, unconsumed refs, поля, размеры, опасные extension keys; отказ до применения. Atomic catalog/backup и Save As копии, прежние проверки ZIP, Worker/IPC. Полный итоговый негативный аудит открытый.",
+      "finding": "v3 codec проверяет уникальность UUID и typed refs, scope/owner, unconsumed refs, поля, размеры, опасные extension keys; отказ до применения. Atomic catalog/backup и Save As копии, прежние проверки ZIP, Worker/IPC. Полный итоговый негативный аудит открытый. Dev.65 safe SVG static raster; dev.66 safe bounded game data isolation; dev.67 user-declared/confirmed generic I/O with no arbitrary FS, safe archive validation, CORS renderer and no privileged proxy, actual negative tests. Full hostile project decode/dedicated multiplayer/final audit still open.",
       "source": "engine/project-codec.cjs; desktop/projects.cjs; index.html",
       "test": "tests/beta2-project-codec.cjs; tests/beta2-project-v3.cjs; tests/beta2-save.test.cjs",
       "acceptance_passed": false,
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.66",
+  "build": "1.0.0-beta.2.dev.67",
   "counts": {
-    "partial": 26,
-    "verified": 52,
+    "partial": 24,
+    "verified": 54,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }
