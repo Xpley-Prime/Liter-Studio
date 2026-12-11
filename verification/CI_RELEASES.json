@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-11T00:02:03.923560+00:00",
+  "checked": "2026-12-11T02:06:31.508020+00:00",
   "releases": [
     {
       "sha": "8c394f14e59dc5694fb0863779da76cd314a0dd4",
@@ -1224,6 +1224,39 @@
           "result": "failed",
           "finding": "tests/beta2-tv-station.cjs:31; тайм-аут ожидания навигации после клика НАЧАТЬ ИГРУ, повторён только установочный job без изменения артефакта.",
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738/attempts/1"
+        }
+      ]
+    },
+    {
+      "sha": "59b2651a42a1006db228f8f818cfca593fafdd68",
+      "run": 48692861463,
+      "status": "success",
+      "attempt": 1,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48692861463",
+      "artifacts": [
+        {
+          "id": 16477849275,
+          "name": "Liter-Studio-UI-Verification",
+          "bytes": 4569987,
+          "expired": false,
+          "digest": "sha256:e29f7407681093de911c9e5180260bbb1606b94252bf39fa5f2dc04970249092",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48692861463/artifacts/16477849275"
+        },
+        {
+          "id": 16477198972,
+          "name": "Liter-Studio-Installer",
+          "bytes": 96601462,
+          "expired": false,
+          "digest": "sha256:276f1ebc79cc03f93fbd278a6a104f2c90347802a4ebbd75136677c626f3eebb",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48692861463/artifacts/16477198972"
+        },
+        {
+          "id": 16477168972,
+          "name": "Liter-Studio-Web",
+          "bytes": 383064,
+          "expired": false,
+          "digest": "sha256:20090ecc8d5539436e5fd6166993dadc509d046da37d8cb3ae971abf83e09b6a",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48692861463/artifacts/16477168972"
         }
       ]
     }
