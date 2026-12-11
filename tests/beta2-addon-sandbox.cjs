@@ -1,0 +1,29 @@
+const assert=require('node:assert/strict'),http=require('node:http'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
+const {zip}=require('./addon-zip-fixture.cjs');
+(async()=>{
+ let requests=0,server=http.createServer((q,r)=>{requests++;r.end('unexpected')});server.on('upgrade',(q,s)=>{requests++;s.destroy()});await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
+ const browser=await chromium.launch({channel:'msedge',args:['--disable-webgl']});try{
+  const p=await browser.newPage();p.on('pageerror',e=>console.error(e.message));await p.goto(pathToFileURL(path.resolve('index.html')).href);await p.waitForFunction(()=>typeof AddonSandbox53!=='undefined');
+  const result=await p.evaluate(async port=>{
+   const make=(id,language,commands,permissions,code)=>{let m=LiterAddonContract.manifest({schemaVersion:1,apiVersion:'1',id:'test.'+id,name:id,version:'1.0.0',engine:'*',namespace:'Тест_'+id,entrypoints:{runtime:{language,path:language==='liter'?'main.ter':'main.js'}},dependencies:{},exports:{web:true},permissions,assets:[],commands:commands.map(n=>({name:n,params:[],returns:'любой',description:n}))});return {m,entry:{language,code}}};
+   let calls=0,logs=[],host=async(cap,args)=>{if(cap==='log'){logs.push(args[0]);return null}if(cap==='liter.call'){calls++;if(args[0]!=='умножить')throw Error('Имя не экспортировано');return args[1][0]*3}throw Error('Запрещено')};
+   let probe='LiterAddon.command("проверка",async()=>{const r={dom:typeof document,node:typeof require,process:typeof process,nested:typeof Worker};try{eval("1+2");r.eval="allowed"}catch(e){r.eval=e.name}try{Function("return 1")();r.fn="allowed"}catch(e){r.fn=e.name}try{indexedDB.open("forbidden");r.idb="allowed"}catch(e){r.idb=e.name}try{await fetch("http://127.0.0.1:'+port+'/fetch");r.fetch="allowed"}catch(e){r.fetch=e.name}try{importScripts("http://127.0.0.1:'+port+'/import");r.imports="allowed"}catch(e){r.imports=e.name}r.ws=await new Promise(resolve=>{let w=new WebSocket("ws://127.0.0.1:'+port+'/ws");w.onopen=()=>{w.close();resolve("open")};w.onerror=()=>resolve("blocked");setTimeout(()=>{try{w.close()}catch{}resolve("timeout")},500)});return r});LiterAddon.command("вызов",async()=>await LiterAddon.callLiter("умножить",[7]));LiterAddon.command("пакет",()=>"x".repeat(70000));LiterAddon.command("завис",()=>{while(true){}});';
+   let js=make('js','javascript',['проверка','вызов','пакет','завис'],['runtime.commands','runtime.call'],probe);let w=new AddonSandbox53(js.m,js.entry,'runtime',host,{timeout:1000});await w.ready;
+   let security=await w.request('проверка',[]).promise,callback=await w.request('вызов',[]).promise,huge=false,hung=false;
+   try{await w.request('пакет',[]).promise}catch(e){huge=e.message.includes('лимит')}
+   try{await w.request('завис',[]).promise}catch(e){hung=e.message.includes('время вызова')}
+   let closed=w.closed;let cancelWorker=new AddonSandbox53(js.m,js.entry,'runtime',host,{timeout:450});await cancelWorker.ready;let cancelled=false,call=cancelWorker.request('завис',[]);call.cancel();try{await call.promise}catch(e){cancelled=e.message.includes('отменён')}await new Promise(r=>setTimeout(r,550));let cancelClosed=cancelWorker.closed;
+   let liter=make('liter','liter',['сумма','ответ'],['runtime.commands','runtime.call'],'функция сумма()\n верни 7+8\nконец\nасинхронная функция ответ()\n результат=ожидай(вызов_литера("умножить",[6]))\n верни результат\nконец\nкоманда_аддона("сумма",сумма)\nкоманда_аддона("ответ",ответ)');
+   let l=new AddonSandbox53(liter.m,liter.entry,'runtime',host);await l.ready;let a=await l.request('сумма',[]).promise,b=await l.request('ответ',[]).promise;l.close();
+   let denied=make('denied','javascript',['проба'],['runtime.commands'],'LiterAddon.command("проба",async()=>{try{await LiterAddon.callLiter("умножить",[100]);return false}catch{return true}})');
+   let d=new AddonSandbox53(denied.m,denied.entry,'runtime',host);await d.ready;let no=await d.request('проба',[]).promise;d.close();
+   return {security,callback,huge,hung,closed,cancelled,cancelClosed,a,b,no,calls,frames:document.querySelectorAll('iframe[title^="Изолированный аддон"]').length};
+  },port);
+  const malformed=[zip([{name:'../escape',data:'x'}]),zip([{name:'file',data:'x',mode:0o120777}]),zip([{name:'Name',data:'1'},{name:'name',data:'2'}]),zip([{name:'bomb',data:'x',method:8,size:33*1024*1024}])];
+  const zipErrors=await p.evaluate(async cases=>{let out=[];for(let bytes of cases)try{await inspectBrowserAddon53(new Uint8Array(bytes));out.push(false)}catch(e){out.push(e.message)}return out},malformed.map(x=>Array.from(x)));
+  assert.ok(zipErrors.every(Boolean));assert.match(zipErrors[0],/путь/);assert.match(zipErrors[1],/путь/);assert.match(zipErrors[2],/путь/);assert.match(zipErrors[3],/лимит/);
+  assert.equal(requests,0);assert.equal(result.security.dom,'undefined');assert.equal(result.security.node,'undefined');assert.equal(result.security.process,'undefined');assert.equal(result.security.nested,'undefined');assert.equal(result.security.eval,'EvalError');assert.equal(result.security.fn,'EvalError');assert.equal(result.security.idb,'SecurityError');assert.notEqual(result.security.fetch,'allowed');assert.notEqual(result.security.imports,'allowed');assert.notEqual(result.security.ws,'open');assert.equal(result.callback,21);assert.equal(result.a,15);assert.equal(result.b,18);assert.ok(result.huge&&result.hung&&result.closed&&result.cancelled&&result.cancelClosed&&result.no);assert.equal(result.calls,2);assert.equal(result.frames,0);
+  console.log('Addon sandbox PASS: opaque iframe + worker, JS and Liter, native awaited RPC, no network/DOM/Node/eval/IDB, payload and CPU deadline, permission rejection.',JSON.stringify(result))
+ }finally{await browser.close();await new Promise(r=>server.close(r))}
+})().catch(e=>{console.error(e);process.exitCode=1});
+

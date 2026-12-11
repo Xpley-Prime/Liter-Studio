@@ -1,0 +1,9 @@
+{
+  "sha": "758fb1ccb4b5c533bbc81c09a76fe2d26b93d5d4",
+  "run": 48689278541,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48689278541",
+  "job": "studio-windows",
+  "step": "tests/beta2-audio-editor.cjs:21",
+  "finding": "Timeout after changing track bus; previous nested timeline test passed. No build artifacts. Dev53 captures rendered track index and handles input/change with stale-element guard; test explicitly waits for bus creation and selects track 2, local tests passed."
+}

@@ -164,13 +164,13 @@
       "title": "Пользовательские команды",
       "requirement": "Регистрировать команды с именем, параметрами, типами, defaults, возвратом, документацией, namespace и разрешениями; реестр общий для редактора/рантайма/экспорта.",
       "acceptance": "Команда из аддона появляется в подсказках и справочнике, работает в экспортированной игре, конфликт имён не перезаписывает builtin.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Реестр встроенных команд есть; SDK регистрации отсутствует.",
-      "source": null,
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверено: команды из JS и Liter .teraddon с namespace, типами/defaults, возвратом, документацией и разрешениями. IntelliSense показывает члены namespace; конфликт с куб отклоняется; HTML выполняет команды.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit/браузер/Electron: локальные ZIP, реальные инструменты, игра с обеими языковыми оболочками, HTML и отрицательные CSP/RPC-тесты."
     },
     {
       "id": "LANG-12",
@@ -179,13 +179,13 @@
       "title": "Мост JavaScript",
       "requirement": "Двусторонний вызов через проверенный API и сериализуемые значения/handles, async RPC и отображение ошибок; никакого eval/прямого Node или DOM для недоверенного кода.",
       "acceptance": "Литер вызывает разрешённую JS-функцию, JS вызывает экспорт Литера, запрещённая capability отклоняется.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Изолированный двусторонний JS RPC не реализован.",
-      "source": "index.html:931",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверено: двусторонний асинхронный RPC через ограниченные сериализуемые данные. Литер ожидает команды JS/Liter; JS и Liter-аддон вызывают только явно экспортированную функцию игры, запрещённая capability отклонена. Изоляция блокирует eval/Node/DOM/network.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit/браузер/Electron: локальные ZIP, реальные инструменты, игра с обеими языковыми оболочками, HTML и отрицательные CSP/RPC-тесты."
     },
     {
       "id": "LANG-13",
@@ -869,13 +869,13 @@
       "title": "Формат .teraddon",
       "requirement": "ZIP с manifest.json, id, semver, engine/API range, entrypoints, dependencies, permissions, assets, exports; schema validation, path traversal/zip bombs/duplicates reject, hash; разделить editor/runtime.",
       "acceptance": "Валидный архив устанавливается, вредный путь ../, symlink, дубли и несовместимая версия отклоняются.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Чтение ZIP, проверка manifest, версии, разрешений, точек входа, целостности и лимитов. Подключение пакета ресурсов после подтверждения. Исполняемые точки входа только отображаются.",
-      "source": "desktop/addon-package.cjs",
-      "test": "tests/beta2-file-open.cjs",
-      "acceptance_passed": false,
-      "verification": "Проверена часть интеграционного сценария."
+      "finding": "Проверено: ZIP .teraddon с manifest, SemVer/engine/API, точками входа, namespace, командами, инструментами, permissions/dependencies/exports/assets, SHA-256. Desktop и браузер устанавливают реальные пакеты. Traversal, symlink, case duplicate, ZIP-bomb, несовместимые версии и неизвестное разрешение отклоняются.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit/браузер/Electron: локальные ZIP, реальные инструменты, игра с обеими языковыми оболочками, HTML и отрицательные CSP/RPC-тесты."
     },
     {
       "id": "SDK-02",
@@ -886,11 +886,11 @@
       "acceptance": "Установить зависимый аддон, отказать разрешению, обновить и откатить, отключить сломанный без потери проекта.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Пользователь может подключить ресурсы в проект. Удаление, зависимости, обновление и управление разрешениями остаются открытыми.",
-      "source": "index.html (inspectFileAddon26, addPackage26)",
-      "test": "tests/beta2-file-open.cjs",
+      "finding": "Проверено: install/enable/disable/uninstall, dependency order и semver, запрет отключения необходимого пакета, явное подтверждение прав и повторное согласие после открытия. Update/rollback, permission diff и полноценный safe mode при startup failure ещё открыты.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
       "acceptance_passed": false,
-      "verification": "Проверена часть интеграционного сценария."
+      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
     },
     {
       "id": "SDK-03",
@@ -914,13 +914,13 @@
       "title": "Единый API",
       "requirement": "Версионированный registry/EngineContext, checked handles, команды, компоненты, события, resources, scenes, editor panels/tools, export profiles, network; обе языковые оболочки, metadata и документация.",
       "acceptance": "Эквивалентные аддоны на Литере и JS регистрируют команду и панель; совместимость API проверяется.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Версионированный SDK/RPC не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Проверено: общий registry команд и инструментов с типами/defaults, JS/Liter одинаковый RPC и editor insertion. Компоненты, checked engine handles, events, resources/scenes, произвольные панели, import/export и network extensions ещё открыты.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
     },
     {
       "id": "SDK-05",
@@ -929,13 +929,13 @@
       "title": "Изоляция",
       "requirement": "Недоверенный код не исполнять в Electron main/renderer с привилегиями. Worker/isolated process + RPC, ограниченные capabilities, quota, timeout, cancellation; запрет raw Node/IPC/DOM/shell, проверять sender, CSP, contextIsolation.",
       "acceptance": "Отказ FS/network без grant, бесконечный цикл не вешает Studio, попытка escape не выполняется; тест IPC и архива.",
-      "status": "not_started",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Electron sandbox сохранён; sandbox аддонов ещё не реализован.",
-      "source": null,
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверено: sandbox iframe opaque origin + Worker CSP, no Node/DOM/eval/IDB/raw network, ограниченные capabilities, квоты RPC/запросов, timeout и отмена зависшего вызова, отказ без разрешения. Electron sandbox/contextIsolation/webSecurity сохранены, IPC только main frame. Жёсткий лимит JS heap браузер не гарантирует.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit/браузер/Electron: локальные ZIP, реальные инструменты, игра с обеими языковыми оболочками, HTML и отрицательные CSP/RPC-тесты."
     },
     {
       "id": "SDK-06",
@@ -944,13 +944,13 @@
       "title": "Жизненный цикл",
       "requirement": "Install metadata без исполнения, activate/deactivate/dispose, scoped subscriptions/resources, idempotent hot disable, storage namespace, versioned migrations.",
       "acceptance": "10 циклов enable/disable без утечки listeners, отключённый аддон не получает события, данные другого недоступны.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Жизненный цикл аддонов не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Install metadata не исполняет код; разрешение требуется при запуске runtime/editor, stop/disable/uninstall/project restore освобождают workers, timeout прекращает зависание. Scoped storage, callbacks событий, миграции и 10-цикловый тест ещё открыты.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
     },
     {
       "id": "SDK-07",
@@ -959,13 +959,13 @@
       "title": "Отдельный справочник",
       "requirement": "Liter Addon SDK: API, типы, разрешения, manifest, lifecycle, примеры для обоих языков, migration/versioning, export compatibility, troubleshooting.",
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
-      "status": "not_started",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Справочник реализованного SDK отсутствует, поскольку SDK не реализован.",
-      "source": null,
-      "test": null,
+      "finding": "Добавлен ADDON_SDK_DEV.md с фактическим API, типами, разрешениями, примерами JS/Liter, install/export/ограничениями. Полный справочник после расширения SDK и migration/versioning.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "Частичная локальная интеграция; оставшиеся требования не приняты."
     },
     {
       "id": "SDK-08",
@@ -974,13 +974,13 @@
       "title": "Экспорт",
       "requirement": "Разрешённые runtime addons и lockfile экспортируются, dev/editor code исключается; неподдерживаемые capabilities дают понятную ошибку, а не silent fallback.",
       "acceptance": "Игра с командой аддона запускается standalone, в bundle нет dev панели, несовместимый desktop addon блокирует web export.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Подключённые ресурсы попадают в автономную игру с проверкой разрешённых платформ. Исполняемые модули аддонов не поддерживаются.",
-      "source": "index.html (gameHTML, addPackage26)",
-      "test": "tests/beta2-file-open.cjs",
-      "acceptance_passed": false,
-      "verification": "Проверена часть интеграционного сценария."
+      "finding": "Проверено: standalone HTML с двумя пакетами запускает команды и reverse RPC. Editor-source, editor-permissions, инструменты, DOM менеджера и функции редактора удалены; запрещённая платформа web блокируется. Физический Windows/Android запуск игры с код-аддонами не принят отдельно.",
+      "source": "engine/addon-contract.cjs; desktop/addon-package.cjs; index.html (AddonSandbox53, addonRun53, runWithAddons53, addPackage26, invokeEditorTool53)",
+      "test": "tests/beta2-addon-contract.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-addon-market.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit/браузер/Electron: локальные ZIP, реальные инструменты, игра с обеими языковыми оболочками, HTML и отрицательные CSP/RPC-тесты."
     },
     {
       "id": "EXP-01",
@@ -1179,11 +1179,11 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.52",
+  "build": "1.0.0-beta.2.dev.53",
   "counts": {
     "partial": 35,
-    "verified": 34,
+    "verified": 39,
     "implemented_pending_acceptance": 0,
-    "not_started": 9
+    "not_started": 4
   }
 }

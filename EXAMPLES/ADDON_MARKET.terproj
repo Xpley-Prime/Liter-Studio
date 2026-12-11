@@ -1,0 +1,195 @@
+{
+  "addonLock": {
+    "xpley.merchant": {
+      "kind": "code",
+      "version": "1.0.0",
+      "sha256": "4129d25c9682ed0c0aad30237480afed319a5c4f2090a8ca7609178c2d839006",
+      "exports": {
+        "web": true,
+        "windows": true,
+        "android": true
+      },
+      "assets": [],
+      "manifest": {
+        "schemaVersion": 1,
+        "apiVersion": "1",
+        "id": "xpley.merchant",
+        "name": "Торговец-js",
+        "version": "1.0.0",
+        "engine": ">=1.0.0-beta.2 <2.0.0",
+        "namespace": "Торговец",
+        "entrypoints": {
+          "runtime": {
+            "language": "javascript",
+            "path": "runtime.js"
+          },
+          "editor": {
+            "language": "javascript",
+            "path": "editor.js"
+          }
+        },
+        "dependencies": {},
+        "exports": {
+          "web": true,
+          "windows": true,
+          "android": true
+        },
+        "permissions": [
+          "runtime.commands",
+          "runtime.call",
+          "editor.tools",
+          "editor.code",
+          "log"
+        ],
+        "assets": [],
+        "commands": [
+          {
+            "name": "скидка",
+            "description": "Цена после скидки, процент от 0 до 100.",
+            "params": [
+              {
+                "name": "цена",
+                "type": "число"
+              },
+              {
+                "name": "процент",
+                "type": "число",
+                "default": 0
+              }
+            ],
+            "returns": "число"
+          },
+          {
+            "name": "ответ",
+            "description": "Вызвать явно экспортированную функцию игры удвоить.",
+            "params": [
+              {
+                "name": "число",
+                "type": "число"
+              }
+            ],
+            "returns": "число"
+          }
+        ],
+        "tools": [
+          {
+            "name": "вставка",
+            "label": "Добавить настройку торговца",
+            "description": "Добавить строку Литера в текущий сценарий после подтверждения."
+          }
+        ]
+      },
+      "sources": {
+        "runtime": {
+          "language": "javascript",
+          "code": "LiterAddon.command(\"скидка\",(price,percent)=>{\n if(percent<0||percent>100)throw Error(\"Скидка 0–100\");\n return price*(1-percent/100);\n});\nLiterAddon.command(\"ответ\",async value=>await LiterAddon.callLiter(\"удвоить\",[value]));"
+        },
+        "editor": {
+          "language": "javascript",
+          "code": "LiterAddon.tool(\"вставка\",context=>({действие:\"вставить\",текст:\"\\n# Настройка от JS-аддона\\nнаценка_аддона=7\\n\"}));"
+        }
+      },
+      "enabled": true
+    },
+    "xpley.helper": {
+      "kind": "code",
+      "version": "1.0.0",
+      "sha256": "2b4723ad5df536e2c9d0e2ff865b242724a2e88ebbeb69e04399a072baebd815",
+      "exports": {
+        "web": true,
+        "windows": true,
+        "android": true
+      },
+      "assets": [],
+      "manifest": {
+        "schemaVersion": 1,
+        "apiVersion": "1",
+        "id": "xpley.helper",
+        "name": "Помощник-liter",
+        "version": "1.0.0",
+        "engine": ">=1.0.0-beta.2 <2.0.0",
+        "namespace": "Помощник",
+        "entrypoints": {
+          "runtime": {
+            "language": "liter",
+            "path": "runtime.ter"
+          },
+          "editor": {
+            "language": "liter",
+            "path": "editor.ter"
+          }
+        },
+        "dependencies": {
+          "xpley.merchant": "^1.0.0"
+        },
+        "exports": {
+          "web": true,
+          "windows": true,
+          "android": true
+        },
+        "permissions": [
+          "runtime.commands",
+          "runtime.call",
+          "editor.tools",
+          "editor.code",
+          "log"
+        ],
+        "assets": [],
+        "commands": [
+          {
+            "name": "стоимость",
+            "description": "Цена партии товара.",
+            "params": [
+              {
+                "name": "цена",
+                "type": "число"
+              },
+              {
+                "name": "количество",
+                "type": "число",
+                "default": 1
+              }
+            ],
+            "returns": "число"
+          },
+          {
+            "name": "ответ",
+            "description": "Вызвать экспорт игры и прибавить один.",
+            "params": [
+              {
+                "name": "число",
+                "type": "число"
+              }
+            ],
+            "returns": "число"
+          }
+        ],
+        "tools": [
+          {
+            "name": "вставка",
+            "label": "Добавить настройку помощника",
+            "description": "Генерирует строку через код Литера."
+          }
+        ]
+      },
+      "sources": {
+        "runtime": {
+          "language": "liter",
+          "code": "функция стоимость(цена,количество)\n    верни цена*количество\nконец\nасинхронная функция ответ(n)\n    результат=ожидай(вызов_литера(\"удвоить\",[n]))\n    верни результат+1\nконец\nкоманда_аддона(\"стоимость\",стоимость)\nкоманда_аддона(\"ответ\",ответ)\n"
+        },
+        "editor": {
+          "language": "liter",
+          "code": "функция вставка(контекст)\n    верни {\"действие\":\"вставить\",\"текст\":\"\\n# Настройка от Литер-аддона\\nпомощник_активен=да\\n\"}\nконец\nинструмент_аддона(\"вставка\",вставка)\n"
+        }
+      },
+      "enabled": true
+    }
+  },
+  "version": 2,
+  "name": "торговля.ter",
+  "code": "# Торговая лаборатория: команды из двух изолированных аддонов.\nфункция удвоить(n)\n    верни n*2\nконец\nэкспорт_для_аддона(\"удвоить\",удвоить)\nитог=0\nменю(да)\nгуи_текст(\"результат\",\"Ожидаю расчёт\",8,15,84,15,\"белый\")\nгуи_кнопка(\"расчёт\",\"Посчитать\",15,75,70,15,\"зелёный\")\nпри \"гуи:расчёт\"\n    а=ожидай(Торговец.скидка(100,15),2)\n    б=ожидай(Торговец.ответ(7),2)\n    в=ожидай(Помощник.стоимость(3,4),2)\n    г=ожидай(Помощник.ответ(8),2)\n    итог=а+б+в+г\n    гуи(\"результат\").текст=формат(\"Итого: {0}\",итог)\nконец\n",
+  "active": "",
+  "scripts": [],
+  "controls": [],
+  "assets": []
+}

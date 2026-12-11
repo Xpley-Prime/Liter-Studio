@@ -2,13 +2,11 @@
 const path=require('node:path');
 const {crc32}=require('node:zlib');
 const {createHash}=require('node:crypto');
-const semver=require('semver');
+const contract=require('../engine/addon-contract.cjs');
 const yauzl=require('yauzl');
 const mib=1024*1024;
 const fileTypes={'.obj':'model','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg','.m4a':'audio/mp4','.flac':'audio/flac'};
 const text=new TextDecoder('utf-8',{fatal:true});
-const validId=v=>typeof v==='string'&&v.length<=120&&/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/.test(v);
-const dict=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 function validPath(value){
  return typeof value==='string'&&value.length>0&&value.length<=200&&!/[\\:\x00-\x1f]/.test(value)&&value.split('/').every(s=>s&&s!=='.'&&s!=='..');
 }
@@ -37,26 +35,16 @@ async function readArchive(buffer){
 }
 async function inspectAddon(buffer,version){
  const files=await readArchive(buffer);if(!files.has('manifest.json'))throw Error('Отсутствует manifest.json');
- const m=JSON.parse(text.decode(files.get('manifest.json')));
- if(!dict(m)||m.schemaVersion!==1||m.apiVersion!=='1'||!validId(m.id)||typeof m.name!=='string'||!m.name.trim()||m.name.length>120||typeof m.version!=='string'||!semver.valid(m.version)||typeof m.engine!=='string'||!m.engine.trim()||!semver.satisfies(version,m.engine,{includePrerelease:true}))throw Error('Некорректный или несовместимый manifest аддона');
- if(!dict(m.entrypoints)||!dict(m.dependencies)||!dict(m.exports)||!Array.isArray(m.permissions)||!Array.isArray(m.assets))throw Error('Manifest должен содержать entrypoints, dependencies, exports, permissions и assets');
- const roles=Object.entries(m.entrypoints);
- for(const [role,e] of roles)if(!['editor','runtime'].includes(role)||!dict(e)||!['liter','javascript'].includes(e.language)||!validPath(e.path)||!files.has(e.path))throw Error('Некорректная точка входа');
- for(const [id,range] of Object.entries(m.dependencies))if(!validId(id)||typeof range!=='string'||!range.trim()||!semver.validRange(range))throw Error('Некорректная зависимость');
- if(m.permissions.some(p=>typeof p!=='string'||!/^[a-z][a-z0-9.]{0,79}$/i.test(p))||new Set(m.permissions).size!==m.permissions.length)throw Error('Некорректные разрешения');
- if(Object.entries(m.exports).some(([k,v])=>!['windows','web','android'].includes(k)||typeof v!=='boolean'))throw Error('Некорректные платформы экспорта');
- const supported=!roles.length&&!m.permissions.length&&!Object.keys(m.dependencies).length&&m.assets.length>0;
- const seen=new Set(),assets=[];
- for(const name of m.assets){
-  if(!validPath(name)||!files.has(name)||seen.has(name))throw Error('Некорректный список ресурсов');seen.add(name);
-  const type=fileTypes[path.posix.extname(name).toLowerCase()];
-  if(!type||!supported)continue;
-  const data=files.get(name),key=m.id+'/'+name;
-  if(key.length>200)throw Error('Слишком длинное имя ресурса');
+ const m=contract.manifest(JSON.parse(text.decode(files.get('manifest.json'))),version);
+ const roles=Object.entries(m.entrypoints),rawSources=Object.create(null);
+ for(const [role,e] of roles){if(!files.has(e.path))throw Error('Нет точки входа '+e.path);rawSources[role]={language:e.language,code:text.decode(files.get(e.path))}}
+ const sources=contract.sources(m,rawSources),assets=[];
+ for(const name of m.assets){if(!files.has(name))throw Error('Нет ресурса '+name);const type=fileTypes[path.posix.extname(name).toLowerCase()];if(!type)throw Error('Неподдерживаемый ресурс аддона '+name);
+  const data=files.get(name),key=m.id+'/'+name;if(key.length>200)throw Error('Слишком длинное имя ресурса');
   assets.push({name:key,kind:type==='model'?type:type.split('/')[0],data:type==='model'?text.decode(data):'data:'+type+';base64,'+data.toString('base64')});
  }
- return {id:m.id,name:m.name,version:m.version,permissions:m.permissions,entrypoints:roles.map(([role,e])=>role+' — '+e.path),
-  dependencies:m.dependencies,platforms:m.exports,assetNames:m.assets,installable:supported&&assets.length===m.assets.length,assets,
-  sha256:createHash('sha256').update(buffer).digest('hex')};
+ if(!roles.length&&!assets.length)throw Error('Пустой аддон');
+ return {id:m.id,name:m.name,version:m.version,kind:roles.length?'code':'resources',manifest:m,sources,permissions:m.permissions,entrypoints:roles.map(([role,e])=>role+' — '+e.path),
+  dependencies:m.dependencies,platforms:m.exports,assetNames:m.assets,installable:true,assets,sha256:createHash('sha256').update(buffer).digest('hex')};
 }
 module.exports={inspectAddon};

@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0-beta.2.dev.53",
+  "scope": "Локальная приёмка dev.53, CI ожидается",
+  "filesLF": {
+    "index.html": "ffa41aa7859e74af22f5b6603ae7b29540c110c13d80aef024fe702925310550",
+    "engine/addon-contract.cjs": "9d67d675034b4447d1b9fd07b9822d576ccfc086a2091dc7eb571c9710e59b34",
+    "desktop/addon-package.cjs": "2dc1fbdd15555f11a505749d3622fd7585b73194661d95ba1840f39e753a56c6",
+    "desktop/main.cjs": "5939954511abd90dd47fa1273b96a7bed8702220ec56b365d089cb1c484ae55c",
+    "desktop/preload.cjs": "f51452ac6aa8f16174671457fbf16854b686f8eb74d55c4a9c94086e3136b20c",
+    "tests/beta2-addon-contract.cjs": "40f8fad3333e2b5d3a38152382e54abcd82767fa529e80b08f753507f5ecb47c",
+    "tests/beta2-addon-sandbox.cjs": "77f678f8d6445de56613e9297cea9b639a1ddcfbedef25fa29e3e5f6d72d6b60",
+    "tests/beta2-addon-market.cjs": "560af637d2fa8bcc0e573fe14f3d2a17f629139e88650a2baa17b737aa89eb16",
+    "tests/beta2-audio-editor.cjs": "77580c8599d0de911e089d9112cdf77b406030743e96db6846cc4a3beda5b2bf",
+    "EXAMPLES/ADDON_MARKET.terproj": "1884fccbd65fa563ebac21aab7fcc69dae2a6f3c26b4c1b7a10571811be34eb3"
+  },
+  "binarySHA256": {
+    "EXAMPLES/Торговец-js.teraddon": "4129d25c9682ed0c0aad30237480afed319a5c4f2090a8ca7609178c2d839006",
+    "EXAMPLES/Помощник-liter.teraddon": "2b4723ad5df536e2c9d0e2ff865b242724a2e88ebbeb69e04399a072baebd815"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-addon-contract.cjs tests/beta2-open-files.test.cjs",
+      "exitCode": 0,
+      "finding": "5 tests package integrity, invalid archive, version, type/defaults, dependency, data guards."
+    },
+    {
+      "command": "node tests/beta2-addon-sandbox.cjs",
+      "exitCode": 0,
+      "finding": "Browser real Worker JS/Liter, awaited reverse RPC, eval/Function/Node/DOM/nested Worker/IDB/network denied; local HTTP and WS server zero requests; timeout, cancellation and oversized response; unsafe browser ZIPs rejected."
+    },
+    {
+      "command": "node tests/beta2-addon-market.cjs --browser; node tests/beta2-addon-market.cjs --write-example",
+      "exitCode": 0,
+      "finding": "Both installers, dependency and namespace conflict, enable/disable/remove, two actual editor tools, autocomplete, typed commands, reverse RPC, preserved Electron preferences, standalone HTML no editor-source/manager, platform rejection."
+    },
+    {
+      "command": "node tests/beta2-audio-editor.cjs",
+      "exitCode": 0,
+      "finding": "Bus selector regression and real PCM."
+    },
+    {
+      "command": "node --test tests/beta2-intelligence.cjs tests/beta2-stdlib.cjs tests/beta2-addon-contract.cjs",
+      "exitCode": 0,
+      "finding": "16 tests pass."
+    },
+    {
+      "command": "node tests/beta2-data-rpg.cjs",
+      "exitCode": 0,
+      "finding": "Standalone without addons still works."
+    }
+  ],
+  "measurements": {
+    "networkRequests": 0,
+    "addonGameResult": 128,
+    "environment": {
+      "node": "undefined",
+      "dom": "undefined",
+      "eval": "EvalError",
+      "indexedDB": "SecurityError"
+    }
+  },
+  "limitations": [
+    "No hard JS heap cap, only protocol/time limits. Editor tools are currently validated messages/insertions, not arbitrary panels. Update/rollback, dev mode, events, components, storage migrations, importer/exporter remain. Worker runtime requires Web Workers/CSP/opaque iframe support; Windows/Android exported game with addons not physically tested."
+  ]
+}
