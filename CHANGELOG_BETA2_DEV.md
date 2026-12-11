@@ -1,3 +1,7 @@
+## Dev.72 — LAN discovery and room codes
+
+Actual IPv4 UDP discovery, code-only joins, public/private listings, cancellation/Stop and room lifecycle; editable GUI list and real native kit test. Actual portable dev.71 built/tested two processes and graceful host exit. Exact portable LAN CI queued.
+
 ## Dev.71 — Host & Play Windows
 
 Shared dev.57 authoritative server in native Windows game, sandboxed room IPC, native confirmation, host/guest roles, password, invitation URL and unique code, actual async join and room lifecycle, kick and graceful server close. Editable co-op arena; Studio/Windows kit+browser and native portable build verified independently, exact CI queued. LAN discovery, relay, migration not yet accepted.

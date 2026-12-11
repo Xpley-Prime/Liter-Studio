@@ -26,7 +26,7 @@ async function createKit(r,root,template){
  if(desktop){
   await fs.mkdir(desktop,{recursive:true});await fs.writeFile(path.join(desktop,'game.html'),r.html);await fs.writeFile(path.join(desktop,'main.cjs'),gameMain(s));
   const files=['main.cjs','game.html','package.json','desktop/*.cjs','server/liter-server.cjs','engine/net-protocol.cjs'];
-  for(const relative of ['desktop/room-preload.cjs','desktop/room-host.cjs','desktop/room-ipc.cjs','server/liter-server.cjs','engine/net-protocol.cjs']){
+  for(const relative of ['desktop/room-preload.cjs','desktop/room-host.cjs','desktop/room-ipc.cjs','desktop/lan-discovery.cjs','server/liter-server.cjs','engine/net-protocol.cjs']){
    const destination=path.join(desktop,relative);await fs.mkdir(path.dirname(destination),{recursive:true});await fs.copyFile(path.join(__dirname,'..',relative),destination)
   }if(icon){files.push('icon.png');await fs.writeFile(path.join(desktop,'icon.png'),icon)}
   const product=Export.safeProductName(s.title);

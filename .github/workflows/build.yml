@@ -34,8 +34,9 @@ jobs:
       - run: node --test tests/beta2-net-protocol.cjs
       - run: node tools/package-network-server.cjs
       - run: node tests/beta2-network.cjs --server-bundle
-      - run: node --test tests/beta2-room-host.cjs
+      - run: node --test tests/beta2-room-host.cjs tests/beta2-lan-discovery.cjs
       - run: node tests/beta2-room-game.cjs --kit
+      - run: node tests/beta2-lan-game.cjs
       - run: node tests/beta2-addon-network.cjs
       - run: node tests/beta2-export-profiles.cjs
       - run: node tests/beta2-addon-sdk-starter.cjs

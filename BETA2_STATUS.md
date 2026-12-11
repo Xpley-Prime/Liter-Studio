@@ -1,4 +1,4 @@
-# Статус разделов 1–41 — dev.71 (промежуточный срез)
+# Статус разделов 1–41 — dev.72 (промежуточный срез)
 
 Проверенный промежуточный срез, не итоговая Beta 2. «Частично» означает наличие работающей части, а не выполнение всего раздела. Аудит 78 требований Beta 1 отдельно: `REQUIREMENTS_STATUS.json`.
 
@@ -57,3 +57,5 @@ Dev.69: §24 реальное frustum отсечение CPU/WebGL/instancing, �
 Dev.70: K03/K06–K10/K12 exercised, stale direct member guards, numeric limits/validation, source columns and cancellation. Сохранён новый пользовательский MULTIPLAYER_BETA2_ADDENDUM.md (13 разделов), ведётся отдельная MULTIPLAYER_BETA2_STATUS.md, Windows Host & Play — следующий этап P1/P2.
 
 Dev.71: Host & Play managed room server in native Studio/Windows, public async room commands, explicit consent, auto port, invite code+address, password/role/kick/close, actual WebSocket clients and Windows kit/EXE scenario. Расширенный аудит MULTIPLAYER_BETA2_STATUS.md, LAN discovery/relay/migration still open.
+
+Dev.72: local direct UDP discovery, async room list and code-only join in actual separate Studio/native Windows kit; public/private filters, validation/timeout/cancel; local actual dev.71 portable EXE two independent processes + normal host exit fully passed. Internet directory/relay, migration, settings and external devices remain open.

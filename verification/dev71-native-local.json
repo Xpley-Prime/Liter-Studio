@@ -1,0 +1,29 @@
+{
+  "artifact": "D:\\Codex-Liter-Studio-Work\\native-room-dev71\\Liter-build-EhChmJ\\LiterGame.exe",
+  "size": 94889886,
+  "sha256": "5228492c6e3765ecd4afa0c945aaf7e1c82855fdbd1f37d488fd52c879ed1064",
+  "security": {
+    "sandbox": true,
+    "webSecurity": true,
+    "contextIsolation": true,
+    "nodeIntegration": false
+  },
+  "exercise": {
+    "port": 53725,
+    "inviteAddress": "172.19.0.1",
+    "hostId": "p_1_7cd4f1a942f0",
+    "guestId": "p_2_d3755c38b92b",
+    "closed": true,
+    "password": true,
+    "reconnect": true
+  },
+  "secondRoom": {
+    "code": "AFMVKQS52B",
+    "port": 52698,
+    "actualHostProcessExit": true,
+    "guestReceivedClosed": true,
+    "portReleased": true
+  },
+  "scope": "Two actual independent portable Windows EXE processes on one machine; same-host network interface, not a physical second computer or Internet test.",
+  "buildScope": "Source implementation precommit dev.71, built before version metadata bump; exact CI dev.71 separately pending."
+}

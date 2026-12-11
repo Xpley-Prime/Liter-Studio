@@ -1,0 +1,67 @@
+{
+  "build": "1.0.0-beta.2.dev.72",
+  "scope": "Local LAN real UDP/native kit acceptance; dev.71 actual portable precommit local complete; dev.72 exact CI pending. Physical other PC/no Internet external test remains open.",
+  "filesLF": {
+    "index.html": "5a858f8d93f3a40ee401d710845dc17cad759b2baec898dbef838c77ccdc721e",
+    "desktop/lan-discovery.cjs": "ad7aa26c2ab41b8e88c0a1de27cd69693ba1bbc04cd4e486ff8e69e03ffac570",
+    "desktop/room-host.cjs": "183bfd0211d653084e10904a01afeb75f88a4a894ecda63fdea8875bb02b2288",
+    "desktop/room-ipc.cjs": "542c1ef40f5fda3e7f2903a6e2302342c6cd724ef73fedd6c2f6bf9749d9b17e",
+    "desktop/room-preload.cjs": "5701d129667f1685e5369da21bc4a4519aa7581222f98facce00433469c4fdf5",
+    "desktop/preload.cjs": "774e22fcc501a84c36982c69108a5adc6b5c6980689092d667ef83543e305e0f",
+    "desktop/builder.cjs": "f66fcc47f9c4453f662f22932017f7b0a16d2497b1ef25a2a184a9216332e856",
+    "EXAMPLES/HOST_AND_PLAY_ARENA.terproj": "13668f6f95891893d27b03f5491a48ef8598adb29fd7cf1d37bf2cb611bcbd0b",
+    "tests/beta2-lan-discovery.cjs": "7cfddb16942d6df000fadf1b6d37cbdfb0b4d6dd653a489faae8f15869a81e49",
+    "tests/beta2-lan-game.cjs": "3e7f90ba5c7ed78511b1116f2474c7c1faba8e91561d05ec8ed20fee4600d9b2",
+    "tests/beta2-native-room-game.cjs": "64ba1c0c8750b027b8db39f4c28ca3f01cac5fc32f72d8d7111c05422eb8f9b0",
+    "tests/build.test.cjs": "f10feb2283d4c18b8c4f8edbd1017b3396de6a2eaaeb61fff286b555d1ca0b65",
+    ".github/workflows/build.yml": "4a5d1463606541ef44dcb3d0a7a275aa9ec476d3a72e50a691a589b7afcffc35",
+    ".github/workflows/native-game.yml": "e21874a4805e525fbe31f80baad128e0798de61cc0679defb96ad21e01f0333e",
+    "package.json": "20d8babd5f487d845b4227e3173605664a33ec17fd84170399767fa667e251fb"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-lan-discovery.cjs tests/beta2-room-host.cjs tests/build.test.cjs",
+      "exitCode": 0,
+      "finding": "15/15, actual UDP/private/abort, WS roles, kits"
+    },
+    {
+      "command": "node tests/beta2-lan-game.cjs",
+      "exitCode": 0,
+      "finding": "Actual Studio host+independent native Windows kit guest, UI dropdown/selection code/password; private hidden/direct code, close and scan cancel/restart"
+    },
+    {
+      "command": "node tests/beta2-room-game.cjs --kit",
+      "exitCode": 0,
+      "finding": "Existing direct invite room runtime regression"
+    }
+  ],
+  "nativeDev71Local": {
+    "artifact": "D:\\Codex-Liter-Studio-Work\\native-room-dev71\\Liter-build-EhChmJ\\LiterGame.exe",
+    "size": 94889886,
+    "sha256": "5228492c6e3765ecd4afa0c945aaf7e1c82855fdbd1f37d488fd52c879ed1064",
+    "security": {
+      "sandbox": true,
+      "webSecurity": true,
+      "contextIsolation": true,
+      "nodeIntegration": false
+    },
+    "exercise": {
+      "port": 53725,
+      "inviteAddress": "172.19.0.1",
+      "hostId": "p_1_7cd4f1a942f0",
+      "guestId": "p_2_d3755c38b92b",
+      "closed": true,
+      "password": true,
+      "reconnect": true
+    },
+    "secondRoom": {
+      "code": "AFMVKQS52B",
+      "port": 52698,
+      "actualHostProcessExit": true,
+      "guestReceivedClosed": true,
+      "portReleased": true
+    },
+    "scope": "Two actual independent portable Windows EXE processes on one machine; same-host network interface, not a physical second computer or Internet test.",
+    "buildScope": "Source implementation precommit dev.71, built before version metadata bump; exact CI dev.71 separately pending."
+  }
+}

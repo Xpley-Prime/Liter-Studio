@@ -169,3 +169,7 @@ MULTIPLAYER_BETA2_ADDENDUM.md: Host & Play Windows EXE, LAN auto room discovery,
 ## После dev.71
 
 First Host & Play built and tested. Dedicated preserved. Next UDP LAN discovery/code-only + room settings, then authenticated Internet directory/relay, direct NAT traversal, server Liter/dynamic replication, migration and platform acceptance. Keep actual Windows+HTML CI, no claim of physical network acceptance.
+
+## После dev.72
+
+Host & Play and LAN code discovery implemented and same-machine real acceptance. Next project multiplayer settings and independent client launch, self-hostable Internet directory/relay with authenticated tunnel (host simulation stays local), WebRTC/STUN direct NAT traversal + fallback, dynamic server state and Liter hooks, host migration and cross-platform acceptance. User added 13-section spec stays active, no Rust/WGPU.

@@ -1,6 +1,8 @@
 'use strict';
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literRoomDesktop',{
+ discover:request=>ipcRenderer.invoke('liter:roomDiscover',request),
+ cancelDiscovery:id=>ipcRenderer.invoke('liter:roomCancelDiscovery',id),
  create:request=>ipcRenderer.invoke('liter:roomCreate',request),
  close:lease=>ipcRenderer.invoke('liter:roomClose',lease),
  info:lease=>ipcRenderer.invoke('liter:roomInfo',lease),

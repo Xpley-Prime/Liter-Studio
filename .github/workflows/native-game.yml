@@ -6,9 +6,11 @@ on:
     paths:
       - desktop/builder.cjs
       - desktop/room-*.cjs
+      - desktop/lan-discovery.cjs
       - server/**
       - engine/net-*.cjs
       - tests/beta2-room-*.cjs
+      - tests/beta2-lan-*.cjs
       - tests/beta2-native-room-game.cjs
       - android-template/**
       - tests/beta2-native-game.cjs

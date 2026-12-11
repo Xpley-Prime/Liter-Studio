@@ -301,9 +301,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.71</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.72</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Частицы" id="particles44">Частицы</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.71
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.72
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="draftList35"></div><div class="lvtools"><input id="projectSearch61" placeholder="Поиск проектов" aria-label="Поиск проектов"><select id="projectSort61" aria-label="Сортировка"><option value="newest">Новые сначала</option><option value="oldest">Старые сначала</option><option value="name">По имени</option></select></div><input id="projectCoverFile61" type="file" accept="image/*" hidden><div id="projectList10" data-private10></div><details id="projectTrash61"><summary id="projectTrashSummary61">Корзина (0)</summary><div id="projectTrashList61"></div></details><p id="projectMessage10" role="status"></p></dialog>
@@ -5154,18 +5154,18 @@ function gameClockDocs63(){return [
 let network57=null,networkEvents57=[],networkBindings57=new Map(),networkEpoch57=0,networkLocal57=false,networkPending57=false,networkLease57=null;
 const networkEventNames57={connected:'сеть_подключена',reconnected:'сеть_восстановлена',disconnected:'сеть_отключена',reconnecting:'сеть_переподключение',error:'сеть_ошибка',chat:'сеть_чат',presence:'сеть_игрок',action:'сеть_действие',event:'сеть_событие',room_info:'сеть_комната_обновлена',room_closed:'сеть_комната_закрыта',room_closed_local:'сеть_комната_закрыта',kicked:'сеть_игрок_исключён',room_created:'сеть_комната_создана',room_create_error:'сеть_ошибка_создания_комнаты',room_join_error:'сеть_ошибка_подключения_к_комнате'};
 // Host & Play uses the same authoritative protocol; native bridge never exposes credentials to Liter.
-let hostedRoom71=null,roomJoin71=null;
+let hostedRoom71=null,roomJoin71=null;const roomScans72=new Set();
 const roomQueue71=(type,data)=>{if(networkEvents57.length>=128)networkEvents57.shift();networkEvents57.push({type,data:LiterAddonContract.data(data,{chars:8192,nodes:256})})};
 function roomPublic71(value){return value?LiterAddonContract.data(value,{chars:8192,nodes:256}):null}
 function roomOptions71(name,max,raw){
  if(typeof name!=='string'||!name.trim()||name.length>48||/[\x00-\x1f\x7f]/.test(name)||!Number.isInteger(max)||max<2||max>32)throw Error('Комната: имя 1–48, 2–32 игрока');
  const o=LiterAddonContract.data(raw,{chars:65536,nodes:4096});
- if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!['игрок','пароль','доступ','режим','настройки'].includes(k)))throw Error('Комната: неизвестные параметры');
+ if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!['игрок','пароль','доступ','режим','настройки','обнаружение'].includes(k)))throw Error('Комната: неизвестные параметры');
  let access=o.доступ??'публичная',mode=o.режим??'лан';
  if(!['публичная','приватная'].includes(access)||!['лан','локальная'].includes(mode))throw Error('Комната: доступ публичная/приватная, режим лан/локальная');
- const player=o.игрок??'Хост',password=o.пароль??'';
+ const player=o.игрок??'Хост',password=o.пароль??'',discover=o.обнаружение??true;if(typeof discover!=='boolean')throw Error('Комната: обнаружение да/нет');
  if(typeof player!=='string'||!player.trim()||player.length>48||/[\x00-\x1f\x7f]/.test(player)||typeof password!=='string'||password.length>128||/[\x00-\x1f\x7f]/.test(password))throw Error('Комната: неверное имя игрока или пароль');
- return {name,player,maxPlayers:max,password,access:access==='публичная'?'public':'private',mode:mode==='лан'?'lan':'loopback',config:o.настройки??{}}
+ return {name,player,maxPlayers:max,password,access:access==='публичная'?'public':'private',mode:mode==='лан'?'lan':'loopback',discover,config:o.настройки??{}}
 }
 function roomConnectWait71(client,alive,timeout=8000){
  return new Promise((resolve,reject)=>{const started=performance.now();function check(){
@@ -5177,7 +5177,7 @@ function roomConnectWait71(client,alive,timeout=8000){
  }check()})
 }
 function resetRoom71(){
- const current=hostedRoom71;hostedRoom71=null;roomJoin71=null;
+ for(const id of roomScans72)window.literRoomDesktop?.cancelDiscovery?.(id).catch(()=>{});roomScans72.clear();const current=hostedRoom71;hostedRoom71=null;roomJoin71=null;
  if(current)window.literRoomDesktop?.close(current.lease).catch(()=>{})
 }
 function roomCreate71(name,max=4,options={}){
@@ -5195,6 +5195,15 @@ function roomCreate71(name,max=4,options={}){
  }catch(e){if(hostedRoom71===state){hostedRoom71=null;if(network57===state.client){network57?.disconnect();network57=null;networkBindings57.clear()}if(rt===owner)roomQueue71('room_create_error',{message:String(e.message||e).slice(0,500)})}await bridge.close(lease).catch(()=>{});throw e}})();
  return owner.nativeTask(promise,()=>{if(alive()){hostedRoom71=null;state.client?.disconnect();if(network57===state.client)network57=null;bridge.close(lease).catch(()=>{})}},'создание комнаты')
 }
+function roomScan72(code=null,timeout=900){
+ const bridge=window.literRoomDesktop;if(!bridge?.discover)throw Error('Поиск LAN-комнат доступен только в desktop Studio и Windows EXE; используйте прямое приглашение.');
+ if(!Number.isInteger(timeout)||timeout<200||timeout>3000)throw Error('LAN: тайм-аут 200..3000 мс');
+ if(roomScans72.size>=2)throw Error('LAN: слишком много поисков');
+ const id=crypto.randomUUID();roomScans72.add(id);
+ const promise=bridge.discover({id,code,timeout}).then(list=>{if(!roomScans72.has(id))throw Error('LAN: поиск отменён');return LiterAddonContract.data(list,{chars:65536,nodes:4096})}).finally(()=>roomScans72.delete(id));
+ return {promise,cancel:()=>{if(roomScans72.delete(id))bridge.cancelDiscovery(id).catch(()=>{})}}
+}
+function localRooms72(timeout=900){const search=roomScan72(null,timeout);return rt.nativeTask(search.promise,search.cancel,'поиск LAN-комнат')}
 function roomParseInvite71(address,code,player,password,count){
  if(typeof address!=='string')throw Error('Нужна ссылка приглашения или ws(s) адрес');
  let url;try{url=new URL(address)}catch{throw Error('Код без адреса пока требует службы обнаружения комнат; используйте ссылку приглашения')}
@@ -5204,11 +5213,16 @@ function roomParseInvite71(address,code,player,password,count){
 }
 function roomJoinAsync71(address,code,player,password){
  if(hostedRoom71||roomJoin71||networkLocal57||networkPending57||network57&&network57.status!=='disconnected')throw Error('Сначала закройте текущую сетевую сессию');
- const args=roomParseInvite71(address,code,player,password,arguments.length),owner=rt,epoch=networkEpoch57,client=networkClient57(),state={owner,epoch,client};roomJoin71=state;
+ const normalized=typeof address==='string'?address.trim().toUpperCase():'';const codeOnly=/^[A-Z2-9]{10}$/.test(normalized);if(codeOnly)address=normalized;
+ if(codeOnly&&arguments.length>3)throw Error('Вход по коду принимает имя и пароль');
+ const args=codeOnly?null:roomParseInvite71(address,code,player,password,arguments.length),joinName=code??'Игрок',joinPassword=player??'',owner=rt,epoch=networkEpoch57,client=networkClient57(),state={owner,epoch,client,scan:null};roomJoin71=state;
  const alive=()=>roomJoin71===state&&rt===owner&&networkEpoch57===epoch;
- let promise=(async()=>{try{client.connect(args.url,args.code,args.player,args.password);let info=await roomConnectWait71(client,alive);if(!alive())throw Error('Подключение отменено');roomJoin71=null;return roomPublic71(info)}
- catch(e){if(roomJoin71===state){roomJoin71=null;client.disconnect();if(network57===client)network57=null;if(rt===owner)roomQueue71('room_join_error',{message:String(e.message||e).slice(0,500)})}throw e}})();
- return owner.nativeTask(promise,()=>{if(alive()){roomJoin71=null;client.disconnect();if(network57===client)network57=null}},'вход в комнату')
+ let promise=(async()=>{try{
+  let target=args;
+  if(codeOnly){state.scan=roomScan72(address,900);const matches=await state.scan.promise;state.scan=null;if(!alive())throw Error('Подключение отменено');if(!matches.length)throw Error('LAN: комната с этим кодом не найдена');if(matches.length!==1)throw Error('LAN: несколько комнат с этим кодом; используйте ссылку');target={url:matches[0].address,code:address,player:joinName,password:joinPassword}}
+  client.connect(target.url,target.code,target.player,target.password);let info=await roomConnectWait71(client,alive);if(!alive())throw Error('Подключение отменено');roomJoin71=null;return roomPublic71(info)}
+ catch(e){if(roomJoin71===state){roomJoin71=null;state.scan?.cancel();client.disconnect();if(network57===client)network57=null;if(rt===owner)roomQueue71('room_join_error',{message:String(e.message||e).slice(0,500)})}throw e}})();
+ return owner.nativeTask(promise,()=>{if(alive()){roomJoin71=null;state.scan?.cancel();client.disconnect();if(network57===client)network57=null}},'вход в комнату')
 }
 function roomInfo71(){
  const current=hostedRoom71,c=network57;if(current?.info&&c?.roomInfo)return roomPublic71({...c.roomInfo,...current.info,players:c.latest().players.length});
@@ -5227,7 +5241,7 @@ function roomOwnerAction71(method,value){
  return owner.nativeTask(p,null,'управление комнатой')
 }
 function roomAPI71(){return {
- сеть_создай_комнату:roomCreate71,сеть_войди_в_комнату:roomJoinAsync71,сеть_закрой_комнату:roomClose71,
+ сеть_создай_комнату:roomCreate71,сеть_войди_в_комнату:roomJoinAsync71,сеть_закрой_комнату:roomClose71,сеть_локальные_комнаты:localRooms72,
  сеть_код_комнаты:()=>roomInfo71()?.code||null,сеть_информация_комнаты:roomInfo71,
  сеть_я_хост:()=>!!(hostedRoom71&&!hostedRoom71.pending&&network57?.status==='connected'&&network57.id===network57.roomInfo?.hostId),
  сеть_хост:()=>network57?.roomInfo?.hostId||null,сеть_исключи_игрока:id=>roomOwnerAction71('kick',id),
@@ -5236,7 +5250,8 @@ function roomAPI71(){return {
 }}
 function roomDocs71(){return [
  ['сеть_создай_комнату','сеть_создай_комнату(имя, максимум=4, параметры={})','Ожидаемая задача Host & Play: Windows EXE/Studio, native подтверждение, автоматический порт, авторитетный сервер и подключение хоста; возвращает публичное описание и приглашения.'],
- ['сеть_войди_в_комнату','сеть_войди_в_комнату(ссылка, имя="Игрок", пароль="") | (адрес, код, имя, пароль)','Ожидаемая задача, завершается после реального welcome; ссылка ws(s)://host:port/liter#КОД. Код без адреса пока не поддерживается.'],
+ ['сеть_войди_в_комнату','сеть_войди_в_комнату(ссылка, имя="Игрок", пароль="") | (адрес, код, имя, пароль)','Ожидаемая задача, завершается после реального welcome; ссылка ws(s)://host:port/liter#КОД или точный LAN-код (Windows/Studio).'],
+ ['сеть_локальные_комнаты','сеть_локальные_комнаты(тайм_аут=900)','Ожидаемая задача IPv4 UDP поиска публичных LAN-комнат, 200..3000 мс; Windows/Studio. Возвращает список кодов, адресов, участников, флаг пароля.'],
  ['сеть_закрой_комнату','сеть_закрой_комнату()','Ожидаемая задача: хост закрывает сервер и все соединения. Да если закрыта.'],
  ['сеть_код_комнаты','сеть_код_комнаты()','Публичный код активной комнаты или пусто.'],
  ['сеть_информация_комнаты','сеть_информация_комнаты()','Публичное описание активной комнаты или пусто; хост видит адреса, приглашения, порт. Не содержит пароль и токены.'],
@@ -5244,7 +5259,7 @@ function roomDocs71(){return [
  ['сеть_хост','сеть_хост()','ID авторитетного хоста или пусто.'],
  ['сеть_исключи_игрока','сеть_исключи_игрока(id)','Ожидаемая задача хоста, исключает участника, да/нет.'],
  ['сеть_пароль_комнаты','сеть_пароль_комнаты(пароль)','Ожидаемая задача хоста: меняет пароль будущих подключений, пустая строка удаляет пароль.'],
- ['сеть_доступ_комнаты','сеть_доступ_комнаты("публичная" | "приватная")','Ожидаемая задача хоста: меняет метаданные доступа комнаты. Автообнаружение добавляется отдельно.']
+ ['сеть_доступ_комнаты','сеть_доступ_комнаты("публичная" | "приватная")','Ожидаемая задача хоста: меняет метаданные доступа комнаты. Приватная скрывается из публичного LAN списка, точный код остаётся доступным.']
 ].map(([n,s,d])=>({n,s,d,domain:'network'}))}
 
 
@@ -5293,7 +5308,7 @@ function dispatchNetwork71(){let events=networkEvents57.splice(0,32);for(let e o
 function networkApi57(){return {...roomAPI71(),
  сеть_создай_сервер:networkStart57,сеть_останови_сервер:networkStopServer57,
  сеть_подключись:(url,room,name,token='')=>{if(hostedRoom71||roomJoin71)throw Error('Сначала закройте комнату Host & Play');return networkClient57().connect(url,room,name,token)},
- сеть_отключись:()=>{if(hostedRoom71){roomClosePromise71().catch(e=>roomQueue71('error',{code:'room_close',message:e.message}));return true}roomJoin71=null;network57?.disconnect();network57=null;networkEvents57=[];networkBindings57.clear();return true},
+ сеть_отключись:()=>{if(hostedRoom71){roomClosePromise71().catch(e=>roomQueue71('error',{code:'room_close',message:e.message}));return true}roomJoin71?.scan?.cancel();roomJoin71=null;network57?.disconnect();network57=null;networkEvents57=[];networkBindings57.clear();return true},
  сеть_состояние:networkState57,сеть_ид:()=>network57?.id||null,
  сеть_игроки:()=>network57?.latest().players||[],сеть_объекты:()=>network57?.latest().entities||[],
  сеть_ввод:(dx,dz,rotation=0)=>networkClient57().input(dx,dz,rotation),
@@ -5471,7 +5486,7 @@ class AddonSandbox53{
 
 
 
-const ENGINE_VERSION53='1.0.0-beta.2.dev.71';
+const ENGINE_VERSION53='1.0.0-beta.2.dev.72';
 let addonApprovalOwner53=null,addonApprovals53=new Map(),addonEditorOwner53=null;
 const addonEditorWorkers53=new Map(),addonRun53={token:0,prepared:false,initializing:false,workers:new Map(),namespaces:Object.create(null),exports:new Map()};
 
