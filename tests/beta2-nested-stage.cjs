@@ -1,7 +1,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/NESTED_STAGE.terproj','utf8'));
-function listen(){window.voices47=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this instanceof HTMLAudioElement)voices47.push(this);return play.call(this)}}
+function listen(){window.voices47=[];window.voiceStats47=new WeakMap();const play=HTMLMediaElement.prototype.play,pause=HTMLMediaElement.prototype.pause;
+ const sample=v=>{let q=voiceStats47.get(v);if(q?.playing&&v.readyState>=2)q.peak=Math.max(q.peak,v.currentTime)};
+ HTMLMediaElement.prototype.play=function(){if(this instanceof HTMLAudioElement){voices47.push(this);if(!voiceStats47.has(this)){let q={playing:false,peak:0,rate:this.playbackRate};voiceStats47.set(this,q);this.addEventListener('playing',()=>{q.playing=true;sample(this)});this.addEventListener('timeupdate',()=>sample(this))}}return play.call(this)};
+ HTMLMediaElement.prototype.pause=function(){sample(this);return pause.call(this)}
+}
 const near=(a,b,e=.03)=>assert.ok(Math.abs(a-b)<e,JSON.stringify({actual:a,expected:b}));
 async function scenario(p){
  await p.waitForFunction(()=>engine.api.есть('робот'));
@@ -16,8 +20,8 @@ async function scenario(p){
  near(end.camera.х,2);near(end.angle,76.5);assert.equal(end.events,0);
  await p.evaluate(()=>engine.api.время_шкалы('монтаж',0));
  await p.getByRole('button',{name:'Начать монтаж'}).click();
- await p.waitForFunction(()=>voices47.some(v=>!v.paused&&v.readyState>=2&&v.currentTime>.11));
- const sound=await p.evaluate(()=>({rate:voices47.at(-1).playbackRate,inside:engine.api.идет_шкала('внутренняя')}));
+ await p.waitForFunction(()=>voices47.some(v=>(!v.paused&&v.readyState>=2&&v.currentTime>.11)||(voiceStats47.get(v)?.playing&&voiceStats47.get(v).peak>.11)));
+ const sound=await p.evaluate(()=>{const v=voices47.find(v=>(!v.paused&&v.readyState>=2&&v.currentTime>.11)||(voiceStats47.get(v)?.playing&&voiceStats47.get(v).peak>.11));return {rate:voiceStats47.get(v).rate,inside:engine.api.идет_шкала('внутренняя')}});
  near(sound.rate,1.5);assert.equal(sound.inside,false);
  await p.waitForFunction(()=>rt.globals.сигналов===1);
  const pause=await p.evaluate(()=>{const a=engine.api;a.пауза_шкалы('монтаж',true);return {voices:voices47.every(v=>v.paused&&!v.hasAttribute('src')),time:a.время_шкалы('монтаж')}});

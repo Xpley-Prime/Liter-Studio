@@ -1,0 +1,9 @@
+{
+  "sha": "2f6e2b98289a7569a16b823c73abfc96c4da2551",
+  "run": 48687101513,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48687101513",
+  "job": "studio-windows",
+  "step": "tests/beta2-nested-stage.cjs:19",
+  "finding": "Timeout waiting for actual progressing audio during short nested clip. Build and installed jobs not reached. Dev52 adds bounded preloading and audio synchronization, and event-based media progress sampling without removing actual playback assertion; browser and local Electron passed."
+}

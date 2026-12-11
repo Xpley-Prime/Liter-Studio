@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
+const {pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
+const csv='название,урон,цена\r\n"Меч, сталь",12,35\r\nКинжал,5,12\r\n"Лук 🏹",9,27\r\nМолот,15,54\r\n';
+const script='# Сокровищница: таблица предметов CSV, независимый seed и сортировка инвентаря.\nтаблица=прочитай_csv('+JSON.stringify(csv)+')\nфункция предмет(строка,индекс)\n    верни {"имя":строка[0],"урон":число(строка[1]),"цена":число(строка[2])}\nконец\nфункция цена(a,b)\n    верни a.цена-b.цена\nконец\nфункция сумма(s,вещь,i)\n    верни s+вещь.урон\nконец\nтовары=отобрази(срез(таблица,1),предмет)\nинвентарь=[]\nген=генератор_случая("Сокровищница")\nсохранённое=""\nснимок=пусто\nпроверка_угла=синус(90)\nменю(да)\nфон("#1b2b27")\nкуб("сундук",0,0,4,1.8,1.1,1.3,"#9c713c")\nкамера(0,1,-2,0,-10)\nгуи_текст("инфо","Сундук ждёт исследователя",8,10,84,12,"белый")\nгуи_текст("сумма","Общий урон: 0",8,24,84,12,"белый")\nгуи_кнопка("найти","Найти предмет",5,78,28,14,"зелёный")\nгуи_кнопка("сорт","Сорт по цене",36,78,28,14,"синий")\nгуи_кнопка("сохран","Сохранить данные",67,78,28,14,"оранжевый")\nпри "гуи:найти"\n    вещь=копия_данных(товары[случай_из(ген,0,длина(товары)-1)])\n    добавь(инвентарь,вещь)\n    гуи("инфо").текст=формат("Найден: {0}, урон {1}",вещь.имя,вещь.урон)\n    гуи("сумма").текст=формат("Общий урон: {0}",сверни(инвентарь,сумма,0))\nконец\nпри "гуи:сорт"\n    инвентарь=сортируй(инвентарь,цена)\n    если длина(инвентарь)>0\n        гуи("инфо").текст=формат("Самый дешёвый: {0}",инвентарь[0].имя)\n    конец\nконец\nпри "гуи:сохран"\n    сохранённое=json_строка({"инвентарь":инвентарь,"версия":1})\n    снимок=прочитай_json(сохранённое)\n    снимок.проверена=да\n    гуи("инфо").текст=формат("Снимок: {0} предметов",длина(снимок.инвентарь))\nконец\n';
+(async()=>{
+ const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-data-rpg-')),b=await chromium.launch({channel:'msedge',args:['--disable-webgl']});
+ try{
+  const p=await b.newPage({viewport:{width:1100,height:750}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>{console.error(d.message());d.accept()});await p.goto(pathToFileURL(path.resolve('index.html')).href);await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
+  const project={version:2,name:'Сокровищница.ter',code:script,active:'',scripts:[],assets:[],controls:[]};await p.evaluate(async q=>restoreProject(q),project);
+  const docs=await p.evaluate(()=>allDocs17().filter(d=>['отобрази','прочитай_csv','генератор_случая','матрица_поворота'].includes(d.n)));assert.equal(docs.length,4);assert.ok(docs.every(d=>d.domain==='language'));
+  if(process.argv.includes('--write-example'))await fs.writeFile('EXAMPLES/DATA_RPG.terproj',JSON.stringify(project,null,2)+'\n');
+  let html=await p.evaluate(()=>gameHTML()),file=path.join(tmp,'rpg.html');await fs.writeFile(file,html);
+  async function play(){let page=await b.newPage({viewport:{width:1050,height:700}});page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>{console.error(d.message());d.accept()});await page.goto(pathToFileURL(file).href);await page.locator('#gameStart').click();await page.waitForFunction(()=>rt?.globals.товары?.length===4);
+   for(let i=1;i<=4;i++){await page.locator('[data-widget="найти"]').click();await page.waitForFunction(n=>rt.globals.инвентарь.length===n,i)}
+   const before=await page.evaluate(()=>rt.globals.инвентарь.map(q=>q.имя));await page.locator('[data-widget="сорт"]').click();await page.waitForFunction(()=>engine.api.гуи('инфо').текст.startsWith('Самый дешёвый'));
+   await page.locator('[data-widget="сохран"]').click();await page.waitForFunction(()=>rt.globals.снимок?.проверена);
+   let state=await page.evaluate(()=>({before:rt.globals.инвентарь.map(q=>q.цена),copy:rt.globals.снимок.инвентарь.map(q=>q.имя),json:JSON.parse(rt.globals.сохранённое),text:engine.api.гуи('инфо').текст,angle:rt.globals.проверка_угла}));
+   assert.deepEqual(state.before,state.before.slice().sort((a,b)=>a-b));assert.equal(state.copy.length,4);assert.equal(state.json.версия,1);assert.equal(state.text,'Снимок: 4 предметов');assert.ok(Math.abs(state.angle-1)<1e-12);await page.close();return before
+  }
+  const first=await play(),second=await play();assert.deepEqual(first,second);assert.deepEqual(errors,[]);console.log('Data RPG PASS: real HTML treasure collection, CSV quoted item, seeded replay, sorted inventory, JSON mutable roundtrip, runtime command discovery and old degree sin.',JSON.stringify(first))
+ }finally{await b.close();await fs.rm(tmp,{recursive:true,force:true,maxRetries:4,retryDelay:100})}
+})().catch(e=>{console.error(e);process.exitCode=1});
+

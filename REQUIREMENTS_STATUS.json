@@ -194,13 +194,13 @@
       "title": "Стандартная библиотека: математика и коллекции",
       "requirement": "Математика, векторы/матрицы, строки (Unicode), массивы и словари: поиск, сортировка, map/filter/reduce, срезы и форматирование; документировать единицы углов и копирование.",
       "acceptance": "Тесты Unicode, порядок сортировки, граничные индексы, градусы 0.9 и новые операции.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Библиотека частичная; полный Unicode/матрицы/коллекции не проверены.",
-      "source": "index.html:299",
-      "test": "tests/language09.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверено: градусные функции и матрицы 1–16, поворот/векторы, Unicode code points и NFC/регистр/срезы, литеральные операции и форматирование, стабильная сортировка, синхронные map/filter/reduce/find, неглубокие коллекции и глубокая копия, собственные поля словарей. Отладчик останавливается в callback и продолжает внешнюю операцию. Старые синус/длина не изменены.",
+      "source": "index.html (standard52, stdData52, stdHigher52, matrix52, csvRead52, rngCreate52)",
+      "test": "tests/beta2-stdlib.cjs; tests/beta2-data-rpg.cjs; tests/language09.test.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit: 7 групп стандартной библиотеки и 45 смежных регрессий, браузерный игровой HTML: два одинаковых seed-реплея, quoted CSV, сортировка, mutable JSON; командный справочник."
     },
     {
       "id": "LANG-14",
@@ -209,13 +209,13 @@
       "title": "Стандартная библиотека: время и данные",
       "requirement": "Монотонное/календарное время, таймеры, seeded RNG, JSON/CSV, корректные словари после roundtrip.",
       "acceptance": "Два одинаковых seed дают одинаковую последовательность; JSON после чтения допускает добавление ключа; CSV с кавычками.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Таймеры есть; полный контракт времени/CSV/RNG не закрыт.",
-      "source": "index.html:331",
-      "test": "tests/language09.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверено: монотонное время runtime в секундах, UTC/Unix/ISO с проверкой даты, независимый Mulberry32 из seed (целое или строка), сброс и равномерный inclusive integer, JSON с изменяемыми словарями без прототипа и защитой от опасных ключей/циклов, CSV с кавычками, переносами строк, разделителем и BOM; таймеры прежнего runtime проверены регрессионными тестами.",
+      "source": "index.html (standard52, stdData52, stdHigher52, matrix52, csvRead52, rngCreate52)",
+      "test": "tests/beta2-stdlib.cjs; tests/beta2-data-rpg.cjs; tests/language09.test.cjs",
+      "acceptance_passed": true,
+      "verification": "Unit: 7 групп стандартной библиотеки и 45 смежных регрессий, браузерный игровой HTML: два одинаковых seed-реплея, quoted CSV, сортировка, mutable JSON; командный справочник."
     },
     {
       "id": "LANG-15",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.51",
+  "build": "1.0.0-beta.2.dev.52",
   "counts": {
-    "partial": 37,
-    "verified": 32,
+    "partial": 35,
+    "verified": 34,
     "implemented_pending_acceptance": 0,
     "not_started": 9
   }

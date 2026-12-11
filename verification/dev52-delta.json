@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-beta.2.dev.52",
+  "scope": "Локальная приёмка dev.52; CI ожидается",
+  "filesLF": {
+    "index.html": "57b05e447760b05215fddb5169d1979a4a450a6a06331b2707ee46b66b56522a",
+    "tests/beta2-stdlib.cjs": "6d88e5c45b83018f730dba7432e6faf370b3e4b261668c7b4e52d2e3f262af25",
+    "tests/beta2-data-rpg.cjs": "990e6f9333b949747b15b915aec84421a911abb19809f7cc2adfe40af502f6e5",
+    "tests/beta2-nested-stage.cjs": "1c35c65c4e15a8f30f1f974db02e7089ab660bfa41d19abda6153b5f835386ae",
+    "EXAMPLES/DATA_RPG.terproj": "c30f69317f202f31ad6f1008f6d8d676a1eca47596738ec3e31a393c4e8ec9f5"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-stdlib.cjs tests/beta2-language.cjs tests/beta2-modules.cjs tests/beta2-debug-steps.cjs tests/beta2-intelligence.cjs tests/language09.test.cjs",
+      "exitCode": 0,
+      "finding": "52 tests passed (7 new groups plus 45 regression scenarios) including debug stepping through higher-order callback."
+    },
+    {
+      "command": "node tests/beta2-data-rpg.cjs --write-example",
+      "exitCode": 0,
+      "finding": "Two independent HTML plays, actual clickable treasure/sort/save, exact deterministic loot, CSV, mutable JSON, legacy sin(90), docs."
+    },
+    {
+      "command": "node tests/beta2-nested-stage.cjs; node tests/beta2-nested-stage.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Preloaded nested timeline audio, actual playback at 1.5x, event, pause/release and HTML (desktop before final event-sampling test instrumentation; browser after)."
+    },
+    {
+      "command": "node tests/beta2-watch-shift.cjs",
+      "exitCode": 0,
+      "finding": "Real timeline drag, actual audio rate and scene transitions."
+    }
+  ],
+  "measurements": {
+    "loot": [
+      "Кинжал",
+      "Меч, сталь",
+      "Молот",
+      "Меч, сталь"
+    ],
+    "unitPass": 52,
+    "warmMediaLimit": 64
+  },
+  "limitations": [
+    "Unicode code points, not grapheme clusters. Matrix 1–16. RNG not cryptographic. Synchronous higher-order callbacks only; operations participate in runtime budget. JSON stores vectors as plain coordinates. No claim of filesystem/network I/O."
+  ]
+}
