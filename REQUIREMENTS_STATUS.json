@@ -916,11 +916,11 @@
       "acceptance": "Эквивалентные аддоны на Литере и JS регистрируют команду и панель; совместимость API проверяется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Общий registry JS/Liter, команды/инструменты/типы, checked object handles, ограниченные read/write/create/delete, scoped events, типизированные компоненты, resource metadata, сценарные переходы через реальный игровой API. Произвольные панели, menu/inspector, custom import/export и network пока открыты.",
-      "source": "engine/addon-contract.cjs; index.html (AddonSandbox53, addonEventDispatch55, addonObjectCapability55, addonResourcesCapability55, addonScenesCapability55)",
-      "test": "tests/beta2-addon-objects.cjs; tests/beta2-addon-market.cjs; tests/beta2-addon-sandbox.cjs",
+      "finding": "Общий версионированный registry, checked handles, команды/компоненты/events/resources/scenes, декларативные docked workspace panels/menu и типизированные inspectors, JS/Liter tools и custom import/export ресурсов. Проверено исполнение в обоих языках, реальный результат редактора и HTML. Сетевой контекст и профили экспорта платформ ещё открыты.",
+      "source": "engine/addon-contract.cjs; index.html (syncAddonExtensions56, appendAddonInspectors56, importByAddon56, exportByAddon56)",
+      "test": "tests/beta2-addon-market.cjs; tests/beta2-addon-objects.cjs; tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs",
       "acceptance_passed": false,
-      "verification": "Частично проверенная интеграция, остальное открыто."
+      "verification": "Браузер: real installed packages, docked panels with controls in both languages, menu, validated resource conversion and scene editor inspector, standalone game."
     },
     {
       "id": "SDK-05",
@@ -961,11 +961,11 @@
       "acceptance": "Открыть справочник, по инструкции создать рабочий аддон без обращения к internals; команды появляются в основном справочнике.",
       "status": "partial",
       "priority": "P1",
-      "finding": "ADDON_SDK_DEV.md документирует фактически работающий RPC, два языка, версии/rollback/dev-mode, lifecycle, scoped storage/events, handles, components/resources/scenes. Полная документация после расширений editor/export/network.",
-      "source": "engine/addon-contract.cjs; index.html (AddonSandbox53, addonEventDispatch55, addonObjectCapability55, addonResourcesCapability55, addonScenesCapability55)",
-      "test": "tests/beta2-addon-lifecycle.cjs; tests/beta2-addon-objects.cjs",
+      "finding": "ADDON_SDK_DEV.md описывает фактический lifecycle/permissions/manifest/registry/storage/handles и расширения Studio с примерами. Остаток — сеть, профили игровых сборок и самостоятельный полный developer reference.",
+      "source": "engine/addon-contract.cjs; index.html (syncAddonExtensions56, appendAddonInspectors56, importByAddon56, exportByAddon56)",
+      "test": "tests/beta2-addon-panels.cjs; tests/beta2-addon-editor-extensions.cjs",
       "acceptance_passed": false,
-      "verification": "Частично проверенная интеграция, остальное открыто."
+      "verification": "Браузер: real installed packages, docked panels with controls in both languages, menu, validated resource conversion and scene editor inspector, standalone game."
     },
     {
       "id": "SDK-08",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.55",
+  "build": "1.0.0-beta.2.dev.56",
   "counts": {
     "partial": 33,
     "verified": 42,

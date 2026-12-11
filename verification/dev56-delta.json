@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-beta.2.dev.56",
+  "scope": "Локальная приёмка, объединённая CI следующего dev",
+  "filesLF": {
+    "index.html": "12d43b15255c985a5f016512775cf2b641d4f62f65ae4bd2f506a0ed362de766",
+    "engine/addon-contract.cjs": "91e300738d849976335d6749882da9d8b8a0b533441a21ce68105586d1799606",
+    "tests/beta2-addon-panels.cjs": "5d799df149b6dd62d4829c1bd98e569cce292cfaa5d31e3658120f5eb766411b",
+    "tests/beta2-addon-editor-extensions.cjs": "504852e628c21c609d107975a9c2f8f82ac333452983cd0324297566a7dfe44f"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-addon-panels.cjs",
+      "exitCode": 0,
+      "finding": "real docked JS/Liter panels and menus, two separate form states, code authorization, disabled cleanup, runtime-only HTML"
+    },
+    {
+      "command": "node tests/beta2-addon-editor-extensions.cjs",
+      "exitCode": 0,
+      "finding": "actual two-language OBJ conversion, validation, inspector component editing with undo/redo and project reopen, exported game"
+    },
+    {
+      "command": "node tests/beta2-level-components.cjs",
+      "exitCode": 0,
+      "finding": "full existing level component/prefab regression"
+    },
+    {
+      "command": "node tests/beta2-addon-market.cjs --browser",
+      "exitCode": 0,
+      "finding": "previous packages and HTML regression"
+    },
+    {
+      "command": "node --test tests/beta2-addon-contract.cjs",
+      "exitCode": 0,
+      "finding": "3 contract tests including malicious ZIP and RPC"
+    }
+  ],
+  "measurements": {
+    "jsPanelCalculation": 24,
+    "literPanelCalculation": 42,
+    "savedComponentHp": 75,
+    "converterInputOutputBytesMax": 32768
+  },
+  "limitations": [
+    "Resource converter extension only, not arbitrary platform build profiles. Declarative panels and inspectors do not permit raw DOM. Network capability not implemented."
+  ]
+}

@@ -29,6 +29,8 @@ jobs:
       - run: node tests/beta2-addon-update.cjs
       - run: node tests/beta2-addon-lifecycle.cjs
       - run: node tests/beta2-addon-objects.cjs
+      - run: node tests/beta2-addon-panels.cjs
+      - run: node tests/beta2-addon-editor-extensions.cjs
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-crash-draft.cjs

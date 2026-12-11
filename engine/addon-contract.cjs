@@ -1,7 +1,7 @@
 'use strict';
 const semver=require('semver');
 const reserved=new Set(['__proto__','prototype','constructor','да','нет','пусто','пи','сам','база','локально','константа','если','иначе','конец','при','функция','ожидай','верни','класс','регистрируй']);
-const permissions=new Set(['runtime.commands','runtime.call','runtime.events','runtime.objects.read','runtime.objects.write','runtime.components','runtime.resources','runtime.scenes','editor.tools','editor.code','storage','log']);
+const permissions=new Set(['runtime.commands','runtime.call','runtime.events','runtime.objects.read','runtime.objects.write','runtime.components','runtime.resources','runtime.scenes','editor.tools','editor.code','editor.panels','editor.menu','editor.inspectors','editor.import','editor.export','storage','log']);
 const typeNames=new Set(['число','строка','логика','массив','словарь','любой','пусто']);
 const dictionary=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const identifier=v=>typeof v==='string'&&v.length<=72&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(v)&&!reserved.has(v);
@@ -32,7 +32,7 @@ function manifest(m,engineVersion){
  const entrypoints=Object.create(null);for(const [role,e] of Object.entries(m.entrypoints)){if(!['editor','runtime'].includes(role)||!dictionary(e)||!['liter','javascript'].includes(e.language)||!pathOk(e.path)||!e.path.toLowerCase().endsWith(e.language==='liter'?'.ter':'.js'))throw Error('Некорректная точка входа');entrypoints[role]={language:e.language,path:e.path}}
  const dependencies=Object.create(null);for(const [id,range] of Object.entries(m.dependencies)){if(!packageId(id)||id===m.id||typeof range!=='string'||!semver.validRange(range))throw Error('Некорректная зависимость');dependencies[id]=range}
  if(Object.keys(dependencies).length>32)throw Error('До 32 зависимостей');
- if(m.permissions.length>16||m.permissions.some(x=>!permissions.has(x))||new Set(m.permissions).size!==m.permissions.length)throw Error('Неизвестное или повторное разрешение аддона');
+ if(m.permissions.length>permissions.size||m.permissions.some(x=>!permissions.has(x))||new Set(m.permissions).size!==m.permissions.length)throw Error('Неизвестное или повторное разрешение аддона');
  const exportTargets=Object.create(null);for(const [k,v] of Object.entries(m.exports)){if(!['windows','web','android'].includes(k)||typeof v!=='boolean')throw Error('Некорректные платформы экспорта');exportTargets[k]=v}
  if(m.assets.length>256||m.assets.some(a=>!pathOk(a))||new Set(m.assets).size!==m.assets.length)throw Error('Некорректный список ресурсов');
  const executable=Object.keys(entrypoints).length>0,namespace=m.namespace??null;
@@ -55,9 +55,33 @@ function manifest(m,engineVersion){
  for(let [role,rows] of Object.entries(m.lifecycle||{})){if(!entrypoints[role]||!Array.isArray(rows)||rows.some(n=>!['activate','deactivate','dispose'].includes(n))||new Set(rows).size!==rows.length)throw Error('Некорректный lifecycle '+role);lifecycle[role]=rows.slice()}
  const componentRows=m.components??[];if(!Array.isArray(componentRows)||componentRows.length>32||componentRows.length&&(!entrypoints.runtime||!m.permissions.includes('runtime.components')))throw Error('Компоненты требуют runtime.components');
  let componentNames=new Set(),components=componentRows.map(c=>{if(!dictionary(c)||!identifier(c.name)||componentNames.has(c.name)||!Array.isArray(c.fields)||c.fields.length>32)throw Error('Некорректный компонент');componentNames.add(c.name);boundedString(c.description,1000,'описание компонента');let seen=new Set(),fields=c.fields.map(f=>{if(!dictionary(f)||!identifier(f.name)||seen.has(f.name)||!validType(f.type))throw Error('Некорректное поле компонента');seen.add(f.name);let out={name:f.name,type:f.type};if(Object.hasOwn(f,'default')){out.default=data(f.default);if(!typeOk(f.type,out.default))throw Error('Неверный default компонента')}return out});return {name:c.name,description:c.description,fields}});
+ const toolNames=new Set(cleanTools.map(t=>t.name));
+ const panelRows=m.panels??[],menuRows=m.menu??[];
+ if(!Array.isArray(panelRows)||panelRows.length>16||panelRows.length&&(!entrypoints.editor||!m.permissions.includes('editor.panels')))throw Error('Панели требуют editor.panels');
+ let panelNames=new Set(),panels=panelRows.map(v=>{
+  if(!dictionary(v)||!identifier(v.name)||panelNames.has(v.name)||!Array.isArray(v.fields)||v.fields.length>24||!Array.isArray(v.actions)||!v.actions.length||v.actions.length>12)throw Error('Некорректная панель');
+  panelNames.add(v.name);boundedString(v.label,80,'название панели');boundedString(v.description,1000,'описание панели',true);
+  let keys=new Set(),fields=v.fields.map(f=>{if(!dictionary(f)||!identifier(f.name)||keys.has(f.name)||!['число','строка','логика'].includes(f.type)||!Object.hasOwn(f,'default')||!typeOk(f.type,f.default))throw Error('Некорректное поле панели');keys.add(f.name);boundedString(f.label,80,'название поля');let out={name:f.name,label:f.label,type:f.type,default:data(f.default)};
+   if(f.type==='строка'&&out.default.length>4096)throw Error('Строка панели больше 4096');if(f.type==='число'&&Math.abs(out.default)>1000000)throw Error('Число панели вне диапазона');
+   if(f.options!==undefined){if(!Array.isArray(f.options)||!f.options.length||f.options.length>50||f.options.some(x=>!typeOk(f.type,x)||typeof x==='string'&&x.length>120)||!f.options.includes(f.default)||new Set(f.options).size!==f.options.length)throw Error('Некорректный список вариантов');out.options=data(f.options)}
+   return out
+  });
+  let names=new Set(),actions=v.actions.map(a=>{if(!dictionary(a)||!identifier(a.name)||names.has(a.name)||!toolNames.has(a.tool))throw Error('Действие панели должно ссылаться на объявленный инструмент');names.add(a.name);boundedString(a.label,80,'название действия');return {name:a.name,label:a.label,tool:a.tool}});
+  return {name:v.name,label:v.label,description:v.description,fields,actions}
+ });
+ if(!Array.isArray(menuRows)||menuRows.length>24||menuRows.length&&(!entrypoints.editor||!m.permissions.includes('editor.menu')))throw Error('Меню требует editor.menu');
+ let menuNames=new Set(),menu=menuRows.map(v=>{if(!dictionary(v)||!identifier(v.name)||menuNames.has(v.name)||!['Файл','Проект','Вид'].includes(v.location)||!toolNames.has(v.tool))throw Error('Некорректный пункт меню');menuNames.add(v.name);boundedString(v.label,80,'название пункта меню');return {name:v.name,label:v.label,location:v.location,tool:v.tool}});
+ const inspectorRows=m.inspectors??[];
+ if(!Array.isArray(inspectorRows)||inspectorRows.length>32||inspectorRows.length&&(!entrypoints.editor||!m.permissions.includes('editor.inspectors')))throw Error('Инспекторы требуют editor.inspectors');
+ let inspectorNames=new Set(),inspectors=inspectorRows.map(v=>{if(!dictionary(v)||!componentNames.has(v.component)||inspectorNames.has(v.component))throw Error('Инспектор должен ссылаться на объявленный компонент');inspectorNames.add(v.component);boundedString(v.label,80,'название инспектора');return {component:v.component,label:v.label}});
+ const conversionRows=(rows,permission,role)=>{
+  if(!Array.isArray(rows)||rows.length>16||rows.length&&(!entrypoints.editor||!m.permissions.includes(permission)))throw Error('Конвертеры требуют '+permission);
+  let names=new Set();return rows.map(v=>{if(!dictionary(v)||!identifier(v.name)||names.has(v.name)||typeof v.extension!=='string'||!/^\.[a-z0-9]{1,12}$/.test(v.extension)||!['text','base64'].includes(v.encoding)||!['model','image','audio','font'].includes(v.kind))throw Error('Некорректный '+role);names.add(v.name);boundedString(v.label,80,'название конвертера');return {name:v.name,label:v.label,extension:v.extension,encoding:v.encoding,kind:v.kind}})
+ };
+ const importers=conversionRows(m.importers??[],'editor.import','импортёр'),exporters=conversionRows(m.exporters??[],'editor.export','экспортёр');
  let storage=null;if(m.storage!==undefined&&m.storage!==null){let v=m.storage;if(!m.permissions.includes('storage')||!dictionary(v)||!Number.isInteger(v.version)||v.version<1||v.version>1000||!dictionary(v.defaults)||v.migrate!==undefined&&typeof v.migrate!=='boolean')throw Error('Некорректная схема storage');storage={version:v.version,defaults:data(v.defaults),migrate:!!v.migrate}}
  if(m.permissions.includes('storage')&&!storage)throw Error('Разрешение storage требует схемы storage');
- return {schemaVersion:1,apiVersion:'1',id:m.id,name:m.name,version:m.version,engine:m.engine,namespace,entrypoints,dependencies,exports:exportTargets,permissions:m.permissions.slice(),assets:m.assets.slice(),commands:cleanCommands,tools:cleanTools,events,lifecycle,storage,components}
+ return {schemaVersion:1,apiVersion:'1',id:m.id,name:m.name,version:m.version,engine:m.engine,namespace,entrypoints,dependencies,exports:exportTargets,permissions:m.permissions.slice(),assets:m.assets.slice(),commands:cleanCommands,tools:cleanTools,events,lifecycle,storage,components,panels,menu,inspectors,importers,exporters}
 }
 function sources(m,src){if(!dictionary(src))throw Error('Нет кода аддона');let out=Object.create(null);for(let [role,e] of Object.entries(m.entrypoints)){let row=src[role];if(!dictionary(row)||row.language!==e.language||typeof row.code!=='string'||row.code.length>262144||row.code.includes('\0'))throw Error('Некорректный код аддона '+role);out[role]={language:row.language,code:row.code}}if(Object.keys(src).some(r=>!Object.hasOwn(m.entrypoints,r)))throw Error('Необъявленный модуль аддона');return out}
 function args(command,input){if(!Array.isArray(input)||input.length>command.params.length)throw Error('Неверное число аргументов '+command.name);let result=[];for(let [i,p] of command.params.entries()){let v=i<input.length?data(input[i]):Object.hasOwn(p,'default')?data(p.default):undefined;if(v===undefined||!typeOk(p.type,v))throw Error('Параметр '+p.name+': ожидался '+p.type);result.push(v)}return data(result)}
@@ -73,4 +97,4 @@ function ordered(lock,{enabledOnly=true}={}){
  }
  for(let id of ids)if(!enabledOnly||lock[id].kind!=='code'||lock[id].enabled)visit(id);return out
 }
-module.exports={manifest,sources,args,result,data,componentData,ordered,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true}),compareVersions:(a,b)=>semver.compare(a,b)};
+module.exports={manifest,sources,args,result,data,componentData,ordered,typeOk,identifier,packageId,permissions:[...permissions],versionOk:(version,range)=>semver.satisfies(version,range,{includePrerelease:true}),compareVersions:(a,b)=>semver.compare(a,b)};
