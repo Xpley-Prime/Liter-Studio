@@ -584,13 +584,13 @@
       "title": "Менеджер проектов",
       "requirement": "Desktop каталог Documents/Liter Studio/Projects по умолчанию с выбором пути; создание, импорт, открытие, rename, обложка, дата, version, безопасное удаление; реальные файлы и portable .terproj.",
       "acceptance": "Создать и открыть 2 проекта, перезапуск сохраняет список, импорт старого .terproj не перезаписывает оригинал.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Каталог native/browser сохраняет v3, отображает disk version, stable IDs, новый/импорт/открытие/rename/backup/recovery и portable Save As copy. Реальные тесты восстановления и пересохранения. Обложки/полная приёмка менеджера ещё открыты.",
-      "source": "desktop/projects.cjs; index.html (library10, drawCatalog10, encodeProjectDisk60)",
-      "test": "tests/foundation10.test.cjs; tests/studio10.cjs; tests/beta2-project-v3.cjs --desktop",
-      "acceptance_passed": false,
-      "verification": "Частично проверенная реализация."
+      "finding": "Desktop каталог Documents/Liter Studio/Projects и выбор папки, реальный v3 create/import/open/save/rename, 320×180 PNG cover с preview и invalid отказом, дата/version, поиск/сортировка, физическая корзина с откатом частичного перемещения и восстановлением отдельной копии, IndexedDB trash transaction. Два проекта созданы через UI, код сохранён, старый импорт не меняет оригинал, обложка/рестарт каталога, восстановление и отдельный ID проверены в browser/Electron; обложка не попадает в игру.",
+      "source": "desktop/projects.cjs; desktop/main.cjs; desktop/preload.cjs; engine/project-codec.cjs; index.html (catalog61)",
+      "test": "tests/beta2-project-manager.cjs --desktop; tests/foundation10.test.cjs; tests/layout11.cjs",
+      "acceptance_passed": true,
+      "verification": "Локальная browser/Electron UI интеграция, фактические native files/physical trash, Electron restart, browser reload, 13 window/DPI layouts."
     },
     {
       "id": "UI-07",
@@ -616,11 +616,11 @@
       "acceptance": "Прервать запись, открыть последнюю валидную копию; undo изменения модели/GUI; не потерять несохранённый скрипт.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Атомарная запись v3, предыдущие байты .bak, независимая recovery copy, отказ повреждённого ref без применения, crash draft persistence (main/secondary/assets), save-as старого проекта без изменения оригинала, per-editor undo есть. Общая проверка всех редакторов и dirty close ещё открыта.",
-      "source": "desktop/projects.cjs; desktop/save-session.cjs; index.html (restoreProject, projectData)",
-      "test": "tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs; tests/beta2-project-v3.cjs",
+      "finding": "Сохранение v3/backup/crash/draft recovery, atomic invalid ref, Save As копия, browser transactional trash и native physical trash с rollback второго rename/восстановлением отдельной копии. Общая проверка всех редакторов и dirty close ещё открыта.",
+      "source": "desktop/projects.cjs; desktop/save-session.cjs; index.html (catalog61/restoreProject)",
+      "test": "tests/beta2-project-manager.cjs; tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs",
       "acceptance_passed": false,
-      "verification": "Частично проверенная реализация."
+      "verification": "Частичная проверенная реализация."
     },
     {
       "id": "UI-09",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.60",
+  "build": "1.0.0-beta.2.dev.61",
   "counts": {
-    "partial": 29,
-    "verified": 47,
+    "partial": 28,
+    "verified": 48,
     "implemented_pending_acceptance": 0,
     "not_started": 2
   }

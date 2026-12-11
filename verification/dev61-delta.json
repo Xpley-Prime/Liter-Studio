@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0-beta.2.dev.61",
+  "scope": "Local integrated validation; grouped CI next stage",
+  "filesLF": {
+    "index.html": "a696a1a2239bc9967c8e7291799bf70cb15192d53ef6239cd0ea6904d65e3c3e",
+    "engine/project-codec.cjs": "ba7a5e2ea3ddf356922fc4cbef52bfdd07d2544bb30a8fea355dceba3467c4b0",
+    "desktop/projects.cjs": "09f82308424979f716117c8a5a73f42973d246ebdd87ecb0602cd902a260349a",
+    "desktop/main.cjs": "ff43856dde75f4852858c9b9851554312b628dfa92e43a52e6aa32e64c79a895",
+    "desktop/preload.cjs": "632edf0f8ddd35ac6e97ace1a39fd68b51772c0d68abc0dc0569bf3071361cd5",
+    "tests/beta2-project-manager.cjs": "6c67040d05dd2d84e6ec8e0e412fc4d299f0f45191c2ec0f54076df609119a3f"
+  },
+  "tests": [
+    {
+      "command": "node tests/beta2-project-manager.cjs --desktop",
+      "exitCode": 0,
+      "finding": "Real project creation/open/save, 320x180 cover and invalid PNG refusal, rename/search/sort, old import unchanged, real trash/restore and distinct ID, Electron restart and browser reload, actual chosen native directory."
+    },
+    {
+      "command": "node --test tests/foundation10.test.cjs tests/beta2-project-codec.cjs",
+      "exitCode": 0,
+      "finding": "9 unit/integration regressions for actual native files, v3, backup/restore, catalog safety."
+    },
+    {
+      "command": "node tests/studio10.cjs",
+      "exitCode": 0,
+      "finding": "Existing catalog/keyboard/tools regression."
+    },
+    {
+      "command": "node tests/layout11.cjs",
+      "exitCode": 0,
+      "finding": "13 real Electron windows/DPI, dock/workspaces/dialog layout and persistence."
+    }
+  ],
+  "measurements": {
+    "realProjectsPerBackend": 2,
+    "coverSize": [
+      320,
+      180
+    ],
+    "windowDpiCombinations": 13,
+    "trashVisibleMax": 100
+  },
+  "limitations": [
+    "No permanent trash purge UI. Corrupt primary trash falls back to valid backup; invalid records retained on disk. Full dirty-close and unified editor undo acceptance remains open."
+  ]
+}

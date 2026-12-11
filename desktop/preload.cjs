@@ -12,6 +12,8 @@ contextBridge.exposeInMainWorld('literDesktop',{
  libraryBackup:id=>ipcRenderer.invoke('liter:libraryBackup',id),
  libraryPut:r=>ipcRenderer.invoke('liter:libraryPut',r),
  libraryDelete:id=>ipcRenderer.invoke('liter:libraryDelete',id),
+ libraryTrashList:()=>ipcRenderer.invoke('liter:libraryTrashList'),
+ libraryTrashGet:id=>ipcRenderer.invoke('liter:libraryTrashGet',id),
  libraryPath:()=>ipcRenderer.invoke('liter:libraryPath'),
  libraryFolder:()=>ipcRenderer.invoke('liter:libraryFolder'),
  openProject:()=>ipcRenderer.invoke('liter:open'),
