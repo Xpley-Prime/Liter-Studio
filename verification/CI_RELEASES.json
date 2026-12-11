@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-10T23:33:35.445302+00:00",
+  "checked": "2026-12-11T00:02:03.923560+00:00",
   "releases": [
     {
       "sha": "8c394f14e59dc5694fb0863779da76cd314a0dd4",
@@ -1182,6 +1182,48 @@
           "expired": false,
           "digest": "sha256:c4edc2b1bf8d4a7f31eae4a55a0df164b1ef832c2735d1725c828d91069ac184",
           "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48671567315/artifacts/16466952898"
+        }
+      ]
+    },
+    {
+      "sha": "dd7345cbe644cfb5f9219dc6c0b5ceeeabb75cdf",
+      "run": 48675127738,
+      "status": "success",
+      "attempt": 2,
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738",
+      "artifacts": [
+        {
+          "id": 16468344372,
+          "name": "Liter-Studio-Web",
+          "bytes": 292592,
+          "expired": false,
+          "digest": "sha256:86a6cb115393d6dfb10f0e9a34d8d7307aa4e2b2628a30595663c0e7a45041a1",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738/artifacts/16468344372"
+        },
+        {
+          "id": 16467984794,
+          "name": "Liter-Studio-UI-Verification",
+          "bytes": 4236581,
+          "expired": false,
+          "digest": "sha256:81bb21bb5a2f0ca9354f9afc5405e42d19270af8202d56a4d6d67f6a21710423",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738/artifacts/16467984794"
+        },
+        {
+          "id": 16467979876,
+          "name": "Liter-Studio-Installer",
+          "bytes": 96530469,
+          "expired": false,
+          "digest": "sha256:6cf08323c614c89d2aef407ef1513e6e2da43b0f5046634d167c49c8146453ae",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738/artifacts/16467979876"
+        }
+      ],
+      "priorAttempts": [
+        {
+          "attempt": 1,
+          "job": "installed-windows",
+          "result": "failed",
+          "finding": "tests/beta2-tv-station.cjs:31; тайм-аут ожидания навигации после клика НАЧАТЬ ИГРУ, повторён только установочный job без изменения артефакта.",
+          "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48675127738/attempts/1"
         }
       ]
     }
