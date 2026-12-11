@@ -989,13 +989,13 @@
       "title": "Windows игра",
       "requirement": "Существующий export/kit сохранить, настройки name/version/icon, portable exe, build logs/cancel, диагностика toolchain; не путать exe игры и установщик Studio.",
       "acceptance": "Собрать игру на Windows, открыть, проверить название/иконку, cancel не оставляет orphan process.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Существующий BuildManager/portable kit сохранён; параметры name/version/icon/width/height/fullscreen и metadata теперь передаются в реальные native исходники Windows. Тест kit проверяет значения и PNG, не сборку EXE игры. Реальная portable игра и cancel process ещё требуют приёмки.",
-      "source": "desktop/builder.cjs; engine/export-contract.cjs; index.html (export58)",
-      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs",
-      "acceptance_passed": false,
-      "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
+      "finding": "Real native Studio-generated portable EXE (94,813,045 bytes) built in Windows without symbolic-link privileges using game builder 26.18.0/toolset 1.1.0. Launched the exact EXE and played the game (two clicks, score=2 and object x=2; native minimize/restore continued third action). Windows associated icon pixels and VersionInfo matched custom PNG/title; 960x600, version 2.3.1, all renderer security flags verified. Actual build process+child cancellation. Final per-platform source isolation tested separately; exact CI build pending.",
+      "source": "desktop/builder.cjs; index.html (native build UI); tests/native-portable-run.cjs",
+      "test": "tests/beta2-native-game.cjs --win; tests/build.test.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev64-native-win.json; verification/dev64-delta.json; NATIVE_EXPORT_DEV.md"
     },
     {
       "id": "EXP-02",
@@ -1021,9 +1021,9 @@
       "acceptance": "Установить APK на реальном Android, иконка игры, touch, pause/resume; не заявлять release без подписи.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Android kit передаёт name/versionCode/versionName/orientation/fullscreen и пользовательскую PNG; manifest/gradle/activity и файл иконки проверены. Настоящий APK и физическое устройство ещё не приняты.",
-      "source": "desktop/builder.cjs; android-template/",
-      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs",
+      "finding": "Android kit передаёт name/versionCode/versionName/orientation/fullscreen и пользовательскую PNG; manifest/gradle/activity и файл иконки проверены. Настоящий APK и физическое устройство ещё не приняты. Dev.64: legacy+adaptive launcher, modern system bar safe areas/immersive, fixed local runtime background script on native focus and lifecycle, validate real APK binary/HTML if produced; separate GitHub Actions native build/apksigner/aapt/emulator test added. No APK or actual device acceptance yet.",
+      "source": "desktop/builder.cjs; android-template/app/src/main/java/org/liter/game/MainActivity.java; .github/workflows/native-game.yml",
+      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --android (CI pending); tests/beta2-native-android.py (emulator pending)",
       "acceptance_passed": false,
       "verification": "Только проверенная часть, нативная приёмка/PWA не завершена."
     },
@@ -1051,7 +1051,7 @@
       "acceptance": "Одна иконка проходит Windows/HTML/Android/PWA; reset и invalid input обрабатываются; основной логотип Studio не меняется.",
       "status": "partial",
       "priority": "P1",
-      "finding": "PNG icon preview/reset, crop/pad (alpha 0/255), HTML favicon, Windows/Android kit PNG и PWA реальные 192/512 icons/manifest/installability. Нативные бинарники с этой иконкой и физическое устройство ещё не проверены.",
+      "finding": "PNG icon preview/reset, crop/pad (alpha 0/255), HTML favicon, Windows/Android kit PNG и PWA реальные 192/512 icons/manifest/installability. Нативные бинарники с этой иконкой и физическое устройство ещё не проверены. Dev.64: actual portable Windows EXE associated icon 32px confirmed four color regions from custom PNG, legacy/adaptive Android launcher generated. SVG import and actual Android icon/device acceptance still open.",
       "source": "engine/export-contract.cjs; index.html (exportIcon58, pwaPNG59); desktop/builder.cjs",
       "test": "tests/beta2-pwa.cjs; tests/beta2-export-profiles.cjs",
       "acceptance_passed": false,
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.63",
+  "build": "1.0.0-beta.2.dev.64",
   "counts": {
-    "partial": 29,
-    "verified": 49,
+    "partial": 28,
+    "verified": 50,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

@@ -1,0 +1,137 @@
+name: Native exported game acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [v1.0-beta2-development]
+    paths:
+      - desktop/builder.cjs
+      - android-template/**
+      - tests/beta2-native-game.cjs
+      - tests/native-portable-run.cjs
+      - tests/beta2-native-android.py
+      - .github/workflows/native-game.yml
+permissions:
+  contents: read
+jobs:
+  native-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node --test tests/build.test.cjs
+      - name: Build and play the actual portable Windows game using Studio
+        shell: pwsh
+        run: |
+          $env:LITER_NATIVE_OUTPUT = Join-Path $PWD 'native-out'
+          node tests/beta2-native-game.cjs --win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Liter-Native-Windows-Game
+          path: |
+            native-out/Liter-build-*/LiterGame.exe
+            native-out/native-win.json
+          if-no-files-found: error
+  native-android:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 35
+        shell: pwsh
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: npm install --no-audit --no-fund
+      - name: Build an actual debug APK using Studio and verify its signature and metadata
+        shell: pwsh
+        run: |
+          $env:LITER_NATIVE_OUTPUT = Join-Path $PWD 'native-out'
+          node tests/beta2-native-game.cjs --android
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $apk = (Get-ChildItem native-out -Filter 'LiterGame-debug.apk' -File -Recurse | Select-Object -First 1).FullName
+          if (!$apk) { throw 'Actual APK missing' }
+          $sdk = if ($env:ANDROID_HOME) {$env:ANDROID_HOME} else {$env:ANDROID_SDK_ROOT}
+          $tools = Join-Path $sdk 'build-tools/35.0.0'
+          & (Join-Path $tools 'apksigner.bat') verify --verbose --print-certs $apk | Tee-Object native-out/apk-signature.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $badging = & (Join-Path $tools 'aapt.exe') dump badging $apk
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $badging | Set-Content -Encoding utf8 native-out/apk-badging.txt
+          if (-not ($badging -match "package: name='org.liter.exportshowcase' versionCode='20301' versionName='2.3.1'")) { throw 'Wrong package metadata' }
+          if (-not ($badging -match "application-icon")) { throw 'Custom icon missing in APK' }
+          if ($badging -match "uses-permission: name='android.permission.INTERNET'") { throw 'Unexpected network permission in offline game' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Liter-Native-Android-Game
+          path: |
+            native-out/Liter-build-*/LiterGame-debug.apk
+            native-out/native-android.json
+            native-out/apk-signature.txt
+            native-out/apk-badging.txt
+          if-no-files-found: error
+  android-emulator:
+    needs: native-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Liter-Native-Android-Game
+          path: native-apk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Prepare Android 35 emulator
+        shell: bash
+        run: |
+          sdkmanager --install "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          echo no | avdmanager create avd --force -n liter_native -k "system-images;android-35;google_apis;x86_64" -d pixel_5
+          if [ ! -e /dev/kvm ]; then echo "KVM unavailable; emulator acceptance not performed"; exit 1; fi
+          sudo chmod 666 /dev/kvm
+          emulator -avd liter_native -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none > emulator.log 2>&1 &
+          echo $! > emulator.pid
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Install and interact with the actual APK
+        shell: bash
+        run: |
+          apk=$(find native-apk -name LiterGame-debug.apk -type f -print -quit)
+          test -n "$apk"
+          mkdir -p native-emulator-evidence
+          adb install "$apk"
+          python3 tests/beta2-native-android.py native-emulator-evidence
+      - name: Upload emulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Liter-Native-Android-Emulator-Evidence
+          path: |
+            native-emulator-evidence
+            emulator.log
+          if-no-files-found: warn
+      - name: Stop emulator
+        if: always()
+        run: adb emu kill || true

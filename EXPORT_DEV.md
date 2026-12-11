@@ -1,4 +1,4 @@
-# Экспорт игр — фактические возможности dev.63
+# Экспорт игр — фактические возможности dev.64
 
 Это промежуточный справочник. EXE/APK не считаются собранными только потому, что получены исходники сборки.
 
@@ -38,3 +38,7 @@ tests/beta2-pwa.cjs проверил настоящий ZIP, PNG 192/512, localh
 ## Яндекс Игры ZIP (dev.63)
 
 Реализация SDK и API, тесты и ограничение production-приёмки: [YANDEX_DEV.md](YANDEX_DEV.md).
+
+## Нативный export dev.64
+
+Настоящий portable Windows EXE проверен, Windows builder без symlink privilege; Android pipeline ожидает фактического результата. Подробности [NATIVE_EXPORT_DEV.md](NATIVE_EXPORT_DEV.md).

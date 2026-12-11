@@ -1,0 +1,63 @@
+"""Interact with the real APK using the Android emulator's accessibility tree.
+No debug interface, remote script evaluation, fabricated score or direct runtime calls.
+"""
+from pathlib import Path
+import json, re, subprocess, sys, time, xml.etree.ElementTree as ET
+out=Path(sys.argv[1]); out.mkdir(parents=True,exist_ok=True)
+PKG='org.liter.exportshowcase'
+ACT=PKG+'/org.liter.game.MainActivity'
+def adb(*args, timeout=30):
+    p=subprocess.run(['adb',*args],check=True,timeout=timeout,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    return p.stdout
+def tree():
+    adb('shell','uiautomator','dump','/sdcard/liter-window.xml',timeout=40)
+    xml=adb('exec-out','cat','/sdcard/liter-window.xml')
+    (out/'latest-window.xml').write_bytes(xml)
+    return ET.fromstring(xml)
+def element(text,timeout=60):
+    until=time.monotonic()+timeout
+    last=None
+    while time.monotonic()<until:
+        try:
+            for node in tree().iter('node'):
+                if text in (node.attrib.get('text','').strip(),node.attrib.get('content-desc','').strip()):
+                    return node
+        except (subprocess.SubprocessError,ET.ParseError) as e:
+            last=str(e)
+        time.sleep(1)
+    raise AssertionError(f'Visible accessibility label not found: {text!r}; last dump error={last}')
+def tap(text):
+    node=element(text)
+    bounds=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.attrib['bounds'])
+    assert bounds, node.attrib
+    l,t,r,b=map(int,bounds.groups()); assert r>l and b>t
+    adb('shell','input','tap',str((l+r)//2),str((t+b)//2))
+def screen(name):
+    (out/name).write_bytes(adb('exec-out','screencap','-p'))
+def start():
+    adb('shell','am','start','-W','-n',ACT)
+try:
+    adb('logcat','-c')
+    start()
+    tap('НАЧАТЬ ИГРУ')
+    element('Счёт: 0')
+    tap('Вперёд'); element('Счёт: 1')
+    tap('Вперёд'); element('Счёт: 2')
+    screen('score-two.png')
+    # Real background and relaunch; keep the process and gameplay state.
+    pid_before=adb('shell','pidof',PKG).decode().strip()
+    adb('shell','input','keyevent','KEYCODE_HOME'); time.sleep(1)
+    start()
+    pid_after=adb('shell','pidof',PKG).decode().strip()
+    assert pid_before and pid_before==pid_after, (pid_before,pid_after)
+    element('Счёт: 2')
+    tap('Вперёд'); element('Счёт: 3')
+    screen('score-three.png')
+    result={'platform':'Android 35 emulator, not physical device','android':adb('shell','getprop','ro.build.version.release').decode().strip(),'pid':pid_after,'checks':['installed actual APK','real touch start','two touch button actions and displayed score','native background/resume preserves process and score','third touch action visible score'],'passed':True}
+    (out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    print('Native Android emulator PASS: real APK installed, touch scores 0→1→2, background/resume, then score 3.')
+finally:
+    try: screen('final.png')
+    except Exception: pass
+    try: (out/'logcat.txt').write_bytes(adb('logcat','-d','-t','2000',timeout=40))
+    except Exception: pass

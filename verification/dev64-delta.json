@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0-beta.2.dev.64",
+  "scope": "local Windows actual output and unit/integration; Android CI pending",
+  "filesLF": {
+    "index.html": "4dfb84c9dcac4a3d0388922aecb9218ec49f1ace12c11d8e2a518ca634660726",
+    "desktop/builder.cjs": "5e3b19e60cf7e1be6c4717ec45988aaf25117ef005dc3f26bb6395cdc844963d",
+    "android-template/app/src/main/java/org/liter/game/MainActivity.java": "d8a212300c8f4897be8bcbeb5eb32cf3462f239adc3b6119c06875a60de3cabb",
+    "tests/build.test.cjs": "689cb9bc6190fc93d8df482c8dfac1ab5c2b918265693e8e5b40fb15588b2c16",
+    "tests/beta2-export-profiles.cjs": "78664161b43c41310341d45d1dadbe11719a41953d8c2f993443895d11871ee3",
+    "tests/beta2-native-game.cjs": "d338f93d3baee961520bf9bde255bad670a429c457669eaf8ad3613b35342d64",
+    "tests/native-portable-run.cjs": "21f7e7f2d9d54c17f9e84d9da5255c665c43bf3fd811082c8b5447a36fefee6f",
+    "tests/beta2-native-android.py": "b0c0150dec38389c45c235d34175edb7b65607ab738d90dbef466707d99feb65",
+    ".github/workflows/native-game.yml": "d7511e9e8c272e96d1596387098974c2f581c8f18ce9c36108e501e9983f916f",
+    "EXAMPLES/NATIVE_EXPORT_SHOWCASE.terproj": "5527537d3dc2d77429e796d7a2f7e95d7d5069e4653fb9fda00d3ad502b7fd48"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/build.test.cjs",
+      "exitCode": 0,
+      "finding": "7/7, invalid artifacts, generated main, actual parent+child process tree killed, per-platform kit isolation"
+    },
+    {
+      "command": "node tests/beta2-export-profiles.cjs",
+      "exitCode": 0,
+      "finding": "actual HTML and native kit metadata/PNGs, adaptive launcher"
+    },
+    {
+      "command": "node tests/beta2-native-game.cjs --kit",
+      "exitCode": 0,
+      "finding": "Studio real preflight and valid run, UI+IPC source generation, real metadata/icon"
+    },
+    {
+      "command": "node tests/beta2-native-game.cjs --win (build then verify existing actual EXE)",
+      "exitCode": 0,
+      "finding": "Actual build succeeded after updated pinned toolchain (preflight game passed). Verification phase reused built EXE after correcting test console encoding and browser callback argument; actual portable executable launched, GUI clicks, native pause/resume, PE icon/title/security all passed."
+    }
+  ],
+  "artifacts": [
+    {
+      "target": "win",
+      "gameHtmlSha256": "cd1b78ff3d85817ec2c65e78bcbfaafae8b282658a1fef113ea25d75b2fae914",
+      "iconSha256": "81802f10431fec4ffca4af8bac24707b30b97bbc1ce79aaac6e19570060ddde5",
+      "settings": {
+        "title": "Контрольная игра Литер",
+        "description": "Проверка настоящих игровых бинарников",
+        "version": "2.3.1",
+        "versionCode": 20301,
+        "id": "org.liter.exportshowcase",
+        "width": 960,
+        "height": 600,
+        "orientation": "landscape",
+        "quality": "low",
+        "fixedAspect": true,
+        "fullscreen": false,
+        "loadingText": "Загрузка контрольной игры…",
+        "icon": "game-icon.png",
+        "iconMode": "crop"
+      },
+      "verified": [
+        "verification of previously built Studio EXE (no rebuild)",
+        "actual native kit files/metadata/icon",
+        "real EXE associated icon pixels match user-provided image",
+        "native minimize pauses clock, restore preserves gameplay",
+        "launched actual portable EXE",
+        "real gameplay two clicks object x=2 score=2",
+        "sandbox/context isolation and no Node globals",
+        "title/version/window size"
+      ],
+      "size": 94813045,
+      "sha256": "1b67e89658d0a074f9b178355ae86b37db7673c327ac55ba5f1c37e7ffadc56a",
+      "actualIcon": {
+        "pixels": [
+          [
+            14,
+            38,
+            50,
+            255
+          ],
+          [
+            255,
+            194,
+            59,
+            255
+          ],
+          [
+            19,
+            71,
+            47,
+            255
+          ],
+          [
+            255,
+            255,
+            255,
+            255
+          ]
+        ],
+        "product": "Контрольная игра Литер",
+        "size": 32
+      },
+      "security": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "webSecurity": true,
+        "width": 960,
+        "height": 600
+      },
+      "scope": "Actual local Windows portable compiled by Studio and played, prior version label dev.63; final per-target source directory change tested separately. Fresh exact dev.64 native CI pending.",
+      "artifactName": "LiterGame.exe"
+    }
+  ],
+  "unverified": [
+    "Android native build/emulator workflow added; no result yet",
+    "physical Android and production Yandex draft not available",
+    "fresh exact dev.64 source CI pending"
+  ]
+}

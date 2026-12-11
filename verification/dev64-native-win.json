@@ -1,0 +1,73 @@
+{
+  "target": "win",
+  "gameHtmlSha256": "cd1b78ff3d85817ec2c65e78bcbfaafae8b282658a1fef113ea25d75b2fae914",
+  "iconSha256": "81802f10431fec4ffca4af8bac24707b30b97bbc1ce79aaac6e19570060ddde5",
+  "settings": {
+    "title": "Контрольная игра Литер",
+    "description": "Проверка настоящих игровых бинарников",
+    "version": "2.3.1",
+    "versionCode": 20301,
+    "id": "org.liter.exportshowcase",
+    "width": 960,
+    "height": 600,
+    "orientation": "landscape",
+    "quality": "low",
+    "fixedAspect": true,
+    "fullscreen": false,
+    "loadingText": "Загрузка контрольной игры…",
+    "icon": "game-icon.png",
+    "iconMode": "crop"
+  },
+  "verified": [
+    "verification of previously built Studio EXE (no rebuild)",
+    "actual native kit files/metadata/icon",
+    "real EXE associated icon pixels match user-provided image",
+    "native minimize pauses clock, restore preserves gameplay",
+    "launched actual portable EXE",
+    "real gameplay two clicks object x=2 score=2",
+    "sandbox/context isolation and no Node globals",
+    "title/version/window size"
+  ],
+  "size": 94813045,
+  "sha256": "1b67e89658d0a074f9b178355ae86b37db7673c327ac55ba5f1c37e7ffadc56a",
+  "actualIcon": {
+    "pixels": [
+      [
+        14,
+        38,
+        50,
+        255
+      ],
+      [
+        255,
+        194,
+        59,
+        255
+      ],
+      [
+        19,
+        71,
+        47,
+        255
+      ],
+      [
+        255,
+        255,
+        255,
+        255
+      ]
+    ],
+    "product": "Контрольная игра Литер",
+    "size": 32
+  },
+  "security": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "webSecurity": true,
+    "width": 960,
+    "height": 600
+  },
+  "scope": "Actual local Windows portable compiled by Studio and played, prior version label dev.63; final per-target source directory change tested separately. Fresh exact dev.64 native CI pending.",
+  "artifactName": "LiterGame.exe"
+}
