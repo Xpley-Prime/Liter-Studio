@@ -7,6 +7,9 @@ const _electron = {
   const app = await playwright._electron.launch(options);
   const close = app.close.bind(app);
   app.close = async () => {
+   // Native Electron and Playwright can both answer beforeunload. Retire
+   // scenario-specific dialog handlers before the process starts closing.
+   for(const page of app.windows())page.removeAllListeners('dialog');
    await app.evaluate(({dialog})=>{
     const ask=dialog.showMessageBoxSync;
     dialog.showMessageBoxSync=function(win,options){

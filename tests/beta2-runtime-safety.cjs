@@ -42,3 +42,13 @@ test('BUG-002: startup yields preserve order, explicit waits remain illegal and 
  assert.throws(()=>run('повтори 100000\n x=1\nконец'),e=>/бюджет/.test(e.message)&&!/бесконечн|пока да/.test(e.message));
  assert.throws(()=>run('пока да\n x=1\nконец'),/пока да/);
 });
+test('K04/K05: declarations keep execution order and wait is a statement, not an expression',()=>{
+ assert.throws(()=>run('ответ=f()\nфункция f()\n верни 3\nконец'),/Неизвестное имя «f»/);
+ assert.equal(run('функция f()\n верни 3\nконец\nответ=f()').globals.ответ,3);
+ assert.throws(()=>run('x=ждать(1)'),/Неизвестное имя «ждать»/);
+ assert.throws(()=>run('функция f()\n ждать(1)\nконец\nf()'),/Ожидание/);
+ assert.throws(()=>run('кадр\n ждать(1)\nконец').frame(.01),/Ожидание/);
+ const r=run('x=0\nпри "e"\n ждать(0.1)\n x+=1\nконец');
+ r.event('e');r.frame(.05);assert.equal(r.globals.x,0);
+ r.frame(.06);assert.equal(r.globals.x,1);r.dispose();
+});

@@ -331,11 +331,11 @@
       "acceptance": "Повернутый узкий объект, тонкий пол, проход в двери, отталкивание и точный snap; K11.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта.",
+      "finding": "Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта. K11 проверен для 40 падений с двух высот на четырёх частотах, включая горизонтально повёрнутую площадку, тонкое перекрытие и проём. Полигональные и наклонные поверхности отдельно не приняты.",
       "source": "engine/rigid-simulation.mjs, index.html (movingContact26)",
-      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs",
+      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs; tests/beta2-floor.cjs; tests/beta2-player-course.cjs",
       "acceptance_passed": false,
-      "verification": "Игровой пример и автоматическая проверка в Chromium"
+      "verification": "verification/dev80-delta.json"
     },
     {
       "id": "ENG-05",
@@ -1169,20 +1169,20 @@
       "title": "Регрессии",
       "requirement": "Исправить воспроизведённые K01–K12 либо документировать намеренное историческое поведение (например отсутствие hoisting). Проверить scheduler, input, audio, collisions, export.",
       "acceptance": "Для каждого K есть тест и disposition; нет необъяснённых изменений поведения старых игр.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Существующие регрессии пройдены, все K01–K12 отдельно не закрыты.",
-      "source": "index.html (runtimeBuiltins53, syncScript); RUNTIME_SAFETY_DEV70.md",
-      "test": "tests/foundation10.test.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-compat09.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "K01–K12 сопоставлены с исполненными тестами. K04 и K05 сохраняют исторические правила. В K11 исправлена высота стоп при падении. Проверены переходы задач, ввод, группы звука, коллизии и автономный HTML. Отдельно проверен запуск Backrooms в локальном EXE dev.79.",
+      "source": "index.html (updatePlayer, playerFloor29, runtimeBuiltins53); REGRESSIONS_DEV80.md; RUNTIME_SAFETY_DEV70.md",
+      "test": "tests/foundation10.test.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-floor.cjs; tests/beta2-audio-mixer.cjs; tests/beta2-input-devices.cjs; tests/beta2-compat09.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev80-delta.json"
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.79",
+  "build": "1.0.0-beta.2.dev.80",
   "counts": {
-    "partial": 16,
-    "verified": 62,
+    "partial": 15,
+    "verified": 63,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

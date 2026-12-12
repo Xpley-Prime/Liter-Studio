@@ -1,0 +1,22 @@
+{
+  "build": "1.0.0-beta.2.dev.80",
+  "parent": "6541b0e4e6859611c62de30cd189c1bf01a6e102",
+  "indexLFsha256": "d4212efb4d65b9b4d8024445deabc28e2b469f009dcf831e9402b08c783997c6",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "foundation10.test.cjs + beta2-runtime-safety.cjs": "13 passed",
+    "beta2-floor.cjs": "20/20 inexact in initial test of drop from 10.123. After correction 40/40 matched at two heights, one E event + one E frame, actual walk and jump via Studio keyboard.",
+    "beta2-player-course.cjs": "posture, clearance, stairs, HTML walk",
+    "beta2-ccd-browser.cjs": "moving pairs, springs, swept wall, miss and disabled modes",
+    "beta2-input-devices.cjs": "Chrome and Electron keyboard, emulated touch portrait/landscape",
+    "beta2-runtime-safety-game.cjs": "Studio/HTML scheduler recovery, JSON, NPC overloads and stale handles",
+    "beta2-native-game.cjs --kit": "test teardown failure before fixture correction, successful export and shutdown after correction. Local kit only.",
+    "beta2-dirty-close.cjs": "Chrome and Electron cancel + discard after test harness change"
+  },
+  "counts": {
+    "partial": 15,
+    "verified": 63,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

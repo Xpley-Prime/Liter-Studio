@@ -17,6 +17,7 @@ on:
       - tests/beta2-native-fps.cjs
       - EXAMPLES/FPS_STABILIZATION.terproj
       - tests/native-portable-run.cjs
+      - tests/studio-playwright.cjs
       - tests/beta2-native-android.py
       - .github/workflows/native-game.yml
 permissions:
