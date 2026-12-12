@@ -1583,7 +1583,7 @@ add('гуи_касание','гуи_касание(имя, режим)','Пов�
 add('гуи_событие','гуи_событие(имя, тип)','Последнее событие виджета или выбранного типа; координаты в CSS-пикселях, кнопки и модификаторы. Пусто, если события не было.',(n,type='')=>guiEvents12.get(String(n)+(type?':'+String(type):''))||null);
 add('гуи_границы','гуи_границы(имя)','Фактические экранные границы после рендера в CSS-пикселях.',n=>{guiGet12(n);let r=guiNode12(n)?.getBoundingClientRect();return r?{х:r.left,у:r.top,ширина:r.width,высота:r.height}:null});
 function guiCancel12(reason='cancel'){let d=guiDrag12;for(let [id,g] of guiGestures19)if(id!==d?.id&&widgets.has(g.name))guiEmit12(g.name,'cancel',g.last,{причина:reason});guiGestures19.clear();if(!d)return;guiDrag12=null;let o=widgets.get(d.name);if(o){o.х=d.x;o.у=d.y;guiEmit12(d.name,'cancel',d.last,{причина:reason})}try{d.node.releasePointerCapture(d.id)}catch{}}
-add('гуи_отмени_перетаскивание','гуи_отмени_перетаскивание()','Отменить drag и вернуть исходное положение.',guiCancel12);
+add('гуи_отмени_перетаскивание','гуи_отмени_перетаскивание(причина?)','Отменить drag и вернуть исходное положение.',guiCancel12);
 function guiBind12(e,n){if(e.dataset.pointer12)return;e.dataset.pointer12='1';
  const stop=ev=>{if(guiGet12(n).поглощать!==false)ev.stopPropagation()};
  e.addEventListener('pointerdown',ev=>{let o=guiGet12(n);if(o.отключен)return;stop(ev);if(!guiGestures19.has(ev.pointerId))guiGestures19.set(ev.pointerId,{name:n,last:ev,hover:n});guiEmit12(n,'down',ev);if(!o.перетаскивать||ev.button!==0||guiDrag12)return;ev.preventDefault();e.setPointerCapture(ev.pointerId);guiDrag12={name:n,node:e,id:ev.pointerId,x:o.х,y:o.у,sx:ev.clientX,sy:ev.clientY,last:ev,target:null};guiEmit12(n,'dragstart',ev)});

@@ -8,6 +8,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=req
   for(let n of ['JS','LITER']){
    let f=path.join(tmp,n+'.teraddon'),bytes=await make(n,f),again=await make(n,path.join(tmp,n+'-repeat.teraddon'));assert.deepEqual(bytes,again,'same-environment deterministic ZIP');const fresh=await inspectAddon(bytes,engineVersion),stored=await inspectAddon(await fs.readFile('EXAMPLES/SDK_STARTER_'+n+'.teraddon'),engineVersion);for(let field of ['manifest','sources','assets'])assert.deepEqual(fresh[field],stored[field],'canonical ZIP content '+field);await p.locator('#addonFile53').setInputFiles(f);await p.locator('#addonOpen26').getByRole('button',{name:'Установить и разрешить аддон',exact:true}).click();await p.waitForFunction(()=>!workspaceBusy12&&!$('addonOpen26'));
   }
+  const registry=await p.evaluate(()=>allDocs17().filter(d=>d.contract?.owner==='addon'&&d.n.includes('.')).map(d=>({name:d.n,params:d.contract.parameters,result:d.contract.returns,version:d.contract.addonVersion})));
+  assert.ok(registry.some(d=>d.name==='СтартJS.итого'));
+  assert.ok(registry.length>=2&&registry.every(d=>d.version&&d.result.startsWith('задача ')&&d.params.every(p=>p.label&&p.type)));
   await p.locator('[data-menu11="Справка"]').click();await p.locator('#help').click();await p.locator('#docs').waitFor();await p.locator('#search').fill('СтартJS.итого');assert.match(await p.locator('#commands').innerText(),/СтартJS\.итого/);await p.locator('#search').fill('СтартЛитера.итого');assert.match(await p.locator('#commands').innerText(),/СтартЛитера\.итого/);await p.evaluate(()=>$('docs').close());
   for(let [id,label] of [['example.starter-js','Смета JS'],['example.starter-liter','Смета Литера']]){
    let key='@panel:'+id+':смета',nav=p.locator('[data-work10="'+key+'"]');if(await nav.isVisible())await nav.click();else{await p.locator('#workMore11').click();await p.locator('[data-overflow-work11="'+key+'"]').click()}

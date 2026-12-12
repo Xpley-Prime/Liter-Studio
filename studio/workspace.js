@@ -899,11 +899,27 @@ wikiRender=function(){let q=$('search').value.toLowerCase().trim(),box=$('comman
  if(!q&&wikiArticles[wikiSelected]){title(wikiSelected);let [text,example]=wikiArticles[wikiSelected];p(text);let pre=document.createElement('pre');pre.textContent=example;box.append(pre);copy(example,box);if(wikiSelected==='Первая игра'){p('Что дальше?');for(let n of ['Синтаксис языка','Взаимодействия','Моделирование и скелет'])button(n,box)}return}
  title(q?'Поиск: '+q:wikiSelected);let group=wikiGroups[wikiSelected]?.split(' '),seen=new Set(),docs=allDocs17().filter(x=>q?(x.n+' '+x.s+' '+x.d).toLowerCase().includes(q):!group||group.includes(x.n));for(let x of docs){if(seen.has(x.n))continue;seen.add(x.n);let row=document.createElement('div'),c=document.createElement('code');row.className='docrow';c.textContent=x.s;row.append(c);p(x.d,row);
  if(x.contract){
+  const fields=x.contract.parameters||[];
+  if(fields.length){
+   const panel=document.createElement('details'),head=document.createElement('summary');head.textContent='Аргументы ('+fields.length+')';panel.append(head);
+   const human={number:'число',boolean:'логика',string:'строка',object:'объект',array:'массив',function:'функция',null:'пусто'};
+   for(const [i,arg] of fields.entries()){
+    const item=document.createElement('div'),detail=[arg.label||arg.name];
+    if(arg.type)detail.push(arg.type);
+    else if(arg.checkedAs)detail.push('проверка в коде — '+arg.checkedAs);
+    else if(arg.hint)detail.push('подсказка — '+arg.hint);
+    if(arg.observed?.length)detail.push('в тесте — '+arg.observed.map(k=>human[k]||k).join(' или '));
+    if(Object.hasOwn(arg,'default'))detail.push('по умолчанию '+(arg.default===null?'пусто':arg.default===true?'да':arg.default===false?'нет':JSON.stringify(arg.default)));
+    if(arg.calculatedDefault)detail.push('по умолчанию '+arg.calculatedDefault);
+    item.textContent=(i+1)+'. '+detail.join(' · ');panel.append(item);
+   }
+   row.append(panel);
+  }
   if(!x.contract.returns&&x.contract.observed){
    const observed=x.contract.observed;
    p('В тесте совместимости '+observed.build+' до преобразования в Литер получено '+observed.nativeResult+'. Это один сценарий.',row);
   }
-  const tag=document.createElement('small');tag.textContent='API '+x.contract.version;row.append(tag);
+  const tag=document.createElement('small');tag.textContent='API '+x.contract.version+(x.contract.registered?' · регистрация в '+x.contract.registered.join(', '):' · аддон '+(x.contract.addonVersion||''));row.append(tag);
   if(x.contract.example){const demo=document.createElement('pre');demo.textContent=x.contract.example;row.append(demo);copy(x.contract.example,row)}
   else copy(x.n,row);
  }else copy(x.n,row);

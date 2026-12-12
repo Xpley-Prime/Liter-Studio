@@ -1,0 +1,22 @@
+{
+  "build": "1.0.0-beta.2.dev.90",
+  "parent": "7faae06d7a5449444e5cfbb2fbe5d4fa899dbf9e",
+  "indexLFsha256": "8d55f2828acab992a8061527ec5809c99b709650f0149f3c90643dd02ca85036",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "node --test": "38/38 standalone, registry, language, intelligence, stdlib",
+    "check:studio": "generated standalone and source maps match",
+    "tools/command-registry.cjs --check": "566 commands match Studio, IntelliSense and HTML export. 75 examples executed, 217 commands with literal defaults. Return sources distinguish review, syntax and examples.",
+    "beta2-compat09.cjs": "231/231 including 225 calls and 6 syntax cases, 15 automated project starts",
+    "beta2-api.cjs": "219 retained, 208 additional engine entries",
+    "beta2-addon-sdk-starter.cjs": "JavaScript and Liter packages built, installed, metadata checked",
+    "beta2-intelligence-browser.cjs": "keyboard, class completions, arguments, comments",
+    "beta2-yandex.cjs": "real export ZIP on local HTTP server with SDK double and SDK load failure, no live platform"
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

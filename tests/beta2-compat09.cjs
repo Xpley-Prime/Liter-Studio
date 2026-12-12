@@ -20,7 +20,13 @@ const fs=require('node:fs/promises'),assert=require('node:assert/strict'),path=r
      let probing=false;r.globals.метка_теста_09=()=>{probing=true};const original=r.globals[c.name];
      if(c.kind==='runtime_function'){
       if(typeof original!=='function')throw Error('Missing function '+c.name);
-      r.globals[c.name]=(...args)=>{const v=original(...args);if(probing){row.invocations++;row.actual=kind(v)}return v}
+      r.globals[c.name]=(...args)=>{const v=original(...args);if(probing){row.invocations++;row.actual=kind(v);
+       row.arguments??=[];
+       for(const [index,arg] of args.entries()){
+        const types=row.arguments[index]??=[];
+        const type=arg?.__вектор10?'vector'+arg.__вектор10:kind(arg);
+        if(!types.includes(type))types.push(type);
+       }}return v}
      }else row.actual='statement (not a value)';
      const setup=c.example_setup==='common_fixture'?common_fixture:c.example_setup;
      r.start(Liter.compile(setup+'\nметка_теста_09()\n'+c.example,'compat.ter'));

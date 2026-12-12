@@ -674,13 +674,13 @@
       "title": "Справочник",
       "requirement": "Поиск, примеры, описание типов/defaults/возвратов, платформ и версий, генерировать из реестра; отдельный Addon SDK.",
       "acceptance": "Все публичные команды имеют метаданные, docs и autocomplete совпадают с фактическим API.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Проверены 566 вызываемых команд, 12 языковых конструкций отдельно, 75 исполнимых примеров. Метаданные типов результата есть для 209 функций. Данные 225 вызовов до преобразования в Литер хранятся отдельно. Полнота типов, параметров и ограничений платформ остаётся открытой.",
-      "source": "engine/command-registry.cjs, index.html (allDocs17, rawDocs88, addonDocs53)",
-      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs; tools/command-registry.cjs; verification/command-registry.json",
-      "acceptance_passed": false,
-      "verification": "verification/dev88-delta.json"
+      "finding": "Все 566 записей сопоставлены с моделью автодополнения. Проверены отображение и поиск примера, результат и значения по умолчанию, 75 запусков примеров в генераторе, клавиатурное дополнение в браузере. В справочнике отмечены подсказки типов, полученные только из названия.",
+      "source": "studio/workspace.js, studio/editing.js, engine/command-registry.cjs, tools/parameters.cjs",
+      "test": "tests/beta2-registry.cjs; tests/beta2-intelligence-browser.cjs; tools/command-registry.cjs; verification/command-registry.json",
+      "acceptance_passed": true,
+      "verification": "verification/dev90-delta.json"
     },
     {
       "id": "ED-01",
@@ -1154,13 +1154,13 @@
       "title": "Публичный контракт",
       "requirement": "Одна metadata schema для builtins/addons/справочников; старые имена и синтаксис совместимы, новые ключевые слова контекстные; разница платформ документирована.",
       "acceptance": "Автотест inventory 231; old projects compile; docs generated and checked; нет неподтверждённых команд в документации.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Проверены 566 вызываемых команд, 12 языковых конструкций отдельно, 75 исполнимых примеров. Метаданные типов результата есть для 209 функций. Данные 225 вызовов до преобразования в Литер хранятся отдельно. Полнота типов, параметров и ограничений платформ остаётся открытой.",
-      "source": "engine/command-registry.cjs, index.html (allDocs17, rawDocs88, addonDocs53)",
-      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs; tools/command-registry.cjs; verification/command-registry.json",
-      "acceptance_passed": false,
-      "verification": "verification/dev88-delta.json"
+      "finding": "Одна схема для встроенных команд и метаданных активных аддонов. В runtime Studio и экспортированной HTML-игры совпали все 566 имён. 231 проверка 0.9, включая 225 вызовов, 15 запусков старых проектов. SDK проверен установкой пакетов на двух языках.",
+      "source": "engine/command-registry.cjs, engine/return-contracts.json, tools/parameters.cjs, studio/play-and-export.js",
+      "test": "tests/beta2-compat09.cjs; verification/compat09-dev90.json; tests/beta2-addon-sdk-starter.cjs; tests/beta2-registry.cjs; tools/command-registry.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev90-delta.json"
     },
     {
       "id": "ARC-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.89",
+  "build": "1.0.0-beta.2.dev.90",
   "counts": {
-    "partial": 4,
-    "verified": 74,
+    "partial": 2,
+    "verified": 76,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

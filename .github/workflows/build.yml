@@ -106,7 +106,7 @@ jobs:
       - run: node tests/beta2-effects-history.cjs
       - run: npm run check:studio
       - run: node tools/command-registry.cjs --check
-      - run: node --test tests/beta2-standalone.cjs
+      - run: node --test tests/beta2-standalone.cjs tests/beta2-registry.cjs
       - run: node tests/beta2-physics-clock-browser.cjs
       - run: node tests/beta2-physics-export.cjs
       - run: node tools/build-rigid.cjs --check

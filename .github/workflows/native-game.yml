@@ -9,6 +9,9 @@ on:
       - desktop/room-*.cjs
       - desktop/lan-discovery.cjs
       - server/**
+      - studio/engine.js
+      - studio/play-and-export.js
+      - engine/footprint.cjs
       - engine/net-*.cjs
       - engine/project-codec.cjs
       - engine/source-edits.cjs

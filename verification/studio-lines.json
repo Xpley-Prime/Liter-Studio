@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0-beta.2.dev.89",
-  "sha256LF": "1a6d235d7fbfc31844a953f64fa99534052c03efa223cfdf52e64ee329912096",
+  "version": "1.0.0-beta.2.dev.90",
+  "sha256LF": "8d55f2828acab992a8061527ec5809c99b709650f0149f3c90643dd02ca85036",
   "segments": [
     {
       "source": "studio/assets.js",
@@ -60,71 +60,71 @@
     },
     {
       "source": "studio/play-and-export.js",
-      "start": 8154,
-      "end": 9042,
+      "start": 8158,
+      "end": 9046,
       "original": 9,
       "column": 0
     },
     {
       "source": "studio/assets-and-level.js",
-      "start": 9043,
-      "end": 9956,
+      "start": 9047,
+      "end": 9960,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/gui.js",
-      "start": 9957,
-      "end": 9971,
+      "start": 9961,
+      "end": 9975,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/projects.js",
-      "start": 9972,
-      "end": 10304,
+      "start": 9976,
+      "end": 10308,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/model.js",
-      "start": 10305,
-      "end": 11169,
+      "start": 10309,
+      "end": 11173,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/reference.js",
-      "start": 11172,
-      "end": 11195,
+      "start": 11176,
+      "end": 11199,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/workspace.js",
-      "start": 11215,
-      "end": 13371,
+      "start": 11219,
+      "end": 13391,
       "original": 1,
       "column": 2498
     },
     {
       "source": "studio/timeline.js",
-      "start": 13372,
-      "end": 13581,
+      "start": 13392,
+      "end": 13601,
       "original": 1,
       "column": 0
     },
     {
       "source": "studio/gui-layout.js",
-      "start": 13584,
-      "end": 13791,
+      "start": 13604,
+      "end": 13811,
       "original": 1,
       "column": 0
     },
     {
       "source": "studio/editing.js",
-      "start": 13794,
-      "end": 14085,
+      "start": 13814,
+      "end": 14105,
       "original": 1,
       "column": 0
     }

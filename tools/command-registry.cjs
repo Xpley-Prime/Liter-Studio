@@ -51,7 +51,18 @@ function describe({name,source,owner}){
   assert.equal(tree.parseDiagnostics.length,0,name);
   const init=tree.statements[0].declarationList.declarations[0].initializer;
   const fn=method?init.properties[0]:init.expression;
-  const defs=[],derived=[];
+  const defs=[],derived=[],checks={};
+  function scan(node){
+   if(ts.isFunctionLike(node))return;
+   if(ts.isCallExpression(node)&&node.arguments.length&&ts.isIdentifier(node.arguments[0])){
+    const i=fn.parameters.findIndex(p=>p.name.getText()===node.arguments[0].text);
+    const validators=new Map([['num','число'],['obj','объект или имя'],['entity','объект, камера или имя'],['stdNumber52','число'],['stdString52','строка'],['point18','три координаты'],['terrain','ландшафт или имя']]);
+    if(i>=0&&validators.has(node.expression.getText()))checks[i]=validators.get(node.expression.getText());
+   }
+   ts.forEachChild(node,scan);
+  }
+  scan(fn.body);
+  if(Object.keys(checks).length)meta.checks=checks;
   for(const [i,p] of fn.parameters.entries()){
    if(p.dotDotDotToken)meta.restFrom=i;
    if(!p.initializer)continue;
@@ -123,18 +134,44 @@ async function run(){
   if(bad.length)throw Error(JSON.stringify(bad));
   // Observations from the archived compatibility suite are distinct from
   // a guaranteed return type. Never infer a type from a single invocation.
-  const observed=require('../verification/compat09-dev88.json');
+  const observed=require('../verification/compat09-dev90.json');
   assert.equal(observed.commands.length,231);
   for(const entry of observed.commands){
    assert.ok(entry.smoke&&entry.actual===entry.expected,entry.name);
    if(entry.invocations){
     assert.ok(interfaces[entry.name],entry.name);
-    interfaces[entry.name].observed={build:observed.version,nativeResult:entry.actual};
+    interfaces[entry.name].observed={build:observed.version,nativeResult:entry.actual,arguments:entry.arguments};
    }
+  }
+  const reviewed=require('../engine/return-contracts.json');
+  for(const name of Object.keys(reviewed))assert.ok(interfaces[name],name);
+  for(const doc of docs){
+   const meta=interfaces[doc.n];if(!meta)continue;
+   if(reviewed[doc.n]){meta.returns=reviewed[doc.n];meta.returnSource='review'}
+   else meta.returnSource=meta.example?'example':manual[doc.n]?'review':'syntax';
+   assert.ok(meta.returns,doc.n);
+   require('./parameters.cjs').describe(doc,meta);
+  }
+  for(const [name,contract] of Object.entries(interfaces)){
+   contract.registered=['Studio','HTML'];
+   if(['сеть_исключи_игрока','сеть_пароль_комнаты','сеть_доступ_комнаты'].includes(name))contract.requires='хост открытой комнаты';
+   if(name==='сеть_войди_в_комнату')contract.requires='включённый режим Host & Play. Для поиска по коду нужен настольный клиент';
+   if(name==='http_запрос')contract.requires='разрешение на HTTP и разрешённый адрес';
+   if(name.startsWith('ws_'))contract.requires='разрешение на WebSocket';
+   if(name==='файл_прочитай'||name==='файл_сохрани')contract.requires='разрешение на операцию с выбранным файлом';
   }
   const rows=registry(docs,interfaces,version);
   const generated=rows.filter(r=>r.category==='command');
   assert.equal(generated.length,commands.length);
+  for(const row of generated){
+   const meta=row.contract;
+   assert.ok(meta.version===version&&meta.returns&&meta.owner,row.n);
+   for(const p of meta.parameters){
+    assert.ok(p.label&&(p.hint||p.checkedAs||p.type||p.observed?.length),row.n+' / '+p.label);
+    const kind=({число:'number',логика:'boolean',строка:'string'})[p.hint];
+    if(kind&&p.default!=null)assert.equal(typeof p.default,kind,row.n+' / '+p.label);
+   }
+  }
   const start='/* LITER_REGISTRY_BEGIN */',end='/* LITER_REGISTRY_END */';
   const html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
   const i=html.indexOf(start),j=html.indexOf(end);
@@ -148,6 +185,17 @@ async function run(){
    assert.ok(next===html,'Registry differs from runtime. Run node tools/command-registry.cjs');
    assert.ok(fs.readFileSync(output,'utf8').replace(/\r\n/g,'\n')===data,'Registry JSON mismatch');
    assert.deepEqual(shown,rows);
+   const completion=await page.evaluate(()=>intelligenceOptions17().docs.filter(d=>d.category==='command'));
+   assert.deepEqual(completion,generated);
+   const gameSource=await page.evaluate(()=>{load('меню(да)','registry.ter');return gameHTML()});
+   const game=await browser.newPage();
+   await game.route('https://liter.invalid/**',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:gameSource}));
+   await game.goto('https://liter.invalid/index.html');
+   await game.locator('#gameStart').click();
+   await game.waitForFunction(()=>typeof running!=='undefined'&&running);
+   const exported=await game.evaluate(()=>Object.entries(rt.globals).filter(([n,v])=>typeof v==='function'&&!n.startsWith('_')).map(([n])=>n).sort());
+   assert.deepEqual(exported,commands.map(c=>c.name).sort());
+   await game.close();
    const wiki=await page.evaluate(()=>{
     document.getElementById('search').value='бюджет_маршрутов';wikiRender();
     return {text:document.getElementById('commands').textContent,signature:intelligenceOptions17().docs.find(d=>d.n==='бюджет_маршрутов')?.s};
