@@ -1,0 +1,16 @@
+{
+  "build": "1.0.0-beta.2.dev.96",
+  "parent": "f9d45d97cba780468f9ff7c9a163c6aef0ffa731",
+  "indexLFsha256": "195b286c5dc94b9f20ea8d604f04ebaf6e4a3dfea458d9495cf0a66ab66c3ee4",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-lessons.cjs": "Chrome and SwiftShader. Cancel a switch with a draft, open and start 18 projects, check script and asset counts, edit and reopen. Keyboard turn, cargo price, goal, night shift ending, target hit, spatial source and approved addon total 128. Separate checks ensure no implicit addon approval and no teaching project payload in unrelated HTML.",
+    "npm run check:studio, beta2-registry.cjs, beta2-standalone.cjs, beta2-api.cjs, command-registry.cjs --check": "Single-file build parity, mapping, compatibility, 567 commands and 75 literal examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

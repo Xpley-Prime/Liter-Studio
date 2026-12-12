@@ -1475,13 +1475,16 @@ const portableSave10=$('projectSave').onclick;$('projectSave').onclick=()=>manag
 // Commit a standalone script only after a successful read and confirmation.
 // Importing modules into the current project is a separate action in the tree.
 async function replaceScript79(source,name,prompt){
+ return openExample96({version:2,name,code:source,scripts:[],assets:[],controls:[]},prompt)
+}
+async function openExample96(project,prompt){
  if(workspaceBusy12||projectBusy10)throw Error('Дождись завершения загрузки или сохранения');
  if(prompt&&!confirm(prompt))return;
  const generation=editGeneration10,identity=projectExtra10;
  if(activeDraft35)await flushDraft35();
  if(generation!==editGeneration10||identity!==projectExtra10||projectBusy10||workspaceBusy12)throw Error('Проект изменился. Повтори открытие.');
  clearTimeout(savePending10);
- await restoreProject({version:2,name,code:source,scripts:[],assets:[],controls:[]});
+ await restoreProject(project);
  // A .ter file is not a persisted project. Retain recovery until a project save.
  changed();scriptList();refreshTree10()
 }
@@ -1495,8 +1498,30 @@ $('file').onchange=async e=>{
   await replaceScript79(source,file.name,dirty10?'Открыть файл вместо текущего проекта? Несохранённые изменения могут быть потеряны.':null)
  }catch(error){alert(error.message)}
 };
+const lessons96=new Map();
+{
+ const node=$('lessons96');
+ if(node){
+  const group=document.createElement('optgroup');group.label='Учебные проекты';
+  for(const [i,row] of JSON.parse(node.textContent).entries()){
+   const key='@lesson/'+row.file;
+   lessons96.set(key,row.project);
+   group.append(new Option(String(i+1).padStart(2,'0')+' · '+row.title,key));
+  }
+  $('examples').options[0].after(group);
+  node.remove();
+ }
+}
 $('examples').onchange=async e=>{
- const name=e.target.value;e.target.value='';if(!name||!Object.hasOwn(examples,name))return;
+ const name=e.target.value;e.target.value='';
+ if(lessons96.has(name)){
+  try{
+   const copy=structuredClone(lessons96.get(name));
+   await openExample96(copy,'Открыть учебную копию вместо текущего проекта? Сохраните изменения перед заменой.');
+  }catch(error){alert(error.message)}
+  return
+ }
+ if(!name||!Object.hasOwn(examples,name))return;
  try{await replaceScript79(examples[name],name+'.ter','Открыть пример вместо текущего проекта? Сохраните изменения перед заменой.')}catch(error){alert(error.message)}
 };
 window.addEventListener('beforeunload',e=>{

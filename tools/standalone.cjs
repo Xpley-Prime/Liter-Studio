@@ -13,6 +13,7 @@ const run=tool=>execFileSync(process.execPath,[path.join(__dirname,tool),'--stag
 try{
  const seen=new Set(),parts=[];
  const source=read(path.join(root,'studio/shell.html')).replaceAll('__LITER_DEV__',dev)
+  .replace('__LITER_LESSONS__',()=>require('./lessons.cjs').lessons())
   .replace(/\/\* @studio ([a-z0-9-]+\.js) \*\//g,(_,name)=>{
    if(seen.has(name))throw Error('Duplicate script '+name);
    seen.add(name);
