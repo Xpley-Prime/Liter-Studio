@@ -12,6 +12,7 @@ on:
       - engine/net-*.cjs
       - engine/project-codec.cjs
       - engine/source-edits.cjs
+      - engine/raster-guard.cjs
       - tests/beta2-room-*.cjs
       - tests/beta2-lan-*.cjs
       - tests/beta2-native-room-game.cjs

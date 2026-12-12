@@ -32,7 +32,21 @@ async listRecords(){
  }
  list(){return this.serial(()=>this.listRecords())}
  getBackup(id){return this.serial(()=>this.read(id,true))}
- put(r){return this.serial(async()=>{let prior=null;try{prior=(await this.read(r.id))?.project.projectIdentity60}catch{}let text=checkRecord(r,prior);await atomicWrite(this.file(r.id),text,true);return {id:r.id}})}
+ put(r){return this.serial(async()=>{
+  let prior=null,rotate=true;
+  try{prior=(await this.read(r.id))?.project.projectIdentity60}
+  catch(error){
+   // A bad primary is not a newer backup. Never replace a readable .bak
+   // with unparseable project data. Real I/O errors must stop the write.
+   if(error.code)throw error;
+   try{
+    const recovery=await this.read(r.id,true);
+    if(recovery){prior=recovery.project.projectIdentity60;rotate=false}
+   }catch(backupError){if(backupError.code)throw backupError}
+  }
+  const text=checkRecord(r,prior);
+  await atomicWrite(this.file(r.id),text,rotate);return {id:r.id}
+ })}
  async trashRoot(create=false){const dir=path.join(this.root,'.trash');if(create)await fs.mkdir(dir,{recursive:true});let st;try{st=await fs.lstat(dir)}catch(e){if(e.code==='ENOENT'&&!create)return null;throw e}if(st.isSymbolicLink()||!st.isDirectory())throw Error('Некорректная корзина');return dir}
  async readTrash(name){if(typeof name!=='string'||!/^([a-f0-9-]{36})\.terproj-(\d{10,16})-([a-f0-9-]{36})$/i.test(name))throw Error('Некорректная запись корзины');const match=name.match(/^([a-f0-9-]{36})\.terproj-(\d{10,16})-([a-f0-9-]{36})$/i);checkId(match[1]);checkId(match[3]);const dir=await this.trashRoot();if(!dir)return null;const file=path.join(dir,name);try{await ordinary(file)}catch(e){if(e.code==='ENOENT')return null;throw e}let disk,project,backupOnly=false;try{disk=JSON.parse(await fs.readFile(file,'utf8'));project=Codec.decode(disk)}catch(e){const backup=path.join(dir,match[1]+'.terproj.bak-'+match[2]+'-'+match[3]);await ordinary(backup);disk=JSON.parse(await fs.readFile(backup,'utf8'));project=Codec.decode(disk);backupOnly=true}return {trashId:name,id:match[1],name:String(project.displayName||project.name||'Проект'),deletedAt:Number(match[2]),version:disk.version,cover:Codec.coverPreview(project.cover),backupOnly,project}}
  listTrash(){return this.serial(async()=>{const dir=await this.trashRoot();if(!dir)return [];let names=(await fs.readdir(dir,{withFileTypes:true})).filter(e=>e.isFile()&&/^[a-f0-9-]{36}\.terproj-\d{10,16}-[a-f0-9-]{36}$/i.test(e.name)).map(e=>e.name);names.sort((a,b)=>Number(b.split('.terproj-')[1].split('-')[0])-Number(a.split('.terproj-')[1].split('-')[0]));let out=[];for(let name of names.slice(0,100))try{let r=await this.readTrash(name);if(r){delete r.project;out.push(r)}}catch{}return out})}

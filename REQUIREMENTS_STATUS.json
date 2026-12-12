@@ -599,13 +599,13 @@
       "title": "Настройки",
       "requirement": "Темы Classic/Graphite/Amber/Midnight/Paper и пользовательская тема, font/size, UI scale, hotkeys, камера, путь, производительность, автосохранение, ретро редактора; хранение отдельно от проекта.",
       "acceptance": "Сменить тему, настроить шрифт и путь, restart сохраняет; reset возвращает defaults; игры не наследуют тему Studio.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Пять тем и настройки есть; пользовательская тема/полный набор не завершены.",
-      "source": "index.html (applySettings10, saveSettings10)",
-      "test": "tests/studio10.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Проверены палитра, шрифт, размер и переназначение запуска/остановки, справки и поиска, чувствительность камеры, режим облегчённого вращения и фильтрация модели. F7/F8, папка, параметры и сброс проверены с перезапуском Electron. В тесте диалог ОС заменён выбором временной папки, IPC и запись на диске реальные. В HTML-игру не переходит палитра Studio.",
+      "source": "index.html (drawPrefs83, changeLibrary83, applySettings10); desktop/main.cjs; desktop/preload.cjs",
+      "test": "tests/beta2-studio-settings.cjs; tests/layout11.cjs; tests/studio10.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev83-delta.json"
     },
     {
       "id": "UI-08",
@@ -1139,13 +1139,13 @@
       "title": "Безопасность данных",
       "requirement": "Валидация импортов, лимиты декодирования, безопасные пути, no executable project data, least privilege IPC, backups, crash recovery; сетевые/системные операции только capabilities.",
       "acceptance": "Повреждённый JSON/OBJ/PNG/ZIP не вешает приложение; sandbox отрицательные тесты; отказ записи не портит исходник.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "v3 codec проверяет уникальность UUID и typed refs, scope/owner, unconsumed refs, поля, размеры, опасные extension keys; отказ до применения. Atomic catalog/backup и Save As копии, прежние проверки ZIP, Worker/IPC. Полный итоговый негативный аудит открытый. Dev.65 safe SVG static raster; dev.66 safe bounded game data isolation; dev.67 user-declared/confirmed generic I/O with no arbitrary FS, safe archive validation, CORS renderer and no privileged proxy, actual negative tests. Full hostile project decode/dedicated multiplayer/final audit still open.",
-      "source": "engine/project-codec.cjs; desktop/projects.cjs; index.html",
-      "test": "tests/beta2-project-codec.cjs; tests/beta2-project-v3.cjs; tests/beta2-save.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частично проверенная реализация."
+      "finding": "Отрицательные сценарии критерия пройдены. Повреждённый JSON, OBJ, PNG, MIME и ZIP отклонены, редактор остаётся доступен, текущие изменения не заменены. Проверены отрицательные тесты sandbox и capabilities, отмена импорта, отказ записи реальной резервной копии и восстановление после повреждения основного файла каталога. Это границы проверенных сценариев, без гарантии для произвольных файлов и устройств.",
+      "source": "engine/raster-guard.cjs; engine/project-codec.cjs; engine/capability-archive.cjs; desktop/projects.cjs; desktop/save-session.cjs; index.html (objGeometry34, decodeAsset)",
+      "test": "tests/beta2-project-codec.cjs; tests/beta2-project-v3.cjs; tests/beta2-save.test.cjs; tests/beta2-damaged-input.cjs; tests/beta2-backup-integrity.cjs; tests/beta2-capability-archive.cjs; tests/beta2-capabilities-unit.cjs; tests/beta2-addon-sandbox.cjs; tests/beta2-workspace-recovery.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev83-delta.json"
     },
     {
       "id": "ARC-05",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.82",
+  "build": "1.0.0-beta.2.dev.83",
   "counts": {
-    "partial": 12,
-    "verified": 66,
+    "partial": 10,
+    "verified": 68,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

@@ -48,7 +48,8 @@ jobs:
       - run: node tests/beta2-export-profiles.cjs
       - run: node tests/beta2-addon-sdk-starter.cjs
       - run: node tests/beta2-pwa.cjs
-      - run: node --test tests/beta2-project-codec.cjs
+      - run: node --test tests/beta2-project-codec.cjs tests/beta2-backup-integrity.cjs
+      - run: node tests/beta2-damaged-input.cjs
       - run: node tests/beta2-project-v3.cjs
       - run: node tests/beta2-project-manager.cjs
       - run: node --test tests/beta2-hot-reload-unit.cjs
@@ -136,6 +137,7 @@ jobs:
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
       - run: npm run test:studio10
+      - run: node tests/beta2-studio-settings.cjs
       - run: npm run test:studio-layout
         if: always() && !cancelled()
       - uses: actions/upload-artifact@v4

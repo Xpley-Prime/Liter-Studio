@@ -1,0 +1,21 @@
+{
+  "build": "1.0.0-beta.2.dev.83",
+  "parent": "7ca8e745680adee01af34050f08658ae01a4e719",
+  "indexLFsha256": "ef13c9b375dddd2ddda184907b14fcbcbd58d3cdfc8e1e800ff5927e0059d7c1",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-backup-integrity + save + capability-archive + capabilities-unit + project-codec": "17/17 Node tests. Damaged primary overwrote valid backup before fix. Retested using files on disk.",
+    "beta2-damaged-input.cjs": "invalid JSON + 9 damaged imports through project chooser. Pending code and assets preserved. Verified PNG/JPEG/WebP headers.",
+    "beta2-studio-settings.cjs": "Electron restart, picker stub with real IPC and disk, settings reset, physical-key actions, real canvas texture pixels during rotation, wheel zoom. Chrome exported game start.",
+    "layout11.cjs": "13 Electron combinations after new settings",
+    "sandbox": "addon-sandbox and capability-archive-game passed",
+    "assets and projects": "workspace-recovery, scene-assets, project-manager, project-v3, gltf-import, surface-paint, svg-icon, asset-history, model-topology, studio10 passed",
+    "Backrooms 1.3": "local Ctrl+S roundtrip with raster and OBJ checks, all 85 assets"
+  },
+  "counts": {
+    "partial": 10,
+    "verified": 68,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
