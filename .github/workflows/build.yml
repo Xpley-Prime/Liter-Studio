@@ -147,6 +147,7 @@ jobs:
       - run: npm run test:browser
       - run: node tests/webgl-audio09.cjs
       - run: npm run test:studio10
+      - run: node tests/beta2-theme-ink.cjs
       - run: node tests/beta2-studio-settings.cjs
       - run: npm run test:studio-layout
         if: always() && !cancelled()

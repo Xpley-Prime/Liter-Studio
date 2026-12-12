@@ -601,11 +601,11 @@
       "acceptance": "Сменить тему, настроить шрифт и путь, restart сохраняет; reset возвращает defaults; игры не наследуют тему Studio.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Проверены палитра, шрифт, размер и переназначение запуска/остановки, справки и поиска, чувствительность камеры, режим облегчённого вращения и фильтрация модели. F7/F8, папка, параметры и сброс проверены с перезапуском Electron. В тесте диалог ОС заменён выбором временной папки, IPC и запись на диске реальные. В HTML-игру не переходит палитра Studio.",
-      "source": "index.html (drawPrefs83, changeLibrary83, applySettings10); desktop/main.cjs; desktop/preload.cjs",
-      "test": "tests/beta2-studio-settings.cjs; tests/layout11.cjs; tests/studio10.cjs",
+      "finding": "Проверены палитра, шрифт, размер и переназначение запуска/остановки, справки и поиска, чувствительность камеры, режим облегчённого вращения и фильтрация модели. F7/F8, папка, параметры и сброс проверены с перезапуском Electron. В тесте диалог ОС заменён выбором временной папки, IPC и запись на диске реальные. В HTML-игру не переходит палитра Studio. В dev.93 проверены цвета текста консоли, ошибок, каретки и кода в пяти готовых темах, Custom и после восстановления.",
+      "source": "index.html (drawPrefs83, changeLibrary83, applySettings10); desktop/main.cjs; desktop/preload.cjs, studio/workspace.js, studio/shell.html",
+      "test": "tests/beta2-studio-settings.cjs; tests/layout11.cjs; tests/studio10.cjs; tests/beta2-theme-ink.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev83-delta.json"
+      "verification": "verification/dev83-delta.json; verification/dev93-delta.json"
     },
     {
       "id": "UI-08",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.92",
+  "build": "1.0.0-beta.2.dev.93",
   "counts": {
     "partial": 2,
     "verified": 76,

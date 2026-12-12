@@ -9,6 +9,7 @@ on:
       - desktop/room-*.cjs
       - desktop/lan-discovery.cjs
       - server/**
+      - studio/shell.html
       - studio/engine.js
       - studio/play-and-export.js
       - engine/footprint.cjs

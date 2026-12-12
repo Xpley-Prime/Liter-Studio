@@ -82,12 +82,12 @@ body:not(.game-only) .tabs{min-height:30px;padding:4px 9px;gap:7px;background:va
 body:not(.game-only) .tabs .hint{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body:not(.game-only) .editor{background:var(--bg);min-height:80px}
 body:not(.game-only) .editor pre,body:not(.game-only) .editor textarea,body:not(.game-only) .editor .nums{font-family:var(--font10);font-size:var(--fontSize10);line-height:1.65}
-body:not(.game-only) .editor textarea{caret-color:var(--text);pointer-events:auto;z-index:2;user-select:text;outline:none}
+body:not(.game-only) .editor textarea{caret-color:var(--caret93,var(--text));pointer-events:auto;z-index:2;user-select:text;outline:none}
 body:not(.game-only) .editor pre,body:not(.game-only) .editor .nums{pointer-events:none}
 body:not(.game-only) .editor pre{color:var(--code10)}
 body:not(.game-only) .editor .nums{color:var(--muted)}
-body:not(.game-only) .editor .str{color:var(--accent)}
-body:not(.game-only) .editor .comment{color:var(--muted)}
+body:not(.game-only) .editor .str{color:var(--str93,var(--accent))}
+body:not(.game-only) .editor .comment{color:var(--comment93,var(--muted))}
 body:not(.game-only) .console{height:150px;min-height:100px;flex:0 0 150px;border-top:5px solid var(--line);background:var(--panel)}
 body:not(.game-only) .console pre{background:var(--panel);color:var(--accent)}
 body:not(.game-only) .view{min-height:120px;flex:1}
@@ -164,15 +164,16 @@ body:not(.game-only) #studioShell11>.layout{display:grid;grid-template-columns:v
 #studioShell11 .editor pre,#studioShell11 .editor textarea{padding-left:54px;padding-right:15px}
 #studioShell11 .nums{background:var(--bg);color:var(--muted);z-index:1}
 #studioShell11 .editor textarea{z-index:2;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--text);pointer-events:auto}
-#studioShell11 .editor pre{z-index:0;color:var(--code10);overflow:hidden}
+#studioShell11 .editor pre{z-index:0;color:var(--codeText93,var(--code10));overflow:hidden}
 #studioShell11 .editor .kw{color:var(--kw11,#c3a2cb)}#studioShell11 .editor .num{color:var(--num11,#e4bb83)}#studioShell11 .editor .fn{color:var(--fn11,#a6d4c3)}
 #studioShell11 #complete09{z-index:3;max-height:70%;background:var(--panel);border-color:var(--line);box-shadow:none}
 #studioShell11 #consoleDock11{grid-row:3;flex:initial;height:auto;border:0}
 #studioShell11 #consoleDock11 .tabs{gap:0;padding:0 4px}
 #studioShell11 #consoleDock11 .tabs>button[data-bottom11]{font:600 11px 'Segoe UI',Arial,sans-serif;border:0;background:transparent;padding:0 9px;height:29px;white-space:nowrap}
 #studioShell11 #consoleDock11 .tabs>button[aria-selected=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
-#studioShell11 #log,#problems11{margin:0;padding:12px;min-height:0;flex:1;overflow:auto;background:var(--panel);font:12px/1.7 var(--font10);white-space:pre-wrap;overflow-wrap:anywhere}
-#studioShell11 .error{color:var(--error11,#f0a3a0)}
+#studioShell11 #log,#problems11{color:var(--logText93,var(--text));margin:0;padding:12px;min-height:0;flex:1;overflow:auto;background:var(--panel);font:12px/1.7 var(--font10);white-space:pre-wrap;overflow-wrap:anywhere}
+#studioShell11 .error{color:var(--error11,#f0a3a0)!important}
+#studioShell11 #log .error{text-decoration:underline dotted;text-underline-offset:2px}
 #studioShell11 #sceneDock11{grid-row:1}
 #studioShell11 #sceneDock11 .view{flex:1;min-height:0;min-width:0;overflow:hidden}
 #studioShell11 #sceneDock11 .head11{gap:4px}

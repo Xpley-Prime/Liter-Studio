@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.93",
+  "parent": "1654f5fb917e4ef82454e31c2771371ee5b6303d",
+  "indexLFsha256": "6e3b2b01b25a8ac150da9cc38ef630a6bfee6fa1aa8669658d2dea2b5b998588",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-theme-ink.cjs": "Computed colors in Studio. 9 contrast pairs across 8 states, each at least 4.5:1. The original Paper log and error were 1.26:1 and 1.64:1. Visual inspection of Paper. Custom palette values retained.",
+    "beta2-studio-settings.cjs": "Electron restart, directory selection and reset, nine-color palette, font, hotkeys and web game isolation.",
+    "beta2-workspaces.cjs": "Electron workspace navigation and restoration.",
+    "check:studio, beta2-api.cjs, command-registry.cjs --check": "Generated sources match, API compatible, 566 commands, 75 executed examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
