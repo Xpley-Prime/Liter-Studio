@@ -846,7 +846,7 @@ let y=Math.max(cam.у,floor+p.h);if(coll(x,y,z,p.r,p.h-1e-7))return false;cam.х
  if(dy<=0&&feet+dy<=floor){cam.у=floor+p.h;p.ground=true;p.v=0}else if(!coll(cam.х,cam.у+dy,cam.з,p.r,p.h)){cam.у+=dy;p.ground=false}else{if(dy<0)p.ground=true;p.v=0}if(cam.у<-40){cam.у=3;p.v=0}physicsMs20+=performance.now()-playerStart20;}
 // Литер 0.5 — игровые системы. Встраивается в область makeEngine.
 const widgets=new Map(),bodies=new Map(),agents=new Map(),chunks=new Map(),inventory=new Map(),rules=[];let seed=12345,rng=seed,stream=null,cull=false,range=110,menu=false,bob={a:0,f:9},shake=null,uiLayer=null,uiDirty=true,dialogue=null;
-function resetExtra(){navSchedule87=null;for(const name of widgetEffects34.keys())clearEffect34(name);effectDefs34=null;frameEffects34.clear();resetWindows33();hideTooltip32();guiNodes32.clear();releaseFonts31();frameFonts31.clear();guiQueue15.length=0;guiAnimations15.clear();guiResolution15=null;guiScale15=1;for(let n of [...guiViewports12.keys()])disposeViewport12(n);guiCancel12();guiQueue15.length=0;guiEvents12.clear();widgets.clear();bodies.clear();agents.clear();chunks.clear();inventory.clear();rules.length=0;seed=rng=12345;stream=null;cull=false;range=110;menu=false;bob={a:0,f:9};shake=null;dialogue=null;uiLayer?.remove();uiLayer=null;uiDirty=true}
+function resetExtra(){navSchedule87=null;nav97.reset();for(const name of widgetEffects34.keys())clearEffect34(name);effectDefs34=null;frameEffects34.clear();resetWindows33();hideTooltip32();guiNodes32.clear();releaseFonts31();frameFonts31.clear();guiQueue15.length=0;guiAnimations15.clear();guiResolution15=null;guiScale15=1;for(let n of [...guiViewports12.keys()])disposeViewport12(n);guiCancel12();guiQueue15.length=0;guiEvents12.clear();widgets.clear();bodies.clear();agents.clear();chunks.clear();inventory.clear();rules.length=0;seed=rng=12345;stream=null;cull=false;range=110;menu=false;bob={a:0,f:9};shake=null;dialogue=null;uiLayer?.remove();uiLayer=null;uiDirty=true}
 function rnd(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296}function hash(x,z,i=0){let a=(Math.imul(x,374761393)^Math.imul(z,668265263)^Math.imul(i,1274126177)^seed)>>>0;a=Math.imul(a^(a>>>13),1274126177)>>>0;return ((a^(a>>>16))>>>0)/4294967296}
 function noise(x,z){let a=Math.floor(x),b=Math.floor(z),u=x-a,v=z-b;u=u*u*(3-2*u);v=v*v*(3-2*v);let h=(x,z)=>hash(x,z)*2-1;return (h(a,b)*(1-u)+h(a+1,b)*u)*(1-v)+(h(a,b+1)*(1-u)+h(a+1,b+1)*u)*v}
 add('сид','сид(число)','Задать сид случайных чисел и новых чанков.',n=>{if(stream&&chunks.size)throw Error('Сид задаётся до генерации мира');seed=rng=num(n)>>>0});api.случайное=rnd;api.случай=(a=0,b=1)=>{a=Math.ceil(num(a));b=Math.floor(num(b));if(a>b)throw Error('Неверный диапазон');return a+Math.floor(rnd()*(b-a+1))};add('шум','шум(х, з)','Плавный детерминированный шум от -1 до 1.',(x,z)=>noise(num(x),num(z)));
@@ -2079,7 +2079,11 @@ function advancePairs26(group,seconds){
 }
 function physics(dt){rigid.step(dt);updateSprings24(dt);let group=null;for(let [o,p] of bodies){if(!aliveEntity(o)){bodies.delete(o);continue}p.у-=(p.гравитация??12)*dt;if(p.непрерывная&&p.контакт&&o.твердый){const half=[o.ширина/2,o.высота/2,o.глубина/2],radius=Math.max(...half),round=p.контакт==='шар';(group??=[]).push({o,v:p,half,radius,round,extent:round?[radius,radius,radius]:half,serial:grid22.records.get(o).serial,foot:o.у-half[1]});continue}if(p.непрерывная){advanceContinuous(o,p,dt);continue}let h=o.высота,r=Math.max(o.ширина,o.глубина)/2;for(let k of ['х','з','у']){let n=o[k]+p[k]*dt,old=o[k];o[k]=n;let ground=groundAt(o.х,o.з,old+(k==='у'?-h/2:Infinity)+.2);if(k==='у'&&p.у<0&&o.у-h/2<=ground){o.у=ground+h/2;p.у=Math.abs(p.у)<.5?0:-p.у*p.упругость;p.х*=Math.pow(p.трение,dt*10);p.з*=Math.pow(p.трение,dt*10)}else if(coll(o.х,o.у+h/2,o.з,r,h,o,!!p.контакт)){o[k]=old;p[k]*=-p.упругость}}}if(group)advancePairs26(group,dt);solvePairs25()}
 function pathfind(o,x,z,step=1){step=clamp(num(step),.5,4);let sx=Math.round(o.х/step),sz=Math.round(o.з/step),tx=Math.round(x/step),tz=Math.round(z/step),key=(a,b)=>a+','+b,start=key(sx,sz),goal=key(tx,tz),open=[{x:sx,z:sz,g:0,f:Math.abs(tx-sx)+Math.abs(tz-sz),k:start}],cost=new Map([[start,0]]),parent=new Map(),closed=new Set();for(let i=0;i<1800&&open.length;i++){open.sort((a,b)=>b.f-a.f);let q=open.pop();if(closed.has(q.k))continue;closed.add(q.k);if(q.k===goal){let out=[];for(let k=goal;k!==start;k=parent.get(k)){let [a,b]=k.split(',').map(Number);out.unshift([a*step,b*step])}return out}for(let [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=q.x+a,Z=q.z+b,K=key(X,Z),g=q.g+1;if(Math.abs(X-sx)>35||Math.abs(Z-sz)>35||closed.has(K)||(cost.get(K)??Infinity)<=g)continue;if(coll(X*step,o.у+o.высота/2,Z*step,Math.max(o.ширина,o.глубина)/2,o.высота,o))continue;cost.set(K,g);parent.set(K,q.k);open.push({x:X,z:Z,k:K,g,f:g+Math.abs(tx-X)+Math.abs(tz-Z)})}}return []}
-add('путь','путь(объект, х, з, шаг)','A* по сетке, возвращает массив точек [х, з] или пустой массив.',(o,x,z,s=1)=>pathfind(obj(o),num(x),num(z),s));add('нпс','нпс(объект, скорость)','Включить контроллер NPC.',(o,s=2)=>{o=obj(o);let a={скорость:clamp(num(s),0,20),цель:null,путь:[],таймер:0};agents.set(o,a);return a});add('иди_к','иди_к(объект, х, з | цель)','NPC строит маршрут к координатам, вектору2/3 или текущей позиции объекта/камеры; следуй обновляет позицию цели непрерывно.',(o,x,z)=>{o=obj(o);let a=agents.get(o);if(!a)throw Error('Сначала нпс');if(z===undefined){if(x?.__вектор10===2){z=x.у;x=x.х}else if(x?.__вектор10===3){z=x.з;x=x.х}else{let target=entity(x);x=target.х;z=target.з}}if(navSchedule87)a.путь=[];a.цель=[num(x),num(z)];a.таймер=0});add('следуй','следуй(объект, цель)','NPC периодически строит путь к объекту или глаз().',(o,t)=>{o=obj(o);let a=agents.get(o);t=entity(t);if(!a)throw Error('Сначала нпс()');if(navSchedule87)a.путь=[];a.цель=t;a.таймер=0});add('стоп_нпс','стоп_нпс(объект)','Прекратить движение NPC.',o=>{let a=agents.get(obj(o));if(a){a.цель=null;a.путь=[]}});
+add('путь','путь(объект, х, з, шаг)','A* по сетке, возвращает массив точек [х, з] или пустой массив. После область_нпс или патруль учитывает доступные зоны и шаг контроллера.',function(o,x,z,s=1){
+ o=obj(o);x=num(x);z=num(z);
+ return nav97.path(o,x,z,arguments[3])??pathfind(o,x,z,s);
+});add('нпс','нпс(объект, скорость)','Включить контроллер NPC.',(o,s=2)=>{o=obj(o);let a={скорость:clamp(num(s),0,20),цель:null,путь:[],таймер:0};agents.set(o,a);return a});add('иди_к','иди_к(объект, х, з | цель)','NPC строит маршрут к координатам, вектору2/3 или текущей позиции объекта/камеры; следуй обновляет позицию цели непрерывно.',(o,x,z)=>{o=obj(o);let a=agents.get(o);if(!a)throw Error('Сначала нпс');if(z===undefined){if(x?.__вектор10===2){z=x.у;x=x.х}else if(x?.__вектор10===3){z=x.з;x=x.х}else{let target=entity(x);x=target.х;z=target.з}}const goal=[num(x),num(z)];nav97.cancel(a);if(navSchedule87||nav97.active(a))a.путь=[];a.цель=goal;a.таймер=0});add('следуй','следуй(объект, цель)','NPC периодически строит путь к объекту или глаз().',(o,t)=>{o=obj(o);let a=agents.get(o);t=entity(t);if(!a)throw Error('Сначала нпс()');nav97.cancel(a);if(navSchedule87||nav97.active(a))a.путь=[];a.цель=t;a.таймер=0});add('стоп_нпс','стоп_нпс(объект)','Прекратить движение NPC.',o=>{let a=agents.get(obj(o));if(a){nav97.cancel(a);a.цель=null;a.путь=[]}});
+const nav97=navigation97({add,api,agents,obj,entity,pressed,num,coll,candidates22,aliveEntity,now:()=>elapsed});
 let navSchedule87=null;
 add('бюджет_маршрутов','бюджет_маршрутов(за кадр, дистанция, ближний интервал, дальний интервал)','Ограничить число пересчётов пути NPC за обновление. Интервалы в секундах. Ноль отключает очередь.',(budget=8,range=32,near=.7,far=3)=>{
  budget=num(budget);range=num(range);near=num(near);far=num(far);
@@ -2089,12 +2093,26 @@ add('бюджет_маршрутов','бюджет_маршрутов(за ка
  return budget;
 });
 function navigate(dt){
+ nav97.dispatch();
  const plan=navSchedule87;
  if(plan)plan.processed=0;
- for(let [o,a] of agents){if(!aliveEntity(o)){agents.delete(o);continue}if(!a.цель)continue;if(!Array.isArray(a.цель)&&!aliveEntity(a.цель)){a.цель=null;a.путь=[];continue}let t=Array.isArray(a.цель)?a.цель:[a.цель.х,a.цель.з];a.таймер-=dt;if(a.таймер<=0){
+ for(let [o,a] of agents){if(!aliveEntity(o)){agents.delete(o);continue}if(!a.цель)continue;
+ const profile=nav97.active(a);
+ if(!Array.isArray(a.цель)&&!aliveEntity(a.цель)){
+  if(profile)nav97.lost(o,a,profile);else{a.цель=null;a.путь=[]}
+  continue
+ }
+ let t=Array.isArray(a.цель)?a.цель:[a.цель.х,a.цель.з];a.таймер-=dt;
+ // A route to a fixed point stays valid until a step is blocked. Re-anchoring
+ // the lattice mid-edge at each timer tick can make a walker oscillate.
+ if(a.таймер<=0&&!(profile&&Array.isArray(a.цель)&&a.путь.length)){
  if(plan)plan.queue.add(o);
- else {a.путь=pathfind(o,...t);a.таймер=.7}
-}let q=a.путь[0];if(!q)continue;let dx=q[0]-o.х,dz=q[1]-o.з,d=Math.hypot(dx,dz),v=a.скорость*dt;if(d<=v){o.х=q[0];o.з=q[1];a.путь.shift()}else{let x=o.х+dx/d*v,z=o.з+dz/d*v;if(!coll(x,o.у+o.высота/2,z,Math.max(o.ширина,o.глубина)/2,o.высота,o)){o.х=x;o.з=z;o.поворот=Math.atan2(dx,dz)*180/Math.PI}}let h=groundAt(o.х,o.з);if(Number.isFinite(h))o.у=h+o.высота/2}
+ else {a.таймер=.7;if(profile)nav97.plan(o,a,profile,t);else a.путь=pathfind(o,...t)}
+}let q=a.путь[0];if(!q)continue;let dx=q[0]-o.х,dz=q[1]-o.з,d=Math.hypot(dx,dz),v=a.скорость*dt;
+ if(profile){
+  const u=d<=v?1:v/d;
+  if(!nav97.move(o,a,profile,o.х+dx*u,o.з+dz*u,d<=v))continue;
+ }else if(d<=v){o.х=q[0];o.з=q[1];a.путь.shift()}else{let x=o.х+dx/d*v,z=o.з+dz/d*v;if(!coll(x,o.у+o.высота/2,z,Math.max(o.ширина,o.глубина)/2,o.высота,o)){o.х=x;o.з=z;o.поворот=Math.atan2(dx,dz)*180/Math.PI}}let h=groundAt(o.х,o.з);if(Number.isFinite(h))o.у=h+o.высота/2}
  // In budgeted mode queued requests always use the latest target, even
  // when the destination changed or the NPC disappeared while waiting.
  if(plan)for(const o of plan.queue){
@@ -2102,8 +2120,9 @@ function navigate(dt){
   const a=agents.get(o);
   if(!a?.цель||!aliveEntity(o)||!Array.isArray(a.цель)&&!aliveEntity(a.цель))continue;
   const target=Array.isArray(a.цель)?a.цель:[a.цель.х,a.цель.з];
-  a.путь=pathfind(o,...target);
   a.таймер=Math.hypot(o.х-cam.х,o.з-cam.з)>plan.range?plan.far:plan.near;
+  const profile=nav97.active(a);
+  if(profile)nav97.plan(o,a,profile,target);else a.путь=pathfind(o,...target);
   if(++plan.processed>=plan.budget)break;
  }
 }

@@ -31,5 +31,5 @@ test('all mapped Studio lines match the source modules on disk',()=>{
    assert.equal(out[i-1].slice(col),input[expected],source+' line '+i);
   }
  }
- assert.equal(files.size,16);
+ assert.equal(files.size,17);
 });

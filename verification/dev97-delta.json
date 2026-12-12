@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.97",
+  "parent": "9f976c8261346b4d892dff559b1222a8a772f2c6",
+  "indexLFsha256": "6022ed46099b0e38176e7b1e52805a142406fca602b6ae008bf19483c73c89d7",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-navigation.cjs": "Real E input in Station Guide in Studio and exported HTML, two waypoints, seven ordered events, hearing attenuation, sight cone, obstruction, moving target, removal, route budget, nearest point, loop, cancellation and reset.",
+    "beta2-footprint.cjs, beta2-runtime-safety-game.cjs, beta2-spatial-browser.cjs, beta2-gui-choice.cjs, beta2-timeline-edit.cjs": "Chrome regressions, original controller overloads, GUI choice and Timeline.",
+    "npm run check:studio, beta2-registry.cjs, beta2-standalone.cjs, beta2-api.cjs, command-registry.cjs --check": "17 modules mapped, 219 previous names retained, 220 additions with metadata. 578 commands including language functions and 75 literal examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
