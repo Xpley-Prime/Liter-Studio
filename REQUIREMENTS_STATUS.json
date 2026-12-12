@@ -464,13 +464,13 @@
       "title": "Оптимизация",
       "requirement": "Измерять CPU/GPU/frame time, culling, batching/instancing, spatial index, ограничение частоты вторичных камер и AI, выгрузка чанков, кэш ассетов, освобождение ресурсов.",
       "acceptance": "Bench 100/500/1000 объектов, 10 минут, сцены с частицами/terrain, после 20 перезапусков нет монотонной утечки.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Проверены ограничение пересчёта A* в сцене с 60 NPC, инстансинг, индекс, дальность, кэш сцены, аппаратный профиль и переключение камер. Отдельная проверка длительного профиля новой версии в работе.",
+      "finding": "Прогон на Radeon с аппаратным таймером, статические сцены 100–10000 объектов, 601.4 с рельефа с физикой и частицами, 20 перезапусков. По 6 буферов и 1 текстуре, куча после GC колебалась, итог +348204 байта. Проверены инстансинг, индекс, кэш, очередь 60 NPC и ограничение частоты вторичных камер. Дополнительные нагрузочные цели Beta 2 не входят в этот тест.",
       "source": "index.html (LiterGpuTimer37, drawBase37, metrics20, grid22); EXAMPLES/STRESS_TERRAIN.ter",
-      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs; tests/beta2-footprint.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev87-delta.json"
+      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs; tests/beta2-footprint.cjs; tests/beta2-gui-camera.cjs; verification/hardware-dev87.json",
+      "acceptance_passed": true,
+      "verification": "verification/dev88-delta.json"
     },
     {
       "id": "ENG-14",
@@ -676,11 +676,11 @@
       "acceptance": "Все публичные команды имеют метаданные, docs и autocomplete совпадают с фактическим API.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Базовые docs есть; структурированные defaults/return/platforms не завершены.",
-      "source": "index.html (allDocs17, LiterIntelligence17, runtimeBuiltins53)",
-      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs",
+      "finding": "Проверены 566 вызываемых команд, 12 языковых конструкций отдельно, 75 исполнимых примеров. Метаданные типов результата есть для 209 функций. Данные 225 вызовов до преобразования в Литер хранятся отдельно. Полнота типов, параметров и ограничений платформ остаётся открытой.",
+      "source": "engine/command-registry.cjs, index.html (allDocs17, rawDocs88, addonDocs53)",
+      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs; tools/command-registry.cjs; verification/command-registry.json",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev88-delta.json"
     },
     {
       "id": "ED-01",
@@ -856,11 +856,11 @@
       "acceptance": "Каждый редактор создаёт asset с проверяемым runtime эффектом; reopen и export не теряют параметры.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Камеры GUI проверены после сохранения проекта и экспорта. История ресурсов и защита связанных моделей в dev.82. Полная матрица остальных редакторов и единая отмена при переименовании ещё открыты.",
-      "source": "index.html (reviseAssets82, replayAssets82, applyAssets82); engine/project-codec.cjs",
-      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs; tests/beta2-gui-camera.cjs",
+      "finding": "Добавлены отмена и повтор переименования с проверкой конфликтов, перенос ID и ссылок, история параметров и обмен настройками частиц. Проверены v3, потеря текстуры, история, игровая сцена и экспорт. Отдельная проверка каждого редактора с импортом и повторным экспортом ещё открыта.",
+      "source": "engine/source-edits.cjs, index.html (applyRename88, replayEffect88, applyAssets82)",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs; tests/beta2-gui-camera.cjs; tests/beta2-effects-history.cjs",
       "acceptance_passed": false,
-      "verification": "verification/dev84-delta.json"
+      "verification": "verification/dev88-delta.json"
     },
     {
       "id": "SDK-01",
@@ -1111,11 +1111,11 @@
       "acceptance": "Сборка standalone из модулей, одинаковая семантика runtime, unit tests без IDE.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Парсер, runtime, часть планировщика, счётчик памяти и описания языка выделены в модули. Из общего исходника получены standalone HTML и Node без IDE. Сборка проверяет совпадение. Уже разделены физика, сеть и кодек проекта. Часть редакторов и движка, генераторы задач и реестр ещё связаны с основной реализацией.",
+      "finding": "Парсер, runtime, часть планировщика, счётчик памяти и описания языка выделены в модули. Из общего исходника получены standalone HTML и Node без IDE. Сборка проверяет совпадение. Уже разделены физика, сеть и кодек проекта. Часть редакторов и движка, генераторы задач и реестр ещё связаны с основной реализацией. Выделены расчёт опоры и контактов, обработка литералов и генерация реестра.",
       "source": "language/index.cjs; language/parser.cjs; language/runtime.cjs; language/scheduler.cjs; tools/embed-language.cjs; engine/rigid-simulation.mjs",
-      "test": "tools/embed-language.cjs --check; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tools/build-rigid.cjs --check",
+      "test": "tools/embed-language.cjs --check; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tools/build-rigid.cjs --check; tools/embed-footprint.cjs; tools/command-registry.cjs",
       "acceptance_passed": false,
-      "verification": "verification/dev81-delta.json"
+      "verification": "verification/dev88-delta.json"
     },
     {
       "id": "ARC-03",
@@ -1156,11 +1156,11 @@
       "acceptance": "Автотест inventory 231; old projects compile; docs generated and checked; нет неподтверждённых команд в документации.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Реестр частичный; полный machine-readable contract не завершён.",
-      "source": "index.html (allDocs17, LiterIntelligence17, runtimeBuiltins53)",
-      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs",
+      "finding": "Проверены 566 вызываемых команд, 12 языковых конструкций отдельно, 75 исполнимых примеров. Метаданные типов результата есть для 209 функций. Данные 225 вызовов до преобразования в Литер хранятся отдельно. Полнота типов, параметров и ограничений платформ остаётся открытой.",
+      "source": "engine/command-registry.cjs, index.html (allDocs17, rawDocs88, addonDocs53)",
+      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs; tools/command-registry.cjs; verification/command-registry.json",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev88-delta.json"
     },
     {
       "id": "ARC-06",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.87",
+  "build": "1.0.0-beta.2.dev.88",
   "counts": {
-    "partial": 7,
-    "verified": 71,
+    "partial": 6,
+    "verified": 72,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

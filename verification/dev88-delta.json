@@ -1,0 +1,20 @@
+{
+  "build": "1.0.0-beta.2.dev.88",
+  "parent": "cf524199b27089cc2fdf96eaa88c569e6a6443ae",
+  "indexLFsha256": "942c4c2c92d30fc03dd74507683d4c0a3905f5d1ffea144dbf62d3dff82c270b",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "hardware": "verification/hardware-dev87.json matches cf524199b27089cc2fdf96eaa88c569e6a6443ae. Chrome, AMD Radeon D3D11, 6 static levels, 200 samples of 180 frames, 20 restarts. Other tasks were running. No guarantee for other hardware.",
+    "tests/beta2-effects-history.cjs": "Import, export, missing image rejection, undo and redo, name and ID retention on reopen, script conflict.",
+    "tests/beta2-compat09.cjs": "verification/compat09-dev88.json. 231 checks, 225 actual calls, 6 statements, 15 starts.",
+    "tools/command-registry.cjs --check": "566 commands, 12 syntax entries, 75 executed examples, 209 return records, 213 functions with literal defaults. Wiki and signature check.",
+    "editor": "5000 lines, 87779 characters. First completion 10.6 ms and warm completion 7.5 ms, single Chrome sample.",
+    "other": "33 unit tests. GUI camera, project v3, asset history, source edits, 7 physics exports, addon editor extensions and Yandex ZIP with test SDK passed. No platform submission."
+  },
+  "counts": {
+    "partial": 6,
+    "verified": 72,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

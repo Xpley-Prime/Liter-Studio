@@ -1,0 +1,1718 @@
+{
+  "version": "1.0.0-beta.2.dev.88",
+  "archiveSHA256": "f0dcf51ec1d566c0079e38a0755a765c6f6ecaa68a7667e4b82de4c38d76ef27",
+  "source": "fcb64bf331f96480aa83f1f0ed2ca212ca951a39",
+  "scope": "Reference command examples in actual Studio browser runtime with CPU canvas and 6 x 50 ms steps. Function results observed before conversion to Liter values. 15 unmodified examples started via Play and sampled, not walkthroughs.",
+  "commands": [
+    {
+      "name": "куб",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "шар",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "цилиндр",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "пол",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "стена",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "объект",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "есть",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "удали",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "копия",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "позиция",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "двигай",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "вращай",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "размер",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "крась",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "текстура",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "твердый",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "видимость",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "расстояние",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "касание",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "модель",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "картинка",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "аудио",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "стоп_аудио",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "камера",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "глаз",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "обзор",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "игрок",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "фон",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "туман",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "свет",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "ретро",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "клавиша",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "нажата",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "время",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "надпись",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "убери_надпись",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "звук",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "пиши",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "случай",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "случайное",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "длина",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "добавь",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "вынь",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "текст",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "число",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "местность",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "вершина",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "сетка_высот",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "высота_вершины",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "высота_земли",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "рельеф",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "кисть",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "окружение",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "солнце",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "лампа",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "убери_свет",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "анимация",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "анимируй",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "стоп_анимация",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "частицы",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "всплеск",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "стоп_частицы",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "вспышка",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "экран",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "сид",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "шум",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "бесконечный_мир",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "генерация_объектов",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "чанки",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "оптимизация",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "качание",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "тряска",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_текст",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_кнопка",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_панель",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_полоса",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_картинка",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_удали",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "меню",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "в_инвентарь",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "из_инвентаря",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "предметов",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "инвентарь",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "диалог",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "закрой_диалог",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "сохрани",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "загрузи",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "есть_сохранение",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "удали_сохранение",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "физика",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "импульс",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "скорость_тела",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "стоп_физика",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "путь",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "нпс",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "иди_к",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "следуй",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "стоп_нпс",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "новая_камера",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "выбери_камеру",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "активная_камера",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "видимость_камеры",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "виден_в_камере",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "движение",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "ускорение",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "управление",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "привяжи",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "отвяжи",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "катсцена",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "стоп_катсцена",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "идет_катсцена",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "боец",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "характеристики",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "здоровье",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "жив",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "урон",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "лечение",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "возроди",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "последний_удар",
+      "expected": "null",
+      "invocations": 1,
+      "actual": "null",
+      "smoke": true
+    },
+    {
+      "name": "луч",
+      "expected": "null",
+      "invocations": 1,
+      "actual": "null",
+      "smoke": true
+    },
+    {
+      "name": "оружие",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "перезаряди",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "выстрел",
+      "expected": "null",
+      "invocations": 1,
+      "actual": "null",
+      "smoke": true
+    },
+    {
+      "name": "ближний_бой",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "враг",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "анимация_костей",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "стоп_костей",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "гуи_в_мире",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "гуи_текстура",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "гуи_объем",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "гуи_угол",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "меч",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "взмах",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "взгляд",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "ретро_текст",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "интерактив",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "интерактивность",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "зона",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "идет_диалог",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "идет_анимация",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "звук3д",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "стоп_звук3д",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "родитель",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "дочерние",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "предок",
+      "expected": "null",
+      "invocations": 1,
+      "actual": "null",
+      "smoke": true
+    },
+    {
+      "name": "локальная_позиция",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "компонент",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "убери_компонент",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "компоненты",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "шаблон",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "создать_из_шаблона",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "столкновение",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "разъединение",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "нажатие",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "отпускание",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "достиг",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "свет_объекта",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "задание",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "прогресс_задания",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "состояние_задания",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "задания",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "задание_готово",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "сюжет",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "реплика",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "пропусти_текст",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "история_диалогов",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "тени",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "материал",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "анимация_текстуры",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "постэффекты",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "группа_звука",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "акустика",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "громкость3д",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "тон3д",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "пауза3д",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "источники_звука",
+      "expected": "array",
+      "invocations": 1,
+      "actual": "array",
+      "smoke": true
+    },
+    {
+      "name": "слой",
+      "expected": "Map (internal)",
+      "invocations": 1,
+      "actual": "Map (internal)",
+      "smoke": true
+    },
+    {
+      "name": "слои_сталкиваются",
+      "expected": "Map (internal)",
+      "invocations": 1,
+      "actual": "Map (internal)",
+      "smoke": true
+    },
+    {
+      "name": "коллайдер",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "физ_материал",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "платформа",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "действие",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "действие_нажато",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "действие_удержано",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "скрипт",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "убери_скрипт",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "шкала",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "играй_шкалу",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "пауза_шкалы",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "время_шкалы",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "идет_шкала",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "событие_шкалы",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "ветка_диалога",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "начни_диалог",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "ответ",
+      "expected": "null",
+      "invocations": 1,
+      "actual": "null",
+      "smoke": true
+    },
+    {
+      "name": "прожектор",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "свет_сила",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "третье_лицо",
+      "expected": "object",
+      "invocations": 1,
+      "actual": "object",
+      "smoke": true
+    },
+    {
+      "name": "стиль_диалога",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "субтитры",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "синус",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "косинус",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "корень",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "модуль",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "округли",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "вниз",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "вверх",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "мин",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "макс",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "степень",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "ограничь",
+      "expected": "number",
+      "invocations": 1,
+      "actual": "number",
+      "smoke": true
+    },
+    {
+      "name": "взаимодействие",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "наведение",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "вход_в_зону",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "выход_из_зоны",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "создание",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "уничтожение",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "анимация_конец",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "событие",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "вызови",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "отмени",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "таймер",
+      "expected": "undefined",
+      "invocations": 1,
+      "actual": "undefined",
+      "smoke": true
+    },
+    {
+      "name": "таймер_событие",
+      "expected": "string",
+      "invocations": 1,
+      "actual": "string",
+      "smoke": true
+    },
+    {
+      "name": "стоп_таймер",
+      "expected": "boolean",
+      "invocations": 1,
+      "actual": "boolean",
+      "smoke": true
+    },
+    {
+      "name": "ждать",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    },
+    {
+      "name": "ждать_пока",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    },
+    {
+      "name": "ждать_диалог",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    },
+    {
+      "name": "ждать_анимацию",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    },
+    {
+      "name": "ждать_катсцену",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    },
+    {
+      "name": "ждать_достижение",
+      "expected": "statement (not a value)",
+      "invocations": 0,
+      "actual": "statement (not a value)",
+      "smoke": true
+    }
+  ],
+  "games": [
+    {
+      "name": "projects/01_move/01_move.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/02_fps/02_fps.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/03_third/03_third.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/04_door/04_door.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/05_npc/05_npc.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/06_enemy/06_enemy.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/07_weapon/07_weapon.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/08_inventory/08_inventory.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/09_quest/09_quest.terproj",
+      "running": true,
+      "objects": 0,
+      "errors": []
+    },
+    {
+      "name": "projects/10_save/10_save.terproj",
+      "running": true,
+      "objects": 0,
+      "errors": []
+    },
+    {
+      "name": "projects/11_audio/11_audio.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/12_cutscene/12_cutscene.terproj",
+      "running": true,
+      "objects": 2,
+      "errors": []
+    },
+    {
+      "name": "projects/13_world/13_world.terproj",
+      "running": true,
+      "objects": 27,
+      "errors": []
+    },
+    {
+      "name": "projects/14_classes/14_classes.terproj",
+      "running": true,
+      "objects": 4,
+      "errors": []
+    },
+    {
+      "name": "projects/15_story/15_story.terproj",
+      "running": true,
+      "objects": 10,
+      "errors": []
+    }
+  ],
+  "pageErrors": []
+}

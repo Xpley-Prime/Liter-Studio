@@ -1,6 +1,6 @@
 {
   "name": "liter-studio",
-  "version": "1.0.0-beta.2.dev.87",
+  "version": "1.0.0-beta.2.dev.88",
   "description": "Liter Studio desktop development environment",
   "private": true,
   "main": "desktop/main.cjs",
@@ -24,7 +24,8 @@
     "electron": "40.0.0",
     "electron-builder": "26.0.12",
     "esbuild": "0.25.12",
-    "playwright-core": "1.51.1"
+    "playwright-core": "1.51.1",
+    "typescript": "5.9.3"
   },
   "build": {
     "appId": "org.liter.studio",

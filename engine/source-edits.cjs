@@ -45,4 +45,32 @@ function visualRanges(source){
  if(open)throw Error('Не найдена конечная граница визуального блока. Проверьте скрипт.');
  return ranges;
 }
-module.exports={mergeLines,visualRanges};
+// Keep comments, line endings and partial edits intact. Match an entire
+// string token only. Dynamic paths must still be updated by their author.
+function renameLiteral(source,oldName,newName){
+ let out='',start=0;
+ for(let i=0;i<source.length;){
+  const q=source[i++];
+  if(q==='#'){while(i<source.length&&source[i]!=='\n'&&source[i]!=='\r')i++;continue}
+  if(q!=="'"&&q!=='"')continue;
+  const from=i-1;
+  let value='';
+  while(i<source.length&&source[i]!=='\r'&&source[i]!=='\n'){
+   const c=source[i++];
+   if(c===q){
+    if(value===oldName){
+     const replacement=newName.replaceAll('\\','\\\\').replaceAll(q,'\\'+q);
+     out+=source.slice(start,from)+q+replacement+q;start=i;
+    }
+    break;
+   }
+   if(c!=='\\')value+=c;
+   else if(i<source.length){
+    const escape=source[i++];
+    value+=({n:'\n',r:'\r',t:'\t'})[escape]??escape;
+   }
+  }
+ }
+ return out+source.slice(start);
+}
+module.exports={mergeLines,visualRanges,renameLiteral};

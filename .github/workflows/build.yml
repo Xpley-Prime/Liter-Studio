@@ -103,6 +103,8 @@ jobs:
       - run: node tests/beta2-refactor.cjs
       - run: node tests/beta2-source-edits.cjs
       - run: node tests/beta2-asset-history.cjs
+      - run: node tests/beta2-effects-history.cjs
+      - run: node tools/command-registry.cjs --check
       - run: node tests/beta2-physics-clock-browser.cjs
       - run: node tests/beta2-physics-export.cjs
       - run: node tools/build-rigid.cjs --check
