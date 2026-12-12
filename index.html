@@ -11656,7 +11656,8 @@ $('buildWin').onclick=()=>build('win');$('buildAndroid').onclick=()=>build('andr
 }
 
 // Liter Studio 0.9 editor tools.
-const edits09=new Map();let replay09=false,find09='',complete09=null;
+// This state must exist before load() is connected, even while later IDE scripts are parsing.
+const edits09=new Map();let renameHistory77=null,replay09=false,find09='',complete09=null;
 function editKey09(){return activeScript||''}
 function resetEdits82(){
  edits09.clear();
@@ -13556,7 +13557,6 @@ function fold77(all=false){
 code.addEventListener('focus',()=>unfold77(false));
 code.addEventListener('keydown',e=>{if(e.altKey&&e.code==='BracketLeft'){stopEvent09(e);fold77(e.shiftKey)}},true);
 
-let renameHistory77=null;
 function renameSnapshot77(){
  syncScript();
  return new Map([...scripts].map(([n,s])=>[n,s.replace(/\r\n?/g,'\n')]))

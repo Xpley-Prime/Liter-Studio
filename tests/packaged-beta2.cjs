@@ -14,7 +14,7 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
   app=await electron.launch({executablePath,args:[...(source?[path.resolve(__dirname,'..')]:[]),'--disable-gpu','--user-data-dir='+profile],
    env:{...process.env,ELECTRON_RUN_AS_NODE:undefined},timeout:60000});
   const p=await app.firstWindow(),errors=[];p.on('pageerror',e=>errors.push(e.message));
-  try{await p.waitForFunction(()=>typeof engine!=='undefined'&&!!engine,null,{polling:100})}
+  try{await p.waitForFunction(()=>typeof engine!=='undefined'&&!!engine&&typeof dockReady11!=='undefined'&&dockReady11&&document.readyState==='complete',null,{polling:100})}
   catch(error){
    const details=await p.evaluate(()=>({url:location.href,ready:document.readyState,visibility:document.visibilityState,
     state:document.getElementById('state')?.textContent,log:document.getElementById('log')?.innerText}));

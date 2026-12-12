@@ -11,6 +11,17 @@ const {pathToFileURL}=require('node:url'),codec=require('../engine/project-codec
   await p.goto(pathToFileURL(path.resolve('index.html')).href);
   await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
   const code=p.locator('#code');
+  // Simulate splitting the HTML parser before the trailing refactor UI script.
+  // An early document open must already have the rename transaction state.
+  const sourceHTML=await fs.readFile(path.resolve('index.html'),'utf8');
+  const cut=sourceHTML.indexOf('</script>',sourceHTML.indexOf('load=function',sourceHTML.indexOf('function resetEdits82()')));
+  assert.ok(cut>0);
+  const early=await browser.newPage();
+  const script='<script>try{load("пиши 77","early.ter");window.earlyEdit=code.value}catch(e){window.earlyEdit=e.message}</script>';
+  await early.route('http://early.test/',route=>route.fulfill({contentType:'text/html',body:sourceHTML.slice(0,cut+9)+script+sourceHTML.slice(cut+9)}));
+  await early.goto('http://early.test/');
+  assert.equal(await early.evaluate(()=>window.earlyEdit),'пиши 77');
+  await early.close();
   async function loadProject(source,secondary=[]){
    await p.evaluate(([source,secondary])=>restoreProject({version:2,name:'main.ter',code:source,scripts:secondary,controls:[],assets:[]}),[source,secondary]);
   }
