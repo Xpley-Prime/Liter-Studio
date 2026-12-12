@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.99",
+  "parent": "429910951340a358c848c86f5d79ccaacbab66ee",
+  "indexLFsha256": "891dce6231d1f7d4db4b337c1ea5a45c08b6a77b921aa134e73156fed73a9d87",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-task-wave.cjs": "Heap vs ordered list after 490 arbitrary deletions. Default and restricted limits, startup slicing, 1024 tasks, cancellation, disposal, eight-step delivery, Studio and HTML order and sum 523776.",
+    "language09.test.cjs, beta2-language.cjs, beta2-memory.cjs, beta2-debug-steps.cjs, beta2-hot-reload-unit.cjs, beta2-runtime-safety.cjs": "49 tests passed.",
+    "beta2-debugger-game.cjs, beta2-memory-game.cjs, beta2-runtime-safety-game.cjs, beta2-beacon-browser.cjs, beta2-startup-budget.cjs": "Chrome regressions during development.",
+    "check:studio, beta2-registry.cjs, beta2-standalone.cjs, beta2-api.cjs, command-registry.cjs --check": "580 commands including language functions. Registry includes 75 executed examples. API retains 219 engine names."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

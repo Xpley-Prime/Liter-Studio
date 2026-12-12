@@ -842,7 +842,7 @@ function addonExportLock53(lock,target){
 }
 
 
-function startRuntime28(ast){rt=Liter.runtime(runtimeBuiltins53(),{sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:e=>reportScript09(e),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
+function startRuntime28(ast){rt=Liter.runtime(runtimeBuiltins53(),{gameTasks:true,sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:e=>reportScript09(e),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
 var launchScene28=null;
 function previewScene28(id){
  launchScene28=findScene28(id);try{run()}finally{launchScene28=null}
