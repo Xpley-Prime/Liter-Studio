@@ -20,6 +20,7 @@ on:
       - tests/beta2-native-game.cjs
       - tests/beta2-native-fps.cjs
       - tests/beta2-gui-camera.cjs
+      - tests/beta2-particle-preview.cjs
       - EXAMPLES/FPS_STABILIZATION.terproj
       - tests/native-portable-run.cjs
       - tests/studio-playwright.cjs
@@ -77,6 +78,20 @@ jobs:
             fps-out/Liter-build-*/LiterGame.exe
             fps-out/fps.json
           if-no-files-found: error
+      - name: BUG-008 real particle editor and exported EXE
+        shell: pwsh
+        run: |
+          $env:LITER_PARTICLE_OUT = Join-Path $PWD 'particle-out'
+          node tests/beta2-particle-preview.cjs --export
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Liter-Particle-Verification
+          path: |
+            particle-out/*.png
+            particle-out/particles.json
+          if-no-files-found: warn
   native-android:
     runs-on: windows-latest
     timeout-minutes: 35

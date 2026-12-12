@@ -154,6 +154,19 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - run: node tests/packaged-beta2.cjs
+      - name: BUG-008 packaged Studio preview
+        shell: pwsh
+        run: |
+          $env:LITER_PARTICLE_OUT = Join-Path $PWD 'particle-proof'
+          $env:LITER_TEST_INSTALLED_EXE = Join-Path $PWD 'dist/win-unpacked/Liter Studio.exe'
+          node tests/beta2-particle-preview.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Liter-Particle-Studio
+          path: particle-proof
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: Liter-Studio-Web

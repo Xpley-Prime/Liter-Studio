@@ -1,0 +1,22 @@
+{
+  "build": "1.0.0-beta.2.dev.85",
+  "parent": "8eff45c8a49d8e285f7abcd56035a50292f69f1d",
+  "indexLFsha256": "012fe76674443dde04b5da44565758e206f35c00c2ae34edceec68a8e540793f",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "reproduction": "dev.84 Windows executable. Particles → Code → Particles, Smoke, Restart. White canvas with broken image and WebGL isContextLost() true. Same route dev.85 WebGL false for context loss.",
+    "render path": "Direct canvas. No encoded intermediate preview frames. Green PNG asset decoded, applied and removed. Composited PNG screenshots decoded independently for color and motion.",
+    "beta2-particle-preview.cjs": "Electron, then packaged Windows Studio dev.85. Classic/Graphite/Amber/Midnight/Paper/Custom, 1280x720, 820x640 overflow, 1450x900 game. 4px gaps. WebGL loss fallback tested via WEBGL_lose_context. Visible flame with no texture, green texture, restored untextured flame.",
+    "beta2-particle-preview.cjs --cpu": "Six themes in CPU 3D, PNG and removal, animated pixels.",
+    "beta2-particle-preview.cjs --export": "Local Windows real portable export during fix before build label changed. Two screenshots of untextured fire, 1677 and 2400 warm pixels, distinct spatial hashes. EXE SHA256 d1c4d36ce06941b378eb07d313de567a9fef7778d383ce85825d5cf57dad8ba0. Final build rerun separately in Actions.",
+    "beta2-particle-forge.cjs --desktop": "Desktop + Chrome WebGL, particle simulation and exported HTML regression passed.",
+    "before": "verification/BUG-008/before-dev84.png",
+    "after": "verification/BUG-008/after-dev85.png"
+  },
+  "counts": {
+    "partial": 9,
+    "verified": 69,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
