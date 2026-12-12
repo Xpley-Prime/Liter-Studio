@@ -1,0 +1,34 @@
+[
+  {
+    "id": 16612656676,
+    "name": "Liter-Native-Android-Game",
+    "bytes": 555744,
+    "expired": false,
+    "digest": "sha256:adb76a379338a61c2ba0a81733be6b7b58e0c7079cb3f68670f602dcea7968f8",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563562/artifacts/16612656676"
+  },
+  {
+    "id": 16612568053,
+    "name": "Liter-Native-Host-Play-Windows",
+    "bytes": 94890279,
+    "expired": false,
+    "digest": "sha256:771c68b11ddd6620cb90d504282723688ee02ff55ef1180d4c79cdddae863912",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563562/artifacts/16612568053"
+  },
+  {
+    "id": 16612472484,
+    "name": "Liter-Native-Android-Emulator-Evidence",
+    "bytes": 117485,
+    "expired": false,
+    "digest": "sha256:c88c21512e751ef656e916d4aeeaab740e2ec53b36d4f35a541436bcf8f93393",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563562/artifacts/16612472484"
+  },
+  {
+    "id": 16612393400,
+    "name": "Liter-Native-Windows-Game",
+    "bytes": 94895925,
+    "expired": false,
+    "digest": "sha256:6a2f844ec9c6dc6fd81c2fff5251138725bccc595da7242baf62e6a41e11ffca",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563562/artifacts/16612393400"
+  }
+]

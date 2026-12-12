@@ -1,0 +1,23 @@
+{
+  "build": "1.0.0-beta.2.dev.74",
+  "parent": "76f2ecfae055ee458624a7deee374016bdcc0370",
+  "indexLFsha256": "e9a81b36a2c8a55b0be5ef215a596a55f0bd0e15a80c158b9525fb1b62692615",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-workspaces.cjs": "15 tabs, overflow 3, Electron restart",
+    "beta2-particle-forge.cjs --desktop": "Desktop + Chrome with real tab click, narrow menu, curves, textures, edited Копоть in Studio and exported HTML",
+    "beta2-runtime-safety.cjs": "6 unit tests incl. await rejection, bounded runaway, cleanup and deterministic order",
+    "beta2-startup-budget.cjs": "Studio sum=5000050000, 12288 cells, 3 chunks, 28 triangles, stop and recovery",
+    "beta2-runtime-safety-game.cjs": "Studio/HTML runaway error, subsequent launch",
+    "beta2-input-devices.cjs --desktop": "Key codes, held/release and actual pointer lock",
+    "beta2-spatial-browser.cjs": "inventory and block removal, lock again",
+    "beta2-browser.cjs": "focus, code input, lock denial and audio",
+    "beta2-native-fps.cjs": "Windows non-elevated actual Studio UI portable export, lock/menu/relock, window/fullscreen. Injected PointerEvents, real keyboard and lock. verification/dev74-fps.json"
+  },
+  "counts": {
+    "partial": 23,
+    "verified": 55,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

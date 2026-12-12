@@ -1,3 +1,7 @@
+## Dev.74 — Стабилизация рабочих пространств, запуска игры и FPS
+
+BUG-001. Удалена блокировка частиц в двух меню. UI-02 проверен во всех 15 вкладках и после перезапуска Electron. BUG-002. Циклы верхнего уровня при запуске делятся между кадрами, до 4 млн операций в сумме, проверка времени каждые 128 итераций и границы по бюджету. Блок без точки приостановки ограничен 100 тыс. операций. Синхронные функции и обработчики сохраняют защиту. BUG-003/004. Одинаковая обработка блокировки и отдельных пакетов в Studio и EXE. Отбрасываются скачки свыше 384 пикселей по оси (96 после перехода) или 60° за один пакет. Экстремально быстрый легитимный одиночный пакет тоже может быть отброшен. Суммарная дельта кадра не обрезается. Нужна проверка физической мышью.
+
 ## Dev.73 — project multiplayer and test clients; runtime regression recovery
 
 Actual separate multiplayer project settings v3, dedicated/host/LAN policy, tick/snapshot/timeouts/diagnostics, four independent native test client windows (two verified). Scoped window IPC/isolated storage. Native dev.72 portable LAN CI passed; Android actual engine startup remained failed. WebGL initial failure now fresh CPU canvas and useful diagnostic; actual WAV ready link after async mix. Internet/relay next.

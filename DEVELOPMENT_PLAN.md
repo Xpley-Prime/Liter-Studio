@@ -177,3 +177,7 @@ Host & Play and LAN code discovery implemented and same-machine real acceptance.
 ## После dev.73
 
 Multi-client Studio and settings tested. Host & Play and LAN exact Win EXE on same machine accepted dev.72. Next self-host relay/directory + internet room codes, then direct WebRTC/STUN and migration, server Liter/dynamic state and remaining original requirements. Android emulator verify CPU fallback actual, retain distinction from physical device.
+
+## Стабилизация после Dev.73
+
+Приоритет имеет FINAL_STABILIZATION.md. Предыдущий план WebRTC, MultiHost, голоса, миграции хоста и новых сетевых транспортов отложен. Открыты BUG-005 (LAN и авторитетный мир), BUG-006 (отбор ламп и большие поверхности), BUG-007 (скелеты), затем оставшиеся критерии аудита. Реальные файлы Liter Sync и Backrooms No Warning не найдены в проекте.

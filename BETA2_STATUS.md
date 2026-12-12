@@ -1,4 +1,4 @@
-# Статус разделов 1–41 — dev.73 (промежуточный срез)
+# Статус разделов 1–41 — dev.74 (промежуточный срез)
 
 Проверенный промежуточный срез, не итоговая Beta 2. «Частично» означает наличие работающей части, а не выполнение всего раздела. Аудит 78 требований Beta 1 отдельно: `REQUIREMENTS_STATUS.json`.
 
@@ -61,3 +61,7 @@ Dev.71: Host & Play managed room server in native Studio/Windows, public async r
 Dev.72: local direct UDP discovery, async room list and code-only join in actual separate Studio/native Windows kit; public/private filters, validation/timeout/cancel; local actual dev.71 portable EXE two independent processes + normal host exit fully passed. Internet directory/relay, migration, settings and external devices remain open.
 
 Dev.73: project multiplayer settings and real multiple test clients built into Studio; native code enforces policy and isolated window IPC. Dev.72 exact portable Host&Play + LAN accepted. Android emulator currently starts APK but 3D init failed; CPU fallback and diagnostic added, pending actual emulator. Async audio WAV browser download re-tested with real ready link.
+
+## dev.74 — Стабилизация рабочих пространств, запуска игры и FPS
+
+BUG-001. Удалена блокировка частиц в двух меню. UI-02 проверен во всех 15 вкладках и после перезапуска Electron. BUG-002. Циклы верхнего уровня при запуске делятся между кадрами, до 4 млн операций в сумме, проверка времени каждые 128 итераций и границы по бюджету. Блок без точки приостановки ограничен 100 тыс. операций. Синхронные функции и обработчики сохраняют защиту. BUG-003/004. Одинаковая обработка блокировки и отдельных пакетов в Studio и EXE. Отбрасываются скачки свыше 384 пикселей по оси (96 после перехода) или 60° за один пакет. Экстремально быстрый легитимный одиночный пакет тоже может быть отброшен. Суммарная дельта кадра не обрезается. Нужна проверка физической мышью.

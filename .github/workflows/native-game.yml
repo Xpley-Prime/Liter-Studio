@@ -14,6 +14,8 @@ on:
       - tests/beta2-native-room-game.cjs
       - android-template/**
       - tests/beta2-native-game.cjs
+      - tests/beta2-native-fps.cjs
+      - EXAMPLES/FPS_STABILIZATION.terproj
       - tests/native-portable-run.cjs
       - tests/beta2-native-android.py
       - .github/workflows/native-game.yml
@@ -55,6 +57,19 @@ jobs:
           path: |
             native-room-out/Liter-build-*/LiterGame.exe
             native-room-out/native-room-win.json
+          if-no-files-found: error
+      - name: Compare Studio and portable FPS controls
+        shell: pwsh
+        run: |
+          $env:LITER_FPS_OUT = Join-Path $PWD 'fps-out'
+          node tests/beta2-native-fps.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Liter-Native-FPS-Windows
+          path: |
+            fps-out/Liter-build-*/LiterGame.exe
+            fps-out/fps.json
           if-no-files-found: error
   native-android:
     runs-on: windows-latest

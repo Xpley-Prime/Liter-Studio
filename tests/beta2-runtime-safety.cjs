@@ -29,3 +29,16 @@ test('compiler errors expose exact invalid symbol, runtime errors expose stateme
  const r=run('функция f()\n    верни 1/0\nконец\ninfo=пусто\nпопробуй\n    x=f()\nпоймай подробно причина\n    info=причина\nконец');
  assert.equal(r.globals.info.файл,'safety.ter');assert.equal(r.globals.info.строка,2);assert.equal(r.globals.info.столбец,5);assert.equal(r.globals.info.стек.at(-1).столбец,5);
 });
+
+test('BUG-002: startup yields preserve order, explicit waits remain illegal and cleanup runs on stop',()=>{
+ const opt={sliceStartup:true};
+ const r=run('x=0\nкадр\n x=-1\nконец\nпри "начало"\n x+=10\nконец\nповтори 100000\n x+=1\nконец',{},opt);
+ assert.ok(r.initializing);let steps=0;
+ while(r.initializing){assert.ok(++steps<200);r.frame(.01)}
+ assert.equal(r.globals.x,100010);assert.ok(steps>1);r.frame(.01);assert.equal(r.globals.x,-1);
+ assert.throws(()=>run('ждать(1)',{},opt),/Ожидание/);
+ let closed=0;const c=run('попробуй\n пока да\n  x=1\n конец\nнаконец\n закрыть()\nконец',{закрыть:()=>closed++},opt);
+ assert.ok(c.initializing);c.dispose();assert.equal(closed,1);assert.equal(c.initializing,false);assert.equal(c.pending,0);
+ assert.throws(()=>run('повтори 100000\n x=1\nконец'),e=>/бюджет/.test(e.message)&&!/бесконечн|пока да/.test(e.message));
+ assert.throws(()=>run('пока да\n x=1\nконец'),/пока да/);
+});

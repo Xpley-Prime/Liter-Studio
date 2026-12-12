@@ -4,6 +4,7 @@ const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/PARTICLE_FORG
 async function scenario(page){
  const button=name=>page.getByRole('button',{name,exact:true});
  await page.waitForFunction(()=>engine.api.состояние_эффекта('пар').живые>=2);
+ assert.ok(await page.evaluate(()=>engine.api.снимок_эффекта('пар').some(x=>x.текстура?.startsWith('свет-'))));
  await button('Удар молота').click();
  await page.waitForFunction(()=>engine.api.состояние_эффекта('угли').создано>=30);
  await page.waitForFunction(()=>engine.api.состояние_эффекта('угли').столкновения>0,{},{timeout:14000});
@@ -29,7 +30,9 @@ async function scenario(page){
     p=await app.firstWindow();await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setSize(1500,930));
    }else{p=await browser.newPage({viewport:{width:1500,height:930}});await p.goto(pathToFileURL(path.resolve('index.html')).href)}
    p.setDefaultTimeout(12000);const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
-   await p.evaluate(async q=>{await restoreProject(q);activateWork11('Частицы')},fixture);
+   await p.evaluate(q=>restoreProject(q),fixture);
+   await p.locator('#particles44').click();
+   await p.locator('#particleDialog44[open]').waitFor();
    await p.locator('#effectPreset44').selectOption('Дым');await p.locator('#effectName44').fill('Копоть');
    const value=async(id,n)=>{const f=p.getByLabel(id,{exact:true});await f.fill(String(n));await f.press('Tab')};
    await value('поток',24);await value('зерно',88);
@@ -68,9 +71,18 @@ async function scenario(page){
    });
    assert.deepEqual(deterministic.first,deterministic.second);assert.ok(deterministic.moved.every((o,i)=>Math.abs(o.позиция[0]-deterministic.first[i].позиция[0]-3)<.1));
    assert.ok(deterministic.retained.every((o,i)=>Math.abs(o.позиция[0]-deterministic.moved[i].позиция[0])<.1));assert.equal(deterministic.total,360);assert.equal(deterministic.cap.живые,12);assert.ok(deterministic.cap.пропущено>=398);
-   await p.evaluate(async q=>{await restoreProject(q);activateWork11('Частицы')},edited);
+   await p.evaluate(q=>restoreProject(q),edited);
+   if(app)await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setSize(970,720));
+   else await p.setViewportSize({width:800,height:610});
+   await p.locator('#workMore11').click();
+   await p.locator('[data-overflow-work11="Частицы"]').click();
+   await p.locator('#particleDialog44[open]').waitFor();
    await p.locator('#effectLibrary44').selectOption('Копоть');assert.equal(await p.getByLabel('зерно',{exact:true}).inputValue(),'88');
-   await p.evaluate(()=>{document.getElementById('particleDialog44').close();run()});await scenario(p);
+   if(app)await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setSize(1500,930));
+   else await p.setViewportSize({width:1500,height:930});
+   await p.locator('[data-work10="Код"]').click();
+   await p.locator('#code').fill(fixture.code.replace('"пар","Дым"','"пар","Копоть"'));
+   await p.locator('#run').click();await scenario(p);
    const html=await p.evaluate(()=>gameHTML()),file=path.join(temp,'forge-'+mode+'.html');await fs.writeFile(file,html);
    const exported=await browser.newPage({viewport:{width:1280,height:800}});await exported.goto(pathToFileURL(file).href);await exported.locator('#gameStart').click();await scenario(exported);await exported.close();
    assert.deepEqual(errors,[]);console.log(mode,'Particle forge PASS: editor curves, textures, seed, pause, rendered pixels, local attachment, collision sparks, cap, reload and HTML gameplay.');

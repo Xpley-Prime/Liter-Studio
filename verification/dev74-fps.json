@@ -1,0 +1,37 @@
+{
+  "studio": {
+    "windowed": [
+      150,
+      0,
+      85,
+      -85,
+      0
+    ],
+    "fullscreen": [
+      150,
+      0,
+      85,
+      -85,
+      -85
+    ]
+  },
+  "portable": {
+    "windowed": [
+      150,
+      0,
+      85,
+      -85,
+      0
+    ],
+    "fullscreen": [
+      150,
+      0,
+      85,
+      -85,
+      -85
+    ]
+  },
+  "bytes": 94891450,
+  "sha256": "a8bcb0107d42245522babc8cbd468bc0e29ddc0977fcbb43f80bea26438d852d",
+  "scope": "Real pointer lock, keyboard, menu, full screen and portable EXE. Deterministic injected pointer samples, not hardware polling."
+}

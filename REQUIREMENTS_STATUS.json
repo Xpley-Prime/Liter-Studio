@@ -243,9 +243,9 @@
       "priority": "P0",
       "finding": "K03/K06–K10/K12 проверены через runtime/реальную игру. Защищённые константы, stale direct member/API, проверка записи и атомарность, конечные числа, NPC target overload, изменяемый JSON dictionary, file/line/statement column/stack, action/recursion/task/value limits и cancel/dispose, восстановление после бесконечного цикла. Общий лимит reachable script heap и полный стресс безопасности остаются открыты.",
       "source": "index.html (reservedConstant70, finiteValue70, checkedWrite33, validateMember70, compileSource35, errorDetails35)",
-      "test": "tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-errors.cjs",
+      "test": "tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-errors.cjs; tests/beta2-startup-budget.cjs",
       "acceptance_passed": false,
-      "verification": "K03/K06–K10/K12 и остановка зависшего скрипта подтверждены; полный memory/hostile audit не завершён."
+      "verification": "K03/K06–K10/K12 и остановка зависшего скрипта подтверждены; полный memory/hostile audit не завершён.; verification/dev74-delta.json"
     },
     {
       "id": "LANG-17",
@@ -408,9 +408,9 @@
       "priority": "P0",
       "finding": "Independent keyboard/mouse/gamepad/touch sources with first/last edge; pressed/released persist across every event/frame; actual F6 not ending game; physical KeyW with simulated Russian key; real browser mouse/pointer lock, repeated keydown, left/right modifiers, keyboard+virtual pad union, focus reset and controller neutral in browser/Electron. Legacy API compatible. Physical controller/OS layout hardware separately not accepted.",
       "source": "engine/input-state.cjs; index.html (input65, physicalKey12, actionDown09, pollPad, loop)",
-      "test": "tests/beta2-input-state.cjs; tests/beta2-input-devices.cjs; tests/beta2-input-devices.cjs --desktop; tests/studio10.cjs",
+      "test": "tests/beta2-input-state.cjs; tests/beta2-input-devices.cjs; tests/beta2-input-devices.cjs --desktop; tests/studio10.cjs; tests/beta2-native-fps.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev65-delta.json; INPUT_DEV.md"
+      "verification": "verification/dev65-delta.json; INPUT_DEV.md; verification/dev74-delta.json"
     },
     {
       "id": "ENG-10",
@@ -479,13 +479,13 @@
       "title": "Мультиплеер",
       "requirement": "Сетевой API, rooms/session, authoritative server, tick, snapshots/replication IDs, input validation, reconnect, интерполяция, тестовый сервер и два клиента; не доверять клиентскому урону.",
       "acceptance": "Два процесса подключаются, видят движение/общий объект, отключение/reconnect, сервер отклоняет неверный payload.",
-      "status": "verified",
+      "status": "partial",
       "priority": "P1",
-      "finding": "Сервер Node (CLI/собранный runtime, комнаты/token/session), desktop loopback IPC с lease, типизированные сообщения/rate/caps, authoritative движение и range/allowlist действия, room-isolated snapshots/replication IDs/properties/animation, интерполяция, RTT, chat/events, reconnect с тем же ID и expiry. Два независимых браузерных процесса (Studio / HTML) реально играют; четыре поддельных действия отклонены, объект не изменился. Дополнительный desktop server + независимый WS клиент.",
+      "finding": "Сервер Node (CLI/собранный runtime, комнаты/token/session), desktop loopback IPC с lease, типизированные сообщения/rate/caps, authoritative движение и range/allowlist действия, room-isolated snapshots/replication IDs/properties/animation, интерполяция, RTT, chat/events, reconnect с тем же ID и expiry. Два независимых браузерных процесса (Studio / HTML) реально играют; четыре поддельных действия отклонены, объект не изменился. Дополнительный desktop server + независимый WS клиент. Повторный аудит BUG-005 обнаружил, что привязка поддерживает только положение, yaw и клип, пропускает удалённый объект. Расширенное состояние мира пока не прошло приёмку.",
       "source": "engine/net-protocol.cjs; engine/net-client.cjs; server/liter-server.cjs; index.html (network57); desktop/main.cjs; desktop/preload.cjs",
       "test": "tests/beta2-net-protocol.cjs; tests/beta2-network.cjs --desktop",
-      "acceptance_passed": true,
-      "verification": "Локально: Node protocol/integration, отдельный server process и две независимые Edge, Studio+export, actual Electron loopback server and raw independent client. Не тест физического устройства/production internet."
+      "acceptance_passed": false,
+      "verification": "verification/dev74-delta.json"
     },
     {
       "id": "ENG-15",
@@ -524,13 +524,13 @@
       "title": "Рабочие пространства",
       "requirement": "Проекты, Сцена, Код, Модели, Текстуры, Ландшафт, Частицы, GUI, Анимации, Звук, Аддоны; dev workspace только при включении режима; компактное overflow меню.",
       "acceptance": "Каждая вкладка открывает действующий редактор, выбранный workspace сохраняется после перезапуска.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Рабочие пространства частичные; частицы/аддоны отключены.",
-      "source": "index.html:1272",
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "15 вкладок Windows Studio открыты кликами при 1024×740, в том числе через overflow. Режим разработки включён в настройках. Отдельный процесс вернулся в «Частицы». Содержимое редакторов проверяется отдельно.",
+      "source": "index.html (initMenu11, refreshOverflow11, activateWork11, setupDock11)",
+      "test": "tests/beta2-workspaces.cjs; tests/beta2-particle-forge.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev74-delta.json"
     },
     {
       "id": "UI-03",
@@ -783,9 +783,9 @@
       "priority": "P1",
       "finding": "Редактор формы, размера области, направления, потока и всплесков, параметров движения, кривых цвета/альфы/масштаба/скорости, текстур, наложения, локального пространства и seed. Дым, искры, магия, пиксели 3D, столкновения и лимит подтверждены; сохранённый ресурс работает в Studio и HTML.",
       "source": "index.html (particleConfig44, tickParticle44, openParticles44)",
-      "test": "tests/beta2-particle-forge.cjs",
+      "test": "tests/beta2-particle-forge.cjs; tests/beta2-particle-forge.cjs --desktop",
       "acceptance_passed": true,
-      "verification": "Автоматизированная интеграционная приёмка в CPU/WebGL и локальном Electron; проверены экспорт и взаимодействие в игре."
+      "verification": "Автоматизированная интеграционная приёмка в CPU/WebGL и локальном Electron; проверены экспорт и взаимодействие в игре.; verification/dev74-delta.json"
     },
     {
       "id": "ED-08",
@@ -1021,11 +1021,11 @@
       "acceptance": "Установить APK на реальном Android, иконка игры, touch, pause/resume; не заявлять release без подписи.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Actual Studio-generated APK dev.65 (510024 bytes), apksigner v2 verified Android Debug signature; aapt correct package/name/version, min24/target35, compiled adaptive and legacy icon pixels, exact embedded game HTML, no Internet permission. Windows native-android job success. Emulator failed before installation because emulator binary not on PATH; explicit absolute SDK emulator path and fail-fast in dev.66. Physical Android not tested; release APK not claimed. Dev.66 native APK build/signature/metadata also success; emulator binary found after PATH fix but host libpulse.so.0 missing before boot; apt libraries in dev.67.",
+      "finding": "Dev.73, GitHub Actions 48964563562. Реальный APK на эмуляторе API 35. Три нажатия со счётом 0→1→2→3, сохранение счёта и процесса после сворачивания. Физический телефон не проверен.",
       "source": "desktop/builder.cjs; android-template/app/src/main/java/org/liter/game/MainActivity.java; .github/workflows/native-game.yml",
-      "test": "tests/build.test.cjs; tests/beta2-export-profiles.cjs; tests/beta2-native-game.cjs --android (CI pending); tests/beta2-native-android.py (emulator pending)",
+      "test": "tests/beta2-native-game.cjs; tests/beta2-native-android.py",
       "acceptance_passed": false,
-      "verification": "verification/dev65-native-actions.json; NATIVE_EXPORT_DEV.md"
+      "verification": "verification/dev74-delta.json"
     },
     {
       "id": "EXP-04",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.73",
+  "build": "1.0.0-beta.2.dev.74",
   "counts": {
     "partial": 23,
     "verified": 55,
