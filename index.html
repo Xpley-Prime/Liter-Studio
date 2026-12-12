@@ -306,9 +306,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.83</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.84</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Частицы" id="particles44">Частицы</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint hint83">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.83
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint hint83">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.84
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="draftList35"></div><div class="lvtools"><input id="projectSearch61" placeholder="Поиск проектов" aria-label="Поиск проектов"><select id="projectSort61" aria-label="Сортировка"><option value="newest">Новые сначала</option><option value="oldest">Старые сначала</option><option value="name">По имени</option></select></div><input id="projectCoverFile61" type="file" accept="image/*" hidden><div id="projectList10" data-private10></div><details id="projectTrash61"><summary id="projectTrashSummary61">Корзина (0)</summary><div id="projectTrashList61"></div></details><p id="projectMessage10" role="status"></p></dialog>
@@ -373,7 +373,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 при "e"
     аудио("sound.wav", 0.8, нет)
 конец</pre></dialog><input id="assetFiles" type="file" multiple accept=".obj,.gltf,.glb,image/*,audio/*,.ogg,.wav,.mp3,.m4a,.flac,.ttf,.otf,.woff,.woff2" hidden><input id="projectFile" type="file" accept=".terproj,.json" hidden>
-<dialog id="guiDialog" class="dialog levelDialog"><div class="lvhead"><div><h2>Редактор GUI</h2><p>Перетаскивай элементы на экране. Кнопки вызывают событие при «гуи:имя».</p></div><button id="guiClose">Закрыть</button></div><div class="lvtools"><select id="guiType"><option>текст</option><option>кнопка</option><option>панель</option><option>полоса</option><option>картинка</option></select><button id="guiAdd">+ Элемент</button><button id="guiDel">Удалить</button></div><div class="lvbody"><div class="lvlist" id="guiList"></div><div class="lvcenter"><div id="guiPreview"></div></div><div class="lvprops" id="guiProps"></div></div><div class="lvhead"><span id="guiMsg">Код записывается отдельным блоком.</span><button id="guiApply">Вставить в код</button></div></dialog><dialog id="scriptDialog" class="dialog"><div class="lvhead"><h2>Скрипты проекта</h2><button id="scriptClose">Закрыть</button></div><p>В главном файле: <code>подключи "логика.ter"</code>. Подключения выполняются один раз.</p><button id="scriptNew">Новый .ter</button><button id="scriptImport">Импорт</button><button id="scriptDelete">Удалить активный</button><fieldset><legend>Сцены проекта</legend><select id="projectScenes28" aria-label="Сцены проекта"></select><button id="editScene28">Открыть сцену</button><button id="playScene28">Запустить сцену</button><button id="newScene28">Создать</button><button id="copyScene28">Дублировать</button><button id="renameScene28">Переименовать</button><button id="deleteScene28">Удалить сцену</button><div id="sceneAssets30" hidden><label>Ресурсы сцены <select id="sceneAsset30"></select></label><button id="sceneImport30">Импорт ресурсов</button><button id="sceneRemove30">Убрать ресурс</button><input id="sceneFiles30" type="file" multiple accept=".obj,.gltf,.glb,image/*,audio/*,.ogg,.flac,.m4a,.ttf,.otf,.woff,.woff2" hidden></div></fieldset><div id="scriptList"></div><input id="scriptFiles" type="file" multiple accept=".ter" hidden></dialog>
+<dialog id="guiDialog" class="dialog levelDialog"><div class="lvhead"><div><h2>Редактор GUI</h2><p>Перетаскивай элементы на экране. Кнопки вызывают событие при «гуи:имя».</p></div><button id="guiClose">Закрыть</button></div><div class="lvtools"><select id="guiType"><option>текст</option><option>кнопка</option><option>панель</option><option>полоса</option><option>картинка</option></select><button id="guiAdd">+ Элемент</button>
+<select id="ratio84" aria-label="Пропорции предпросмотра"><option value="">Авто</option><option value="16/9">16:9</option><option value="4/3">4:3</option><option value="9/16">9:16</option></select>
+<label><input id="snap84" type="checkbox">Направляющие</label><button id="guiDel">Удалить</button></div><div class="lvbody"><div class="lvlist" id="guiList"></div><div class="lvcenter"><div id="guiPreview"></div></div><div class="lvprops" id="guiProps"></div></div><div class="lvhead"><span id="guiMsg">Код записывается отдельным блоком.</span><button id="guiApply">Вставить в код</button></div></dialog><dialog id="scriptDialog" class="dialog"><div class="lvhead"><h2>Скрипты проекта</h2><button id="scriptClose">Закрыть</button></div><p>В главном файле: <code>подключи "логика.ter"</code>. Подключения выполняются один раз.</p><button id="scriptNew">Новый .ter</button><button id="scriptImport">Импорт</button><button id="scriptDelete">Удалить активный</button><fieldset><legend>Сцены проекта</legend><select id="projectScenes28" aria-label="Сцены проекта"></select><button id="editScene28">Открыть сцену</button><button id="playScene28">Запустить сцену</button><button id="newScene28">Создать</button><button id="copyScene28">Дублировать</button><button id="renameScene28">Переименовать</button><button id="deleteScene28">Удалить сцену</button><div id="sceneAssets30" hidden><label>Ресурсы сцены <select id="sceneAsset30"></select></label><button id="sceneImport30">Импорт ресурсов</button><button id="sceneRemove30">Убрать ресурс</button><input id="sceneFiles30" type="file" multiple accept=".obj,.gltf,.glb,image/*,audio/*,.ogg,.flac,.m4a,.ttf,.otf,.woff,.woff2" hidden></div></fieldset><div id="scriptList"></div><input id="scriptFiles" type="file" multiple accept=".ter" hidden></dialog>
 <dialog id="deviceDialog" class="dialog"><div class="lvhead"><h2>Устройства ввода</h2><button id="controlApply">Применить / закрыть</button></div><p>Клавиша, X/Y и W/H в процентах, pad — индекс кнопки геймпада (-1 отключено). Изображения из ресурсов автоматически стилизуются.</p><label><input id="touchToggle" type="checkbox"> Показывать сенсорные кнопки</label><button id="controlAdd">Добавить кнопку</button><div id="controlList"></div></dialog>
 <dialog id="modelDialog" class="dialog levelDialog"><div class="lvhead"><h2>Геометрия / скелет</h2><button id="modelClose">Закрыть</button></div><div class="lvtools"><button id="modelCube">Куб</button><label>Имя <input id="modelName" value="model.obj"></label><select id="modelTex"></select><button id="modelSave">В ресурсы</button><button id="modelExport">OBJ ↓</button><label>Масштаб <input id="modelZoom" type="range" min="1" max="5000" value="270"></label></div><div class="line modelEdit48"><label>Выбор <select id="modelMode48"><option value="face">Грани</option><option value="edge">Рёбра</option><option value="vertex">Вершины</option><option value="object">Объект</option></select></label><button id="modelBox48" aria-pressed="false">Рамка</button><label>Вид <select id="modelView48"><option value="orbit">Орбита</option><option value="front">Спереди</option><option value="back">Сзади</option><option value="top">Сверху</option><option value="bottom">Снизу</option><option value="left">Слева</option><option value="right">Справа</option></select></label><button id="modelFit48">Вписать</button><label>Манипулятор <select id="modelTool48"><option value="select">Выбор</option><option value="move">Перемещение</option><option value="rotate">Вращение</option><option value="scale">Масштаб</option></select></label><select id="modelAxes48" aria-label="Оси модели"><option value="world">Мировые</option><option value="local">Локальные</option></select><select id="modelPivot48" aria-label="Опорная точка"><option value="selection">Центр выделения</option><option value="origin">Начало координат</option></select><label>Сетка <input type="number" id="modelGrid48" min="0" step=".05" value=".1"></label><label><input type="checkbox" id="modelSymmetry48"> Симметрия X</label><select id="modelAxis48" aria-label="Ось ввода"><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select><input type="number" id="modelValue48" aria-label="Точное значение" step="any" value=".1"><button id="modelTransformApply48">Применить</button><button id="modelUndo48">↶</button><button id="modelRedo48">↷</button><b id="modelBounds48"></b></div><div class="line modelEdit48"><select id="modelTopo48" aria-label="Операция сетки"><option value="extrude">Extrude — выдавить область</option><option value="inset">Inset — внутренняя рамка</option><option value="bevel">Bevel — фаска ребра</option><option value="loop">Loop Cut — разрез полосы</option><option value="splitEdge">Разделить ребро</option><option value="subdivide">Subdivide — поделить грани</option><option value="dissolve">Dissolve — объединить плоские грани</option><option value="merge">Merge — соединить вершины</option><option value="weld">Weld — сварить близкие</option><option value="split">Split — отсоединить грани</option><option value="delete">Удалить выделенное</option><option value="mirror">Отразить половину X</option></select><input type="number" id="modelTopoValue48" aria-label="Параметр операции сетки" value=".2" step=".01"><button id="modelTopoApply48">Изменить сетку</button><select id="modelSnap48" aria-label="Привязка модели"><option value="grid">К сетке</option><option value="vertex">К вершине</option><option value="edge">К ребру</option><option value="face">К грани</option></select><button id="modelSnapApply48">Привязать</button><input id="modelDimension48" type="number" aria-label="Точный размер" min=".001" value="2" step="any"><button id="modelDimensionApply48">Задать размер по оси</button><button id="modelOrigin48">Начало в выделении</button><select id="modelNormals48" aria-label="Нормали"><option value="flat">Плоские</option><option value="smooth">Сглаженные</option><option value="invert">Инвертировать</option></select><button id="modelNormalsApply48">Нормали</button><label><input id="modelTriEdges48" type="checkbox" checked> Диагонали треугольников</label><select id="modelPrimitive48" aria-label="Примитив"><option value="cube">Куб</option><option value="plane">Плоскость</option><option value="sphere">Сфера</option><option value="cylinder">Цилиндр</option><option value="cone">Конус</option></select><button id="modelPrimitiveAdd48">Добавить примитив</button><button id="modelCheck48">Проверить сетку</button><button id="modelCheckSelect48" disabled>Выделить пересечения</button></div><p id="modelCheckResult48" role="status"></p><div class="modelgrid"><div><canvas id="modelCanvas" width="680" height="480"></canvas><p id="modelInfo"></p><p>ЛКМ — выбор, Ctrl — несколько элементов. Рамка — прямоугольное выделение. Перетаскивание — орбита, ПКМ+Shift — сдвиг. E — выдавливание, Escape — отмена. Колесо — масштаб.</p></div><div class="modeltools"><fieldset><legend>Материалы граней</legend><label>Слот <select id="modelSlot48"></select></label><label>Имя <input id="modelSlotName48"></label><label>Цвет <input type="color" id="modelSlotColor48" value="#ffffff"></label><label>Текстура <select id="modelSlotTexture48"></select></label><div class="lvtools"><button id="modelSlotSave48">Сохранить материал</button><button id="modelSlotRemove48">Удалить</button><button id="modelSlotAssign48">Назначить граням</button><button id="modelSlotFaces48">Выбрать грани слота</button><button id="modelMTL48">Экспорт MTL</button></div></fieldset><h3>Выдавливание</h3><input id="extrudeDist" type="number" step="0.05" value="0.2"><button id="extrude">Выдавить числом</button><button id="extrudeMouse">Выдавить мышью (E)</button><h3>Метасферы</h3><div class="smallfields"><label>X<input id="mx" type="number" value="0" step=".1"></label><label>Y<input id="my" type="number" value="0" step=".1"></label><label>Z<input id="mz" type="number" value="0" step=".1"></label><label>R<input id="mr" type="number" value=".4" step=".1"></label></div><button id="metaAdd">Добавить / перестроить</button><button id="metaClear">Сброс списка</button><span id="metaCount"></span><h3>Кости</h3><input id="boneName" value="root"><select id="boneParent"><option value="-1">Нет родителя</option></select><div class="smallfields"><label>X<input id="bx" type="number" value="0" step=".1"></label><label>Y<input id="by" type="number" value="0" step=".1"></label><label>Z<input id="bz" type="number" value="0" step=".1"></label></div><button id="boneAdd">Добавить кость</button><h3>Ключи анимации</h3><input id="clipName" value="idle"><select id="boneSelect"></select><label>Секунда<input id="boneTime" type="number" value="0" min="0" step=".1"></label><div class="smallfields"><label>RX<input id="rx" type="number" value="0"></label><label>RY<input id="ry" type="number" value="0"></label><label>RZ<input id="rz" type="number" value="0"></label></div><div class="smallfields"><label>TX<input id="rtx46" type="number" value="0" step=".05"></label><label>TY<input id="rty46" type="number" value="0" step=".05"></label><label>TZ<input id="rtz46" type="number" value="0" step=".05"></label></div><button id="keyAdd">Записать ключ</button><span id="keyCount"></span><label><input id="rigPreview" type="checkbox"> Поза в момент времени</label><label>Второй клип <select id="rigBlendClip46"></select></label><label>Вес смешивания <input id="rigBlendWeight46" type="range" min="0" max="1" step=".01" value="0"></label><fieldset><legend>События клипа</legend><label>Имя <input id="rigEventName46"></label><button id="rigEventAdd46">Событие в текущий момент</button><select id="rigEventList46" size="3"></select><button id="rigEventRemove46">Удалить событие</button></fieldset><fieldset><legend>Веса костей</legend><label>Вершина (с 1) <input id="rigVertex46" type="number" min="1" value="1"></label><label>Вес выбранной кости <input id="rigWeight46" type="number" min="0" max="1" step=".05" value="1"></label><button id="rigWeightApply46">Назначить вершине</button><button id="rigWeightFace46">Назначить выделенной грани</button><button id="rigWeightAuto46">Автовеса вершины</button><p id="rigWeights46"></p></fieldset></div></div></dialog>
 <dialog id="debugDialog09" class="dialog toolsFinal09"><div class="lvhead"><h2>Отладка</h2><button id="dbgClose09">Закрыть</button></div><div class="line"><label><input id="dbgEnable09" type="checkbox"> Отладчик при запуске</label><button id="dbgMark09">Точка на текущей строке (F9)</button><button id="dbgPause09">Пауза на строке</button><button id="dbgStep09">Далее (F10)</button><button id="dbgInto40">Войти (F11)</button><button id="dbgOut40">Выйти (Shift+F11)</button><button id="dbgContinue09">Продолжить</button></div><div class="line"><input id="dbgCondition39" aria-label="Условие точки на текущей строке" placeholder="Условие точки на текущей строке"><button id="dbgConditionApply39">Задать точку</button></div><div class="line"><input id="dbgWatch39" aria-label="Выражение для наблюдения" placeholder="Выражение для наблюдения"><button id="dbgWatchAdd39">Наблюдать</button></div><div id="dbgWatchRows39"></div><p id="dbgStatus09"></p><pre id="dbgVars09"></pre><button id="dbgSource40" disabled>К строке остановки</button><pre id="dbgStack39"></pre><pre id="dbgFunctions39"></pre><pre id="dbgActivity40"></pre><div class="line"><select id="dbgObject09"></select><select id="dbgProp09"><option>х</option><option>у</option><option>з</option><option>поворот</option><option>ширина</option><option>высота</option><option>глубина</option><option>прозрачность</option></select><input id="dbgValue09" type="number" step=".1" value="0"><button id="dbgApply09">Изменить свойство</button></div><pre id="dbgInspect09"></pre><pre id="dbgAudio09"></pre><div class="line"><button id="dbgBackup09">Резервная копия проекта</button></div></dialog>
@@ -8585,7 +8587,7 @@ class AddonSandbox53{
 
 
 
-const ENGINE_VERSION53='1.0.0-beta.2.dev.83';
+const ENGINE_VERSION53='1.0.0-beta.2.dev.84';
 let addonApprovalOwner53=null,addonApprovals53=new Map(),addonEditorOwner53=null;
 const addonEditorWorkers53=new Map(),addonRun53={token:0,prepared:false,initializing:false,workers:new Map(),namespaces:Object.create(null),exports:new Map()};
 
@@ -9811,7 +9813,7 @@ $('guiEditor').onclick=()=>{stop();try{const region=guiBlock82(code.value);
  if(region&&!data?.startsWith('# GUI '))throw Error('В блоке GUI отсутствуют данные элементов');
  const items=region?JSON.parse(data.slice(6)):[];
  if(!Array.isArray(items))throw Error('Повреждены данные блока GUI');
- guiItems=items;guiSel=-1;$('guiDialog').showModal();guiDraw()}catch(e){alert('Не удалось прочитать GUI: '+e.message)}};$('guiClose').onclick=()=>$('guiDialog').close();$('guiAdd').onclick=()=>{let k=$('guiType').value,i=1;while(guiItems.some(o=>o.name===k+i))i++;guiItems.push({name:k+i,kind:k,text:k==='картинка'?[...LiterAssets.values()].find(a=>a.kind==='image')?.name||'':k==='кнопка'?'Играть':'Текст',x:10,y:10,w:35,h:12,size:18,color:k==='текст'?'#ffffff':'#405348',show:true});guiSel=guiItems.length-1;guiDraw()};$('guiDel').onclick=()=>{if(guiSel>=0)guiItems.splice(guiSel,1);guiSel=-1;guiDraw()};$('guiApply').onclick=()=>{try{let names=new Set();for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.add(o.name);if(o.kind==='картинка'&&LiterAssets.get(o.text)?.kind!=='image')throw Error('Выберите имя импортированного изображения')}let s=GBEGIN+'\n# GUI '+JSON.stringify(guiItems)+'\n'+guiCode()+'\n'+GEND,region=guiBlock82(code.value);if(region)code.value=code.value.slice(0,region.start)+s+code.value.slice(region.end);else code.value=s+'\n\n'+code.value;changed();$('guiDialog').close()}catch(e){$('guiMsg').textContent=e.message}};
+ guiItems=items;guiSel=-1;$('guiDialog').showModal();guiDraw()}catch(e){alert('Не удалось прочитать GUI: '+e.message)}};$('guiClose').onclick=()=>$('guiDialog').close();$('guiAdd').onclick=()=>{let k=$('guiType').value,i=1;while(guiItems.some(o=>o.name===k+i))i++;guiItems.push({name:k+i,kind:k,text:k==='картинка'?[...LiterAssets.values()].find(a=>a.kind==='image')?.name||'':k==='кнопка'?'Играть':'Текст',x:10,y:10,w:35,h:k==='вид3д'?48:12,size:18,color:k==='текст'?'#ffffff':'#405348',show:true});guiSel=guiItems.length-1;guiDraw()};$('guiDel').onclick=()=>{if(guiSel>=0)guiItems.splice(guiSel,1);guiSel=-1;guiDraw()};$('guiApply').onclick=()=>{try{let names=new Set();for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.add(o.name);if(o.kind==='картинка'&&LiterAssets.get(o.text)?.kind!=='image')throw Error('Выберите имя импортированного изображения')}let s=GBEGIN+'\n# GUI '+JSON.stringify(guiItems)+'\n'+guiCode()+'\n'+GEND,region=guiBlock82(code.value);if(region)code.value=code.value.slice(0,region.start)+s+code.value.slice(region.end);else code.value=s+'\n\n'+code.value;changed();$('guiDialog').close()}catch(e){$('guiMsg').textContent=e.message}};
 </script><script>'use strict';
 const scripts=new Map(),controls=[];let activeScript='';
 let migrationPending60=false;
@@ -13099,6 +13101,120 @@ if(!document.body.classList.contains('game-only')){setupDock11();applySettings10
 
 </script><script>
 // Structured GUI editing only writes the explicitly managed GUI block.
+const viewDefaults84={resolution:256,fps:30,projection:'перспектива',height:4,source:'мир',layer:'',model:'',scale:2,x:0,y:0,z:0,yaw:0,pitch:0,input:false};
+function view84(o){
+ const v={...viewDefaults84,...o.view};
+ for(const [k,min,max] of [['resolution',120,512],['fps',1,60],['height',.1,1000],['scale',.001,10000],['x',-1e7,1e7],['y',-1e7,1e7],['z',-1e7,1e7],['yaw',-36000,36000],['pitch',-90,90]])
+  if(!Number.isFinite(v[k])||v[k]<min||v[k]>max)throw Error('Камера '+o.name+': '+k+' от '+min+' до '+max);
+ if(!Number.isInteger(v.resolution)||!Number.isInteger(v.fps))throw Error('Разрешение и частота должны быть целыми');
+ if(!['перспектива','ортографическая'].includes(v.projection)||!['мир','слой','своя сцена'].includes(v.source)||typeof v.input!=='boolean')throw Error('Неверные параметры камеры');
+ if(v.source==='слой'&&(typeof v.layer!=='string'||!v.layer.trim()||v.layer==='*'))throw Error('Укажите имя слоя сцены');
+ if(v.source==='своя сцена'&&v.model&&LiterAssets.get(v.model)?.kind!=='model')throw Error('Нет модели: '+v.model);
+ return v
+}
+// Preview and generated Liter share the same ordered calls, including the camera transform.
+function cameraCalls84(o,api){
+ const v=view84(o),n=JSON.stringify(o.name),lines=[];
+ let scene=null,widget;
+ function call(name,args,local=false){
+  if(api){
+   if(local)scene??=api.гуи_сцена(o.name);
+   return (local?scene:api)[name](...args)
+  }
+  lines.push((local?'гуи_сцена('+n+').':'')+name+'('+args.map(a=>JSON.stringify(a)).join(', ')+')')
+ }
+ widget=call('гуи_вид3д',[o.name,o.x,o.y,o.w,o.h,v.resolution,v.fps]);
+ call('гуи_проекция',[o.name,v.projection,v.height]);
+ if(v.source!=='своя сцена')call('гуи_слой_сцены',[o.name,v.source==='мир'?'*':v.layer]);
+ call('камера',[v.x,v.y,v.z,v.yaw,v.pitch],true);
+ if(v.source==='своя сцена'&&v.model)call('модель',['модель',v.model,0,0,4,v.scale,'#ffffff'],true);
+ if(api){widget.ввод=v.input;return widget}
+ lines.push('гуи('+n+').ввод = '+(v.input?'да':'нет'));return lines.join('\n')
+}
+function cameraInspector84(o,field){
+ const v={...viewDefaults84,...o.view},box=$('guiProps'),group=document.createElement('fieldset');
+ const legend=document.createElement('legend');legend.textContent='Камера 3D';group.append(legend);
+ function edit(title,k,options){
+  const el=field(title,v[k],value=>{
+   const next={...v,[k]:k==='input'?value==='да':value};
+   if(k==='source'&&value==='слой'&&!next.layer)next.layer='камера';
+   if(k==='source'&&value==='своя сцена'&&!next.model)next.model=[...LiterAssets.values()].find(a=>a.kind==='model')?.name||'';
+   view84({...o,view:next});o.view=next
+  },options);
+  if(k==='input')el.value=v.input?'да':'нет';
+  if(el.type==='number')el.step='any';
+  group.append(el.parentElement)
+ }
+ edit('Источник камеры','source',['мир','слой','своя сцена']);
+ if(v.source==='слой')edit('Имя слоя','layer');
+ if(v.source==='своя сцена'){
+  edit('Модель камеры','model',['',...[...LiterAssets.values()].filter(a=>a.kind==='model').map(a=>a.name)]);
+  if(v.model)edit('Масштаб модели','scale');
+ }
+ if(v.source!=='своя сцена'||!v.model){
+  const hint=document.createElement('p');hint.textContent='Содержимое из кода появится при запуске игры. Для предпросмотра ресурса выберите свою сцену и модель.';group.append(hint)
+ }
+ edit('Проекция камеры','projection',['перспектива','ортографическая']);
+ if(v.projection==='ортографическая')edit('Высота проекции','height');
+ for(const [title,key] of [['Камера X','x'],['Камера Y','y'],['Камера Z','z'],['Поворот камеры','yaw'],['Наклон камеры','pitch'],['Разрешение 3D','resolution'],['Частота 3D','fps']])edit(title,key);
+ edit('Ввод в 3D','input',['нет','да']);box.prepend(group)
+}
+function layoutLocked84(o){
+ const layout=guiItems.find(parent=>parent.name===o.parent)?.props?.layout;
+ return o.world||layout&&layout!=='absolute'
+}
+function previewNode84(o){
+ return [...gp.querySelectorAll('[data-widget]')].find(e=>e.dataset.widget===o.name)
+}
+function handle84(){
+ gp.querySelector('#corner84')?.remove();
+ const o=guiItems[guiSel];if(!o||layoutLocked84(o))return;
+ const node=previewNode84(o);if(!node||!node.getClientRects().length)return;
+ const b=document.createElement('span');b.id='corner84';b.title='Потяните за угол, чтобы изменить размер';
+ b.style.cssText='position:absolute;width:14px;height:14px;cursor:nwse-resize;touch-action:none;z-index:2147483647;background:var(--accent);border:1px solid var(--bg);pointer-events:auto';
+ gp.append(b);positionCorner84(node)
+}
+function positionCorner84(node){
+ const b=$('corner84');if(!b)return;
+ const r=node.getBoundingClientRect(),p=gp.getBoundingClientRect();
+ b.style.left=((r.right-p.left)*gp.offsetWidth/p.width-9)+'px';b.style.top=((r.bottom-p.top)*gp.offsetHeight/p.height-9)+'px'
+}
+function alignButtons84(o,box){
+ if(layoutLocked84(o))return;
+ const row=document.createElement('div');row.className='lvtools';
+ for(const [text,axis,value] of [['Слева','Х',0],['Центр X','Х',.5],['Справа','Х',1],['Сверху','У',0],['Центр Y','У',.5],['Снизу','У',1]]){
+  const button=document.createElement('button');button.textContent=text;
+  button.onclick=()=>{guiRemember14();o.props??={};o.props['якорь'+axis]=o.props['пивот'+axis]=value;o[axis==='Х'?'x':'y']=0;guiDraw()};
+  row.append(button)
+ }
+ box.prepend(row)
+}
+function guideStops84(r){
+ return [[r.left,r.left+r.width/2,r.right],[r.top,r.top+r.height/2,r.bottom]]
+}
+function magnetic84(d,axis,delta){
+ if(!$('snap84').checked)return delta;
+ let nearest=null,distance=6;
+ const handles=d.resize?[d.edges[axis][2]]:d.edges[axis];
+ for(const p of handles)for(const v of d.stops[axis]){
+  const correction=v-p-delta;
+  if(Math.abs(correction)<distance){distance=Math.abs(correction);nearest={v,correction}}
+ }
+ if(!nearest)return delta;
+ const line=document.createElement('span'),r=gp.getBoundingClientRect();line.className='guide84';
+ line.style.cssText='position:absolute;background:var(--accent);z-index:2147483646;pointer-events:none;';
+ if(axis===0)Object.assign(line.style,{width:'1px',height:'100%',top:'0',left:100*(nearest.v-r.left)/r.width+'%'});
+ else Object.assign(line.style,{height:'1px',width:'100%',left:'0',top:100*(nearest.v-r.top)/r.height+'%'});
+ gp.append(line);return delta+nearest.correction
+}
+function sizePreview84(){
+ const ratio=$('ratio84').value;
+ if(!ratio){for(const key of ['width','height','min-height','aspect-ratio','margin'])gp.style.removeProperty(key);return}
+ const [x,y]=ratio.split('/').map(Number),container=gp.parentElement;
+ const w=Math.min(container.clientWidth-4,Math.max(150,container.clientHeight-4)*x/y);
+ if(w<=0)return;
+ Object.assign(gp.style,{aspectRatio:ratio,minHeight:'0',width:w+'px',height:(w*y/x)+'px',margin:'auto'})
+}
 const guiFields14=[
  ['Единицы','единицы',['%','px']],['Layout','layout',['absolute','row','column','grid']],
  ['Якорь X','якорьХ',0],['Якорь Y','якорьУ',0],['Pivot X','пивотХ',0],['Pivot Y','пивотУ',0],
@@ -13111,7 +13227,7 @@ const guiOldDraw14=guiDraw,guiOldCode14=guiCode,guiOldOpen14=$('guiEditor').oncl
 function guiSnapshot14(){return JSON.stringify({items:guiItems,sel:guiSel})}
 function guiRemember14(){let s=guiSnapshot14();if(guiHistory14.at(-1)!==s)guiHistory14.push(s);if(guiHistory14.length>80)guiHistory14.shift();guiFuture14=[]}
 function guiUndo14(redo=false){let from=redo?guiFuture14:guiHistory14,to=redo?guiHistory14:guiFuture14;if(!from.length)return;to.push(guiSnapshot14());let s=JSON.parse(from.pop());guiItems=s.items;guiSel=s.sel;guiDraw()}
-function guiValidate14(){let names=new Map();for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.set(o.name,o);if(!['текст','кнопка','панель','полоса','картинка','контейнер','поле','флажок','слайдер','список','вкладки'].includes(o.kind))throw Error('Неизвестный тип GUI');for(let [k,v] of Object.entries(o.props||{})){let f=guiFields14.find(f=>f[1]===k);if(!f||(Array.isArray(f[2])?!f[2].includes(v):typeof v!==typeof f[2])||(typeof v==='number'&&!Number.isFinite(v)))throw Error('Некорректное свойство GUI: '+k)}for(let k of ['x','y','w','h','size'])if(!Number.isFinite(o[k])||(['w','h','size'].includes(k)&&o[k]<=0))throw Error('Некорректный размер или координата: '+o.name)}for(const item of guiItems){
+function guiValidate14(){let names=new Map();if(guiItems.filter(o=>o.kind==='вид3д').length>4)throw Error('Можно добавить до четырёх 3D-окон');for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.set(o.name,o);if(!['текст','кнопка','панель','полоса','картинка','контейнер','поле','флажок','слайдер','список','вкладки','вид3д'].includes(o.kind))throw Error('Неизвестный тип GUI');if(o.kind==='вид3д')view84(o);for(let [k,v] of Object.entries(o.props||{})){let f=guiFields14.find(f=>f[1]===k);if(!f||(Array.isArray(f[2])?!f[2].includes(v):typeof v!==typeof f[2])||(typeof v==='number'&&!Number.isFinite(v)))throw Error('Некорректное свойство GUI: '+k)}for(let k of ['x','y','w','h','size'])if(!Number.isFinite(o[k])||(['w','h','size'].includes(k)&&o[k]<=0))throw Error('Некорректный размер или координата: '+o.name)}for(const item of guiItems){
  if(item.popupTitle&&item.parent)throw Error('Игровое окно должно оставаться в корне GUI');
  if(item.kind==='вкладки'){
   const labels=item.text.split('\n');if(labels.length>64||labels.some(t=>!t.trim()))throw Error('Введите от 1 до 64 названий вкладок');
@@ -13121,11 +13237,11 @@ function guiValidate14(){let names=new Map();for(let o of guiItems){if(!o.name||
   if(strip?.kind!=='вкладки'||!Number.isInteger(index)||index<0||index>=strip.text.split('\n').length)throw Error('Проверьте привязку страницы '+item.name);
  }
 }for(let o of guiItems){let seen=new Set([o.name]),p=o.parent;while(p){if(seen.has(p))throw Error('Цикл GUI');if(seen.size>32)throw Error('Иерархия GUI глубже 32');seen.add(p);let q=names.get(p);if(!q||!['панель','контейнер'].includes(q.kind))throw Error('Родитель должен быть контейнером: '+p);p=q.parent}}}
-function guiConstruct14(o){const n=JSON.stringify(o.name),t=JSON.stringify(o.text),xy=[o.x,o.y,o.w,o.h].join(', ');if(o.kind==='контейнер')return `гуи_контейнер(${n}, ${xy})`;if(o.kind==='поле')return `гуи_поле(${n}, ${t}, ${xy})`;if(o.kind==='флажок')return `гуи_флажок(${n}, ${t}, ${xy})`;if(o.kind==='слайдер')return `гуи_слайдер(${n}, ${xy})`;if(o.kind==='вкладки')return `гуи_вкладки(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;if(o.kind==='список')return `гуи_список(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;return null}
+function guiConstruct14(o){if(o.kind==='вид3д')return cameraCalls84(o);const n=JSON.stringify(o.name),t=JSON.stringify(o.text),xy=[o.x,o.y,o.w,o.h].join(', ');if(o.kind==='контейнер')return `гуи_контейнер(${n}, ${xy})`;if(o.kind==='поле')return `гуи_поле(${n}, ${t}, ${xy})`;if(o.kind==='флажок')return `гуи_флажок(${n}, ${t}, ${xy})`;if(o.kind==='слайдер')return `гуи_слайдер(${n}, ${xy})`;if(o.kind==='вкладки')return `гуи_вкладки(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;if(o.kind==='список')return `гуи_список(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;return null}
 guiCode=function(){guiValidate14();let all=guiItems;try{let constructors=all.map(o=>{let s=guiConstruct14(o);if(s)s+=`\nгуи(${JSON.stringify(o.name)}).размер = ${o.size}\nгуи(${JSON.stringify(o.name)}).видимый = ${o.show?'да':'нет'}\nгуи(${JSON.stringify(o.name)}).цвет = ${JSON.stringify(o.color)}`;if(!s){guiItems=[o];s=guiOldCode14()}const n=JSON.stringify(o.name),v=x=>typeof x==='boolean'?(x?'да':'нет'):JSON.stringify(x);let props={х:o.x,у:o.y,ширина:o.w,высота:o.h,...o.props};for(let [k,x] of Object.entries(props))s+=`\nгуи(${n}).${k} = ${v(x)}`;return s});for(let o of all)if(o.parent)constructors.push(`гуи_родитель(${JSON.stringify(o.name)}, ${JSON.stringify(o.parent)})`);return constructors.join('\n\n')}finally{guiItems=all}};
 function guiDispose14(){guiPreviewEngine14?.dispose();guiPreviewEngine14=null}
-function guiRender14(){guiValidate14();guiDispose14();gp.replaceChildren();let c=document.createElement('canvas'),h=document.createElement('div');c.width=320;c.height=200;c.style.cssText='width:100%;height:100%;pointer-events:none';gp.append(c,h);guiPreviewEngine14=makeEngine(c,h,()=>{},{transparent:true});let a=guiPreviewEngine14.api;
- for(let o of guiItems){let xy=[o.x,o.y,o.w,o.h],w;if(o.kind==='контейнер')w=a.гуи_контейнер(o.name,...xy);else if(['поле','флажок'].includes(o.kind))w=a['гуи_'+o.kind](o.name,o.text,...xy);else if(o.kind==='слайдер')w=a.гуи_слайдер(o.name,...xy);else if(o.kind==='вкладки')w=a.гуи_вкладки(o.name,o.text.split('\n'),...xy);else if(o.kind==='список')w=a.гуи_список(o.name,o.text.split('\n'),...xy);else if(['панель','полоса'].includes(o.kind))w=a['гуи_'+o.kind](o.name,...xy,o.color);else w=a['гуи_'+o.kind](o.name,o.text,...xy,o.color);Object.assign(w,{х:o.x,у:o.y,ширина:o.w,высота:o.h,размер:o.size,видимый:o.show,цвет:o.color,...o.props});if(o.image)a.гуи_текстура(o.name,o.image);if(o.angle)a.гуи_угол(o.name,0,o.angle,0);if(o.world)a.гуи_в_мире(o.name,o.wx||0,o.wy||0,o.wz||5,o.ww||1,o.wh||.5)}
+function guiRender14(){guiValidate14();sizePreview84();guiDispose14();gp.replaceChildren();let c=document.createElement('canvas'),h=document.createElement('div');c.width=320;c.height=200;c.style.cssText='width:100%;height:100%;pointer-events:none';gp.append(c,h);guiPreviewEngine14=makeEngine(c,h,()=>{},{transparent:true});let a=guiPreviewEngine14.api;
+ for(let o of guiItems){let xy=[o.x,o.y,o.w,o.h],w;if(o.kind==='вид3д')w=cameraCalls84(o,a);else if(o.kind==='контейнер')w=a.гуи_контейнер(o.name,...xy);else if(['поле','флажок'].includes(o.kind))w=a['гуи_'+o.kind](o.name,o.text,...xy);else if(o.kind==='слайдер')w=a.гуи_слайдер(o.name,...xy);else if(o.kind==='вкладки')w=a.гуи_вкладки(o.name,o.text.split('\n'),...xy);else if(o.kind==='список')w=a.гуи_список(o.name,o.text.split('\n'),...xy);else if(['панель','полоса'].includes(o.kind))w=a['гуи_'+o.kind](o.name,...xy,o.color);else w=a['гуи_'+o.kind](o.name,o.text,...xy,o.color);Object.assign(w,{х:o.x,у:o.y,ширина:o.w,высота:o.h,размер:o.size,видимый:o.show,цвет:o.color,...o.props});if(o.image)a.гуи_текстура(o.name,o.image);if(o.angle)a.гуи_угол(o.name,0,o.angle,0);if(o.world)a.гуи_в_мире(o.name,o.wx||0,o.wy||0,o.wz||5,o.ww||1,o.wh||.5)}
  for(let o of guiItems)if(o.parent)a.гуи_родитель(o.name,o.parent);guiPreviewEngine14.render();for(let e of gp.querySelectorAll('[data-widget]')){e.style.outline=e.dataset.widget===guiItems[guiSel]?.name?'2px solid #c5f58a':'1px dashed #ffffff55';e.style.pointerEvents='auto'}
 }
 guiDraw=function(){guiOldDraw14();if(guiSync09)return;try{guiRender14();$('guiMsg').textContent='Предпросмотр использует игровой GUI. Изменения сохраняются в блок GUI.'}catch(e){$('guiMsg').textContent=e.message}
@@ -13139,7 +13255,13 @@ if(!document.body.classList.contains('game-only')){
  for(let k of ['контейнер','поле','флажок','слайдер','список','вкладки'])$('guiType').add(new Option(k,k));
  for(let [id,title,action] of [['guiUndo14','Отменить',()=>guiUndo14()],['guiRedo14','Повторить',()=>guiUndo14(true)]]){let b=document.createElement('button');b.id=id;b.textContent=title;b.onclick=action;$('guiAdd').parentElement.append(b)}
  $('guiEditor').onclick=()=>{guiHistory14=[];guiFuture14=[];guiSource14=code.value;guiOrigin82={project:projectExtra10,script:activeScript,name:filename};guiOldOpen14()};
- let add=$('guiAdd').onclick;$('guiAdd').onclick=()=>{guiRemember14();add()};
+ $('guiType').add(new Option('Камера 3D','вид3д'));
+ $('ratio84').onchange=()=>{sizePreview84();guiDraw()};
+ new ResizeObserver(()=>{if($('guiDialog').open&&!guiSync09){sizePreview84();guiPreviewEngine14?.render();handle84()}}).observe(gp.parentElement);
+ let add=$('guiAdd').onclick;$('guiAdd').onclick=()=>{
+  if($('guiType').value==='вид3д'&&guiItems.filter(q=>q.kind==='вид3д').length>=4){$('guiMsg').textContent='Можно добавить до четырёх 3D-окон';return}
+  guiRemember14();add()
+ };
  let del=$('guiDel').onclick;$('guiDel').onclick=()=>{if(guiSync09)return del();if(guiSel<0)return;guiRemember14();let names=new Set([guiItems[guiSel].name]);for(let i=0;i<guiItems.length;i++)for(let o of guiItems)if(names.has(o.parent))names.add(o.name);guiItems=guiItems.filter(o=>!names.has(o.name));for(const o of guiItems)if(names.has(o.tabStrip)){delete o.tabStrip;delete o.tabIndex}guiSel=-1;guiDraw()};
  $('guiApply').onclick=()=>{try{
   if(guiOrigin82?.project!==projectExtra10||guiOrigin82.script!==activeScript||guiOrigin82.name!==filename||code.value!==guiSource14)
@@ -13147,9 +13269,44 @@ if(!document.body.classList.contains('game-only')){
   if(guiSync09)return guiOldApply14();
   guiValidate14();guiOldApply14()}catch(e){$('guiMsg').textContent=e.message}};
  $('guiDialog').addEventListener('close',guiDispose14);
- gp.addEventListener('pointerdown',e=>{if(guiSync09)return;let node=e.target.closest('[data-widget]');if(!node)return;e.preventDefault();e.stopImmediatePropagation();let i=guiItems.findIndex(o=>o.name===node.dataset.widget);guiSel=i;let o=guiItems[i],parent=o.parent?guiItems.find(q=>q.name===o.parent):null;if(parent&&parent.props?.layout&&parent.props.layout!=='absolute'){guiDraw();return}let r=node.parentElement.getBoundingClientRect();guiRemember14();guiDrag={i,x:e.clientX,y:e.clientY,ox:o.x,oy:o.y,width:r.width,height:r.height,unit:o.props?.единицы||'%'};gp.setPointerCapture(e.pointerId)},true);
- const move=gp.onpointermove,end=gp.onpointerup;gp.onpointermove=e=>{if(guiSync09)return move(e);if(!guiDrag)return;let d=guiDrag,o=guiItems[d.i],sx=d.unit==='px'?1:100/Math.max(1,d.width),sy=d.unit==='px'?1:100/Math.max(1,d.height);o.x=Math.round((d.ox+(e.clientX-d.x)*sx)*100)/100;o.y=Math.round((d.oy+(e.clientY-d.y)*sy)*100)/100;let w=guiPreviewEngine14?.api.гуи(o.name);if(w){w.х=o.x;w.у=o.y;guiPreviewEngine14.render()}};
- gp.onpointerup=()=>{guiDrag=null;guiDraw()};gp.onpointercancel=()=>{if(guiDrag){guiItems[guiDrag.i].x=guiDrag.ox;guiItems[guiDrag.i].y=guiDrag.oy}guiDrag=null;guiDraw()};
+ gp.style.touchAction='none';
+ gp.addEventListener('pointerdown',e=>{
+  if(guiSync09||guiDrag||e.button!==0)return;
+  const resize=e.target.id==='corner84',node=resize&&guiItems[guiSel]?previewNode84(guiItems[guiSel]):e.target.closest('[data-widget]');if(!node)return;
+  const i=guiItems.findIndex(o=>o.name===node.dataset.widget);if(i<0)return;
+  e.preventDefault();e.stopImmediatePropagation();guiSel=i;
+  const o=guiItems[i];if(layoutLocked84(o)){guiDraw();return}
+  const parent=node.parentElement,r=parent.getBoundingClientRect(),stops=guideStops84(r);
+  for(const other of parent.children)if(other!==node&&other.hasAttribute('data-widget')&&other.getClientRects().length){
+   const edges=guideStops84(other.getBoundingClientRect());stops[0].push(...edges[0]);stops[1].push(...edges[1])
+  }
+  const px=o.props?.единицы==='px';
+  guiDrag={id:e.pointerId,i,node,resize,stops,edges:guideStops84(node.getBoundingClientRect()),x:e.clientX,y:e.clientY,
+   ox:o.x,oy:o.y,ow:o.w,oh:o.h,sx:(px?parent.offsetWidth:100)/Math.max(1,r.width),sy:(px?parent.offsetHeight:100)/Math.max(1,r.height)};
+  gp.setPointerCapture(e.pointerId)
+ },true);
+ const move=gp.onpointermove,end=gp.onpointerup;
+ gp.onpointermove=e=>{
+  if(guiSync09)return move(e);
+  const d=guiDrag;if(!d||d.id!==e.pointerId)return;
+  if(!d.started){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<2)return;guiRemember14();d.started=true}
+  gp.querySelectorAll('.guide84').forEach(line=>line.remove());
+  const o=guiItems[d.i],round=v=>Math.round(v*100)/100;
+  const dx=magnetic84(d,0,e.clientX-d.x)*d.sx,dy=magnetic84(d,1,e.clientY-d.y)*d.sy;
+  if(d.resize){
+   o.w=Math.max(.1,round(d.ow+dx));o.h=Math.max(.1,round(d.oh+dy));
+   o.x=round(d.ox+(o.w-d.ow)*(o.props?.пивотХ||0));o.y=round(d.oy+(o.h-d.oh)*(o.props?.пивотУ||0))
+  }else{o.x=round(d.ox+dx);o.y=round(d.oy+dy)}
+  const w=guiPreviewEngine14?.api.гуи(o.name);
+  if(w){Object.assign(w,{х:o.x,у:o.y,ширина:o.w,высота:o.h});guiPreviewEngine14.render();positionCorner84(d.node)}
+ };
+ function finish84(e,cancel){
+  if(guiSync09)return end(e);
+  const d=guiDrag;if(!d||d.id!==e.pointerId)return;
+  if(cancel)Object.assign(guiItems[d.i],{x:d.ox,y:d.oy,w:d.ow,h:d.oh});
+  guiDrag=null;guiDraw()
+ }
+ gp.onpointerup=e=>finish84(e,false);gp.onpointercancel=gp.onlostpointercapture=e=>finish84(e,true);
 }
 
 </script><script>
@@ -13159,7 +13316,13 @@ function guiDecorate15(o,a){if(o.fx)a.гуи_эффекты(o.name,o.fx);
 guiCode=function(){let base=guiCodeBase15();for(let o of guiItems){let n=JSON.stringify(o.name);if(o.fx)base+=`\nгуи_эффекты(${n}, ${JSON.stringify(o.fx)})`;
  for(const [key,track] of Object.entries(o.fxTracks||{}))base+=`\nгуи_анимация_эффекта(${n}, ${JSON.stringify(key)}, ${track.to}, ${track.seconds}, ${JSON.stringify(track.ease)})`;if(o.popupTitle)base+=`\nгуи_окно(${n}, ${JSON.stringify(o.popupTitle)}, ${o.popupModal!==false?'да':'нет'}, ${o.popupOpen?'да':'нет'})`;if(o.contextItems?.length)base+=`\nгуи_контекст(${n}, ${JSON.stringify(o.contextItems)})`;if(o.tip)base+=`\nгуи_подсказка(${n}, ${JSON.stringify(o.tip)}, ${o.tipDelay??0.35})`;if(o.tabStrip)base+=`\nгуи_страница(${n}, ${JSON.stringify(o.tabStrip)}, ${o.tabIndex??0})`;if(o.aspect)base+=`\nгуи_пропорции(${n}, ${o.aspect})`;for(let [state,style] of Object.entries(o.styles||{}))base+=`\nгуи_оформление(${n}, ${JSON.stringify(style)}, ${JSON.stringify(state)})`;if(o.mask)base+=`\nгуи_маска(${n}, ${JSON.stringify(o.mask)})`;if(o.nine?.image){let {image,cut,width}=o.nine;base+=`\nгуи_девять(${n}, ${JSON.stringify(image)}, ${cut}, ${cut}, ${cut}, ${cut}, ${width})`}}return base};
 guiRender14=function(){guiRenderBase15();for(let o of guiItems)guiDecorate15(o,guiPreviewEngine14.api);guiPreviewEngine14.render();for(let e of gp.querySelectorAll('[data-widget]')){e.style.outline=e.dataset.widget===guiItems[guiSel]?.name?'2px solid #c5f58a':'1px dashed #ffffff55';e.style.pointerEvents='auto'}};
-guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if(!o)return;let box=$('guiProps');function field(title,value,change,options=null){let label=document.createElement('label'),e=document.createElement(options?'select':'input');e.setAttribute('aria-label',title);if(options)for(let v of options)e.add(new Option(v,v));else e.type=typeof value==='number'?'number':'text';e.value=value;e.onchange=()=>{guiRemember14();let old=JSON.stringify(o);try{change(e.type==='number'?Number(e.value):e.value);guiDecorate15(o,guiPreviewEngine14.api);guiDraw()}catch(err){Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(old));$('guiMsg').textContent=err.message}};label.append(title,e);box.append(label);return e}
+guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if(!o)return;let box=$('guiProps');function field(title,value,change,options=null){let label=document.createElement('label'),e=document.createElement(options?'select':'input');e.setAttribute('aria-label',title);if(options)for(let v of options)e.add(new Option(v,v));else e.type=typeof value==='number'?'number':'text';e.value=value;e.onchange=()=>{guiRemember14();let old=JSON.stringify(o);try{change(e.type==='number'?Number(e.value):e.value);guiDecorate15(o,guiPreviewEngine14.api);guiDraw()}catch(err){Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(old));guiDraw();$('guiMsg').textContent=err.message}};label.append(title,e);box.append(label);return e}
+ alignButtons84(o,box);handle84();
+ if(o.kind==='вид3д'){
+  const labels=[...box.children].filter(e=>e.tagName==='LABEL');
+  for(const i of [1,6,7,9,10,11,12,13,14,15,16])if(labels[i])labels[i].hidden=true;
+  cameraInspector84(o,field)
+ }
  const effect=o.editFx||'пикселизация',names=['пикселизация','квантизация','дрожание','шум','аберрация','мерцание','элт','альфа'];
  field('Эффект GUI',effect,v=>o.editFx=v,names);
  const active=Object.hasOwn(o.fx||{},effect);

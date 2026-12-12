@@ -1,0 +1,21 @@
+{
+  "build": "1.0.0-beta.2.dev.84",
+  "parent": "d42aac5cdf51ab85eed8c718a8712c61a5c80173",
+  "indexLFsha256": "e7f97d612f31171f4f6bd3cfbd0bc72dc487bb1ab1c17f7d73425e4d8ec15de5",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-gui-camera.cjs": "Studio + reopened project + downloaded HTML. Private mesh, camera turned away, invalid FPS recovery, active world, 2 effects, guides, resize, keyframes covered separately, 3 aspect ratios, mouse and emulated touch. CPU only.",
+    "beta2-viewport.cjs": "CPU and WebGL SwiftShader independent scenes and disposal",
+    "beta2-source-edits.cjs": "manual code, multi-project history and visual conflict regression",
+    "gui": "gui-editor, gui-style, gui and inventory passed",
+    "build.test.cjs": "9/9. esbuild graph found engine/source-edits.cjs and engine/raster-guard.cjs missing from build.files before correction. Superseded Studio Actions runs 48992092307 and 48993234195 canceled. Separate exported game jobs passed.",
+    "packaged-beta2.cjs": "Electron source, local dev.84 Windows win-unpacked real EXE, 25 files in app.asar, isolated renderer, 3D GUI and catalog recovery. Installer checked separately in Actions.",
+    "beta2-api.cjs": "219 retained + 204 added runtime commands against dev.6. Metadata completeness tracked separately."
+  },
+  "counts": {
+    "partial": 9,
+    "verified": 69,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

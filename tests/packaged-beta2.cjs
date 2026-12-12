@@ -10,6 +10,7 @@ const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:pa
   await fs.writeFile(path.join(profile,'project-library.json'),JSON.stringify({root:library}));
   const source=process.argv.includes('--source');
   const executablePath=source?require('electron'):process.env.LITER_TEST_INSTALLED_EXE||path.resolve(__dirname,'../dist/win-unpacked/Liter Studio.exe');
+  if(!source)require('./studio-package-files.cjs')(executablePath);
   app=await electron.launch({executablePath,args:[...(source?[path.resolve(__dirname,'..')]:[]),'--disable-gpu','--user-data-dir='+profile],
    env:{...process.env,ELECTRON_RUN_AS_NODE:undefined},timeout:60000});
   const p=await app.firstWindow(),errors=[];p.on('pageerror',e=>errors.push(e.message));

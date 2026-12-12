@@ -19,6 +19,7 @@ on:
       - android-template/**
       - tests/beta2-native-game.cjs
       - tests/beta2-native-fps.cjs
+      - tests/beta2-gui-camera.cjs
       - EXAMPLES/FPS_STABILIZATION.terproj
       - tests/native-portable-run.cjs
       - tests/studio-playwright.cjs

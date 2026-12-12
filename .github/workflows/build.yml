@@ -82,6 +82,7 @@ jobs:
       - run: node tests/beta2-uv.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
+      - run: node tests/beta2-gui-camera.cjs
       - run: node tests/beta2-debugger-game.cjs
       - run: node tests/beta2-battery-lock.cjs
       - run: node tests/beta2-sorting.cjs

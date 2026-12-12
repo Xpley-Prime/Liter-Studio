@@ -824,13 +824,13 @@
       "title": "GUI",
       "requirement": "Дерево элементов, drag/resize/guides, anchors, alignment, z-order, font import, textures, transparency, styles/states, responsive preview, render camera widget, per-element retro controls/keyframes.",
       "acceptance": "Создать экран камер и меню, проверить mouse/touch, 16:9/4:3/portrait, разные эффекты текста, экспорт.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Визуальный GUI: hierarchy/layout/native controls/Undo, состояния/маски/nine-slice. Всё ТЗ редактора, viewport authoring и полный игровой сценарий не приняты.",
-      "source": "index.html: guiRender14 / guiCode / guiValidate14",
-      "test": "tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs",
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Визуально созданы два 3D-окна и кнопка меню. Проверены отрисовка модели и мира по пикселям, поворот камеры, проекция, два эффекта, ввод мышью и эмуляция касания, изменение размера, направляющие, выравнивание, отмена и повтор. Сохранение и повторное открытие .terproj не изменило код. HTML проверен при 1280×720, 1000×750, 420×760. Проверка новой камеры выполнена с CPU. Именованный слой не входил в этот сценарий.",
+      "source": "index.html (cameraCalls84, cameraInspector84, alignButtons84, magnetic84, guiRender14, guiDecorate15)",
+      "test": "tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs; tests/beta2-gui-camera.cjs; tests/beta2-viewport.cjs; tests/beta2-gui.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev84-delta.json"
     },
     {
       "id": "ED-11",
@@ -856,11 +856,11 @@
       "acceptance": "Каждый редактор создаёт asset с проверяемым runtime эффектом; reopen и export не теряют параметры.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Общая история менеджера ресурсов, сохранение ID после удаления, записи и отмены, защита связей модели с текстурой. Проверены импорт, материалы, звук, рисование и открытие v3. История не охватывает переименование и все изменения расширений. Полная матрица editor → runtime → export остаётся открытой.",
+      "finding": "Камеры GUI проверены после сохранения проекта и экспорта. История ресурсов и защита связанных моделей в dev.82. Полная матрица остальных редакторов и единая отмена при переименовании ещё открыты.",
       "source": "index.html (reviseAssets82, replayAssets82, applyAssets82); engine/project-codec.cjs",
-      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs; tests/beta2-gui-camera.cjs",
       "acceptance_passed": false,
-      "verification": "verification/dev82-delta.json"
+      "verification": "verification/dev84-delta.json"
     },
     {
       "id": "SDK-01",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.83",
+  "build": "1.0.0-beta.2.dev.84",
   "counts": {
-    "partial": 10,
-    "verified": 68,
+    "partial": 9,
+    "verified": 69,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }
