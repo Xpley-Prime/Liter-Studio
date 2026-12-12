@@ -51,7 +51,29 @@ function renameLiteral(source,oldName,newName){
  let out='',start=0;
  for(let i=0;i<source.length;){
   const q=source[i++];
-  if(q==='#'){while(i<source.length&&source[i]!=='\n'&&source[i]!=='\r')i++;continue}
+  if(q==='#'){
+   // An editor-owned metadata line must change together with its generated
+   // code. Leave arbitrary comments (even those containing JSON) untouched.
+   const at=i-1;
+   let end=i;
+   while(end<source.length&&source[end]!=='\n'&&source[end]!=='\r')end++;
+   if((!at||source[at-1]==='\n')&&/^# (?:ДАННЫЕ (?:ШКАЛЫ )?|GUI )/.test(source.slice(at,at+24))){
+    const prevEnd=at-(source[at-2]==='\r'?2:1);
+    const prev=source.slice(source.lastIndexOf('\n',prevEnd-1)+1,prevEnd);
+    const prefix=prev==='# >>> ЛИТЕР УРОВЕНЬ'?'# ДАННЫЕ ':prev==='# НАЧАЛО ВИЗУАЛЬНОГО GUI'?'# GUI ':
+     /^# >>> ЛИТЕР ШКАЛА [\w-]+$/.test(prev)?'# ДАННЫЕ ШКАЛЫ ':null;
+    if(prefix&&source.startsWith(prefix,at)){
+     const pos=at+prefix.length,raw=source.slice(pos,end);
+     // Work on encoded literal tokens, never execute a block while renaming.
+     const next=raw.replace(/"(?:\\.|[^"\\])*"/g,(token,index)=>{
+      if(source[pos+index+token.length]===':')return token;
+      try{return JSON.parse(token)===oldName?JSON.stringify(newName):token}catch{return token}
+     });
+     if(next!==raw){out+=source.slice(start,pos)+next;start=end}
+    }
+   }
+   i=end;continue;
+  }
   if(q!=="'"&&q!=='"')continue;
   const from=i-1;
   let value='';

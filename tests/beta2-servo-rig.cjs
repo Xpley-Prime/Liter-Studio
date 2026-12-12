@@ -45,6 +45,23 @@ async function play(page){
    const canvas=model.locator('#modelCanvas');await canvas.scrollIntoViewIfNeeded();
    await model.locator('#rigBlendWeight46').fill('0');const one=await canvas.screenshot();
    await model.locator('#rigBlendWeight46').fill('1');const two=await canvas.screenshot();assert.ok(!one.equals(two),'blended model pose should move actual rendered geometry');
+   if(mode==='CPU'&&!process.argv.includes('--desktop')){
+    const download=p.waitForEvent('download');await model.locator('#modelExport89').click();
+    const file=JSON.parse(await fs.readFile(await (await download).path(),'utf8'));
+    const send=payload=>model.locator('#modelFile89').setInputFiles({name:'robot.model.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});
+    assert.ok(file.asset.rig.events.проверка.length>0);
+    const bad=structuredClone(file);bad.asset.rig.bones[0].parent=98;
+    await send(bad);
+    await p.waitForFunction(()=>document.getElementById('modelInfo').textContent.includes('Ошибка импорта'));
+    assert.equal(await p.evaluate(()=>md.bones[0].parent),-1);
+    file.asset.name='повтор.obj';await send(file);
+    await p.waitForFunction(()=>document.getElementById('modelName').value==='повтор.obj');
+    await model.locator('#modelUndo48').click();
+    assert.equal(await model.locator('#modelName').inputValue(),'сервопривод.obj');
+    await model.locator('#modelRedo48').click();
+    assert.equal(await model.locator('#modelName').inputValue(),'повтор.obj');
+    assert.deepEqual(await p.evaluate(()=>md.events.проверка),file.asset.rig.events.проверка);
+   }
    await model.locator('#modelName').fill('сервопривод-edit.obj');await model.locator('#modelSave').click();
    await p.waitForFunction(()=>LiterAssets.has('сервопривод-edit.obj'));
    if(mode==='CPU'){

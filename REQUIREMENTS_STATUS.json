@@ -854,13 +854,13 @@
       "title": "Согласованность редакторов",
       "requirement": "Единый undo/redo, сохранение, import/export, реальные инструменты вместо disabled placeholders; одинаковый дизайн, asset references с IDs, error recovery.",
       "acceptance": "Каждый редактор создаёт asset с проверяемым runtime эффектом; reopen и export не теряют параметры.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Добавлены отмена и повтор переименования с проверкой конфликтов, перенос ID и ссылок, история параметров и обмен настройками частиц. Проверены v3, потеря текстуры, история, игровая сцена и экспорт. Отдельная проверка каждого редактора с импортом и повторным экспортом ещё открыта.",
-      "source": "engine/source-edits.cjs, index.html (applyRename88, replayEffect88, applyAssets82)",
-      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs; tests/beta2-gui-camera.cjs; tests/beta2-effects-history.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev88-delta.json"
+      "finding": "Проверены создание, откат, сохранение, повторное открытие и использование ресурсов в играх для редакторов уровня, модели, текстур и UV, рельефа, звука, GUI, частиц, костей и шкалы. Общие сочетания клавиш вызывают собственные истории редакторов. Проверены ссылки и сохранение ID в v3, отказ от неверного импорта и конфликт скрипта. Внешние ресурсы в файлах обмена подключаются по имени.",
+      "source": "studio/workspace.js, studio/projects.js, studio/model.js, studio/timeline.js, engine/source-edits.cjs",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs; tests/beta2-gui-camera.cjs; tests/beta2-effects-history.cjs; tests/beta2-level-components.cjs; tests/beta2-model-materials.cjs; tests/beta2-pixel-workshop.cjs; tests/beta2-terrain.cjs; tests/beta2-audio-editor.cjs; tests/beta2-particle-forge.cjs; tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev89-delta.json"
     },
     {
       "id": "SDK-01",
@@ -1109,13 +1109,13 @@
       "title": "Модульная архитектура",
       "requirement": "Разделить parser/runtime/scheduler, engine subsystems, registry, IDE, export, native bridge; standalone HTML остаётся build artifact; стабилизировать handles, source maps и API boundaries.",
       "acceptance": "Сборка standalone из модулей, одинаковая семантика runtime, unit tests без IDE.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Парсер, runtime, часть планировщика, счётчик памяти и описания языка выделены в модули. Из общего исходника получены standalone HTML и Node без IDE. Сборка проверяет совпадение. Уже разделены физика, сеть и кодек проекта. Часть редакторов и движка, генераторы задач и реестр ещё связаны с основной реализацией. Выделены расчёт опоры и контактов, обработка литералов и генерация реестра.",
-      "source": "language/index.cjs; language/parser.cjs; language/runtime.cjs; language/scheduler.cjs; tools/embed-language.cjs; engine/rigid-simulation.mjs",
-      "test": "tools/embed-language.cjs --check; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tools/build-rigid.cjs --check; tools/embed-footprint.cjs; tools/command-registry.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev88-delta.json"
+      "finding": "Независимая сборка из оболочки, 16 исходных файлов интерфейса и движка, модулей языка и встроенных библиотек. Карта строк исходников Studio, проверка SHA-256, тесты языка, дескрипторов и геометрии без IDE. Сохранены общая область видимости классических скриптов и автономный экспорт.",
+      "source": "tools/standalone.cjs, studio/shell.html, studio/spatial.js, tools/studio-map.cjs, language/index.cjs, engine/command-registry.cjs, desktop/preload.cjs",
+      "test": "tools/embed-language.cjs --check; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tools/build-rigid.cjs --check; tools/embed-footprint.cjs; tools/command-registry.cjs; tests/beta2-standalone.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-physics-export.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev89-delta.json"
     },
     {
       "id": "ARC-03",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.88",
+  "build": "1.0.0-beta.2.dev.89",
   "counts": {
-    "partial": 6,
-    "verified": 72,
+    "partial": 4,
+    "verified": 74,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

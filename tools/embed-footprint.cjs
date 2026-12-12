@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
+const root=path.resolve(__dirname,'..'),file=require('./stage-path.cjs');
 const begin='/* LITER_FOOTPRINT_BEGIN */',end='/* LITER_FOOTPRINT_END */';
 const html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
 const code=require('esbuild').buildSync({entryPoints:[path.join(root,'engine/footprint.cjs')],bundle:true,format:'iife',globalName:'LiterFootprint',platform:'browser',minify:true,write:false}).outputFiles[0].text.trim();

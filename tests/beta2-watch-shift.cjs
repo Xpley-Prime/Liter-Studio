@@ -17,9 +17,30 @@ function listen(){
   }else{p=await browser.newPage({viewport:{width:1500,height:940}});await p.goto(pathToFileURL(path.resolve('index.html')).href)}
   await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
   const source=JSON.parse(await fs.readFile('EXAMPLES/WATCH_SHIFT.terproj','utf8'));
-  await p.evaluate(async q=>{await restoreProject(q);document.getElementById('timeline09').click()},source);
+  await p.evaluate(async q=>{await restoreProject(q);
+   const asset=LiterAssets.get('звонок.wav');
+   renameAsset(asset,'сигнал.wav');
+   document.getElementById('timeline09').click()},source);
   const timeline=p.locator('#timelineDialog09');
   assert.equal(await timeline.locator('#tlRows09 tr').count(),6);
+  assert.equal(await timeline.locator('#tlRows09 tr select').last().inputValue(),'сигнал.wav');
+  assert.equal(await p.evaluate(()=>code.value.includes('звонок.wav')),false);
+  if(!process.argv.includes('--desktop')){
+   const download=p.waitForEvent('download');await timeline.locator('#tlExport89').click();
+   const payload=JSON.parse(await fs.readFile(await (await download).path(),'utf8'));
+   const importFile=async obj=>timeline.locator('#tlFile89').setInputFiles({name:'clip.timeline.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(obj))});
+   await importFile({...payload,data:{...payload.data,duration:.01}});
+   await p.waitForFunction(()=>document.querySelector('#tlMsg09').textContent.includes('Ошибка импорта'));
+   assert.equal(await timeline.locator('#tlDuration09').inputValue(),String(payload.data.duration));
+   assert.ok(await timeline.locator('#tlUndo89').isDisabled());
+   await importFile({...payload,data:{...payload.data,speed:1.75}});
+   await p.waitForFunction(()=>document.querySelector('#tlSpeed42').value==='1.75');
+   await timeline.locator('#tlUndo89').click();
+   assert.equal(await timeline.locator('#tlSpeed42').inputValue(),String(payload.data.speed));
+   await p.keyboard.press('Control+y');
+   assert.equal(await timeline.locator('#tlSpeed42').inputValue(),'1.75');
+   await timeline.locator('#tlUndo89').click();
+  }
   const camera=timeline.locator('#tlRows09 tr').first();
   assert.equal(await camera.getByLabel('Исходящая кривая').inputValue(),'bezier');
   await camera.getByLabel('y2').fill('0.8');await camera.getByLabel('y2').press('Tab');
@@ -28,6 +49,9 @@ function listen(){
   assert.ok(await event.evaluate(el=>{let r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el}),'Timeline marker must be visible and hit-testable before dragging');
   await p.mouse.move(marker.x+marker.width/2,marker.y+marker.height/2);await p.mouse.down();
   await p.mouse.move(bar.x+bar.width*.44,marker.y+marker.height/2,{steps:4});await p.mouse.up();await p.waitForFunction(()=>Math.abs(tlRows09[4].time-1.1)<.02);
+  await timeline.locator('#tlUndo89').click();
+  assert.equal(await p.evaluate(()=>tlRows09[4].time),1);
+  await timeline.locator('#tlRedo89').click();
   await timeline.locator('#tlInsert09').click();
   await p.waitForFunction(()=>!document.getElementById('timelineDialog09').open);
   const project=await p.evaluate(()=>pack());

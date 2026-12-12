@@ -5,6 +5,12 @@ const {chromium}=require('playwright-core');
 const codec=require('../engine/project-codec.cjs');
 const source='# "wall.png"\r\nпиши "wall.png"\r\nпиши \'wall.png\'\nпиши "не wall.png"';
 assert.equal(codec.renameLiteral(source,'wall.png','new.png'),'# "wall.png"\r\nпиши "new.png"\r\nпиши \'new.png\'\nпиши "не wall.png"');
+for(const [marker,prefix] of [['>>> ЛИТЕР УРОВЕНЬ','ДАННЫЕ'],['НАЧАЛО ВИЗУАЛЬНОГО GUI','GUI'],['>>> ЛИТЕР ШКАЛА 012-3','ДАННЫЕ ШКАЛЫ']]){
+ const header='# '+marker+'\r\n# '+prefix+' ';
+ const line='[{"image":"wall.png","label":"wall.png!"}]';
+ assert.equal(codec.renameLiteral(header+line,'wall.png','new.png'),header+line.replace('"wall.png"','"new.png"'));
+ assert.equal(codec.renameLiteral('# Примечание\n# '+prefix+' '+line,'wall.png','new.png'),'# Примечание\n# '+prefix+' '+line);
+}
 (async()=>{
  const b=await chromium.launch({channel:process.env.LITER_CHANNEL||'msedge',args:['--disable-webgl']});
  try{
@@ -55,7 +61,7 @@ assert.equal(codec.renameLiteral(source,'wall.png','new.png'),'# "wall.png"\r\n�
   check(renamed,'new.png');
   await p.evaluate(()=>document.getElementById('assets').click());
   await p.locator('#assetUndo82').click();check(await disk(),'wall.png');
-  await p.locator('#assetRedo82').click();check(await disk(),'new.png');
+  await p.keyboard.press('Control+Shift+z');check(await disk(),'new.png');
   await p.locator('#assetClose').click();
   await p.locator('#particles44').click();assert.deepEqual((await read()).текстуры,['new.png']);
   await p.locator('#effectUndo88').click();assert.deepEqual(await read(),smoke);

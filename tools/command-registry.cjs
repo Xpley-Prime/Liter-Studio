@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),ts=require('typescript');
 const {chromium}=require('playwright-core');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
+const root=path.resolve(__dirname,'..'),file=require('./stage-path.cjs');
 const {registry}=require('../engine/command-registry.cjs');
 const version=require('../package.json').version;
 const manual={
@@ -142,7 +142,7 @@ async function run(){
   const src=registry.toString().replace(/\r\n/g,'\n');
   const body='const registry88='+src+';\nconst contracts88='+JSON.stringify(interfaces).replaceAll('<','\\u003c')+';';
   const next=html.slice(0,i+start.length)+'\n'+body+'\n'+html.slice(j);
-  const output=path.join(root,'verification','command-registry.json');
+  const output=process.argv.includes('--stage')?path.join(path.dirname(file),'command-registry.json'):path.join(root,'verification','command-registry.json');
   const data=JSON.stringify({version,argumentIndexBase:0,commands:generated,syntax:rows.filter(r=>r.category==='syntax')},null,2)+'\n';
   if(process.argv.includes('--check')){
    assert.ok(next===html,'Registry differs from runtime. Run node tools/command-registry.cjs');

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const esbuild=require('esbuild');
-const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
+const root=path.resolve(__dirname,'..'),file=require('./stage-path.cjs');
 const start='const Liter=(()=>{',end="if(typeof module!=='undefined')module.exports=Liter;";
 const html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
 const a=html.indexOf(start),b=html.indexOf(end,a);
