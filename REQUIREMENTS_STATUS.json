@@ -466,11 +466,11 @@
       "acceptance": "Bench 100/500/1000 объектов, 10 минут, сцены с частицами/terrain, после 20 перезапусков нет монотонной утечки.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Прогон на Radeon с аппаратным таймером, статические сцены 100–10000 объектов, 601.4 с рельефа с физикой и частицами, 20 перезапусков. По 6 буферов и 1 текстуре, куча после GC колебалась, итог +348204 байта. Проверены инстансинг, индекс, кэш, очередь 60 NPC и ограничение частоты вторичных камер. Дополнительные нагрузочные цели Beta 2 не входят в этот тест.",
-      "source": "index.html (LiterGpuTimer37, drawBase37, metrics20, grid22); EXAMPLES/STRESS_TERRAIN.ter",
-      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs; tests/beta2-footprint.cjs; tests/beta2-gui-camera.cjs; verification/hardware-dev87.json",
+      "finding": "Прогон на Radeon с аппаратным таймером, статические сцены 100–10000 объектов, 601.4 с рельефа с физикой и частицами, 20 перезапусков. По 6 буферов и 1 текстуре, куча после GC колебалась, итог +348204 байта. Проверены инстансинг, индекс, кэш, очередь 60 NPC и ограничение частоты вторичных камер. Дополнительные нагрузочные цели Beta 2 не входят в этот тест. В dev.92 расчёт поля зрения вынесен из цикла объектов. В 14 кадрах проверены пиксели и счётчики относительно dev.91.",
+      "source": "index.html (LiterGpuTimer37, drawBase37, metrics20, grid22); EXAMPLES/STRESS_TERRAIN.ter, studio/engine.js",
+      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs; tests/beta2-footprint.cjs; tests/beta2-gui-camera.cjs; verification/hardware-dev87.json; tests/beta2-camera-pass.cjs; verification/camera-comparison92.json",
       "acceptance_passed": true,
-      "verification": "verification/dev88-delta.json"
+      "verification": "verification/dev88-delta.json; verification/dev92-delta.json"
     },
     {
       "id": "ENG-14",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.91",
+  "build": "1.0.0-beta.2.dev.92",
   "counts": {
     "partial": 2,
     "verified": 76,

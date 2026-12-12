@@ -1,0 +1,22 @@
+{
+  "build": "1.0.0-beta.2.dev.92",
+  "parent": "33e97bccba96b332c6b357ce94eb51904641f848",
+  "indexLFsha256": "2a7a37b6d5ba552e835c2a24544f338f7a7f155936b8cb1753befdb776d1d7a5",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-camera-pass.cjs index.html previous91.html": "14 frames compared. Exact SHA-256 of RGBA, submitted objects, visible objects and triangle counts. 414 to 4 CSS dimension reads in this scene.",
+    "beta2-frustum-render.cjs": "CPU and WebGL: unchanged pixels, 400 culled, 4836 to 36 triangles submitted.",
+    "beta2-instancing.cjs": "Instanced vs individual rendering, transforms, colors, fog and fallback passed.",
+    "beta2-planar-gallery.cjs": "CPU and WebGL reflections and portals passed.",
+    "beta2-viewport.cjs, beta2-gui-camera.cjs, beta2-cargo-camera.cjs": "Independent scenes, live camera textures, transparency, exported HTML and camera controls passed.",
+    "beta2-terrain.cjs, beta2-gui-gestures.cjs": "Terrain and pointer cancellation passed.",
+    "beta2-backrooms.cjs --hardware": "External project not included. Radeon via D3D11, 4201 objects, two runs in Studio and two in HTML. Numeric reports in verification/camera-comparison92.json.",
+    "check:studio, beta2-api.cjs, command-registry.cjs --check": "Reproducible, names preserved, 566 commands, 75 executed examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

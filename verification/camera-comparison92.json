@@ -1,0 +1,178 @@
+{
+  "method": "Backrooms 1.3, same PC and Chrome D3D11 Radeon. Two independent starts for each build, 180 RAF intervals after walking, GPU timer sampled asynchronously. Studio then HTML. Background processes and player positions not locked, so FPS is indicative. Same fixture in all runs. No guaranteed speedup.",
+  "pixelParity": "7 poses per renderer (CPU, SwiftShader WebGL). SHA-256 RGBA and geometry counters matched.",
+  "layoutReads": {
+    "dev91": 414,
+    "dev92": 4
+  },
+  "dev91": {
+    "indexLFsha256": "29a235d2fb3445e476eb22bd0a93287249b1fca1732d2aad69980a887a9f768c",
+    "runs": [
+      [
+        {
+          "frames": 180,
+          "wallMs": 8625.099999999999,
+          "fps": 20.869323254223143,
+          "low1Fps": 13.333333333333334,
+          "frameP95Ms": 66.70000000000073,
+          "gpuSampledFrames": 150,
+          "gpuMedianMs": 1.0975,
+          "gpuP95Ms": 1.66741,
+          "buffer": [
+            800,
+            611
+          ],
+          "heapBytes": 81400000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 8.724599999999997
+        },
+        {
+          "frames": 180,
+          "wallMs": 9000.1,
+          "fps": 19.999777780246884,
+          "low1Fps": 12.626262626262582,
+          "frameP95Ms": 58.5,
+          "gpuSampledFrames": 164,
+          "gpuMedianMs": 12.5132,
+          "gpuP95Ms": 16.24867,
+          "buffer": [
+            800,
+            506
+          ],
+          "heapBytes": 103000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 9.414799999999993
+        }
+      ],
+      [
+        {
+          "frames": 180,
+          "wallMs": 4516.7,
+          "fps": 39.85210441251356,
+          "low1Fps": 24.038461538461327,
+          "frameP95Ms": 33.30000000000018,
+          "gpuSampledFrames": 132,
+          "gpuMedianMs": 1.14256,
+          "gpuP95Ms": 1.70035,
+          "buffer": [
+            800,
+            611
+          ],
+          "heapBytes": 64000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 5.108300000000002
+        },
+        {
+          "frames": 180,
+          "wallMs": 6866.800000000001,
+          "fps": 26.21308324110211,
+          "low1Fps": 14.981273408239803,
+          "frameP95Ms": 50,
+          "gpuSampledFrames": 153,
+          "gpuMedianMs": 9.56109,
+          "gpuP95Ms": 13.54528,
+          "buffer": [
+            800,
+            506
+          ],
+          "heapBytes": 68000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 7.583400000000005
+        }
+      ]
+    ]
+  },
+  "dev92": {
+    "indexLFsha256": "2a7a37b6d5ba552e835c2a24544f338f7a7f155936b8cb1753befdb776d1d7a5",
+    "runs": [
+      [
+        {
+          "frames": 180,
+          "wallMs": 3250,
+          "fps": 55.38461538461539,
+          "low1Fps": 34.24657534246597,
+          "frameP95Ms": 25.099999999999454,
+          "gpuSampledFrames": 138,
+          "gpuMedianMs": 1.16296,
+          "gpuP95Ms": 1.69096,
+          "buffer": [
+            800,
+            611
+          ],
+          "heapBytes": 148000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 3.7666999999999953
+        },
+        {
+          "frames": 180,
+          "wallMs": 5200.1,
+          "fps": 34.61471894771254,
+          "low1Fps": 18.46722068328698,
+          "frameP95Ms": 33.400000000001455,
+          "gpuSampledFrames": 153,
+          "gpuMedianMs": 9.25937,
+          "gpuP95Ms": 13.16482,
+          "buffer": [
+            800,
+            506
+          ],
+          "heapBytes": 116000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 5.858300000000004
+        }
+      ],
+      [
+        {
+          "frames": 180,
+          "wallMs": 4875.099999999999,
+          "fps": 36.922319542163244,
+          "low1Fps": 24.009603841536563,
+          "frameP95Ms": 33.399999999999636,
+          "gpuSampledFrames": 150,
+          "gpuMedianMs": 0.96224,
+          "gpuP95Ms": 1.58807,
+          "buffer": [
+            800,
+            611
+          ],
+          "heapBytes": 109000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 5.4919000000000056
+        },
+        {
+          "frames": 180,
+          "wallMs": 5025.199999999999,
+          "fps": 35.819469871845904,
+          "low1Fps": 21.786492374727626,
+          "frameP95Ms": 33.400000000000546,
+          "gpuSampledFrames": 160,
+          "gpuMedianMs": 7.91982,
+          "gpuP95Ms": 13.1822,
+          "buffer": [
+            800,
+            506
+          ],
+          "heapBytes": 123000000,
+          "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "objects": 4201,
+          "lights": 55,
+          "gameTime": 5.691600000000004
+        }
+      ]
+    ]
+  }
+}

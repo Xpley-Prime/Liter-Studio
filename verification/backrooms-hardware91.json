@@ -1,0 +1,44 @@
+{
+  "sha": "33e97bccba96b332c6b357ce94eb51904641f848",
+  "description": "Studio then HTML. After automated start + walking, 180 RAF intervals each, not a full playthrough.",
+  "reports": [
+    {
+      "frames": 180,
+      "wallMs": 8625.099999999999,
+      "fps": 20.869323254223143,
+      "low1Fps": 13.333333333333334,
+      "frameP95Ms": 66.70000000000073,
+      "gpuSampledFrames": 150,
+      "gpuMedianMs": 1.0975,
+      "gpuP95Ms": 1.66741,
+      "buffer": [
+        800,
+        611
+      ],
+      "heapBytes": 81400000,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "objects": 4201,
+      "lights": 55,
+      "gameTime": 8.724599999999997
+    },
+    {
+      "frames": 180,
+      "wallMs": 9000.1,
+      "fps": 19.999777780246884,
+      "low1Fps": 12.626262626262582,
+      "frameP95Ms": 58.5,
+      "gpuSampledFrames": 164,
+      "gpuMedianMs": 12.5132,
+      "gpuP95Ms": 16.24867,
+      "buffer": [
+        800,
+        506
+      ],
+      "heapBytes": 103000000,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "objects": 4201,
+      "lights": 55,
+      "gameTime": 9.414799999999993
+    }
+  ]
+}

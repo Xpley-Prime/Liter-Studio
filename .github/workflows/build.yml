@@ -69,6 +69,7 @@ jobs:
       - run: node tests/beta2-startup-budget.cjs
       - run: node tests/beta2-workspaces.cjs
       - run: node tests/beta2-frustum-render.cjs
+      - run: node tests/beta2-camera-pass.cjs
       - run: node tests/beta2-light-selection.cjs
       - run: node tests/beta2-voxel-game.cjs
       - run: node tests/beta2-object-pool.cjs
@@ -213,8 +214,17 @@ jobs:
           $target = Join-Path $env:RUNNER_TEMP 'LiterStudioInstallTest'
           if (Test-Path -LiteralPath $target) { throw 'Expected a clean installation directory' }
           ./tests/windows-associations.ps1 Prepare $target
+          $started = Get-Date
+          Get-FileHash -LiteralPath $setup[0].FullName -Algorithm SHA256 | Format-List
           $install = Start-Process -FilePath $setup[0].FullName -ArgumentList '/S', '/currentuser', '/LITER-FILE-TYPES', "/D=$target" -Wait -PassThru -WindowStyle Hidden
-          if ($install.ExitCode -ne 0) { throw "Installer exited with $($install.ExitCode)" }
+          if ($install.ExitCode -ne 0) {
+            # Collect crash information for this installer only. Keep the failed job red.
+            Start-Sleep -Seconds 3
+            Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;StartTime=$started} -ErrorAction SilentlyContinue |
+              Where-Object { $_.Message -like "*$($setup[0].Name)*" } |
+              Select-Object -First 2 -ExpandProperty Message
+            throw "Installer exited with $($install.ExitCode) (0x$($install.ExitCode.ToString('X8')))"
+          }
           $env:LITER_TEST_INSTALLED_EXE = Join-Path $target 'Liter Studio.exe'
           if (!(Test-Path -LiteralPath $env:LITER_TEST_INSTALLED_EXE -PathType Leaf)) { throw 'Installed EXE missing' }
           ./tests/windows-associations.ps1 Installed $target
