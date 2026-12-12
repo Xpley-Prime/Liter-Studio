@@ -53,6 +53,10 @@ test('BUG-005: world transactions, request deduplication, legacy peer and event 
   const event={type:'event',name:'bell',request:3,data:{on:true}};a.send(event);await sleep(125);a.send(event);await sleep(150);
   const last=a.inbox.filter(m=>m.type==='snapshot').at(-1);assert.equal(last.variables.n,2);assert.equal(last.entities[0].x,1);assert.equal(last.entities[0].pose.visible,false);
   const events=g.inbox.filter(m=>m.type==='event');assert.equal(events.length,1);assert.equal(events[0].serial,1);
+  for(let i=4;i<=7;i++)a.send({...event,request:i});
+  await a.wait(m=>m.code==='rejected'&&m.message.includes('частое событие'));
+  await g.wait(m=>m.type==='event'&&m.serial===4);
+  assert.equal(g.inbox.filter(m=>m.type==='event').length,4);
   let emitted=0;const {Client}=require('../engine/net-client.cjs'),c=new Client({WebSocketImpl:WS,emit:t=>{if(t==='event')emitted++}});
   c._message(events[0]);c._message(events[0]);assert.equal(emitted,1);
  }finally{a?.close();g?.close();await h.close(q.lease)}

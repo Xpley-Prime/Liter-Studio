@@ -64,6 +64,7 @@ jobs:
       - run: node tests/beta2-startup-budget.cjs
       - run: node tests/beta2-workspaces.cjs
       - run: node tests/beta2-frustum-render.cjs
+      - run: node tests/beta2-light-selection.cjs
       - run: node tests/beta2-voxel-game.cjs
       - run: node tests/beta2-object-pool.cjs
       - run: node tests/beta2-scene-assets.cjs
@@ -99,6 +100,7 @@ jobs:
       - run: node tests/beta2-particle-forge.cjs
       - run: node tests/beta2-planar-gallery.cjs
       - run: node tests/beta2-servo-rig.cjs
+      - run: node tests/beta2-rig-replay.cjs
       - run: node tests/beta2-nested-stage.cjs
       - run: node tests/beta2-level-components.cjs
       - run: node tests/beta2-model-topology.cjs

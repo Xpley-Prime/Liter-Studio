@@ -361,11 +361,11 @@
       "acceptance": "Сравнить сохранённые сцены 0.9, включить/отключить эффекты, fallback CPU/WebGL без падения.",
       "status": "partial",
       "priority": "P1",
-      "finding": "Исправлены проверенные UV куба и непрозрачный OBJ-шов; прозрачность/сортировка требуют отдельных тестов.",
+      "finding": "Исправлены проверенные UV куба и непрозрачный OBJ-шов; прозрачность/сортировка требуют отдельных тестов. Воспроизведены и исправлены пропадание света в центре большой стены и вытеснение лампы прожекторами, смотрящими в противоположную сторону. Ограничение в 4 источника на объект остаётся.",
       "source": "index.html:405",
-      "test": "tests/beta2-uv.cjs",
+      "test": "tests/beta2-uv.cjs; tests/beta2-light-selection.cjs; tests/beta2-backrooms.cjs",
       "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "verification": "Частичная автоматизированная проверка; не полная приёмка; verification/dev76-delta.json"
     },
     {
       "id": "ENG-07",
@@ -378,9 +378,9 @@
       "priority": "P1",
       "finding": "Плавный переход ходьба→Blend Tree→бег с движением модели; независимый слой атаки, маска и однократное событие. Две модели с одним ресурсом имеют разные позы; reverse, IK, root motion и HTML проверены.",
       "source": "index.html (updateAnimator46, rigMatrices46, weightedSkin46, ikPose46)",
-      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs",
+      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs; tests/beta2-rig-replay.cjs",
       "acceptance_passed": true,
-      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт."
+      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт.; verification/dev76-delta.json"
     },
     {
       "id": "ENG-08",
@@ -419,13 +419,13 @@
       "title": "Мобильный ввод",
       "requirement": "Мультитач, независимые джойстик/обзор/кнопки, pointer capture, touch-action только для игры, responsive GUI и safe area; запрет выделения игрового текста.",
       "acceptance": "Два пальца одновременно двигают и вращают камеру; кнопка не выделяет текст; landscape и portrait.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Optional real positionable analog joystick and old arrow controls, independent touch pointer capture for movement/look/action, true analog FPS speed, safe-area positioning and text selection suppression. Actual exported HTML using CDP touch input 900×600 and 390×844: two simultaneous touch points moved/rotated camera; three touch points joystick+look+E, speed 2.05→4.00, cancel released action and zero axis. Emulation not physical Android/iOS; physical device acceptance remains.",
-      "source": "index.html (stickSettings65, stickCoords65, actionStrength65, touchLook10, applyControls); engine/input-state.cjs",
-      "test": "tests/beta2-input-devices.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev65-delta.json; INPUT_DEV.md"
+      "finding": "Критерии ввода пройдены в реальном HTML-экспорте при эмуляции касаний через Chromium CDP в двух ориентациях. Джойстик, обзор, кнопка одновременно, отмена и отсутствие выделения. На Android API 35 в эмуляторе отдельно проверены APK и нажатия. Физических устройств не было.",
+      "source": "index.html (touchLook10, stickStart65, touchStick65, game-only)",
+      "test": "tests/beta2-input-devices.cjs; tests/beta2-native-android.py",
+      "acceptance_passed": true,
+      "verification": "verification/dev76-delta.json"
     },
     {
       "id": "ENG-11",
@@ -483,9 +483,9 @@
       "priority": "P1",
       "finding": "Исходный критерий повторно пройден. Отдельный сервер, два процесса Studio/HTML, LAN с экспортированным desktop runtime, действия, возврат, поздний вход, создание и удаление, общие переменные и отклонение запрещённых изменений. Отдельная проверка внешнего аддона Liter Sync остаётся открытой.",
       "source": "server/liter-server.cjs, engine/net-protocol.cjs, engine/net-client.cjs, index.html (networkFrame57)",
-      "test": "tests/beta2-room-host.cjs; tests/beta2-net-protocol.cjs; tests/beta2-network.cjs; tests/beta2-lan-world.cjs; tests/beta2-room-game.cjs",
+      "test": "tests/beta2-room-host.cjs; tests/beta2-net-protocol.cjs; tests/beta2-network.cjs; tests/beta2-lan-world.cjs; tests/beta2-room-game.cjs; tests/beta2-backrooms-lan.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev75-delta.json"
+      "verification": "verification/dev75-delta.json; verification/dev76-delta.json"
     },
     {
       "id": "ENG-15",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.75",
+  "build": "1.0.0-beta.2.dev.76",
   "counts": {
-    "partial": 22,
-    "verified": 56,
+    "partial": 21,
+    "verified": 57,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

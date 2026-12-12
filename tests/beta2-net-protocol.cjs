@@ -32,3 +32,10 @@ test('actual loopback handshake token, room isolation, trusted hooks, expiry and
  }finally{for(let p of peers)if(p.ws.readyState!==WS.CLOSED)p.ws.terminate();await server.close()}
 });
 
+
+test('typed events admit empty optional text content, not control characters or empty chat',()=>{
+ const schema={fields:{msg:'string'}};
+ assert.equal(P.eventData(schema,{msg:''}).msg,'');
+ for(const msg of [null,5,'\x00','a'.repeat(257)])assert.throws(()=>P.eventData(schema,{msg}));
+ assert.throws(()=>P.clientMessage({type:'chat',text:''}));
+});

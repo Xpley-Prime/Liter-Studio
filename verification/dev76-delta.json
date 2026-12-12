@@ -1,0 +1,25 @@
+{
+  "build": "1.0.0-beta.2.dev.76",
+  "parent": "745f27a19c4c38b7abc25d398e98742f23107808",
+  "indexLFsha256": "952e26509e6fd83cb06874fb48260854ac29b4b81b584b2bb45f85999dad5982",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-backrooms.cjs": "Private v3 via file input, real single player start and walking in Studio and exported HTML. 4201 objects, 55 lamps. Chromium SwiftShader.",
+    "beta2-backrooms-lan.cjs": "Studio + exported Electron kit, LAN on same PC. Host W to guest target 738ms, independent guest camera, walk avatar, world state, level_state delivered, zero protocol errors. Original asset not included.",
+    "beta2-light-selection.cjs": "WebGL red channel samples dark/large/small/away/toward [8,8,58,8,8] before, [8,90,90,90,255] after",
+    "beta2-frustum-render.cjs": "CPU and WebGL pixel equivalence, 4836 to 36 triangles",
+    "beta2-uv.cjs": "CPU and WebGL 0 seam pixels",
+    "beta2-engine-init-fallback.cjs": "forced GL failure and CPU input/pixels",
+    "beta2-net-protocol.cjs + beta2-room-host.cjs": "7/7 real socket and unit tests including burst, empty string and duplicate delivery",
+    "beta2-rig-replay.cjs": "previously lost gesture layer. Now Studio restart twice + exported HTML, attachment and replay pass",
+    "beta2-hierarchy-browser.cjs": "parent transform, bone bind and restore",
+    "beta2-servo-rig.cjs --desktop": "Studio, Chrome, HTML Animator layers, model editor weights, IK and blending",
+    "beta2-input-devices.cjs": "CDP touch 900x600 and 390x844, joystick 2.05 to 4, cancel and selection"
+  },
+  "counts": {
+    "partial": 21,
+    "verified": 57,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

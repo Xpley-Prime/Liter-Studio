@@ -42,7 +42,7 @@ function config(raw={}){
 }
 function inside(p,b){return ['x','y','z'].every(k=>bounded(p[k],b['min'+k.toUpperCase()],b['max'+k.toUpperCase()]))}
 function clampPoint(p,b){for(let k of ['x','y','z'])p[k]=Math.max(b['min'+k.toUpperCase()],Math.min(b['max'+k.toUpperCase()],p[k]))}
-function eventData(schema,payload){checkFields(payload,Object.keys(schema.fields));for(let [k,t] of Object.entries(schema.fields))if(typeof payload[k]!==t||t==='string'&&!textOk(payload[k],256)||t==='number'&&!bounded(payload[k],-1e6,1e6))throw Error('Сеть: неверное поле события '+k);return data(payload,{max:2048,nodes:64})}
+function eventData(schema,payload){checkFields(payload,Object.keys(schema.fields));for(let [k,t] of Object.entries(schema.fields))if(typeof payload[k]!==t||t==='string'&&payload[k]!==''&&!textOk(payload[k],256)||t==='number'&&!bounded(payload[k],-1e6,1e6))throw Error('Сеть: неверное поле события '+k);return data(payload,{max:2048,nodes:64})}
 function pose(v){
  checkFields(v,['pitch','roll','width','height','depth','visible']);
  if(typeof v.visible!=='boolean'||!['width','height','depth'].every(k=>bounded(v[k],.001,10000))||!['pitch','roll'].every(k=>bounded(v[k],-360,360)))throw Error('Сеть: неверный размер, угол или видимость');
