@@ -850,7 +850,7 @@ function visible(o){if(options.projection45?.skip.has(o))return false;if(!o.ви
 add('качание','качание(амплитуда, частота)','Покачивание камеры при ходьбе; не влияет на физику.',(a=.045,f=10)=>{bob={a:clamp(num(a),0,1),f:clamp(num(f),0,40)}});add('тряска','тряска(сила, секунды)','Временная тряска камеры.',(a=.15,t=.5)=>shake={a:clamp(num(a),0,3),start:elapsed,t:clamp(num(t),.01,30)});
 function viewFX(draw){let y=cam.у,x=cam.х,p=cam.поворот;if(player&&player.ground&&!menu&&!modalInput33()&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].some(k=>keys.has(k)))cam.у+=Math.sin(elapsed*bob.f)*bob.a;if(shake){let s=1-(elapsed-shake.start)/shake.t;if(s>0){cam.х+=Math.sin(elapsed*97)*shake.a*s;cam.у+=Math.cos(elapsed*83)*shake.a*s;cam.поворот+=Math.sin(elapsed*67)*shake.a*5*s}else shake=null}try{draw()}finally{cam.х=x;cam.у=y;cam.поворот=p}}
 function widget(n,t,x,y,w,h,kind,c){n=String(n);let o={имя:n,тип:kind,текст:String(t),х:clamp(num(x),0,100),у:clamp(num(y),0,100),ширина:clamp(num(w),1,100),высота:clamp(num(h),1,100),цвет:String(c),видимый:true,значение:1,размер:18,родитель:'',единицы:'%',layout:'absolute',якорьХ:0,якорьУ:0,пивотХ:0,пивотУ:0,слой:0,прозрачность:1,прокрутка:false,обрезка:true,сквозной:false,отключен:false,ввод:false,перетаскивать:false,принимать:false,поглощать:true,ретро:true,фильтр:'nearest',промежуток:0,отступ:0,столбцы:2};color(c);widgets.set(n,o);uiDirty=true;return o}
-add('гуи_текст','гуи_текст(имя, текст, х, у, ширина, высота, цвет)','Текст в процентах экрана.',(n,t,x=3,y=5,w=40,h=10,c='#ffffff')=>widget(n,t,x,y,w,h,'текст',c));add('гуи_кнопка','гуи_кнопка(имя, текст, х, у, ширина, высота, цвет)','Кнопка; событие при "гуи:имя".',(n,t,x=30,y=40,w=40,h=12,c='#405348')=>widget(n,t,x,y,w,h,'кнопка',c));add('гуи_панель','гуи_панель(имя, х, у, ширина, высота, цвет)','Цветная панель.',(n,x=20,y=20,w=60,h=60,c='#22282c')=>widget(n,'',x,y,w,h,'панель',c));add('гуи_полоса','гуи_полоса(имя, х, у, ширина, высота, цвет)','Полоса заполнения, свойство значение от 0 до 1.',(n,x=3,y=3,w=30,h=4,c='#6ab46a')=>widget(n,'',x,y,w,h,'полоса',c));add('гуи_картинка','гуи_картинка(имя, файл, х, у, ширина, высота)','Картинка из ресурсов.',(n,f,x=10,y=10,w=30,h=30)=>{asset(f,'image');return widget(n,f,x,y,w,h,'картинка','#ffffff')});add('гуи','гуи(имя)','Получить виджет для изменения его свойств.',n=>{let o=widgets.get(String(n));if(!o)throw Error('Нет GUI: '+n);return o});add('гуи_удали','гуи_удали(имя)','Удалить виджет.',n=>{n=String(n);let remove=new Set([n]);for(let changed=true;changed;){changed=false;for(let [k,o] of widgets)if(remove.has(o.родитель)&&!remove.has(k)){remove.add(k);changed=true}}if(guiDrag12&&remove.has(guiDrag12.name))guiCancel12();for(const o of widgets.values())if(remove.has(o.вкладки)){delete o.вкладки;delete o.страница}for(let k of remove){disposeViewport12(k);widgets.delete(k);for(let event of guiEvents12.keys())if(event===k||event.startsWith(k+':'))guiEvents12.delete(event)}uiDirty=true});add('меню','меню(да/нет)','Освободить мышь и остановить управление игроком (не игровую логику).',v=>{menu=!!v;input65.reset();resetStick65();mouse.x=mouse.y=0;if(menu&&document.pointerLockElement===canvas)document.exitPointerLock();if(!menu&&!modalInput33())restorePointer12(canvas)});
+add('гуи_текст','гуи_текст(имя, текст, х, у, ширина, высота, цвет)','Текст в процентах экрана.',(n,t,x=3,y=5,w=40,h=10,c='#ffffff')=>widget(n,t,x,y,w,h,'текст',c));add('гуи_кнопка','гуи_кнопка(имя, текст, х, у, ширина, высота, цвет)','Кнопка; событие при "гуи:имя".',(n,t,x=30,y=40,w=40,h=12,c='#405348')=>widget(n,t,x,y,w,h,'кнопка',c));add('гуи_панель','гуи_панель(имя, х, у, ширина, высота, цвет)','Цветная панель.',(n,x=20,y=20,w=60,h=60,c='#22282c')=>widget(n,'',x,y,w,h,'панель',c));add('гуи_полоса','гуи_полоса(имя, х, у, ширина, высота, цвет)','Полоса заполнения, свойство значение от 0 до 1.',(n,x=3,y=3,w=30,h=4,c='#6ab46a')=>widget(n,'',x,y,w,h,'полоса',c));add('гуи_картинка','гуи_картинка(имя, файл, х, у, ширина, высота)','Картинка из ресурсов.',(n,f,x=10,y=10,w=30,h=30)=>{asset(f,'image');return widget(n,f,x,y,w,h,'картинка','#ffffff')});add('гуи','гуи(имя)','Получить виджет для изменения его свойств.',n=>{let o=widgets.get(String(n));if(!o)throw Error('Нет GUI: '+n);return o});add('гуи_удали','гуи_удали(имя)','Удалить виджет.',n=>{n=String(n);let remove=new Set([n]);for(let changed=true;changed;){changed=false;for(let [k,o] of widgets)if(remove.has(o.родитель)&&!remove.has(k)){remove.add(k);changed=true}}for(const [id,g] of guiGestures19)if(remove.has(g.name)||(id===guiDrag12?.id&&remove.has(guiDrag12.name)))cancelPointer91(id,'removed');for(const o of widgets.values())if(remove.has(o.вкладки)){delete o.вкладки;delete o.страница}for(let k of remove){disposeViewport12(k);widgets.delete(k);for(let event of guiEvents12.keys())if(event===k||event.startsWith(k+':'))guiEvents12.delete(event)}uiDirty=true});add('меню','меню(да/нет)','Освободить мышь и остановить управление игроком (не игровую логику).',v=>{menu=!!v;input65.reset();resetStick65();mouse.x=mouse.y=0;if(menu&&document.pointerLockElement===canvas)document.exitPointerLock();if(!menu&&!modalInput33())restorePointer12(canvas)});
 // Beta2 GUI hierarchy and pointer events. Widget state stays in the public model.
 const guiViewports12=new Map();
 function viewAPI41(child,valid){
@@ -1288,6 +1288,7 @@ function showWindow33(win){
  if(win.o.отключен)throw Error('Окно отключено');
  win.o.видимый=true;
  if(win.modal&&!modalInput33()){
+  guiCancel12('modal');
   restoreLock33=document.pointerLockElement===canvas;
   if(restoreLock33)document.exitPointerLock();
   input65.reset();resetStick65();mouse.x=mouse.y=0;
@@ -1564,16 +1565,16 @@ function guiStyles15(e,o){const rgb=v=>'rgb('+color(v).map(x=>Math.round(x*255))
 }
 function guiScreen15(){if(!uiLayer)return;let r=hud.parentElement.getBoundingClientRect();guiScale15=1;if(guiResolution15){let [w,h]=guiResolution15;guiScale15=Math.min(r.width/w,r.height/h);Object.assign(uiLayer.style,{inset:'auto',left:(r.width-w*guiScale15)/2+'px',top:(r.height-h*guiScale15)/2+'px',width:w+'px',height:h+'px',transform:`scale(${guiScale15})`,transformOrigin:'0 0'})}else Object.assign(uiLayer.style,{inset:'0',width:'',height:'',transform:''})}
 
-const guiEvents12=new Map();let guiDrag12=null;const guiGestures19=new Map(),guiListeners19=new AbortController();
+const guiEvents12=new Map();let guiDrag12=null;const guiGestures19=new Map(),guiUps91=new WeakSet(),guiListeners19=new AbortController();
 window.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&tooltip32)hideTooltip32()},{signal:guiListeners19.signal});
 window.addEventListener('pointerdown',ev=>{if(contextMenu33&&!contextMenu33.node.contains(ev.target))closeContext33(false)},{capture:true,signal:guiListeners19.signal});
 window.addEventListener('blur',()=>closeContext33(false),{signal:guiListeners19.signal});
 window.addEventListener('blur',hideTooltip32,{signal:guiListeners19.signal});
-window.addEventListener('pointerup',ev=>{let gesture=guiGestures19.get(ev.pointerId);if(!gesture)return;let target=ev.target?.closest?.('[data-widget]');if(target&&uiLayer?.contains(target))return;guiGestures19.delete(ev.pointerId);if(guiDrag12?.id===ev.pointerId)guiCancel12();else if(widgets.has(gesture.name))guiEmit12(gesture.name,'cancel',ev,{причина:'outside'})},{capture:true,signal:guiListeners19.signal});
+window.addEventListener('pointerup',ev=>{let gesture=guiGestures19.get(ev.pointerId);if(!gesture)return;let target=ev.target?.closest?.('[data-widget]');if(target&&uiLayer?.contains(target))return;gesture.last=ev;cancelPointer91(ev.pointerId,'outside')},{capture:true,signal:guiListeners19.signal});
 window.addEventListener('blur',()=>guiCancel12('blur'),{signal:guiListeners19.signal});
 function guiGet12(n){let o=widgets.get(String(n));if(!o)throw Error('Нет GUI: '+n);return o}
 function guiNode12(n){return guiNodes32.get(String(n))}
-function guiEmit12(n,type,ev,extra={}){let e=guiNode12(n),r=e?.getBoundingClientRect()||{left:0,top:0};let data={тип:type,имя:n,х:(ev.clientX??r.left)-r.left,у:(ev.clientY??r.top)-r.top,экран_х:ev.clientX??0,экран_у:ev.clientY??0,кнопка:ev.button??0,кнопки:ev.buttons??0,shift:!!ev.shiftKey,ctrl:!!ev.ctrlKey,alt:!!ev.alt,указатель:ev.pointerId||0,тип_указателя:ev.pointerType||'mouse',...extra};if(guiQueue15.length>=1024)guiQueue15.shift();guiQueue15.push({...data});guiEvents12.set(n+':'+type,data);guiEvents12.set(n,data);pressed.add('гуи:'+n+':'+type)}
+function guiEmit12(n,type,ev,extra={}){let e=guiNode12(n),r=e?.getBoundingClientRect()||{left:0,top:0};let data={тип:type,имя:n,х:(ev.clientX??r.left)-r.left,у:(ev.clientY??r.top)-r.top,экран_х:ev.clientX??0,экран_у:ev.clientY??0,кнопка:ev.button??0,кнопки:ev.buttons??0,shift:!!ev.shiftKey,ctrl:!!ev.ctrlKey,alt:!!ev.altKey,указатель:ev.pointerId||0,тип_указателя:ev.pointerType||'mouse',...extra};if(guiQueue15.length>=1024)guiQueue15.shift();guiQueue15.push({...data});guiEvents12.set(n+':'+type,data);guiEvents12.set(n,data);pressed.add('гуи:'+n+':'+type)}
 add('гуи_контейнер','гуи_контейнер(имя, х, у, ширина, высота, layout)','Контейнер: absolute, row, column или grid. Координаты в процентах.',(n,x=0,y=0,w=100,h=100,layout='absolute')=>{if(!['absolute','row','column','grid'].includes(layout))throw Error('Неизвестный layout');let o=widget(n,'',x,y,w,h,'панель','#22282c');o.layout=layout;o.промежуток=0;o.отступ=0;o.столбцы=2;return o});
 add('гуи_родитель','гуи_родитель(имя, родитель)','Назначить контейнер; пустая строка — корень. Циклы запрещены.',(n,parent='')=>{let o=guiGet12(n);parent=String(parent);if(parent){if(windows33.get(o.имя)?.o===o)throw Error('Игровое окно должно оставаться в корне GUI');let p=guiGet12(parent);if(p.тип!=='панель')throw Error('Родитель GUI должен быть контейнером или панелью');let depth=0;for(let q=p;q;q=q.родитель?guiGet12(q.родитель):null){if(q===o)throw Error('Цикл GUI');if(++depth>32)throw Error('Иерархия GUI глубже 32')}}o.родитель=parent;return o});
 add('гуи_единицы','гуи_единицы(имя, единицы)','Единицы позиции и размера: px или %. Значения не пересчитываются.',(n,unit='%')=>{if(!['px','%'].includes(unit))throw Error('Единицы GUI: px или %');guiGet12(n).единицы=unit});
@@ -1582,14 +1583,58 @@ add('гуи_перетаскивание','гуи_перетаскивание(�
 add('гуи_касание','гуи_касание(имя, режим)','Поведение сенсорного ввода: auto, none, pan-x, pan-y. none разрешает собственные жесты без прокрутки браузером.',(n,mode='auto')=>{if(!['auto','none','pan-x','pan-y'].includes(mode))throw Error('Неизвестный режим касания');guiGet12(n).касание=mode});
 add('гуи_событие','гуи_событие(имя, тип)','Последнее событие виджета или выбранного типа; координаты в CSS-пикселях, кнопки и модификаторы. Пусто, если события не было.',(n,type='')=>guiEvents12.get(String(n)+(type?':'+String(type):''))||null);
 add('гуи_границы','гуи_границы(имя)','Фактические экранные границы после рендера в CSS-пикселях.',n=>{guiGet12(n);let r=guiNode12(n)?.getBoundingClientRect();return r?{х:r.left,у:r.top,ширина:r.width,высота:r.height}:null});
-function guiCancel12(reason='cancel'){let d=guiDrag12;for(let [id,g] of guiGestures19)if(id!==d?.id&&widgets.has(g.name))guiEmit12(g.name,'cancel',g.last,{причина:reason});guiGestures19.clear();if(!d)return;guiDrag12=null;let o=widgets.get(d.name);if(o){o.х=d.x;o.у=d.y;guiEmit12(d.name,'cancel',d.last,{причина:reason})}try{d.node.releasePointerCapture(d.id)}catch{}}
+function cancelPointer91(id,reason){
+ const gesture=guiGestures19.get(id);
+ guiGestures19.delete(id);
+ if(guiDrag12?.id!==id){
+  if(gesture&&widgets.has(gesture.name))guiEmit12(gesture.name,'cancel',gesture.last,{причина:reason});
+  return;
+ }
+ const d=guiDrag12;guiDrag12=null;
+ const o=widgets.get(d.name);
+ if(d.target&&widgets.has(d.target))guiEmit12(d.target,'dragleave',d.last,{источник:d.name});
+ if(o){o.х=d.x;o.у=d.y;guiEmit12(d.name,'cancel',d.last,{причина:reason})}
+ if(d.node.hasPointerCapture(d.id))d.node.releasePointerCapture(d.id);
+}
+function guiCancel12(reason='cancel'){
+ for(const id of guiGestures19.keys())cancelPointer91(id,reason);
+ if(guiDrag12)cancelPointer91(guiDrag12.id,reason);
+}
+// Ignore the entire moving subtree. A label inside a slot may handle
+// ordinary clicks while the slot itself accepts drops.
+function dropTarget91(d,ev){
+ const first=document.elementsFromPoint(ev.clientX,ev.clientY).find(el=>!d.node.contains(el));
+ let node=first?.closest('[data-widget]');
+ while(node&&uiLayer?.contains(node)){
+  const name=node.dataset.widget,o=widgets.get(name);
+  if(!o||o.отключен||!o.видимый)return null;
+  if(o.принимать&&!o.сквозной)return name;
+  node=node.parentElement?.closest('[data-widget]');
+ }
+ return null;
+}
+function updateDrop91(d,ev){
+ const target=dropTarget91(d,ev);
+ if(target===d.target)return;
+ if(d.target&&widgets.has(d.target))guiEmit12(d.target,'dragleave',ev,{источник:d.name});
+ if(target)guiEmit12(target,'dragenter',ev,{источник:d.name});
+ d.target=target;
+}
 add('гуи_отмени_перетаскивание','гуи_отмени_перетаскивание(причина?)','Отменить drag и вернуть исходное положение.',guiCancel12);
 function guiBind12(e,n){if(e.dataset.pointer12)return;e.dataset.pointer12='1';
  const stop=ev=>{if(guiGet12(n).поглощать!==false)ev.stopPropagation()};
  e.addEventListener('pointerdown',ev=>{let o=guiGet12(n);if(o.отключен)return;stop(ev);if(!guiGestures19.has(ev.pointerId))guiGestures19.set(ev.pointerId,{name:n,last:ev,hover:n});guiEmit12(n,'down',ev);if(!o.перетаскивать||ev.button!==0||guiDrag12)return;ev.preventDefault();e.setPointerCapture(ev.pointerId);guiDrag12={name:n,node:e,id:ev.pointerId,x:o.х,y:o.у,sx:ev.clientX,sy:ev.clientY,last:ev,target:null};guiEmit12(n,'dragstart',ev)});
- e.addEventListener('pointermove',ev=>{let o=guiGet12(n);let gesture=guiGestures19.get(ev.pointerId);if(gesture){gesture.last=ev;if(ev.pointerType==='touch'&&!guiDrag12){let hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-widget]'),target=hit&&uiLayer?.contains(hit)?hit.dataset.widget:null;if(target!==gesture.hover){if(gesture.hover)guiEmit12(gesture.hover,'leave',ev);if(target)guiEmit12(target,'enter',ev);gesture.hover=target}}}guiEmit12(n,'move',ev);let d=guiDrag12;if(!d||d.name!==n||d.id!==ev.pointerId)return;stop(ev);d.last=ev;let r=e.parentElement.getBoundingClientRect(),unit=o.единицы||'%';o.х=d.x+(ev.clientX-d.sx)*(unit==='px'?1/guiScale15:100/Math.max(1,r.width));o.у=d.y+(ev.clientY-d.sy)*(unit==='px'?1/guiScale15:100/Math.max(1,r.height));let old=e.style.pointerEvents;e.style.pointerEvents='none';let hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-widget]');e.style.pointerEvents=old;let target=hit&&uiLayer.contains(hit)&&widgets.get(hit.dataset.widget)?.принимать?hit.dataset.widget:null;if(target===n)target=null;if(target!==d.target){if(d.target)guiEmit12(d.target,'dragleave',ev,{источник:n});if(target)guiEmit12(target,'dragenter',ev,{источник:n});d.target=target}guiEmit12(n,'drag',ev)});
- e.addEventListener('pointerup',ev=>{stop(ev);guiGestures19.delete(ev.pointerId);if(ev.pointerType==='touch'&&!guiDrag12){let hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-widget]'),target=hit&&uiLayer?.contains(hit)?hit.dataset.widget:null;guiEmit12(target||n,target?'up':'cancel',ev)}else guiEmit12(n,'up',ev);let d=guiDrag12;if(!d||d.name!==n||d.id!==ev.pointerId)return;guiDrag12=null;if(d.target)guiEmit12(d.target,'drop',ev,{источник:n});guiEmit12(n,'dragend',ev,{цель:d.target||''});try{e.releasePointerCapture(ev.pointerId)}catch{}});
- for(let type of ['pointercancel','lostpointercapture'])e.addEventListener(type,ev=>{if(guiDrag12?.name===n||guiGestures19.has(ev.pointerId))guiCancel12(type)});
+ e.addEventListener('pointermove',ev=>{let o=guiGet12(n);let gesture=guiGestures19.get(ev.pointerId);if(gesture){gesture.last=ev;if(ev.pointerType==='touch'&&guiDrag12?.id!==ev.pointerId){let hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-widget]'),target=hit&&uiLayer?.contains(hit)?hit.dataset.widget:null;if(target!==gesture.hover){if(gesture.hover)guiEmit12(gesture.hover,'leave',ev);if(target)guiEmit12(target,'enter',ev);gesture.hover=target}}}guiEmit12(n,'move',ev);let d=guiDrag12;if(!d||d.name!==n||d.id!==ev.pointerId)return;stop(ev);d.last=ev;let r=e.parentElement.getBoundingClientRect(),unit=o.единицы||'%';o.х=d.x+(ev.clientX-d.sx)*(unit==='px'?1/guiScale15:100/Math.max(1,r.width));o.у=d.y+(ev.clientY-d.sy)*(unit==='px'?1/guiScale15:100/Math.max(1,r.height));updateDrop91(d,ev);guiEmit12(n,'drag',ev)});
+ e.addEventListener('pointerup',ev=>{
+  stop(ev);
+  // A cancelled gesture may still receive a physical release. Preserve
+  // bubbling to parents for legitimate releases from a child control.
+  if(!guiGestures19.delete(ev.pointerId)&&!guiUps91.has(ev))return;
+  guiUps91.add(ev);
+  if(ev.pointerType==='touch'&&guiDrag12?.id!==ev.pointerId){let hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-widget]'),target=hit&&uiLayer?.contains(hit)?hit.dataset.widget:null;guiEmit12(target||n,target?'up':'cancel',ev)}else guiEmit12(n,'up',ev);let d=guiDrag12;if(!d||d.name!==n||d.id!==ev.pointerId)return;if(d.last.clientX!==d.sx||d.last.clientY!==d.sy||d.target)updateDrop91(d,ev);guiDrag12=null;if(d.target)guiEmit12(d.target,'drop',ev,{источник:n});guiEmit12(n,'dragend',ev,{цель:d.target||''});try{e.releasePointerCapture(ev.pointerId)}catch{}});
+ for(let type of ['pointercancel','lostpointercapture'])e.addEventListener(type,ev=>{
+  if(guiGestures19.has(ev.pointerId)||guiDrag12?.id===ev.pointerId)cancelPointer91(ev.pointerId,type);
+ });
  for(let [dom,type] of [['pointerenter','enter'],['pointerleave','leave'],['dblclick','double'],['contextmenu','context']])e.addEventListener(dom,ev=>{stop(ev);if(dom==='contextmenu')ev.preventDefault();guiEmit12(n,type,ev)});
  e.addEventListener('wheel',ev=>{stop(ev);if(guiGet12(n).поглощать!==false)ev.preventDefault();guiEmit12(n,'wheel',ev,{дельтаХ:ev.deltaX,дельтаУ:ev.deltaY,режим:ev.deltaMode})},{passive:false});
 }
@@ -2351,6 +2396,7 @@ function mediaLive63(a){return playing.has(a)||[...audio09].some(q=>q.a===a&&!q.
 function setSimulationPaused63(value){
  value=!!value;if(value===simulationPaused63)return false;simulationPaused63=value;
  if(value){
+  guiCancel12('pause');
   const media=new Set([...playing,...[...audio09].map(q=>q.a),...[...voices51.values()].map(q=>q.a)]);
   for(let a of media)if(a&&!a.paused&&!a.ended){pausedMedia63.add(a);try{a.pause()}catch{}}
   if(audio)audio.suspend().catch(()=>{});

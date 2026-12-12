@@ -1,0 +1,22 @@
+{
+  "build": "1.0.0-beta.2.dev.91",
+  "parent": "5c26beb7417573265d8d579671cf6e00fec251b5",
+  "indexLFsha256": "29a235d2fb3445e476eb22bd0a93287249b1fca1732d2aad69980a887a9f768c",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-gui-gestures.cjs": "Reproduced on dev.90, then passed Studio and standalone HTML in Chrome. Mouse + second touch cancellation, two emulated fingers with forced loss of capture, nested label, animated slot moving away, background and modal interruption.",
+    "beta2-inventory.cjs, beta2-inventory-edges.cjs": "Inventory, incompatible swap, conservation on stack merge, outside release, focus loss and touch distribution/cancel passed.",
+    "beta2-gui.cjs, beta2-gui-style.cjs, beta2-radio-room.cjs": "Hierarchy, anchors, Escape, controls, masks, scaling, modal focus and keyboard/pointer choices passed.",
+    "beta2-input-devices.cjs": "Physical key codes and pointer lock in Chrome. Simulated pad and emulated touch joystick + look + button in two orientations.",
+    "beta2-viewport.cjs, beta2-gui-camera.cjs": "Independent scenes, transparency, camera controls. Includes SwiftShader, no hardware timing claim.",
+    "beta2-yandex.cjs": "Local export ZIP and SDK test double.",
+    "node --test": "8 passed in registry, standalone and input-state suites",
+    "check:studio, tools/command-registry.cjs --check, beta2-api.cjs": "Reproducible, 566 commands, 75 examples, 219 legacy engine names retained"
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
