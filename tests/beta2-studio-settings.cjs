@@ -27,12 +27,14 @@ const assert=require('node:assert/strict'),os=require('node:os'),path=require('n
  const close=async p=>p.locator('[data-close10="settingsDialog10"]').click();
  try{
   await fs.mkdir(folder);await fs.mkdir(profile);
+  // Windows TEMP may contain an 8.3 alias. ProjectLibrary.setRoot resolves it.
+  const realFolder=await fs.realpath(folder);
   let p=await start();const initial=await p.evaluate(()=>literDesktop.libraryPath());
   // Stub only the native chooser. The actual IPC, directory and disk config are used.
   await app.evaluate(({dialog},dir)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[dir]})},folder);
-  await edit(p);await p.locator('#folder83').click();await p.waitForFunction(path=>document.querySelector('#libraryPath83').textContent.toLowerCase()===path.toLowerCase(),folder);
+  await edit(p);await p.locator('#folder83').click();await p.waitForFunction(path=>document.querySelector('#libraryPath83').textContent.toLowerCase()===path.toLowerCase(),realFolder);
   await close(p);await app.close();app=null;p=await start();
-  assert.equal((await p.evaluate(()=>literDesktop.libraryPath())).toLowerCase(),folder.toLowerCase());
+  assert.equal((await p.evaluate(()=>literDesktop.libraryPath())).toLowerCase(),realFolder.toLowerCase());
   assert.deepEqual(await p.evaluate(()=>[document.body.style.getPropertyValue('--accent'),settings10.font,settings10.fontSize,settings10.lite83,settings10.retro83,sensitivity83('orbit83'),sensitivity83('zoom83')]),['#6fdbc3','Courier New',17,true,false,3,.25]);
   await p.locator('#code').fill('куб("куб",0,1,2,1,1,1,"белый")');await p.keyboard.press('F7');
   await p.waitForFunction(()=>running);await p.locator('#code').click();await p.keyboard.press('F8');await p.waitForFunction(()=>!running);
