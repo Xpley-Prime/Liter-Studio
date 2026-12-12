@@ -1,4 +1,4 @@
-# Статус разделов 1–41 — dev.72 (промежуточный срез)
+# Статус разделов 1–41 — dev.73 (промежуточный срез)
 
 Проверенный промежуточный срез, не итоговая Beta 2. «Частично» означает наличие работающей части, а не выполнение всего раздела. Аудит 78 требований Beta 1 отдельно: `REQUIREMENTS_STATUS.json`.
 
@@ -59,3 +59,5 @@ Dev.70: K03/K06–K10/K12 exercised, stale direct member guards, numeric limits/
 Dev.71: Host & Play managed room server in native Studio/Windows, public async room commands, explicit consent, auto port, invite code+address, password/role/kick/close, actual WebSocket clients and Windows kit/EXE scenario. Расширенный аудит MULTIPLAYER_BETA2_STATUS.md, LAN discovery/relay/migration still open.
 
 Dev.72: local direct UDP discovery, async room list and code-only join in actual separate Studio/native Windows kit; public/private filters, validation/timeout/cancel; local actual dev.71 portable EXE two independent processes + normal host exit fully passed. Internet directory/relay, migration, settings and external devices remain open.
+
+Dev.73: project multiplayer settings and real multiple test clients built into Studio; native code enforces policy and isolated window IPC. Dev.72 exact portable Host&Play + LAN accepted. Android emulator currently starts APK but 3D init failed; CPU fallback and diagnostic added, pending actual emulator. Async audio WAV browser download re-tested with real ready link.

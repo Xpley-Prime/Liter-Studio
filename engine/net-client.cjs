@@ -11,8 +11,8 @@ function validateSnapshot(v){
 }
 function validateRoomInfo(v,room){P.checkFields(v,['code','name','maxPlayers','access','passwordRequired','hostId'],['players']);if(v.code!==room||!P.idOk(v.code)||!P.textOk(v.name,48)||!Number.isInteger(v.maxPlayers)||v.maxPlayers<2||v.maxPlayers>32||!['public','private'].includes(v.access)||typeof v.passwordRequired!=='boolean'||v.hostId!==null&&!P.idOk(v.hostId)||v.players!==undefined&&(!Number.isInteger(v.players)||v.players<0||v.players>v.maxPlayers))throw Error('Неверная информация комнаты');return copy(v)}
 class Client{
- constructor({emit=()=>{},WebSocketImpl=globalThis.WebSocket,autoReconnect=true}={}){
-  this.emit=emit;this.WebSocketImpl=WebSocketImpl;this.autoReconnect=autoReconnect;this.status='disconnected';this.id=null;this.resume=null;this.socket=null;this.room=null;this.roomInfo=null;this.url=null;this.params=null;this.sequence=0;this.snapshots=[];this.latency=null;this.retry=0;this.timer=null;this.idleTimer=null;this.startedAt=0;this.pings=new Map();this.pingSerial=0;this.lastPing=0;this.lastInput=0;this.tickHz=20;this.snapshotHz=20;this.resumeMs=30000;this.closedByUser=false;this.inputState={dx:0,dz:0,rotation:0};this.error=null;this.lastContact=0;
+ constructor({emit=()=>{},WebSocketImpl=globalThis.WebSocket,autoReconnect=true,helloTimeoutMs=6000}={}){
+  if(!Number.isInteger(helloTimeoutMs)||helloTimeoutMs<1000||helloTimeoutMs>20000)throw Error('Сеть: тайм-аут 1000..20000 мс');this.helloTimeoutMs=helloTimeoutMs;this.emit=emit;this.WebSocketImpl=WebSocketImpl;this.autoReconnect=autoReconnect;this.status='disconnected';this.id=null;this.resume=null;this.socket=null;this.room=null;this.roomInfo=null;this.url=null;this.params=null;this.sequence=0;this.snapshots=[];this.latency=null;this.retry=0;this.timer=null;this.idleTimer=null;this.startedAt=0;this.pings=new Map();this.pingSerial=0;this.lastPing=0;this.lastInput=0;this.tickHz=20;this.snapshotHz=20;this.resumeMs=30000;this.closedByUser=false;this.inputState={dx:0,dz:0,rotation:0};this.error=null;this.lastContact=0;
  }
  connect(url,room,name,token=''){
   url=checkURL(url);P.clientMessage({type:'hello',version:P.VERSION,room,name,token});
@@ -29,7 +29,7 @@ class Client{
    this.status='disconnected';this.inputState={dx:0,dz:0,rotation:this.inputState.rotation};this.emit('disconnected',{code:e.code,reason:e.reason||''});if(['unauthorized','room_full','kicked','room_closed'].includes(this.error?.code)||this.roomInfo&&[4100,4101].includes(e.code)){this.closedByUser=true;return}
    this._retry(!!this.resume)
   };
-  clearTimeout(this.idleTimer);this.idleTimer=setTimeout(()=>{if(this.socket===socket&&this.status!=='connected'){this._error('timeout','Сервер не ответил');try{socket.close()}catch{}}},6000)
+  clearTimeout(this.idleTimer);this.idleTimer=setTimeout(()=>{if(this.socket===socket&&this.status!=='connected'){this._error('timeout','Сервер не ответил');try{socket.close()}catch{}}},this.helloTimeoutMs)
  }
  _retry(resuming){
   if(!this.autoReconnect||this.closedByUser||this.retry>=6)return;

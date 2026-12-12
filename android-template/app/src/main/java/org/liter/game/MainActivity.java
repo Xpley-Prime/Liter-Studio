@@ -9,6 +9,8 @@ import android.view.WindowInsetsController;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
+import android.webkit.ConsoleMessage;
+import android.util.Log;
 import android.webkit.WebResourceRequest;
 public class MainActivity extends Activity {
  private WebView web;
@@ -25,7 +27,9 @@ public class MainActivity extends Activity {
   web.getSettings().setAllowContentAccess(false);
   web.getSettings().setMediaPlaybackRequiresUserGesture(true);
   web.getSettings().setBlockNetworkLoads(true);
-  web.setWebChromeClient(new WebChromeClient());
+  web.setWebChromeClient(new WebChromeClient(){
+   @Override public boolean onConsoleMessage(ConsoleMessage m){if(m.messageLevel()==ConsoleMessage.MessageLevel.ERROR&&m.message().startsWith("Liter engine init"))Log.e("LiterGame",m.message().substring(0,Math.min(1000,m.message().length())));return super.onConsoleMessage(m);}
+  });
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
    @Override public void onPageFinished(WebView v,String url){super.onPageFinished(v,url);if(!hasWindowFocus())setGameBackground(true);}

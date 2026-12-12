@@ -173,3 +173,7 @@ First Host & Play built and tested. Dedicated preserved. Next UDP LAN discovery/
 ## После dev.72
 
 Host & Play and LAN code discovery implemented and same-machine real acceptance. Next project multiplayer settings and independent client launch, self-hostable Internet directory/relay with authenticated tunnel (host simulation stays local), WebRTC/STUN direct NAT traversal + fallback, dynamic server state and Liter hooks, host migration and cross-platform acceptance. User added 13-section spec stays active, no Rust/WGPU.
+
+## После dev.73
+
+Multi-client Studio and settings tested. Host & Play and LAN exact Win EXE on same machine accepted dev.72. Next self-host relay/directory + internet room codes, then direct WebRTC/STUN and migration, server Liter/dynamic state and remaining original requirements. Android emulator verify CPU fallback actual, retain distinction from physical device.

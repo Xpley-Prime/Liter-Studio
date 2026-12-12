@@ -1,0 +1,60 @@
+{
+  "id": 48727888413,
+  "attempt": 1,
+  "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48727888413",
+  "head_sha": "df183208df347e748ab35b7d5036e60a0906488c",
+  "conclusion": "failure",
+  "status": "completed",
+  "jobs": [
+    {
+      "name": "native-windows",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-android",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "android-emulator",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16494170183,
+      "name": "Liter-Native-Android-Emulator-Evidence",
+      "bytes": 90253,
+      "expired": false,
+      "digest": "sha256:3807772bed99e4b562edfd25674cb8a12ab38eddf51beaa114d576efdf0563c1",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48727888413/artifacts/16494170183"
+    },
+    {
+      "id": 16493491170,
+      "name": "Liter-Native-Windows-Game",
+      "bytes": 94892408,
+      "expired": false,
+      "digest": "sha256:ca818b20bbf5f3106009587b40670d5a1b81d0082f7cecd14ce5ff50440ffe94",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48727888413/artifacts/16493491170"
+    },
+    {
+      "id": 16493451595,
+      "name": "Liter-Native-Host-Play-Windows",
+      "bytes": 94901522,
+      "expired": false,
+      "digest": "sha256:716aec31b8002276fa47826abeaafbe04f359537819c2907ae9e7cfd3bee53ac",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48727888413/artifacts/16493451595"
+    },
+    {
+      "id": 16492884401,
+      "name": "Liter-Native-Android-Game",
+      "bytes": 551987,
+      "expired": false,
+      "digest": "sha256:fe51edb76e807866b785ddf947615efbd8ffb6de8c4179eca7d98892b74798f4",
+      "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48727888413/artifacts/16492884401"
+    }
+  ],
+  "finding": "Actual Windows native game and Host & Play two portable EXEs pass; actual signed APK build passes. Android emulator installs/launches but control game failed 3D startup (score label absent). Dev.73 CPU fallback and real startup diagnostics; not physical device acceptance. Exact Windows Host & Play portable test also passed UDP discovery and code-only join in second room."
+}

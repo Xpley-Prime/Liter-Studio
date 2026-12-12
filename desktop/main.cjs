@@ -2,7 +2,7 @@ const {app,BrowserWindow,dialog,ipcMain,Menu}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');
 const {ProjectLibrary,atomicWrite}=require('./projects.cjs');const ProjectCodec=require('../engine/project-codec.cjs');
 const {BuildManager,validateText,checkTools}=require('./builder.cjs');
-const {SaveSession}=require('./save-session.cjs');const saves=new SaveSession();let win,manager,library,roomIPC71;
+const {SaveSession}=require('./save-session.cjs');const saves=new SaveSession();let win,manager,library,roomIPC71,testClients73;
 let localNetwork57=null;
 async function stopNetwork57(lease=null){const current=localNetwork57;if(!current||lease!==null&&current.lease!==lease)return false;localNetwork57=null;await current.server.close();return true}
 async function startNetwork57(request){if(localNetwork57)throw Error('Локальный сервер уже запущен');if(!request||!Number.isInteger(request.port)||request.port<0||request.port>65535||typeof request.lease!=='string'||!/^[0-9a-f-]{36}$/i.test(request.lease))throw Error('Неверный порт или идентификатор запуска');const server=require('../server/liter-server.cjs').createLiterServer(request.config??{}),current={server,lease:request.lease};localNetwork57=current;try{let result=await server.start({host:'127.0.0.1',port:request.port});if(localNetwork57!==current)throw Error('Запуск отменён');return result}catch(e){if(localNetwork57===current)localNetwork57=null;await server.close();throw e}}
@@ -25,6 +25,9 @@ app.whenReady().then(async()=>{
  Menu.setApplicationMenu(null);win.webContents.on('did-finish-load',()=>{win.focus();win.webContents.focus()});win.webContents.on('before-input-event',(event,input)=>{if(input.type==='keyDown'&&(input.control||input.meta)&&!input.shift&&!input.alt){let action={KeyC:'copy',KeyV:'paste',KeyX:'cut'}[input.code];if(action){event.preventDefault();win.webContents[action]()}}});win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(wc===win.webContents&&['pointerLock','fullscreen'].includes(p)));win.loadFile(path.join(__dirname,'..','index.html'));
  handle('networkStart',startNetwork57);handle('networkStop',stopNetwork57);
  roomIPC71=require('./room-ipc.cjs').installRoomIPC({ipcMain,dialog,window:win,entryPath:path.join(__dirname,'..','index.html')});
+ testClients73=new (require('./network-test-windows.cjs').NetworkTestWindows)({app,BrowserWindow,dialog,ipcMain});
+ handle('openNetworkTest',request=>testClients73.open(request));handle('closeNetworkTests',()=>testClients73.close());
+ win.once('closed',()=>{testClients73?.close().catch(()=>{})});
  const gameFiles67=new (require('./game-files.cjs').GameFiles)(dialog,win);handle('gameFileRead',ext=>gameFiles67.read(ext));handle('gameFileWrite',(name,bytes)=>gameFiles67.write(name,bytes));
  handle('buildAddon',request=>require('./addon-package.cjs').buildAddon(request,app.getVersion()));
  handle('inspectAddon',bytes=>{if(!(bytes instanceof Uint8Array)||bytes.byteLength>32*1024*1024)throw Error('Некорректный архив аддона');return require('./addon-package.cjs').inspectAddon(Buffer.from(bytes),app.getVersion())});

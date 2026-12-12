@@ -1,0 +1,6 @@
+{
+  "run": 48727213756,
+  "status": "failed",
+  "sha": "539931c8c4814305d4e8d37d0aa5a3dea2333c94",
+  "finding": "Audio editor browser click after async mix: download event timeout (12s), installed job skipped. Dev73 actual DOM ready link and explicit user click after user activation expiry tested."
+}

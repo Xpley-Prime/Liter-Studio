@@ -1,4 +1,5 @@
 'use strict';
+const Multiplayer=require('./multiplayer-settings.cjs');
 const FORMAT='liter-studio-project',VERSION=3,MAX=128*1024*1024;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
@@ -24,7 +25,7 @@ const sceneKnown=['version','id','name','script','assets'];
 const key=(...parts)=>JSON.stringify(parts);
 function legacyShape(p){
  if(!plain(p)||![1,2].includes(p.version)||typeof p.code!=='string'||p.code.length>2000000||!Array.isArray(p.assets)||p.assets.length>1000||!Array.isArray(p.scripts||[])||!Array.isArray(p.controls||[]))fail('некорректный старый проект');
- return p
+ if(p.multiplayer73!==undefined)Multiplayer.normalize(p.multiplayer73);return p
 }
 function managedBlocks(source){
  const out=[],warnings=[],marks=[...source.matchAll(/^# (>>> ЛИТЕР УРОВЕНЬ|<<< ЛИТЕР УРОВЕНЬ|НАЧАЛО ВИЗУАЛЬНОГО GUI|КОНЕЦ ВИЗУАЛЬНОГО GUI|>>> ЛИТЕР ШКАЛА ([\w-]+)|<<< ЛИТЕР ШКАЛА ([\w-]+))\r?$/gm)],seen=new Set();
@@ -119,7 +120,7 @@ function decode(file){
  fields(file.settings,['controls','export'],['controls']);out.controls=clone(rows(file.settings.controls,1000,'управления'));if(own(file.settings,'export'))out.exportSettings58=clone(file.settings.export);
  fields(file.addons,['lock','storage','backups','storageId']);for(let [k,old] of [['lock','addonLock'],['storage','addonStorage55'],['backups','addonBackups54'],['storageId','storageId55']])if(own(file.addons,k))out[old]=clone(file.addons[k]);
  for(let k of ['displayName','libraryUpdated'])if(own(p,k))out[k]=clone(p[k]);out.projectId=p.uid;if(own(p,'legacyId'))out.legacyProjectId60=clone(p.legacyId);if(own(p,'migrationWarnings'))out.projectMigrationWarnings60=clone(rows(p.migrationWarnings,1000,'предупреждений'));
- assignExtras(out,file.extensions,legacyKeys);out.projectIdentity60={projectId:p.uid,ids};return out
+ assignExtras(out,file.extensions,legacyKeys);if(out.multiplayer73!==undefined)Multiplayer.normalize(out.multiplayer73);out.projectIdentity60={projectId:p.uid,ids};return out
 }
 function renameIdentity(identity,category,scope,oldName,newName){
  if(!plain(identity)||!plain(identity.ids)||!['asset','script'].includes(category))return;
@@ -131,4 +132,3 @@ function renameIdentity(identity,category,scope,oldName,newName){
 }
 function coverPreview(value){if(typeof value!=='string'||value.length>512*1024||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return null;try{let h=atob(value.slice(22,66));if(h.length<24||h.charCodeAt(0)!==137||h.slice(1,4)!=='PNG'||h.slice(12,16)!=='IHDR')return null;let n=i=>((h.charCodeAt(i)<<24)>>>0)+(h.charCodeAt(i+1)<<16)+(h.charCodeAt(i+2)<<8)+h.charCodeAt(i+3),w=n(16),height=n(20);return w>0&&w<=1024&&height>0&&height<=1024?value:null}catch{return null}}
 module.exports={FORMAT,VERSION,encode,decode,legacyShape,managedBlocks,renameIdentity,idOk,coverPreview};
-

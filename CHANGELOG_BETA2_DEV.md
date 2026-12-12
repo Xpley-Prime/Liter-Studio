@@ -1,3 +1,7 @@
+## Dev.73 — project multiplayer and test clients; runtime regression recovery
+
+Actual separate multiplayer project settings v3, dedicated/host/LAN policy, tick/snapshot/timeouts/diagnostics, four independent native test client windows (two verified). Scoped window IPC/isolated storage. Native dev.72 portable LAN CI passed; Android actual engine startup remained failed. WebGL initial failure now fresh CPU canvas and useful diagnostic; actual WAV ready link after async mix. Internet/relay next.
+
 ## Dev.72 — LAN discovery and room codes
 
 Actual IPv4 UDP discovery, code-only joins, public/private listings, cancellation/Stop and room lifecycle; editable GUI list and real native kit test. Actual portable dev.71 built/tested two processes and graceful host exit. Exact portable LAN CI queued.

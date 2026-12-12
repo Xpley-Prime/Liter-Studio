@@ -1,0 +1,64 @@
+{
+  "build": "1.0.0-beta.2.dev.73",
+  "scope": "Local acceptance, exact dev.72 native Windows LAN accepted; Android emulator currently failed, dev73 fixes pending CI.",
+  "filesLF": {
+    "index.html": "ce3859fbe73e040faacb6e4695b52c92a3e4d994a2f73743db09ecb2fa75601e",
+    "engine/multiplayer-settings.cjs": "438ba659e35d10ed0d46c1b8aaaf880c11ea0027c47cabec3ff6ac6e031ff0e1",
+    "engine/project-codec.cjs": "eb86ae9f46e35c4d062a6e42ba8622d04ae35e9a1f56a28ce7538217ac071bd5",
+    "engine/net-client.cjs": "547084e62b2b4588524068e40ce8afb05b3da3e32a75de227de06b3aaf446b42",
+    "tools/embed-multiplayer-settings.cjs": "6a84df283d8461d351d9cd1e372ceece1ad06175652cabc38b3c952c20ed06c0",
+    "desktop/network-test-windows.cjs": "ae900d46094b8e0d54c80b193497019ef468c5e3134c88da07910830c748ca88",
+    "desktop/room-ipc.cjs": "6dc157c014b8c100117cb2fdf95ed83e78650d621af95d9fb2de6d428e00d71f",
+    "desktop/main.cjs": "3c4e8e04f31a8d7bffd243fd418f531b28fc3259fa48bf7789219bd37ee2ce26",
+    "desktop/preload.cjs": "c0908ba7b10815d8fe2de5a94835d49b68b063e73d29c4110efccbf514a11e33",
+    "android-template/app/src/main/java/org/liter/game/MainActivity.java": "83fe4280b5c6af5f89b10e2bc8dc19cc274d98b28dab05a611a51ea1d4eeb108",
+    "tests/beta2-multiplayer-settings-unit.cjs": "b0f4fb8f34b96b9000c5344474c52f465f3db3a1f6e772d796b1b62ca1455a3e",
+    "tests/beta2-multiplayer-settings-ui.cjs": "f9945e64249910846ede1aec30c3528172f9f1bef5ccf3ec2d092e3d3ab650fc",
+    "tests/beta2-engine-init-fallback.cjs": "0e01c248db8c0da4811a119fcae3b06ded05d6bdffeaad4e8f8075f0b714e94b",
+    "tests/beta2-audio-editor.cjs": "98773ebd102f13fe20cbefb8848ce9a9896b70deb1e98d534ce15d38a62f70e1",
+    ".github/workflows/build.yml": "700ffef8d3d489b1bde119c917312586348321ab200901a8b365bcbc99f39a90",
+    "package.json": "a098b248e19ba1f2c3f59c81276cbac80263d770421a0237a337501422495ceb"
+  },
+  "tests": [
+    {
+      "command": "node --test tests/beta2-multiplayer-settings-unit.cjs tests/beta2-project-codec.cjs",
+      "exitCode": 0,
+      "finding": "5/5 policy v3 and malformed extensions"
+    },
+    {
+      "command": "node tests/beta2-multiplayer-settings-ui.cjs",
+      "exitCode": 0,
+      "finding": "actual native settings UI, two independent test clients, v3, actual server rates, cross-window denial, port close, disabled mode"
+    },
+    {
+      "command": "node tests/beta2-lan-game.cjs",
+      "exitCode": 0,
+      "finding": "real LAN regression Studio/Windows kit"
+    },
+    {
+      "command": "node tests/beta2-network.cjs",
+      "exitCode": 0,
+      "finding": "old dedicated server two browser processes"
+    },
+    {
+      "command": "node tests/beta2-engine-init-fallback.cjs",
+      "exitCode": 0,
+      "finding": "forced actual shader init failure with real CPU scene and input"
+    },
+    {
+      "command": "node tests/beta2-audio-editor.cjs",
+      "exitCode": 0,
+      "finding": "real audio editor/WAV download, PCM frames and spatial audio"
+    },
+    {
+      "command": "node tests/beta2-frustum-render.cjs",
+      "exitCode": 0,
+      "finding": "CPU/WebGL pixel-identical actual frustum"
+    },
+    {
+      "command": "node tests/beta2-uv.cjs",
+      "exitCode": 0,
+      "finding": "CPU/WebGL UV rendering"
+    }
+  ]
+}
