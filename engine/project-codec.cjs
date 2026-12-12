@@ -131,4 +131,4 @@ function renameIdentity(identity,category,scope,oldName,newName){
  for(let [old,next,id] of changes){delete identity.ids[old];identity.ids[next]=id}
 }
 function coverPreview(value){if(typeof value!=='string'||value.length>512*1024||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value))return null;try{let h=atob(value.slice(22,66));if(h.length<24||h.charCodeAt(0)!==137||h.slice(1,4)!=='PNG'||h.slice(12,16)!=='IHDR')return null;let n=i=>((h.charCodeAt(i)<<24)>>>0)+(h.charCodeAt(i+1)<<16)+(h.charCodeAt(i+2)<<8)+h.charCodeAt(i+3),w=n(16),height=n(20);return w>0&&w<=1024&&height>0&&height<=1024?value:null}catch{return null}}
-module.exports={FORMAT,VERSION,encode,decode,legacyShape,managedBlocks,renameIdentity,idOk,coverPreview};
+module.exports={...require('./source-edits.cjs'),FORMAT,VERSION,encode,decode,legacyShape,managedBlocks,renameIdentity,idOk,coverPreview};

@@ -509,13 +509,13 @@
       "title": "Утверждённый дизайн",
       "requirement": "Тёмно-зелёная Liter Classic по умолчанию, плоские панели, прямые углы, компактные контуры, без градиентов, эмодзи, огромных карточек; оригинальный логотип вместо первой Л в заголовке; одинаковые принципы всех окон.",
       "acceptance": "Сопоставить screenshot при 1550×940 и 1280×720 с макетом; текст не обрезан, оригинальное подчёркивание сохранено.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Дизайн dev.6 сохранён; повторная визуальная приёмка текущего среза ещё требуется.",
-      "source": "index.html (setupDock11)",
-      "test": "tests/layout11.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Визуальная сверка Electron до смены номера сборки с двумя эталонами Beta 1, 1280×720 и 1550×940 при 100%. Сохранены зелёная палитра и логотип с подчёркиванием, прямые панели и читаемые заголовки. При малой высоте инспектор прокручивается. Содержание тестовой сцены и дополнительные вкладки отличаются от макета.",
+      "source": "index.html (setupDock11, refreshOverflow11)",
+      "test": "tests/layout11.cjs; 04_STUDIO_DESIGN/studio_1280.png и studio_classic.png из исходного ТЗ, ui-verification/electron-1280x720-100.png и electron-1550x940-100.png",
+      "acceptance_passed": true,
+      "verification": "verification/dev82-delta.json"
     },
     {
       "id": "UI-02",
@@ -629,13 +629,13 @@
       "title": "Синхронизация редакторов и кода",
       "requirement": "Сохранять ручной код, редактируемые assets и generated sections. Вычисляемую логику не декомпилировать эвристически; read-only/явное действие для динамических объектов.",
       "acceptance": "Изменить визуальный объект, вручную написанное событие остаётся byte-equivalent вне generated region; конфликт показан.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Ограниченные статические правки проверены; весь контракт конфликтов не закрыт.",
-      "source": "index.html (syncScript)",
-      "test": "tests/browser09.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Для GUI, сцены и таймлайна проверены конфликты после ручной правки. Событие вне блока сохранено побайтно с разными переводами строк, проверено после записи, повторного открытия и исполнения. Исправлен Ctrl+Z между проектами и ложная граница внутри строки.",
+      "source": "engine/source-edits.cjs; index.html (resetEdits82, levelBlock32, timelineBlocks42)",
+      "test": "tests/beta2-source-edits.cjs; tests/beta2-level-gizmos.cjs; tests/beta2-gui-editor.cjs; tests/beta2-nested-stage.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev82-delta.json"
     },
     {
       "id": "UI-10",
@@ -856,11 +856,11 @@
       "acceptance": "Каждый редактор создаёт asset с проверяемым runtime эффектом; reopen и export не теряют параметры.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Нет единого undo и stable asset IDs для всех редакторов.",
-      "source": "engine/project-codec.cjs; index.html (pushMesh09, syncScript)",
-      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs",
+      "finding": "Общая история менеджера ресурсов, сохранение ID после удаления, записи и отмены, защита связей модели с текстурой. Проверены импорт, материалы, звук, рисование и открытие v3. История не охватывает переименование и все изменения расширений. Полная матрица editor → runtime → export остаётся открытой.",
+      "source": "index.html (reviseAssets82, replayAssets82, applyAssets82); engine/project-codec.cjs",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs; tests/beta2-asset-history.cjs; tests/beta2-source-edits.cjs; tests/beta2-surface-paint.cjs",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev82-delta.json"
     },
     {
       "id": "SDK-01",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.81",
+  "build": "1.0.0-beta.2.dev.82",
   "counts": {
-    "partial": 14,
-    "verified": 64,
+    "partial": 12,
+    "verified": 66,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }
