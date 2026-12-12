@@ -1,0 +1,94 @@
+'use strict';
+const fs=require('node:fs/promises'),assert=require('node:assert/strict'),path=require('node:path');
+const {chromium}=require('playwright-core'),{pathToFileURL}=require('node:url');
+(async()=>{
+ const b=await chromium.launch({channel:process.env.LITER_CHANNEL||'msedge',args:['--disable-webgl']});
+ try{
+  const p=await b.newPage({viewport:{width:1360,height:890}}),errors=[];
+  p.setDefaultTimeout(7500);p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(pathToFileURL(path.resolve('index.html')).href);
+  await p.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
+  const el=id=>p.locator('#'+id),click=id=>el(id).click(),mark=i=>p.locator('#tlBar09 .keymark').nth(i);
+  const seek=t=>el('tlSeek09').evaluate((e,t)=>{e.value=t;e.dispatchEvent(new Event('input',{bubbles:true}))},t);
+  const rows=()=>p.evaluate(()=>tlRows09);
+  await p.evaluate(()=>{load('меню(да)\nкуб("объект",0,0,6)\nсвет1=лампа("лампа",0,2,2)\nплашка=гуи_панель("панель",5,5,20,20)','монтаж.ter');$('timeline09').click()});
+  await el('tlAuto47').uncheck();
+  await p.locator('#tlNew94 summary').click();
+  for(const kind of ['свет','интерфейс','камера']){
+   await el('tlKind94').selectOption(kind);await click('tlTrack94');
+  }
+  assert.equal((await rows()).length,8);
+  await click('tlTrack94');assert.match(await el('tlMsg09').textContent(),/уже есть/);
+  await seek(.4);await click('tlEvent09');await seek(.9);await click('tlEvent09');
+  await mark(8).click();await mark(9).click({modifiers:['Control']});
+  assert.equal(await p.locator('.keymark[aria-pressed=true]').count(),2);
+  await el('tlGrid94').selectOption('10');
+  const times=async()=> (await rows()).slice(8).map(r=>r.time);
+  const drag=async cancel=>{
+   await mark(8).scrollIntoViewIfNeeded();
+   const r=await mark(8).boundingBox(),bar=await el('tlBar09').boundingBox();
+   await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();
+   await p.mouse.move(r.x+r.width/2+bar.width/6,r.y+r.height/2,{steps:4});
+   if(cancel)await p.keyboard.press('Escape');
+   await p.mouse.up();
+  };
+  await drag(true);assert.deepEqual(await times(),[.4,.9]);
+  await drag(false);assert.deepEqual(await times(),[.9,1.4]);
+  await click('tlUndo89');assert.deepEqual(await times(),[.4,.9]);await click('tlRedo89');
+  await mark(8).click();await mark(9).click({modifiers:['Shift']});
+  await click('tlCopy94');await seek(2.8);await click('tlPaste94');
+  assert.match(await el('tlMsg09').textContent(),/длительность/);
+  assert.deepEqual(await times(),[.9,1.4]);
+  await seek(2);await click('tlPaste94');await click('tlRight94');
+  assert.deepEqual(await times(),[.9,1.4,2.1,2.6]);
+  if(process.env.LITER_TL_PROOF)await el('timelineDialog09').screenshot({path:process.env.LITER_TL_PROOF});
+  await click('tlDelete94');assert.deepEqual(await times(),[.9,1.4]);
+  await click('tlInsert09');await el('timelineDialog09').waitFor({state:'hidden'});
+  await p.evaluate(()=>run());
+  const sample=async q=>q.evaluate(()=>{
+   engine.api.время_шкалы('сцена',1.5);engine.render();
+   return [engine.api.объект('объект').х,rt.globals.свет1.сила,rt.globals.плашка.прозрачность,engine.api.глаз().обзор];
+  });
+  assert.deepEqual(await sample(p),[1.5,.5,.5,72.5]);
+  const html=await p.evaluate(()=>gameHTML());
+  const g=await b.newPage();
+  await g.route('https://liter.invalid/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+  await g.goto('https://liter.invalid/');await g.locator('#gameStart').click();
+  await g.waitForFunction(()=>typeof running!=='undefined'&&running);
+  assert.deepEqual(await sample(g),[1.5,.5,.5,72.5]);await g.close();
+  const open=async file=>p.evaluate(async q=>{stop();await restoreProject(q);$('timeline09').click()},JSON.parse(await fs.readFile(file,'utf8')));
+  await open('EXAMPLES/NESTED_STAGE.terproj');
+  assert.ok(await el('tlPaste94').isDisabled());
+  const samplePose=()=>p.evaluate(()=>{
+   const a=engine.api;a.пауза_шкалы('монтаж',true);
+   return [0,.49,.5,.75,.99,1,1.01,1.3,1.5,2].map(t=>{a.время_шкалы('монтаж',t);return a.поза_кости('робот','плечо').поворот[2]});
+  });
+  await click('tlClose09');await p.evaluate(()=>run());const original=await samplePose();
+  await p.evaluate(()=>{stop();$('timeline09').click()});
+  await el('tlSaved42').selectOption({label:'монтаж'});
+  await mark(0).click();await seek(1);await click('tlSplit94');
+  const clips=(await rows()).slice(0,2);
+  assert.deepEqual(clips.map(r=>[r.time,r.value,r.offset,r.speed]),[[.5,.5,.25,1.5],[1,.5,1,1.5]]);
+  await click('tlInsert09');await el('timelineDialog09').waitFor({state:'hidden'});
+  const saved=await p.evaluate(()=>pack());
+  await p.evaluate(async q=>{await restoreProject(q);run()},saved);
+  const angles=await samplePose();
+  angles.forEach((v,i)=>assert.ok(Math.abs(v-original[i])<1e-8,'Pose mismatch at '+i));
+  assert.ok(Math.abs(angles[5]-45)<.001);
+  await p.evaluate(()=>{stop();$('timeline09').click()});
+  const old=await p.evaluate(()=>code.value);
+  await el('tlName09').fill('другая');await click('tlInsert09');
+  assert.match(await el('tlMsg09').textContent(),/используется/);
+  assert.equal(await p.evaluate(()=>code.value),old);await click('tlClose09');
+  await open('EXAMPLES/WATCH_SHIFT.terproj');
+  const audio=(await rows()).findIndex(r=>r.prop==='аудио'),prior=(await rows())[audio];
+  await mark(audio).click();await seek(prior.time+prior.value/2);await click('tlSplit94');
+  const sound=(await rows()).filter(r=>r.prop==='аудио');
+  assert.equal(sound.length,2);
+  assert.equal(sound[1].gain,prior.gain);
+  assert.ok(Math.abs(sound[1].offset-(prior.offset||0)-sound[0].value)<1e-8);
+  await click('tlUndo89');assert.deepEqual((await rows())[audio],prior);
+  assert.deepEqual(errors,[]);
+  console.log('Timeline: multi-edit, cancel, snap, group undo, clipboard, mixed tracks and exported HTML, nested pose continuity and sound split PASS');
+ }finally{await b.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

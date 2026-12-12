@@ -376,11 +376,11 @@
       "acceptance": "Ходьба→бег плавно, две модели с одним rig не делят состояние; экспорт воспроизводит.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Плавный переход ходьба→Blend Tree→бег с движением модели; независимый слой атаки, маска и однократное событие. Две модели с одним ресурсом имеют разные позы; reverse, IK, root motion и HTML проверены.",
-      "source": "index.html (updateAnimator46, rigMatrices46, weightedSkin46, ikPose46)",
-      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs; tests/beta2-rig-replay.cjs",
+      "finding": "Плавный переход ходьба→Blend Tree→бег с движением модели; независимый слой атаки, маска и однократное событие. Две модели с одним ресурсом имеют разные позы; reverse, IK, root motion и HTML проверены. В dev.94 испытаны монтаж группы, разрезание вложенной шкалы с проверкой позы и смешанные дорожки в экспортированном HTML.",
+      "source": "index.html (updateAnimator46, rigMatrices46, weightedSkin46, ikPose46), studio/timeline.js, studio/engine.js",
+      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs; tests/beta2-rig-replay.cjs; tests/beta2-timeline-edit.cjs",
       "acceptance_passed": true,
-      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт.; verification/dev76-delta.json"
+      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт.; verification/dev76-delta.json; verification/dev94-delta.json"
     },
     {
       "id": "ENG-08",
@@ -796,11 +796,11 @@
       "acceptance": "Сделать rig с 3 костями и два клипа, смешать, scrub и сохранение, событие выполняется один раз.",
       "status": "verified",
       "priority": "P1",
-      "finding": "В визуальном редакторе созданы три кости и два клипа с нуля, изменён существующий rig: вес вершины, ключи, scrub, смесь двух клипов в модели, событие и новый OBJ. Проект вновь открыт; событие атаки сработало один раз. Трансформации, GUI и катсцены реализованы через шкалу времени.",
-      "source": "index.html (rigMetadata46, rigEditorPose46, applyRigWeight46, timeline)",
-      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs",
+      "finding": "В визуальном редакторе созданы три кости и два клипа с нуля, изменён существующий rig: вес вершины, ключи, scrub, смесь двух клипов в модели, событие и новый OBJ. Проект вновь открыт; событие атаки сработало один раз. Трансформации, GUI и катсцены реализованы через шкалу времени. В dev.94 испытаны монтаж группы, разрезание вложенной шкалы с проверкой позы и смешанные дорожки в экспортированном HTML.",
+      "source": "index.html (rigMetadata46, rigEditorPose46, applyRigWeight46, timeline), studio/timeline.js, studio/engine.js",
+      "test": "tests/beta2-servo-rig.cjs; tests/beta2-watch-shift.cjs; tests/beta2-timeline-edit.cjs",
       "acceptance_passed": true,
-      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт."
+      "verification": "Автоматизированная интеграция CPU/WebGL и локального Electron, управление игровой сценой, редактор, roundtrip и экспорт.; verification/dev94-delta.json"
     },
     {
       "id": "ED-09",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.93",
+  "build": "1.0.0-beta.2.dev.94",
   "counts": {
     "partial": 2,
     "verified": 76,

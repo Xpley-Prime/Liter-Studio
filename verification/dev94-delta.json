@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.94",
+  "parent": "da7aebe4e62b57a44f73f0166c1564b80e654218",
+  "indexLFsha256": "84213ce93c4f8d92df24d10fab660a105304357d524588ec08983a042aaead6c",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-timeline-edit.cjs": "Chrome UI, pointer drag/cancel, snap, group undo/redo, collision and bounds rejection, scoped copy/paste. Sampled model, lamp, GUI opacity and camera FOV in Studio and exported HTML. Audio split offset/gain and 10 poses before/after nested split, conflicting rename rejected.",
+    "beta2-watch-shift.cjs, beta2-nested-stage.cjs": "Existing projects in Studio and HTML, real audio and events, camera transitions, curves, undo and save/reopen.",
+    "beta2-api.cjs": "219 retained engine names, 208 additional commands with metadata."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

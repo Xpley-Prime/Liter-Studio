@@ -2803,8 +2803,10 @@ function emitRange47(q,from,to){
  }
 }
 function sampleTree47(q,seek=false){
- // Future clips establish the initial pose; clips already reached are then evaluated in chronological order.
- const nested=q.nested||[],ordered=[...nested.filter(c=>q.t<c.start),...nested.filter(c=>q.t>=c.start)];
+ // The earliest upcoming clip owns the initial pose. A later split
+ // must not leak its mid-animation offset into the pre-roll.
+ // Reached clips override it in chronological order.
+ const nested=q.nested||[],ordered=[...nested.filter(c=>q.t<c.start).reverse(),...nested.filter(c=>q.t>=c.start)];
  applyTimeline09(q);syncClips42(q,seek);
  for(const clip of ordered){
   const child=clip.state,entered=!child.playing;
@@ -2886,8 +2888,8 @@ add('шкала','шкала(имя, дорожки, события, цикл, �
   if(start<0||length<=0||length>30)throw Error('Некорректный переход камеры');
   duration=Math.max(duration,start+length);return {start,from,to,length};
  }).sort((a,b)=>a.start-b.start);
- if(cameras.some((c,i)=>i&&c.start<cameras[i-1].start+cameras[i-1].length))throw Error('Переходы камер пересекаются');
- if(num(length)<0||length>0&&length<duration)throw Error('Длительность меньше времени ключа или клипа');
+ if(cameras.some((c,i)=>i&&c.start<cameras[i-1].start+cameras[i-1].length-1e-9))throw Error('Переходы камер пересекаются');
+ if(num(length)<0||length>0&&length<duration-1e-9)throw Error('Длительность меньше времени ключа или клипа');
  duration=Math.max(duration,length);if(duration<=0)throw Error('Длительность должна быть больше нуля');
  const state={name:n,tracks,events,clips,nested,cameras,duration,loop:!!loop,t:0,speed:1,playing:false};
  validateNested47(state);
