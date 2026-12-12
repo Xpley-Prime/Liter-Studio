@@ -80,6 +80,7 @@ jobs:
       - run: node tests/beta2-workspace-recovery.cjs
       - run: node tests/beta2-browser.cjs
       - run: node tests/beta2-uv.cjs
+      - run: node tests/beta2-transparent-depth.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-gui-editor.cjs
       - run: node tests/beta2-gui-camera.cjs

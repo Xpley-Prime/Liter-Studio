@@ -359,13 +359,13 @@
       "title": "Графика PS1",
       "requirement": "Сохранить ретро, affine/jitter и доступные эффекты; улучшить освещение, туман, материалы, post FX; динамические тени/отражения как обсуждённые кандидаты, минимальные рабочие опции по бюджету.",
       "acceptance": "Сравнить сохранённые сцены 0.9, включить/отключить эффекты, fallback CPU/WebGL без падения.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Исправлены проверенные UV куба и непрозрачный OBJ-шов; прозрачность/сортировка требуют отдельных тестов. Воспроизведены и исправлены пропадание света в центре большой стены и вытеснение лампы прожекторами, смотрящими в противоположную сторону. Ограничение в 4 источника на объект остаётся.",
-      "source": "index.html (nearestLights092, renderCPU, pushMesh09)",
-      "test": "tests/beta2-uv.cjs; tests/beta2-light-selection.cjs; tests/beta2-backrooms.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка; verification/dev76-delta.json"
+      "finding": "Устранено исчезновение ламп на крупных поверхностях и ошибка очередности прозрачных слоёв при боковом смещении. Проверены 3 архивные сцены 0.9 на CPU и программном WebGL, включение и отключение CRT, отражения и порталы, 4 игровых сценария после экспорта на каждом рендерере. Сравнение функциональное, без требования попиксельной идентичности. Остаются лимит 4 ламп на объект и приближённая сортировка пересекающейся геометрии.",
+      "source": "index.html (drawScene41, renderCPU, nearestLights092, renderPost09)",
+      "test": "tests/beta2-uv.cjs; tests/beta2-light-selection.cjs; tests/beta2-backrooms.cjs; tests/beta2-transparent-depth.cjs; tests/beta2-planar-gallery.cjs; tests/beta2-legacy-projects.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev86-delta.json"
     },
     {
       "id": "ENG-07",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.85",
+  "build": "1.0.0-beta.2.dev.86",
   "counts": {
-    "partial": 9,
-    "verified": 69,
+    "partial": 8,
+    "verified": 70,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

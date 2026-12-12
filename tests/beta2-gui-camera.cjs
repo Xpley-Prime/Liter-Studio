@@ -43,7 +43,11 @@ const fs=require('node:fs/promises'),os=require('node:os'),{pathToFileURL}=requi
   }
   await p.locator('#ratio84').selectOption('16/9');
   await p.locator('#snap84').check();
-  const bounds=await p.locator('#guiPreview').boundingBox(),corner=await p.locator('#corner84').boundingBox();
+  // A ResizeObserver can replace the handle between locating it and reading
+  // its bounding box. Wait for a stable hit target and read both in one frame.
+  const grip=p.locator('#corner84');
+  await grip.hover();
+  const [bounds,corner]=await grip.evaluate(el=>[el.parentElement.getBoundingClientRect().toJSON(),el.getBoundingClientRect().toJSON()]);
   await p.mouse.move(corner.x+7,corner.y+7);await p.mouse.down();
   await p.mouse.move(corner.x+7+bounds.width*.05,corner.y+7+12,{steps:4});
   assert.ok(await p.locator('.guide84').count()>0);await p.mouse.up();

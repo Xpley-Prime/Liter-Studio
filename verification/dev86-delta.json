@@ -1,0 +1,20 @@
+{
+  "build": "1.0.0-beta.2.dev.86",
+  "parent": "1c194bcc3008d783fa90da952afc29135a2b66d8",
+  "indexLFsha256": "65e71659bc0316b9aec76f644afd8c808bcd6ca393eb4d2aef194bdef28e8fa5",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-transparent-depth.cjs": "CPU and WebGL SwiftShader. Original WebGL center RGB changed 203/0/41 to 41/0/203 after lateral motion with no depth change. After repair 203/0/41 for all three offsets at yaw 0. Regression also covers yaw 90 and 180, CRT on/off.",
+    "archive 0.9": "Optional input from archive fcb64bf331f96480aa83f1f0ed2ca212ca951a39. 01_move, 04_door, 12_cutscene each loaded 2 objects. RGB palette counts CPU 71/22/71, WebGL 17/8/28.",
+    "beta2-legacy-projects.cjs --migrate-v3": "4/4 on CPU and 4/4 on software WebGL. Actions in AetherBlade, MidnightShow 1.3, Station09 and Threshold succeeded. Respective scene object counts 233,203,449,42 on both. Automated actions only.",
+    "beta2-planar-gallery.cjs": "CPU and software WebGL, reflection and portal passed.",
+    "beta2-gui-camera.cjs": "Desktop Chrome after waiting for stable resize handle. Earlier CI failure due to detached handle during responsive layout.",
+    "beta2-native-android.py": "Only the Android launcher-specific system Wait prompt can be handled once per lookup. APK errors are not dismissed. Tested in Actions separately."
+  },
+  "counts": {
+    "partial": 8,
+    "verified": 70,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

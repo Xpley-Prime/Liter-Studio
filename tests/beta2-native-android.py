@@ -17,9 +17,22 @@ def tree():
 def element(text,timeout=60):
     until=time.monotonic()+timeout
     last=None
+    waited_for_launcher=False
     while time.monotonic()<until:
         try:
-            for node in tree().iter('node'):
+            nodes=list(tree().iter('node'))
+            # A slow emulator boot may put the Pixel Launcher ANR over the
+            # game. Only choose Wait for that system prompt, once per lookup.
+            # Do not dismiss an ANR in the exported game or count it as a tap.
+            if not waited_for_launcher and any(n.get('package')=='android' and n.get('text')=="Pixel Launcher isn't responding" for n in nodes):
+                wait=next((n for n in nodes if n.get('package')=='android' and n.get('text')=='Wait'),None)
+                if wait is not None:
+                    screen('launcher-anr.png')
+                    tap_node(wait)
+                    waited_for_launcher=True
+                    print('Waited for Pixel Launcher system dialog')
+                    continue
+            for node in nodes:
                 if text in (node.attrib.get('text','').strip(),node.attrib.get('content-desc','').strip()):
                     return node
         except (subprocess.SubprocessError,ET.ParseError) as e:
@@ -27,7 +40,8 @@ def element(text,timeout=60):
         time.sleep(1)
     raise AssertionError(f'Visible accessibility label not found: {text!r}; last dump error={last}')
 def tap(text):
-    node=element(text)
+    tap_node(element(text))
+def tap_node(node):
     bounds=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.attrib['bounds'])
     assert bounds, node.attrib
     l,t,r,b=map(int,bounds.groups()); assert r>l and b>t

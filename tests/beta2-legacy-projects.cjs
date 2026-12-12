@@ -1,6 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
+const cpu=process.argv.includes('--cpu');
 const fixtureDir=process.argv[2],reportFile=process.argv[3],migrate=process.argv.includes('--migrate-v3');
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
 const digest=v=>crypto.createHash('sha256').update(JSON.stringify(canonical(v))).digest('hex');
@@ -39,8 +40,8 @@ const cases={
 };
 (async()=>{
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'liter-legacy-export-'));
- const b=await chromium.launch({channel:'msedge',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- const report={sourceSha256:crypto.createHash('sha256').update(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')).digest('hex'),sha:require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),renderer:'Chromium WebGL SwiftShader',games:[]};
+ const b=await chromium.launch({channel:process.env.LITER_CHANNEL||'msedge',args:cpu?['--disable-webgl']:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const report={sourceSha256:crypto.createHash('sha256').update(fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n')).digest('hex'),sha:require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),renderer:cpu?'Chromium CPU 3D':'Chromium WebGL SwiftShader',games:[]};
  try{
   for(const [name,play] of Object.entries(cases)){
    const context=await b.newContext({viewport:{width:1050,height:720}}),entry={name,errors:[],pass:false};
@@ -68,7 +69,7 @@ const cases={
     await page.waitForFunction(()=>running&&profiler20.snapshot().samples>=20,null,{timeout:45000});
     entry.scenario=await play(page);
     const state=await page.evaluate(()=>({running,frames:profiler20.snapshot().samples,objects:engine.count,mode:engine.api.статистика_сцены().режим}));
-    Object.assign(entry,state);assert.ok(state.running&&state.frames>=20&&state.objects>0);assert.equal(state.mode,'WebGL');assert.deepEqual(entry.errors,[]);
+    Object.assign(entry,state);assert.ok(state.running&&state.frames>=20&&state.objects>0);assert.equal(state.mode,cpu?'CPU 3D':'WebGL');assert.deepEqual(entry.errors,[]);
     entry.pass=true;
    }catch(e){entry.failure=e.message}
    finally{await context.close()}
