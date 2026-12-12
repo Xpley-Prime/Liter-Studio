@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),file=path.join(root,'index.html');
+const begin='/* LITER_FOOTPRINT_BEGIN */',end='/* LITER_FOOTPRINT_END */';
+const html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
+const code=require('esbuild').buildSync({entryPoints:[path.join(root,'engine/footprint.cjs')],bundle:true,format:'iife',globalName:'LiterFootprint',platform:'browser',minify:true,write:false}).outputFiles[0].text.trim();
+const left=html.indexOf(begin),right=html.indexOf(end);
+if(left<0||right<=left)throw Error('Missing footprint markers');
+const result=html.slice(0,left+begin.length)+'\n'+code+'\n'+html.slice(right);
+if(process.argv.includes('--check'))require('node:assert/strict').ok(html===result,'Run node tools/embed-footprint.cjs');
+else fs.writeFileSync(file,result);

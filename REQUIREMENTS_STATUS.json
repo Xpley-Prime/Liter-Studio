@@ -329,13 +329,13 @@
       "title": "Геометрия и коллизии",
       "requirement": "Точные bounds импортных моделей, pivot, local/world размеры, box/sphere/capsule и подходящие mesh/static collisions, broad phase, layers; корректная опора, snapping, пересечения; не выдавать AABB за точную форму.",
       "acceptance": "Повернутый узкий объект, тонкий пол, проход в двери, отталкивание и точный snap; K11.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Проверены встречный CCD шаров/осевых коробок в прежней симуляции и вращательная динамика с простыми, составными и выпуклыми формами в новой. Общая приёмка открыта. K11 проверен для 40 падений с двух высот на четырёх частотах, включая горизонтально повёрнутую площадку, тонкое перекрытие и проём. Полигональные и наклонные поверхности отдельно не приняты.",
-      "source": "engine/rigid-simulation.mjs, index.html (movingContact26)",
-      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs; tests/beta2-floor.cjs; tests/beta2-player-course.cjs",
-      "acceptance_passed": false,
-      "verification": "verification/dev80-delta.json"
+      "finding": "K11 и 40 падений, наклонная плита при 30/60/120 Гц, стойка и проём OBJ, прыжок под перекрытием, быстрый проход к тонкой стене, точное касание и выталкивание повёрнутых коробок проверены. Для сетки проверяется поверхность, не замкнутый объём. Старая команда касание сохранена с прежней семантикой.",
+      "source": "engine/footprint.cjs, engine/rigid-simulation.mjs, index.html (supportSlice87, movingContact26)",
+      "test": "tests/beta2-ccd-browser.cjs, tests/beta2-rigid-browser.cjs; tests/beta2-shapes-vehicle.cjs; tests/beta2-floor.cjs; tests/beta2-player-course.cjs; tests/beta2-footprint.cjs; tests/beta2-physics-export.cjs; tests/beta2-grid-browser.cjs; tests/beta2-spatial-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev87-delta.json"
     },
     {
       "id": "ENG-05",
@@ -466,11 +466,11 @@
       "acceptance": "Bench 100/500/1000 объектов, 10 минут, сцены с частицами/terrain, после 20 перезапусков нет монотонной утечки.",
       "status": "partial",
       "priority": "P1",
-      "finding": "На AMD Radeon через D3D11 проверены статические сцены от 100 до 10 000 объектов. После 602,8 с работы сцены с рельефом, физикой и частицами выполнены 20 перезапусков. В каждом активном контексте оставались 5 буферов и 1 текстура. Память JavaScript после сборки мусора колебалась. Полный LOD, стриминг, тяжёлая динамика и пределы одновременных частиц, света и задач требуют отдельной приёмки.",
+      "finding": "Проверены ограничение пересчёта A* в сцене с 60 NPC, инстансинг, индекс, дальность, кэш сцены, аппаратный профиль и переключение камер. Отдельная проверка длительного профиля новой версии в работе.",
       "source": "index.html (LiterGpuTimer37, drawBase37, metrics20, grid22); EXAMPLES/STRESS_TERRAIN.ter",
-      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs",
+      "test": "tests/beta2-grid-browser.cjs; tests/beta2-instancing.cjs; tests/beta2-capacity.cjs; tests/beta2-scene-assets.cjs; tests/beta2-gpu-timer.cjs; tools/benchmark-hardware.cjs; tests/beta2-footprint.cjs",
       "acceptance_passed": false,
-      "verification": "verification/hardware-dev37.json; verification/instancing.log; verification/profiler-browser.log; verification/scene-assets.log"
+      "verification": "verification/dev87-delta.json"
     },
     {
       "id": "ENG-14",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.86",
+  "build": "1.0.0-beta.2.dev.87",
   "counts": {
-    "partial": 8,
-    "verified": 70,
+    "partial": 7,
+    "verified": 71,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

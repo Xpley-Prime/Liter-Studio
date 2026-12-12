@@ -74,6 +74,7 @@ async function soak(page,report){
  assert.equal(end.мс,null);
  report.soak={game:'EXAMPLES/STRESS_TERRAIN.ter',gameSHA256:digest(game),durationMs:windows.at(-1).elapsedMs,windows,active,restarts,
   heapStrictlyIncreasing:restarts.slice(1).every((row,i)=>row.usedHeapBytes>restarts[i].usedHeapBytes)};
+ report.soak.heapDeltaBytes=restarts.at(-1).usedHeapBytes-restarts[0].usedHeapBytes;
  await session.detach();
 }
 
@@ -102,7 +103,7 @@ function trackResources(){
 async function main(){
  const target=process.argv[2];
  if(!target) throw Error('Укажите путь для отчёта JSON.');
- const browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-angle=d3d11','--enable-gpu','--disable-software-rasterizer']});
+ const browser=await chromium.launch({channel:process.env.LITER_CHANNEL||'msedge',headless:true,args:['--use-angle=d3d11','--enable-gpu','--disable-software-rasterizer']});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:800}});
   const errors=[];
@@ -119,6 +120,8 @@ async function main(){
    await page.waitForFunction(n=>rt?.globals.построено===n&&rt.pending===0,count,{timeout:90000});
    const capability=await page.evaluate(()=>engine.metrics().таймер_gpu);
    assert.ok(capability.включён,JSON.stringify(capability));
+   assert.ok(capability.адаптер && !/swiftshader|llvmpipe|software|basic render|warp/i.test(capability.адаптер),'Нужен аппаратный адаптер');
+   if (!report.adapter) console.log(report.adapter=capability.адаптер);
    await capture(page,report.warmupFrames);
    const measured=await capture(page,180);
    assert.equal(measured.scene.объекты,count);
@@ -132,6 +135,7 @@ async function main(){
   assert.deepEqual(errors,[]);
   report.completed=new Date().toISOString();
   fs.writeFileSync(target,JSON.stringify(report,null,2)+'\n');
+  if(extended) assert.equal(report.soak.heapStrictlyIncreasing,false,'Куча растёт после каждого перезапуска');
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

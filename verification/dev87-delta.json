@@ -1,0 +1,203 @@
+{
+  "build": "1.0.0-beta.2.dev.87",
+  "parent": "44e820869968bde1fde9773dd2efcf2fe70f27c0",
+  "indexLFsha256": "21a5645956e8b51ee48d9c0ac56b145da06df40733b5249e37287ea7aea81d72",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "tests/beta2-footprint.cjs": "Chrome CPU. Slopes 30/60/120 Hz, ascent and descent at y=1.123195221, 55 degree slope blocked, head stopped at +0.249, mesh opening and frame, 100 units/s against 0.005 rotated wall, 60 NPCs, three routes per step. SAT contact error less than 1e-7.",
+    "tests/beta2-physics-export.cjs": "7 standalone games including RAMP_COURSE.",
+    "regression": "floor, player-course, grid-browser, spatial-browser, rigid-browser, shapes-vehicle, ccd-browser, terrain, instancing, capacity, scene-assets.",
+    "Backrooms 1.3": "Private file. Automated Studio load, start and walk, 4201 objects. No full playthrough."
+  },
+  "counts": {
+    "partial": 7,
+    "verified": 71,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  },
+  "footprint": {
+    "slopes": [
+      [
+        [
+          2.9999999999999996,
+          1.1231952210440546,
+          true
+        ],
+        [
+          7.000000000000009,
+          2.04,
+          true
+        ],
+        [
+          3,
+          1.123195221044055,
+          true
+        ]
+      ],
+      [
+        [
+          3.0000000000000027,
+          1.123195221044056,
+          true
+        ],
+        [
+          6.999999999999995,
+          2.04,
+          true
+        ],
+        [
+          3.000000000000002,
+          1.1231952210440554,
+          true
+        ]
+      ],
+      [
+        [
+          2.999999999999999,
+          1.1231952210440546,
+          true
+        ],
+        [
+          6.999999999999985,
+          2.04,
+          true
+        ],
+        [
+          2.999999999999999,
+          1.1231952210440546,
+          true
+        ]
+      ]
+    ],
+    "steep": [
+      0.9999999999999997,
+      0,
+      true
+    ],
+    "jump": [
+      -1,
+      0.2490000000000001,
+      false
+    ],
+    "crossings": [
+      [
+        0.9999999999999997,
+        0,
+        true
+      ],
+      [
+        -0.30000000000000016,
+        0,
+        true
+      ],
+      [
+        -0.30000000000000016,
+        0,
+        true
+      ]
+    ],
+    "wall": [
+      -0.4444444444444446,
+      0,
+      true
+    ],
+    "y": 0.9041451884327376,
+    "overlap": {
+      "нормаль": [
+        -0.49999999999999994,
+        0.8660254037844387,
+        0
+      ],
+      "глубина": 0.173205080756888,
+      "расстояние": 0,
+      "смещение": [
+        -0.08660254037844399,
+        0.15000000000000024,
+        0
+      ]
+    },
+    "touch": {
+      "нормаль": [
+        -0.49999999999999994,
+        0.8660254037844387,
+        0
+      ],
+      "глубина": 0,
+      "расстояние": 0,
+      "смещение": [
+        0,
+        0,
+        0
+      ]
+    },
+    "dimensions": {
+      "начало": [
+        0,
+        0,
+        0
+      ],
+      "центр": [
+        0,
+        0,
+        0
+      ],
+      "локальные": [
+        6,
+        0.2,
+        0.5
+      ],
+      "минимум": [
+        -2.648076211353316,
+        -1.5866025403784436,
+        -0.25
+      ],
+      "максимум": [
+        2.648076211353316,
+        1.5866025403784436,
+        0.25
+      ],
+      "мировые": [
+        5.296152422706632,
+        3.1732050807568872,
+        0.5
+      ]
+    },
+    "miss": true,
+    "hit": {
+      "нормаль": [
+        -0.49999999999999994,
+        0.8660254037844387,
+        0
+      ],
+      "глубина": 0,
+      "расстояние": 4.095854811567262,
+      "смещение": [
+        0,
+        -4.095854811567262,
+        0
+      ]
+    },
+    "contact": {
+      "нормаль": [
+        -0.49999999999999994,
+        0.8660254037844387,
+        0
+      ],
+      "глубина": 2.220446049250313e-16,
+      "расстояние": 0,
+      "смещение": [
+        -1.1102230246251564e-16,
+        1.922962686383564e-16,
+        0
+      ]
+    },
+    "queue": {
+      "frames": 80,
+      "near": 0.3416666666666662,
+      "far": 2,
+      "z": -1,
+      "stopped": 0,
+      "after": null
+    }
+  }
+}

@@ -75,7 +75,9 @@ jobs:
       - run: node tests/beta2-scene-assets.cjs
       - run: node tests/beta2-beacon-browser.cjs
       - run: node tests/beta2-dirty-close.cjs
+      - run: node tools/embed-footprint.cjs --check
       - run: node tests/beta2-floor.cjs
+      - run: node tests/beta2-footprint.cjs
       - run: node tests/beta2-crash-draft.cjs
       - run: node tests/beta2-workspace-recovery.cjs
       - run: node tests/beta2-browser.cjs
