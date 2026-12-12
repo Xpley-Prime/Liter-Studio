@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 (async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-components-')),browser=await chromium.launch({channel:'msedge',args:['--disable-webgl']});let app;
  try{

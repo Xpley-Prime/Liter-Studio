@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {chromium,_electron:electron}=require('playwright-core');
+const {chromium,_electron:electron}=require('./studio-playwright.cjs');
 const fs=require('node:fs/promises'),os=require('node:os');
 
 (async()=>{

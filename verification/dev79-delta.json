@@ -1,0 +1,25 @@
+{
+  "build": "1.0.0-beta.2.dev.79",
+  "parent": "30b47b4b980ae15fd787b32ea6ed0745e4ee275e",
+  "indexLFsha256": "2a31cee93d0928f8fdc866969b4e8717868bf6d7939ef2ca237e9844432ddb3e",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-save.test.cjs": "5/5",
+    "beta2-dirty-close.cjs": "Chrome and Electron native close with automated dialog choices. Cancelled file and example, module saved via Ctrl+S, module import, browser unload dismissal, Electron default cancel then discard.",
+    "beta2-backrooms-save.cjs": "Local private SHA256 3a98f39d8cb2a04da9b6d75c3d91192433f3701e7cf7edb4f475bb40efa8cf71. 5037 lines + typed marker, v3 download reloaded in a new tab, 85 assets and 13 animation records. Entire project compared after ordering animation records by UID and JSON negative zero normalization.",
+    "beta2-crash-draft.cjs": "Chrome renderer crash, restart, draft and original asset data",
+    "beta2-project-manager.cjs --desktop": "native and browser, rename, recovery, trash and restart",
+    "beta2-workspace-recovery.cjs": "IndexedDB migration, 20000 triangle import",
+    "beta2-refactor.cjs": "three files, export, execution",
+    "layout11.cjs": "13 window/DPI combinations, restart after inspector drag, five panel bounds at 800x520 and menu reset",
+    "beta2-model-topology.cjs": "undo/redo, model topology and UV",
+    "beta2-gui-editor.cjs": "preview, undo/redo and source conflict",
+    "beta2-file-open.cjs --source": "second instance, dirty cancellation, correct save target"
+  },
+  "counts": {
+    "partial": 16,
+    "verified": 62,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

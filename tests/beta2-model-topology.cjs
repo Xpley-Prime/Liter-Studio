@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const near=(a,b,e=.00001)=>assert.ok(Math.abs(a-b)<e,JSON.stringify({actual:a,expected:b}));
 const obj=['v 0 0 0','v 1 0 0','v 0 1 0','v 1.2 0 0','v 2.2 0 0','v 1.2 1 0','vt 0.1 0.2','vt 0.4 0.2','vt 0.1 0.8','vt .6 .1','vt .95 .1','vt .6 .9','f 1/1 2/2 3/3','f 4/4 5/5 6/6'].join('\n');
 (async()=>{

@@ -3,7 +3,7 @@ const fs=require('node:fs/promises');
 const os=require('node:os');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {chromium,_electron:electron}=require('playwright-core');
+const {chromium,_electron:electron}=require('./studio-playwright.cjs');
 
 async function play(page){
  const click=label=>page.getByRole('button',{name:label}).click();

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/NESTED_STAGE.terproj','utf8'));
 function listen(){window.voices47=[];window.voiceStats47=new WeakMap();const play=HTMLMediaElement.prototype.play,pause=HTMLMediaElement.prototype.pause;
  const sample=v=>{let q=voiceStats47.get(v);if(q?.playing&&v.readyState>=2)q.peak=Math.max(q.peak,v.currentTime)};

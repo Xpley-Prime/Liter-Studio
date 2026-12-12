@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 
 async function main(){
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'liter-debugger-'));

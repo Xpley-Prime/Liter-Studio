@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/PARTICLE_FORGE.terproj','utf8'));
 async function scenario(page){
  const button=name=>page.getByRole('button',{name,exact:true});

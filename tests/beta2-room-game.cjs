@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),net=require('node:net'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core'),{createKit}=require('../desktop/builder.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),net=require('node:net'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs'),{createKit}=require('../desktop/builder.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/HOST_AND_PLAY_ARENA.terproj','utf8'));
 const button=(p,n)=>p.locator('[data-widget="'+n+'"]'),field=(p,n)=>p.locator('[data-widget="'+n+'"] input');
 async function noPort(port){for(let i=0;i<60;i++){let closed=await new Promise(res=>{let c=net.connect(port,'127.0.0.1');c.once('connect',()=>{c.destroy();res(false)});c.once('error',()=>res(true));c.setTimeout(500,()=>{c.destroy();res(false)})});if(closed)return;await new Promise(r=>setTimeout(r,30))}throw Error('Server port remains open: '+port)}

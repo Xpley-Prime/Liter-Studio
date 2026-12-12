@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('playwright-core'),{createHash}=require('node:crypto'),{execFileSync}=require('node:child_process');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('./studio-playwright.cjs'),{createHash}=require('node:crypto'),{execFileSync}=require('node:child_process');
 const {launchPortable}=require('./native-portable-run.cjs');
 const code='меню(да)\nкамера(0,2,-7,0,-10)\nпол("поле",0,-0.5,3,8,8,"серый")\nкуб("груз",0,0,3,1,1,1,"зелёный")\nсчёт=0\nгуи_кнопка("go","Вперёд",5,10,35,14,"зелёный")\nгуи_текст("score","Счёт: 0",48,10,45,14,"белый")\nпри "гуи:go"\n    счёт+=1\n    двигай("груз",1,0,0)\n    гуи("score").текст=формат("Счёт: {0}",счёт)\nконец\n';
 const settings={title:'Контрольная игра Литер',description:'Проверка настоящих игровых бинарников',version:'2.3.1',versionCode:20301,id:'org.liter.exportshowcase',width:960,height:600,orientation:'landscape',quality:'low',fixedAspect:true,fullscreen:false,loadingText:'Загрузка контрольной игры…',icon:'game-icon.png',iconMode:'crop'};

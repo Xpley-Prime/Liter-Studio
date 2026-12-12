@@ -539,13 +539,13 @@
       "title": "Докинг",
       "requirement": "Перемещаемые панели, resize splitters, dock/tab, collapse/maximize/restore, сохранение layout отдельно для workspace, reset.",
       "acceptance": "Изменить размеры, перетащить инспектор, перезапустить, восстановить layout; на малом экране панели не выходят за границы.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Панели, изменение размеров и сохранение раскладки по рабочим пространствам реализованы. Пройдены проверки размеров/DPI, полный набор операций dock/tab требует приёмки.",
-      "source": "index.html (dockState11, applyDock11)",
-      "test": "tests/layout11.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "Windows Electron, 13 сочетаний размеров и DPI. Перетаскивание дерева и инспектора, изменение размера мышью и клавиатурой, вкладки, сворачивание, разворачивание, восстановление, перезапуск процесса и сброс из меню. Проверены границы пяти панелей при 800×520. Раскладка ограничена предусмотренными областями.",
+      "source": "index.html (setupDock11, dockState11, applyDock11, saveDock11, bindSplitter11)",
+      "test": "tests/layout11.cjs; tests/beta2-workspaces.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev79-delta.json"
     },
     {
       "id": "UI-04",
@@ -614,13 +614,13 @@
       "title": "Сохранность данных",
       "requirement": "Резервные копии полного проекта, атомарное сохранение, recovery, dirty flags, Undo/Redo транзакций в редакторах; подтверждение закрытия/смены проекта.",
       "acceptance": "Прервать запись, открыть последнюю валидную копию; undo изменения модели/GUI; не потерять несохранённый скрипт.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Сохранение v3/backup/crash/draft recovery, atomic invalid ref, Save As копия, browser transactional trash и native physical trash с rollback второго rename/восстановлением отдельной копии. Общая проверка всех редакторов и dirty close ещё открыта.",
-      "source": "desktop/projects.cjs; desktop/save-session.cjs; index.html (catalog61/restoreProject)",
-      "test": "tests/beta2-project-manager.cjs; tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная проверенная реализация."
+      "finding": "Прерывание записи и восстановление, независимая копия, отмена и повтор GUI и модели, отмена смены проекта и выхода с последующим сохранением, черновик после аварии с двумя скриптами и импортированным ресурсом. Проверены окно Electron и браузер, текст Windows-диалога и выбор кнопки автоматизированы. Черновики охватывают применённые в проект правки.",
+      "source": "desktop/projects.cjs; desktop/save-session.cjs; desktop/main.cjs; index.html (replaceScript79, restoreProject, changed, saveManaged10, guiUndo14)",
+      "test": "tests/beta2-project-manager.cjs; tests/beta2-crash-draft.cjs; tests/beta2-workspace-recovery.cjs; tests/beta2-save.test.cjs; tests/beta2-dirty-close.cjs; tests/beta2-backrooms-save.cjs; tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev79-delta.json"
     },
     {
       "id": "UI-09",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.78",
+  "build": "1.0.0-beta.2.dev.79",
   "counts": {
-    "partial": 18,
-    "verified": 60,
+    "partial": 16,
+    "verified": 62,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

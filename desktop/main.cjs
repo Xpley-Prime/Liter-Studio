@@ -22,6 +22,15 @@ app.whenReady().then(async()=>{
  const template=app.isPackaged?path.join(process.resourcesPath,'android-template'):path.join(__dirname,'..','android-template');
  manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
  win=new BrowserWindow({width:1550,height:940,minWidth:640,minHeight:400,title:'Liter Studio '+app.getVersion(),backgroundColor:'#141917',icon:path.join(__dirname,'..','build','icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
+ win.webContents.on('will-prevent-unload',event=>{
+  const answer=dialog.showMessageBoxSync(win,{
+   type:'warning',title:'Liter Studio',message:'В проекте есть несохранённые изменения.',
+   detail:'Вернитесь в редактор и сохраните проект перед выходом. При закрытии последние правки могут быть потеряны.',
+   buttons:['Вернуться в редактор','Закрыть без сохранения'],defaultId:0,cancelId:0,noLink:true
+  });
+  // In Electron preventDefault here explicitly overrides renderer cancellation.
+  if(answer===1)event.preventDefault()
+ });
  Menu.setApplicationMenu(null);win.webContents.on('did-finish-load',()=>{win.focus();win.webContents.focus()});win.webContents.on('before-input-event',(event,input)=>{if(input.type==='keyDown'&&(input.control||input.meta)&&!input.shift&&!input.alt){let action={KeyC:'copy',KeyV:'paste',KeyX:'cut'}[input.code];if(action){event.preventDefault();win.webContents[action]()}}});win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());win.webContents.session.setPermissionRequestHandler((wc,p,cb)=>cb(wc===win.webContents&&['pointerLock','fullscreen'].includes(p)));win.loadFile(path.join(__dirname,'..','index.html'));
  handle('networkStart',startNetwork57);handle('networkStop',stopNetwork57);
  roomIPC71=require('./room-ipc.cjs').installRoomIPC({ipcMain,dialog,window:win,entryPath:path.join(__dirname,'..','index.html')});

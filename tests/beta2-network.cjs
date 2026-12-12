@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{spawn}=require('node:child_process'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core'),WebSocket=require('ws');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{spawn}=require('node:child_process'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs'),WebSocket=require('ws');
 const ready=(child)=>new Promise((resolve,reject)=>{let out='',err='',timer=setTimeout(()=>reject(Error('Сервер не запустился: '+err)),10000);child.stdout.on('data',b=>{out+=b;let i=out.indexOf('\n');if(i>=0){try{let info=JSON.parse(out.slice(0,i));clearTimeout(timer);resolve(info)}catch(e){reject(e)}}});child.stderr.on('data',b=>err+=b);child.once('exit',code=>{clearTimeout(timer);reject(Error('Server exited '+code+' '+err))});child.once('error',reject)});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{

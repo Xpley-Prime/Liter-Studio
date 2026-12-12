@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),{_electron:electron}=require('playwright-core'),{launchPortable}=require('./native-portable-run.cjs'),{exercise,noPort}=require('./beta2-room-game.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto'),{_electron:electron}=require('./studio-playwright.cjs'),{launchPortable}=require('./native-portable-run.cjs'),{exercise,noPort}=require('./beta2-room-game.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/HOST_AND_PLAY_ARENA.terproj','utf8')),settings={title:'Зелёная мастерская',description:'Host & Play Liter',version:'1.0.0',versionCode:100, id:'org.liter.hostandplay',width:1120,height:720,orientation:'landscape',quality:'low',fixedAspect:true,fullscreen:false,loadingText:'Загрузка мастерской…'};
 (async()=>{const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-native-room-')),dest=path.resolve(process.env.LITER_NATIVE_ROOM_OUTPUT||path.join(tmp,'output'));await fs.mkdir(dest,{recursive:true});const err=[];let studio,host,guest,exe;
 try{

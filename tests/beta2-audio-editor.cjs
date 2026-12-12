@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 function tone(f,sec,amp){const sr=44100,n=Math.round(sr*sec),b=Buffer.alloc(44+n*2);b.write('RIFF',0);b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(sr,24);b.writeUInt32LE(sr*2,28);b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(n*2,40);for(let i=0;i<n;i++)b.writeInt16LE(Math.round(Math.sin(2*Math.PI*f*i/sr)*amp*32767),44+i*2);return b}
 function readWav(data){const b=Buffer.isBuffer(data)?data:Buffer.from(data.split(',')[1],'base64');assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WAVE');assert.equal(b.readUInt16LE(22),2);assert.equal(b.readUInt32LE(24),44100);assert.equal(b.readUInt16LE(34),16);return {bytes:b,frames:(b.length-44)/4,rms:(start,end,ch)=>{let sum=0,n=0;for(let i=Math.floor(start*44100);i<Math.min(Math.floor(end*44100),(b.length-44)/4);i++){let x=b.readInt16LE(44+i*4+ch*2)/32768;sum+=x*x;n++}return Math.sqrt(sum/n)}}}
 (async()=>{

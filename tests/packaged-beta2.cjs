@@ -1,4 +1,4 @@
-const {_electron:electron}=require('playwright-core');
+const {_electron:electron}=require('./studio-playwright.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
 (async()=>{

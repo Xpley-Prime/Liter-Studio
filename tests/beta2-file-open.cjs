@@ -1,6 +1,6 @@
 const path=require('node:path'),os=require('node:os'),fs=require('node:fs/promises'),assert=require('node:assert/strict');
 const Codec=require('../engine/project-codec.cjs');
-const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:util'),{_electron:electron}=require('playwright-core');
+const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:util'),{_electron:electron}=require('./studio-playwright.cjs');
 (async()=>{
  const root=path.resolve(__dirname,'..'),temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-open-'));
  const installed=process.env.LITER_TEST_INSTALLED_EXE,source=process.argv.includes('--source'),shell=process.env.LITER_TEST_SHELL_OPEN==='1';
@@ -46,7 +46,7 @@ const {spawn,execFile}=require('node:child_process'),{promisify}=require('node:u
   await p.locator('#code').fill('модель("башня", "liter.example.beacon/маяк.obj", 0, 0, 2, 1)');
   const exported=path.join(temp,'игра.html');
   await fs.writeFile(exported,await p.evaluate(()=>gameHTML()));
-  const browser=await require('playwright-core').chromium.launch({channel:'msedge',args:['--disable-webgl']});
+  const browser=await require('./studio-playwright.cjs').chromium.launch({channel:'msedge',args:['--disable-webgl']});
   try{
    const q=await browser.newPage();
    await q.goto(require('node:url').pathToFileURL(exported).href);await q.locator('#gameStart').click();

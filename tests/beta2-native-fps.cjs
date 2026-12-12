@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{_electron:electron}=require('playwright-core'),{launchPortable}=require('./native-portable-run.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{_electron:electron}=require('./studio-playwright.cjs'),{launchPortable}=require('./native-portable-run.cjs');
 const project=JSON.parse(require('node:fs').readFileSync('EXAMPLES/FPS_STABILIZATION.terproj','utf8'));
 async function exercise(p,fullscreen){
  p.setDefaultTimeout(10000);await p.bringToFront();

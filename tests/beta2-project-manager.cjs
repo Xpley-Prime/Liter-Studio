@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core'),Codec=require('../engine/project-codec.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs'),Codec=require('../engine/project-codec.cjs');
 (async()=>{
  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-manager-')),browser=await chromium.launch({channel:'msedge',args:['--disable-webgl']});let app;
  try{

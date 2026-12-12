@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('playwright-core'),{createKit}=require('../desktop/builder.cjs'),{noPort}=require('./beta2-room-game.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('./studio-playwright.cjs'),{createKit}=require('../desktop/builder.cjs'),{noPort}=require('./beta2-room-game.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/HOST_AND_PLAY_ARENA.terproj','utf8'));
 const btn=(p,n)=>p.locator('[data-widget="'+n+'"]'),field=(p,n)=>p.locator('[data-widget="'+n+'"] input');
 (async()=>{let tmp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-lan-game-')),studio,kit,repo=path.resolve('.'),errors=[];

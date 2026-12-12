@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const fixture=JSON.parse(require('node:fs').readFileSync('EXAMPLES/SERVO_RIG.terproj','utf8'));
 const near=(a,b,e=.025)=>assert.ok(Math.abs(a-b)<e,JSON.stringify({actual:a,expected:b}));
 async function play(page){

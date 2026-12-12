@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('playwright-core'),{createKit}=require('../desktop/builder.cjs'),{noPort}=require('./beta2-room-game.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{_electron:electron}=require('./studio-playwright.cjs'),{createKit}=require('../desktop/builder.cjs'),{noPort}=require('./beta2-room-game.cjs');
 const source=require('node:fs').readFileSync(path.resolve(process.argv[2]));
 // This local test accepts the native LAN consent prompt for this one fixture.
 assert.equal(require('node:crypto').createHash('sha256').update(source).digest('hex'),'3a98f39d8cb2a04da9b6d75c3d91192433f3701e7cf7edb4f475bb40efa8cf71');

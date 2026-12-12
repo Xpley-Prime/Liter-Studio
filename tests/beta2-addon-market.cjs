@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const {zip}=require('./addon-zip-fixture.cjs');
 const jsFile=path.resolve('EXAMPLES/Торговец-js.teraddon'),literFile=path.resolve('EXAMPLES/Помощник-liter.teraddon');
 const script='# Торговая лаборатория: команды из двух изолированных аддонов.\nфункция удвоить(n)\n    верни n*2\nконец\nэкспорт_для_аддона("удвоить",удвоить)\nитог=0\nменю(да)\nгуи_текст("результат","Ожидаю расчёт",8,15,84,15,"белый")\nгуи_кнопка("расчёт","Посчитать",15,75,70,15,"зелёный")\nпри "гуи:расчёт"\n    а=ожидай(Торговец.скидка(100,15),2)\n    б=ожидай(Торговец.ответ(7),2)\n    в=ожидай(Помощник.стоимость(3,4),2)\n    г=ожидай(Помощник.ответ(8),2)\n    итог=а+б+в+г\n    гуи("результат").текст=формат("Итого: {0}",итог)\nконец\n';

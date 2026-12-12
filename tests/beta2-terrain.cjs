@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
-const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const script='# Экспедиция: пройти дорогу через каменное укрытие, осмотреть русло и холмы.\nигрок(0,1.6,-3,4)\nфон("#202c3e")\nсвет(1)\nстена("устой левый",-1.85,1.25,8,0.8,2.5,3,"#8a8279")\nстена("устой правый",1.85,1.25,8,0.8,2.5,3,"#8a8279")\nстена("свод",0,2.65,8,4.5,.5,3,"#8a8279")\n';
 (async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-terrain-')),browser=await chromium.launch({channel:'msedge',args:['--disable-webgl']});let gpu,app;

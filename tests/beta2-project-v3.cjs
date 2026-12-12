@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{randomUUID,createHash}=require('node:crypto'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core'),Codec=require('../engine/project-codec.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{randomUUID,createHash}=require('node:crypto'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs'),Codec=require('../engine/project-codec.cjs');
 const clean=v=>JSON.parse(JSON.stringify(v)),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const read=async n=>JSON.parse(await fs.readFile('EXAMPLES/'+n+'.terproj','utf8'));
 (async()=>{

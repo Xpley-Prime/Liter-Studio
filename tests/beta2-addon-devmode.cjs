@@ -1,4 +1,4 @@
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('playwright-core');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),{pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require('./studio-playwright.cjs');
 const source='# Аддон создан внутри Studio.\nитог=0\nменю(да)\nгуи_кнопка("запуск","Вызвать созданный аддон",10,70,80,16,"зелёный")\nпри "гуи:запуск"\n    итог=ожидай(DevKit.плюс(4,5),2)\nконец\n';
 (async()=>{
  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'liter-addon-dev-')),browser=await chromium.launch({channel:'msedge',args:['--disable-webgl']});let app;

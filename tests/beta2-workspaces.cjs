@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{_electron:electron}=require('playwright-core');
+const assert=require('node:assert/strict'),fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path'),{_electron:electron}=require('./studio-playwright.cjs');
 (async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'liter-tabs-')),errors=[];let app,p;
  async function launch(){
