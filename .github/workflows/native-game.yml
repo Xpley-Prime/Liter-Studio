@@ -4,6 +4,7 @@ on:
   push:
     branches: [v1.0-beta2-development]
     paths:
+      - language/**
       - desktop/builder.cjs
       - desktop/room-*.cjs
       - desktop/lan-discovery.cjs

@@ -1,0 +1,25 @@
+{
+  "build": "1.0.0-beta.2.dev.81",
+  "parent": "e86ee6ce9bc0ce2d7df4abd63bd987ca8223208e",
+  "indexLFsha256": "a3491fa0beeef781bdd90e671a672d12d127cfb136ac0dd4f77b00e92f29bfb5",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "language split": "87/87 language, modules, typing, class members, debugger, hot reload, standard library and diagnostics at module extraction",
+    "beta2-memory.cjs": "8/8 direct Node and standalone language",
+    "build.test.cjs + beta2-compile-cache.cjs + foundation10.test.cjs + beta2-memory.cjs": "24/24 after integration including 8 memory tests",
+    "beta2-memory-game.cjs": "E/Q cycle twice in Chrome Studio and standalone HTML download. 29362830 bytes to 2406 estimated.",
+    "beta2-profiler-browser.cjs": "live scriptData and null after stop, CPU and software WebGL",
+    "beta2-startup-budget.cjs": "sum, 12288 cells and cancellation",
+    "beta2-addon-sdk-starter.cjs": "two add-on languages, panels and game commands",
+    "beta2-runtime-safety-game.cjs": "Studio/HTML errors, stale handles, JSON and recovery",
+    "beta2-backrooms.cjs --studio": "local Backrooms 1.3, scene 4201 and walk",
+    "beta2-compat09.cjs": "231/231, 225 return kinds, 15/15 projects",
+    "beta2-legacy-projects.cjs --migrate-v3": "4/4 migrated game scenarios on development tree"
+  },
+  "counts": {
+    "partial": 14,
+    "verified": 64,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

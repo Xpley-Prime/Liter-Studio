@@ -239,13 +239,13 @@
       "title": "Диагностика и безопасность исполнения",
       "requirement": "Ошибки на русском, файл/строка/столбец/стек, защита от бесконечных циклов, quota задач/памяти, отмена дорогих операций; запрет prototype pollution; ясные правила NaN/Infinity и stale handles.",
       "acceptance": "K03,K06–K10,K12 из KNOWN_ISSUES проверены; строка с = парсится, stale handle диагностирован, зависший скрипт останавливается.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "K03/K06–K10/K12 проверены через runtime/реальную игру. Защищённые константы, stale direct member/API, проверка записи и атомарность, конечные числа, NPC target overload, изменяемый JSON dictionary, file/line/statement column/stack, action/recursion/task/value limits и cancel/dispose, восстановление после бесконечного цикла. Общий лимит reachable script heap и полный стресс безопасности остаются открыты.",
-      "source": "index.html (reservedConstant70, finiteValue70, checkedWrite33, validateMember70, compileSource35, errorDetails35)",
-      "test": "tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-errors.cjs; tests/beta2-startup-budget.cjs",
-      "acceptance_passed": false,
-      "verification": "K03/K06–K10/K12 и остановка зависшего скрипта подтверждены; полный memory/hostile audit не завершён.; verification/dev74-delta.json"
+      "finding": "K03, K06–10, K12 проверены. Контроль операций, глубины, значений, задач и отмены, диагностика файла и стека, ошибки stale handles и чисел. Дополнительно проверены лимит данных скрипта, учёт общих ссылок, остановленных задач, циклов, замыканий, модулей, атомарность и восстановление после ошибки. Расчёт в 32 МиБ относится к сохраняемым значениям и не ограничивает RSS процесса.",
+      "source": "language/memory.cjs; language/parser.cjs; language/runtime.cjs; index.html (validateMember70, profileExport20)",
+      "test": "tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-errors.cjs; tests/beta2-startup-budget.cjs; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tests/beta2-profiler-browser.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev81-delta.json"
     },
     {
       "id": "LANG-17",
@@ -1111,11 +1111,11 @@
       "acceptance": "Сборка standalone из модулей, одинаковая семантика runtime, unit tests без IDE.",
       "status": "partial",
       "priority": "P0",
-      "finding": "Симуляция твёрдых тел собирается из модулей. Общий исходник языка и Studio ещё сосредоточен в index.html.",
-      "source": "engine/rigid-simulation.mjs; tools/build-rigid.cjs",
-      "test": "tools/build-rigid.cjs --check",
+      "finding": "Парсер, runtime, часть планировщика, счётчик памяти и описания языка выделены в модули. Из общего исходника получены standalone HTML и Node без IDE. Сборка проверяет совпадение. Уже разделены физика, сеть и кодек проекта. Часть редакторов и движка, генераторы задач и реестр ещё связаны с основной реализацией.",
+      "source": "language/index.cjs; language/parser.cjs; language/runtime.cjs; language/scheduler.cjs; tools/embed-language.cjs; engine/rigid-simulation.mjs",
+      "test": "tools/embed-language.cjs --check; tests/beta2-memory.cjs; tests/beta2-memory-game.cjs; tools/build-rigid.cjs --check",
       "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "verification": "verification/dev81-delta.json"
     },
     {
       "id": "ARC-03",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.80",
+  "build": "1.0.0-beta.2.dev.81",
   "counts": {
-    "partial": 15,
-    "verified": 63,
+    "partial": 14,
+    "verified": 64,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

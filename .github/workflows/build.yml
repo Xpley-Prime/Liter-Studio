@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - run: node tools/embed-language.cjs --check
+      - run: node --test tests/beta2-memory.cjs
+      - run: node tests/beta2-memory-game.cjs
       - run: node tests/beta2-requirement-matrix.cjs
       - run: npm run test:language
       - run: npm run test:foundation
