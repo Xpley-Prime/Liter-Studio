@@ -1,0 +1,108 @@
+{
+  "build": "1.0.0-beta.2.dev.98",
+  "indexLFsha256": "d79388867592259cfdd1b4e3920236511bfd3c4e88e1d5daa20b595c204de79d",
+  "command": "node tests/beta2-effects-budget.cjs --hardware",
+  "scope": "Fixed scene snapshots. CPU is the last row. No general FPS estimate.",
+  "results": [
+    {
+      "software": false,
+      "over": true,
+      "lights": 256,
+      "tests": 2,
+      "changed": 19200,
+      "full": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "moved": 12502,
+      "removed": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "wide": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "delta": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "nonempty": 4497,
+      "enabled": true,
+      "draws": 120,
+      "batches": 47,
+      "instances": 78,
+      "adapter": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "levels": [
+        [
+          100,
+          100,
+          1
+        ],
+        [
+          500,
+          500,
+          1
+        ],
+        [
+          1000,
+          1000,
+          1
+        ],
+        [
+          2500,
+          2500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ]
+      ],
+      "rejected": 4,
+      "empty": 0,
+      "recycled": 5000,
+      "reset": 360
+    },
+    {
+      "software": true,
+      "over": true,
+      "lights": 256,
+      "tests": 24,
+      "changed": 19200,
+      "full": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "moved": 19200,
+      "removed": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "wide": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "delta": {
+        "changed": 0,
+        "peak": 0,
+        "total": 0
+      },
+      "nonempty": 4743,
+      "enabled": false,
+      "draws": 0,
+      "batches": 0,
+      "instances": 0
+    }
+  ]
+}

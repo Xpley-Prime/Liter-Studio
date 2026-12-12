@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.98",
+  "parent": "1c6954a588e559fa3888ccef2c65f4a5bbdd428a",
+  "indexLFsha256": "d79388867592259cfdd1b4e3920236511bfd3c4e88e1d5daa20b595c204de79d",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-effects-budget.cjs": "Chrome Radeon and SwiftShader, plus Canvas. 256 lamps, movement/removal, wide surface, order and blending pixel checks, capacity guard, recycling and reset. Up to 5000 untextured particles in one instanced draw with no local lamps or shadows.",
+    "beta2-instancing.cjs, beta2-particle-forge.cjs, beta2-light-selection.cjs, beta2-capacity.cjs, beta2-navigation.cjs": "Chrome regressions, CPU and WebGL particle editor, lighting, capacity, previous NPC behavior.",
+    "npm run check:studio, beta2-registry.cjs, beta2-standalone.cjs, beta2-api.cjs, command-registry.cjs --check": "API and build checks. 219 preserved and 221 additional names. Registry contains 579, including language functions, with 75 executable examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
