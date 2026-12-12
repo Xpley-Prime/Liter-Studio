@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.95",
+  "parent": "ea048b3b44322ad643e7903b550669046f1e66a1",
+  "indexLFsha256": "9563fe749c7256e7c0a7b1582a96820d1f38513596273c1da6d52597d39a7bc5",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-gui-choice.cjs": "Studio UI, initial values, undo and redo, rejected slider step, color sample, mask, asymmetric nine-slice and generated rotation. Save, restore, run. Pointer and keyboard selection, native controls, group changes and disabling in Studio and exported HTML. Route selection example recalculated fuel for mountain pass and snow.",
+    "beta2-gui.cjs, beta2-gui-editor.cjs, beta2-gui-style.cjs, beta2-gui-camera.cjs, beta2-dispatch.cjs, beta2-radio-room.cjs, beta2-inventory.cjs": "Chrome regression checks during development including inventory and camera.",
+    "beta2-api.cjs, command-registry.cjs --check": "219 names preserved, 209 additional runtime definitions. Registry 567 commands including language functions, 75 executed examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

@@ -436,11 +436,11 @@
       "acceptance": "Мини-карта Midnight Show занимает заданную малую долю и не перекрывает всё; click-through у декоративных слоёв; 16:9/4:3/mobile.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Мини-карта MidnightShow_1.3 занимает 30% ширины и 40% высоты на 16:9, 4:3 и эмулированном телефоне. Проверены касание и выбор камеры через декоративный слой, оформление и маски, координаты и масштабирование. В игровом табло проверены пользовательский шрифт, наследование, изображение глифов, нативное поле и автономный HTML. В dev.91 проверены независимая отмена касания и повторный поиск цели при отпускании в Studio и HTML.",
-      "source": "index.html (renderUI, guiStyles15, widgetFont31, decodeFont31), studio/engine.js",
-      "test": "verification/midnight-map.cjs; tests/beta2-gui.cjs; tests/beta2-gui-style.cjs; tests/beta2-scoreboard.cjs; tests/beta2-dispatch.cjs; tests/beta2-gui-gestures.cjs",
+      "finding": "Мини-карта MidnightShow_1.3 занимает 30% ширины и 40% высоты на 16:9, 4:3 и эмулированном телефоне. Проверены касание и выбор камеры через декоративный слой, оформление и маски, координаты и масштабирование. В игровом табло проверены пользовательский шрифт, наследование, изображение глифов, нативное поле и автономный HTML. В dev.91 проверены независимая отмена касания и повторный поиск цели при отпускании в Studio и HTML. В dev.95 проверены форма с группой переключателей, образец анимации цвета и обратная загрузка кода в Studio с запуском в HTML.",
+      "source": "index.html (renderUI, guiStyles15, widgetFont31, decodeFont31), studio/engine.js, studio/gui-layout.js, studio/editing.js, studio/engine.js",
+      "test": "verification/midnight-map.cjs; tests/beta2-gui.cjs; tests/beta2-gui-style.cjs; tests/beta2-scoreboard.cjs; tests/beta2-dispatch.cjs; tests/beta2-gui-gestures.cjs; tests/beta2-gui-choice.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev27-midnight-map.json; verification/scoreboard.log; verification/gui.log; verification/gui-style.log; verification/dev91-delta.json"
+      "verification": "verification/dev27-midnight-map.json; verification/scoreboard.log; verification/gui.log; verification/gui-style.log; verification/dev91-delta.json; verification/dev95-delta.json"
     },
     {
       "id": "ENG-12",
@@ -451,11 +451,11 @@
       "acceptance": "Заголовок искажён, подсказка без эффекта, кнопка остаётся кликабельной, параметры меняются по времени.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Индивидуальные пикселизация, квантизация, дрожание, шум, аберрация, мерцание, ЭЛТ и альфа проверены по снимкам экрана. В «Телецентре» заголовок наследует помехи панели, строка состояния переопределяет их, подсказка остаётся чистой, кнопка переключает канал. Анимации доступны в Литере и редакторе с выбором момента предпросмотра.",
-      "source": "index.html (inheritedEffects34, filterGraph34, renderEffects34, guiTick15)",
-      "test": "tests/beta2-tv-station.cjs; tests/beta2-gui-style.cjs",
+      "finding": "Индивидуальные пикселизация, квантизация, дрожание, шум, аберрация, мерцание, ЭЛТ и альфа проверены по снимкам экрана. В «Телецентре» заголовок наследует помехи панели, строка состояния переопределяет их, подсказка остаётся чистой, кнопка переключает канал. Анимации доступны в Литере и редакторе с выбором момента предпросмотра. В dev.95 проверены форма с группой переключателей, образец анимации цвета и обратная загрузка кода в Studio с запуском в HTML.",
+      "source": "index.html (inheritedEffects34, filterGraph34, renderEffects34, guiTick15), studio/gui-layout.js, studio/editing.js, studio/engine.js",
+      "test": "tests/beta2-tv-station.cjs; tests/beta2-gui-style.cjs; tests/beta2-gui-choice.cjs",
       "acceptance_passed": true,
-      "verification": "verification/tv-station.log; EXAMPLES/TV_STATION.terproj"
+      "verification": "verification/tv-station.log; EXAMPLES/TV_STATION.terproj; verification/dev95-delta.json"
     },
     {
       "id": "ENG-13",
@@ -826,11 +826,11 @@
       "acceptance": "Создать экран камер и меню, проверить mouse/touch, 16:9/4:3/portrait, разные эффекты текста, экспорт.",
       "status": "verified",
       "priority": "P1",
-      "finding": "Визуально созданы два 3D-окна и кнопка меню. Проверены отрисовка модели и мира по пикселям, поворот камеры, проекция, два эффекта, ввод мышью и эмуляция касания, изменение размера, направляющие, выравнивание, отмена и повтор. Сохранение и повторное открытие .terproj не изменило код. HTML проверен при 1280×720, 1000×750, 420×760. Проверка новой камеры выполнена с CPU. Именованный слой не входил в этот сценарий.",
-      "source": "index.html (cameraCalls84, cameraInspector84, alignButtons84, magnetic84, guiRender14, guiDecorate15)",
-      "test": "tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs; tests/beta2-gui-camera.cjs; tests/beta2-viewport.cjs; tests/beta2-gui.cjs",
+      "finding": "Визуально созданы два 3D-окна и кнопка меню. Проверены отрисовка модели и мира по пикселям, поворот камеры, проекция, два эффекта, ввод мышью и эмуляция касания, изменение размера, направляющие, выравнивание, отмена и повтор. Сохранение и повторное открытие .terproj не изменило код. HTML проверен при 1280×720, 1000×750, 420×760. Проверка новой камеры выполнена с CPU. Именованный слой не входил в этот сценарий. В dev.95 проверены форма с группой переключателей, образец анимации цвета и обратная загрузка кода в Studio с запуском в HTML.",
+      "source": "index.html (cameraCalls84, cameraInspector84, alignButtons84, magnetic84, guiRender14, guiDecorate15), studio/gui-layout.js, studio/editing.js, studio/engine.js",
+      "test": "tests/beta2-gui-editor.cjs; tests/beta2-gui-style.cjs; tests/beta2-gui-camera.cjs; tests/beta2-viewport.cjs; tests/beta2-gui.cjs; tests/beta2-gui-choice.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev84-delta.json"
+      "verification": "verification/dev84-delta.json; verification/dev95-delta.json"
     },
     {
       "id": "ED-11",
@@ -1179,7 +1179,7 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.94",
+  "build": "1.0.0-beta.2.dev.95",
   "counts": {
     "partial": 2,
     "verified": 76,

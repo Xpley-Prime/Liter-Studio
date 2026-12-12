@@ -118,6 +118,7 @@ const guiFields14=[
  ['Якорь X','якорьХ',0],['Якорь Y','якорьУ',0],['Pivot X','пивотХ',0],['Pivot Y','пивотУ',0],
  ['Слой','слой',0],['Прозрачность','прозрачность',1],['Промежуток','промежуток',0],['Отступ','отступ',0],['Столбцы','столбцы',2],
  ['Обрезка','обрезка',true],['Прокрутка','прокрутка',false],['Отключён','отключен',false],['Чёткий ретро-режим','ретро',true],
+ ['Пропускать клики','сквозной',false],['Поглощать события','поглощать',true],
  ['Перетаскивание','перетаскивать',false],['Принимает drop','принимать',false]
 ];
 let guiHistory14=[],guiFuture14=[],guiSource14='',guiPreviewEngine14=null;
@@ -125,7 +126,7 @@ const guiOldDraw14=guiDraw,guiOldCode14=guiCode,guiOldOpen14=$('guiEditor').oncl
 function guiSnapshot14(){return JSON.stringify({items:guiItems,sel:guiSel})}
 function guiRemember14(){let s=guiSnapshot14();if(guiHistory14.at(-1)!==s)guiHistory14.push(s);if(guiHistory14.length>80)guiHistory14.shift();guiFuture14=[]}
 function guiUndo14(redo=false){let from=redo?guiFuture14:guiHistory14,to=redo?guiHistory14:guiFuture14;if(!from.length)return;to.push(guiSnapshot14());let s=JSON.parse(from.pop());guiItems=s.items;guiSel=s.sel;guiDraw()}
-function guiValidate14(){let names=new Map();if(guiItems.filter(o=>o.kind==='вид3д').length>4)throw Error('Можно добавить до четырёх 3D-окон');for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.set(o.name,o);if(!['текст','кнопка','панель','полоса','картинка','контейнер','поле','флажок','слайдер','список','вкладки','вид3д'].includes(o.kind))throw Error('Неизвестный тип GUI');if(o.kind==='вид3д')view84(o);for(let [k,v] of Object.entries(o.props||{})){let f=guiFields14.find(f=>f[1]===k);if(!f||(Array.isArray(f[2])?!f[2].includes(v):typeof v!==typeof f[2])||(typeof v==='number'&&!Number.isFinite(v)))throw Error('Некорректное свойство GUI: '+k)}for(let k of ['x','y','w','h','size'])if(!Number.isFinite(o[k])||(['w','h','size'].includes(k)&&o[k]<=0))throw Error('Некорректный размер или координата: '+o.name)}for(const item of guiItems){
+function guiValidate14(){let names=new Map();if(guiItems.filter(o=>o.kind==='вид3д').length>4)throw Error('Можно добавить до четырёх 3D-окон');for(let o of guiItems){if(!o.name||names.has(o.name))throw Error('Имена должны быть уникальными');names.set(o.name,o);if(!['текст','кнопка','панель','полоса','картинка','контейнер','поле','флажок','переключатель','слайдер','список','вкладки','вид3д'].includes(o.kind))throw Error('Неизвестный тип GUI');if(o.kind==='вид3д')view84(o);guiControl95(o);for(let [k,v] of Object.entries(o.props||{})){let f=guiFields14.find(f=>f[1]===k);if(!f||(Array.isArray(f[2])?!f[2].includes(v):typeof v!==typeof f[2])||(typeof v==='number'&&!Number.isFinite(v)))throw Error('Некорректное свойство GUI: '+k)}for(let k of ['x','y','w','h','size'])if(!Number.isFinite(o[k])||(['w','h','size'].includes(k)&&o[k]<=0))throw Error('Некорректный размер или координата: '+o.name)}for(const item of guiItems){
  if(item.popupTitle&&item.parent)throw Error('Игровое окно должно оставаться в корне GUI');
  if(item.kind==='вкладки'){
   const labels=item.text.split('\n');if(labels.length>64||labels.some(t=>!t.trim()))throw Error('Введите от 1 до 64 названий вкладок');
@@ -135,11 +136,83 @@ function guiValidate14(){let names=new Map();if(guiItems.filter(o=>o.kind==='в�
   if(strip?.kind!=='вкладки'||!Number.isInteger(index)||index<0||index>=strip.text.split('\n').length)throw Error('Проверьте привязку страницы '+item.name);
  }
 }for(let o of guiItems){let seen=new Set([o.name]),p=o.parent;while(p){if(seen.has(p))throw Error('Цикл GUI');if(seen.size>32)throw Error('Иерархия GUI глубже 32');seen.add(p);let q=names.get(p);if(!q||!['панель','контейнер'].includes(q.kind))throw Error('Родитель должен быть контейнером: '+p);p=q.parent}}}
-function guiConstruct14(o){if(o.kind==='вид3д')return cameraCalls84(o);const n=JSON.stringify(o.name),t=JSON.stringify(o.text),xy=[o.x,o.y,o.w,o.h].join(', ');if(o.kind==='контейнер')return `гуи_контейнер(${n}, ${xy})`;if(o.kind==='поле')return `гуи_поле(${n}, ${t}, ${xy})`;if(o.kind==='флажок')return `гуи_флажок(${n}, ${t}, ${xy})`;if(o.kind==='слайдер')return `гуи_слайдер(${n}, ${xy})`;if(o.kind==='вкладки')return `гуи_вкладки(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;if(o.kind==='список')return `гуи_список(${n}, ${JSON.stringify(o.text.split('\n'))}, ${xy})`;return null}
-guiCode=function(){guiValidate14();let all=guiItems;try{let constructors=all.map(o=>{let s=guiConstruct14(o);if(s)s+=`\nгуи(${JSON.stringify(o.name)}).размер = ${o.size}\nгуи(${JSON.stringify(o.name)}).видимый = ${o.show?'да':'нет'}\nгуи(${JSON.stringify(o.name)}).цвет = ${JSON.stringify(o.color)}`;if(!s){guiItems=[o];s=guiOldCode14()}const n=JSON.stringify(o.name),v=x=>typeof x==='boolean'?(x?'да':'нет'):JSON.stringify(x);let props={х:o.x,у:o.y,ширина:o.w,высота:o.h,...o.props};for(let [k,x] of Object.entries(props))s+=`\nгуи(${n}).${k} = ${v(x)}`;return s});for(let o of all)if(o.parent)constructors.push(`гуи_родитель(${JSON.stringify(o.name)}, ${JSON.stringify(o.parent)})`);return constructors.join('\n\n')}finally{guiItems=all}};
+// Form arguments come from one source for the live preview and generated Liter.
+function guiControl95(o){
+ const xy=[o.x,o.y,o.w,o.h],n=o.name;
+ const index=o.initialIndex??0;
+ if(o.kind==='поле')return [n,o.text,...xy,!!o.multiline];
+ if(o.kind==='флажок')return [n,o.text,...xy,!!o.checked];
+ if(o.kind==='переключатель'){
+  const group=o.group??'группа';
+  if(typeof group!=='string'||!group.trim())throw Error('Введите имя группы');
+  return [n,group,o.text,...xy,!!o.checked];
+ }
+ if(o.kind==='слайдер'){
+  const min=o.min??0,max=o.max??1,step=o.step??.01,value=o.initialValue??min;
+  if(![min,max,value,step].every(Number.isFinite)||min>=max||step<=0||value<min||value>max)throw Error('Проверьте границы, шаг и начальное значение слайдера');
+  return [n,...xy,min,max,value,step];
+ }
+ if(o.kind==='список'||o.kind==='вкладки'){
+  const list=String(o.text??'').split('\n');
+  if(list.length>(o.kind==='список'?256:64)||!Number.isInteger(index)||index<0||index>=list.length)throw Error('Проверьте варианты и начальный номер с нуля');
+  return [n,list,...xy,index];
+ }
+ return null;
+}
+function guiControlFields95(o,box,field){
+ if(['слайдер','вкладки','контейнер','панель','полоса','вид3д'].includes(o.kind))box.querySelector('[data-gui-prop="text"]').style.display='none';
+ if(o.kind==='поле')field('Многострочный ввод',o.multiline?'да':'нет',v=>o.multiline=v==='да',['нет','да']);
+ if(o.kind==='флажок'||o.kind==='переключатель'){
+  if(o.kind==='переключатель')field('Группа выбора',o.group??'группа',v=>o.group=v);
+  field('Отмечен при запуске',o.checked?'да':'нет',v=>o.checked=v==='да',['нет','да']);
+ }
+ if(o.kind==='слайдер'){
+  for(const [k,name,def] of [['min','Минимум',0],['max','Максимум',1],['step','Шаг значения',.01],['initialValue','Стартовое значение',o.min??0]]){
+   const f=field(name,o[k]??def,v=>{
+    o[k]=v;
+    if(k==='min'||k==='max')o.initialValue=Math.max(o.min??0,Math.min(o.max??1,o.initialValue??o.min??0));
+   });f.step='any';
+  }
+ }
+ if(['текст','список'].includes(o.kind)||o.kind==='поле'&&o.multiline){
+  const area=document.createElement('textarea'),label=document.createElement('label');
+  const title=o.kind==='список'?'Варианты по строкам':'Текст с переносами';
+  area.rows=3;area.setAttribute('aria-label',title);area.value=o.text;area.style.width='100%';
+  area.onchange=()=>{
+   const value=area.value;
+   if(o.kind==='список'&&value.split('\n').length>256){area.value=o.text;$('guiMsg').textContent='До 256 вариантов';return}
+   guiRemember14();o.text=value;
+   if(o.kind==='список'&&(o.initialIndex??0)>=value.split('\n').length)o.initialIndex=0;
+   guiDraw();
+  };
+  label.append(title,area);
+  box.querySelector('[data-gui-prop="text"]').replaceWith(label);
+ }
+ if(o.kind==='список'||o.kind==='вкладки'){
+  const options=o.text.split('\n').map((v,i)=>i+' · '+v);
+  field('Выбор при запуске',options[o.initialIndex??0],v=>o.initialIndex=options.indexOf(v),options);
+ }
+}
+function guiNine95(o){
+ const q=o.nine;
+ return [o.name,q.image,...['top','right','bottom','left'].map(k=>q[k]??q.cut??8),q.width??8];
+}
+
+function guiSurface95(o,call){
+ if(o.image)call('гуи_текстура',o.name,o.image);
+ if(o.angle)call('гуи_угол',o.name,0,o.angle,0);
+ if(o.world)call('гуи_в_мире',o.name,o.wx||0,o.wy||0,o.wz||5,o.ww||1,o.wh||.5);
+}
+function guiConstruct14(o){
+ if(o.kind==='вид3д')return cameraCalls84(o);
+ const args=guiControl95(o)??(o.kind==='контейнер'?[o.name,o.x,o.y,o.w,o.h]:null);
+ if(!args)return null;
+ return 'гуи_'+o.kind+'('+args.map(v=>typeof v==='boolean'?(v?'да':'нет'):JSON.stringify(v)).join(', ')+')';
+}
+guiCode=function(){guiValidate14();let all=guiItems;try{let constructors=all.map(o=>{let s=guiConstruct14(o);if(s){const calls=[];guiSurface95(o,(name,...args)=>calls.push(name+'('+args.map(v=>JSON.stringify(v)).join(', ')+')'));if(calls.length)s+='\n'+calls.join('\n');s+=`\nгуи(${JSON.stringify(o.name)}).размер = ${o.size}\nгуи(${JSON.stringify(o.name)}).видимый = ${o.show?'да':'нет'}\nгуи(${JSON.stringify(o.name)}).цвет = ${JSON.stringify(o.color)}`;}if(!s){guiItems=[o];s=guiOldCode14()}const n=JSON.stringify(o.name),v=x=>typeof x==='boolean'?(x?'да':'нет'):JSON.stringify(x);let props={х:o.x,у:o.y,ширина:o.w,высота:o.h,...o.props};for(let [k,x] of Object.entries(props))s+=`\nгуи(${n}).${k} = ${v(x)}`;return s});for(let o of all)if(o.parent)constructors.push(`гуи_родитель(${JSON.stringify(o.name)}, ${JSON.stringify(o.parent)})`);return constructors.join('\n\n')}finally{guiItems=all}};
 function guiDispose14(){guiPreviewEngine14?.dispose();guiPreviewEngine14=null}
 function guiRender14(){guiValidate14();sizePreview84();guiDispose14();gp.replaceChildren();let c=document.createElement('canvas'),h=document.createElement('div');c.width=320;c.height=200;c.style.cssText='width:100%;height:100%;pointer-events:none';gp.append(c,h);guiPreviewEngine14=makeEngine(c,h,()=>{},{transparent:true});let a=guiPreviewEngine14.api;
- for(let o of guiItems){let xy=[o.x,o.y,o.w,o.h],w;if(o.kind==='вид3д')w=cameraCalls84(o,a);else if(o.kind==='контейнер')w=a.гуи_контейнер(o.name,...xy);else if(['поле','флажок'].includes(o.kind))w=a['гуи_'+o.kind](o.name,o.text,...xy);else if(o.kind==='слайдер')w=a.гуи_слайдер(o.name,...xy);else if(o.kind==='вкладки')w=a.гуи_вкладки(o.name,o.text.split('\n'),...xy);else if(o.kind==='список')w=a.гуи_список(o.name,o.text.split('\n'),...xy);else if(['панель','полоса'].includes(o.kind))w=a['гуи_'+o.kind](o.name,...xy,o.color);else w=a['гуи_'+o.kind](o.name,o.text,...xy,o.color);Object.assign(w,{х:o.x,у:o.y,ширина:o.w,высота:o.h,размер:o.size,видимый:o.show,цвет:o.color,...o.props});if(o.image)a.гуи_текстура(o.name,o.image);if(o.angle)a.гуи_угол(o.name,0,o.angle,0);if(o.world)a.гуи_в_мире(o.name,o.wx||0,o.wy||0,o.wz||5,o.ww||1,o.wh||.5)}
+ for(let o of guiItems){let xy=[o.x,o.y,o.w,o.h],w;if(o.kind==='вид3д')w=cameraCalls84(o,a);else if(o.kind==='контейнер')w=a.гуи_контейнер(o.name,...xy);else if(guiControl95(o))w=a['гуи_'+o.kind](...guiControl95(o));else if(['панель','полоса'].includes(o.kind))w=a['гуи_'+o.kind](o.name,...xy,o.color);else w=a['гуи_'+o.kind](o.name,o.text,...xy,o.color);Object.assign(w,{х:o.x,у:o.y,ширина:o.w,высота:o.h,размер:o.size,видимый:o.show,цвет:o.color,...o.props});guiSurface95(o,(name,...args)=>a[name](...args))}
  for(let o of guiItems)if(o.parent)a.гуи_родитель(o.name,o.parent);guiPreviewEngine14.render();for(let e of gp.querySelectorAll('[data-widget]')){e.style.outline=e.dataset.widget===guiItems[guiSel]?.name?'2px solid #c5f58a':'1px dashed #ffffff55';e.style.pointerEvents='auto'}
 }
 guiDraw=function(){guiOldDraw14();if(guiSync09)return;try{guiRender14();$('guiMsg').textContent='Предпросмотр использует игровой GUI. Изменения сохраняются в блок GUI.'}catch(e){$('guiMsg').textContent=e.message}
@@ -150,7 +223,7 @@ guiDraw=function(){guiOldDraw14();if(guiSync09)return;try{guiRender14();$('guiMs
  for(let [title,key,def] of guiFields14){let label=document.createElement('label'),e=document.createElement(Array.isArray(def)?'select':'input');e.setAttribute('aria-label',title);let value=o.props?.[key]??(Array.isArray(def)?def[0]:def);if(Array.isArray(def)){for(let v of def)e.add(new Option(v,v));e.value=value}else if(typeof def==='boolean'){e.type='checkbox';e.checked=value}else{e.type='number';e.step='any';e.value=value}e.onchange=()=>{let v=Array.isArray(def)?e.value:typeof def==='boolean'?e.checked:Number(e.value);if(typeof v==='number'&&!Number.isFinite(v))return;if(['якорьХ','якорьУ','пивотХ','пивотУ','прозрачность'].includes(key))v=Math.max(0,Math.min(1,v));if(['отступ','промежуток'].includes(key))v=Math.max(0,v);if(key==='столбцы')v=Math.max(1,Math.min(32,Math.round(v)));guiRemember14();(o.props??={})[key]=v;guiDraw()};label.append(title,e);box.append(label)}
 };
 if(!document.body.classList.contains('game-only')){
- for(let k of ['контейнер','поле','флажок','слайдер','список','вкладки'])$('guiType').add(new Option(k,k));
+ for(let k of ['контейнер','поле','флажок','переключатель','слайдер','список','вкладки'])$('guiType').add(new Option(k,k));
  for(let [id,title,action] of [['guiUndo14','Отменить',()=>guiUndo14()],['guiRedo14','Повторить',()=>guiUndo14(true)]]){let b=document.createElement('button');b.id=id;b.textContent=title;b.onclick=action;$('guiAdd').parentElement.append(b)}
  $('guiEditor').onclick=()=>{guiHistory14=[];guiFuture14=[];guiSource14=code.value;guiOrigin82={project:projectExtra10,script:activeScript,name:filename};guiOldOpen14()};
  $('guiType').add(new Option('Камера 3D','вид3д'));

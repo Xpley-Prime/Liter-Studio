@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-beta.2.dev.94",
+  "version": "1.0.0-beta.2.dev.95",
   "argumentIndexBase": 0,
   "commands": [
     {
@@ -137,7 +137,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -242,7 +242,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -352,7 +352,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -472,7 +472,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -629,7 +629,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -663,7 +663,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -697,7 +697,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -731,7 +731,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -792,7 +792,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -853,7 +853,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -914,7 +914,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -998,7 +998,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1058,7 +1058,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1101,7 +1101,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1145,7 +1145,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1196,7 +1196,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1239,7 +1239,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1283,7 +1283,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1327,7 +1327,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1457,7 +1457,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1553,7 +1553,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1575,7 +1575,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1621,7 +1621,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1690,7 +1690,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1720,7 +1720,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1808,7 +1808,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1830,7 +1830,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1864,7 +1864,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1951,7 +1951,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -1984,7 +1984,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2018,7 +2018,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2052,7 +2052,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2110,7 +2110,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2144,7 +2144,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2178,7 +2178,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2201,7 +2201,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2224,7 +2224,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2328,7 +2328,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2361,7 +2361,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2434,7 +2434,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2468,7 +2468,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2527,7 +2527,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2550,7 +2550,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2584,7 +2584,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2618,7 +2618,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2652,7 +2652,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2686,7 +2686,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2720,7 +2720,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2754,7 +2754,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2788,7 +2788,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2828,7 +2828,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2868,7 +2868,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2905,7 +2905,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2945,7 +2945,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -2979,7 +2979,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3021,7 +3021,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3054,7 +3054,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3088,7 +3088,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3122,7 +3122,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3186,7 +3186,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3262,7 +3262,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3288,7 +3288,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3354,7 +3354,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3384,7 +3384,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3432,7 +3432,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3458,7 +3458,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3502,7 +3502,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3654,7 +3654,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3716,7 +3716,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3759,7 +3759,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3811,7 +3811,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3865,7 +3865,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -3933,7 +3933,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4019,7 +4019,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4075,7 +4075,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4179,7 +4179,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4274,7 +4274,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4307,7 +4307,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4381,7 +4381,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4452,7 +4452,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4490,7 +4490,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4558,7 +4558,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4584,7 +4584,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4606,7 +4606,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4628,7 +4628,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4650,7 +4650,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4684,7 +4684,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4806,7 +4806,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4919,7 +4919,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -4952,7 +4952,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5025,7 +5025,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5099,7 +5099,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5169,7 +5169,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5199,7 +5199,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5225,7 +5225,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5242,7 +5242,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5276,7 +5276,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5320,7 +5320,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5420,7 +5420,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5539,7 +5539,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5562,7 +5562,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5619,7 +5619,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5677,7 +5677,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5735,7 +5735,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5829,7 +5829,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -5923,7 +5923,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6008,7 +6008,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6093,7 +6093,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6180,7 +6180,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6213,7 +6213,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6246,7 +6246,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6279,7 +6279,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6381,7 +6381,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6459,7 +6459,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6541,7 +6541,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6615,7 +6615,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6641,7 +6641,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6663,7 +6663,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6698,7 +6698,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6720,7 +6720,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6804,7 +6804,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6826,7 +6826,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6853,7 +6853,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6875,7 +6875,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -6919,7 +6919,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7003,7 +7003,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7087,7 +7087,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7191,7 +7191,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7269,7 +7269,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7295,7 +7295,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7321,7 +7321,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7343,7 +7343,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7391,7 +7391,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7417,7 +7417,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7455,7 +7455,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7533,7 +7533,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7559,7 +7559,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7603,7 +7603,95 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
+      },
+      "category": "command"
+    },
+    {
+      "n": "гуи_переключатель",
+      "s": "гуи_переключатель(имя, группа, текст, х, у, ширина, высота, значение)",
+      "d": "Один выбор в группе. При выборе значение других переключателей группы сбрасывается. Событие гуи:имя:change получает выбранный переключатель. По умолчанию №3 = \"\", №4 = 0, №5 = 0, №6 = 30, №7 = 10, №8 = нет. Результат — элемент GUI.",
+      "contract": {
+        "owner": "engine",
+        "defaults": [
+          [
+            2,
+            ""
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            30
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            false
+          ]
+        ],
+        "returns": "элемент GUI",
+        "returnSource": "review",
+        "parameters": [
+          {
+            "label": "имя",
+            "type": "строка"
+          },
+          {
+            "label": "группа",
+            "type": "непустая строка"
+          },
+          {
+            "label": "текст",
+            "default": "",
+            "optional": true,
+            "type": "строка"
+          },
+          {
+            "label": "х",
+            "default": 0,
+            "optional": true,
+            "type": "число"
+          },
+          {
+            "label": "у",
+            "default": 0,
+            "optional": true,
+            "type": "число"
+          },
+          {
+            "label": "ширина",
+            "default": 30,
+            "optional": true,
+            "type": "число"
+          },
+          {
+            "label": "высота",
+            "default": 10,
+            "optional": true,
+            "type": "число"
+          },
+          {
+            "label": "значение",
+            "default": false,
+            "optional": true,
+            "type": "логика"
+          }
+        ],
+        "registered": [
+          "Studio",
+          "HTML"
+        ],
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7630,7 +7718,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7653,7 +7741,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7676,7 +7764,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7693,7 +7781,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7731,7 +7819,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7765,7 +7853,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7805,7 +7893,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7849,7 +7937,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -7933,14 +8021,14 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
     {
       "n": "гуи_анимация",
       "s": "гуи_анимация(имя, свойство, цель, секунды, кривая)",
-      "d": "Анимировать числовое свойство GUI: linear, smooth, in, out. Повторный вызов заменяет анимацию того же свойства. 0 секунд задаёт сразу. По умолчанию №4 = 1, №5 = \"linear\". Результат — пусто.",
+      "d": "Анимировать координаты, размеры, якоря, pivot, отступы, прозрачность, значение полосы или слайдера, рамку, радиус, тень и цвета обычного стиля. Кривые linear, smooth, in, out. 0 секунд задаёт сразу. По умолчанию №4 = 1, №5 = \"linear\". Результат — пусто.",
       "contract": {
         "owner": "engine",
         "defaults": [
@@ -7958,34 +8046,34 @@
         "parameters": [
           {
             "label": "имя",
-            "hint": "строка"
+            "type": "строка"
           },
           {
             "label": "свойство",
-            "hint": "строка"
+            "type": "строка"
           },
           {
             "label": "цель",
-            "checkedAs": "число"
+            "type": "число или цвет"
           },
           {
             "label": "секунды",
             "default": 1,
             "optional": true,
-            "checkedAs": "число"
+            "type": "число"
           },
           {
             "label": "кривая",
             "default": "linear",
             "optional": true,
-            "hint": "строка"
+            "type": "строка"
           }
         ],
         "registered": [
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8037,7 +8125,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8111,7 +8199,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8145,7 +8233,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8179,7 +8267,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8243,7 +8331,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8287,7 +8375,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8321,7 +8409,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8355,7 +8443,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8377,7 +8465,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8407,7 +8495,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8458,7 +8546,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8509,7 +8597,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8543,7 +8631,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8565,7 +8653,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8628,7 +8716,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8650,7 +8738,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8692,7 +8780,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8742,7 +8830,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8775,7 +8863,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8808,7 +8896,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8825,7 +8913,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8856,7 +8944,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8882,7 +8970,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8899,7 +8987,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8916,7 +9004,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8956,7 +9044,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -8978,7 +9066,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9005,7 +9093,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9022,7 +9110,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9044,7 +9132,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9061,7 +9149,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9078,7 +9166,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9112,7 +9200,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9129,7 +9217,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9152,7 +9240,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9186,7 +9274,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9230,7 +9318,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9264,7 +9352,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9286,7 +9374,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9303,7 +9391,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9387,7 +9475,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9451,7 +9539,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9485,7 +9573,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9519,7 +9607,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9571,7 +9659,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9593,7 +9681,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9627,7 +9715,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9675,7 +9763,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9697,7 +9785,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9719,7 +9807,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9745,7 +9833,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9771,7 +9859,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9797,7 +9885,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9827,7 +9915,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9853,7 +9941,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9897,7 +9985,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9939,7 +10027,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9969,7 +10057,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -9999,7 +10087,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10025,7 +10113,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10047,7 +10135,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10081,7 +10169,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10147,7 +10235,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10199,7 +10287,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10264,7 +10352,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10308,7 +10396,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10342,7 +10430,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10403,7 +10491,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10516,7 +10604,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10549,7 +10637,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10571,7 +10659,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10623,7 +10711,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10666,7 +10754,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10820,7 +10908,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10878,7 +10966,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -10911,7 +10999,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11015,7 +11103,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11049,7 +11137,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11107,7 +11195,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11145,7 +11233,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11187,7 +11275,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11222,7 +11310,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11257,7 +11345,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11295,7 +11383,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11321,7 +11409,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11347,7 +11435,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11406,7 +11494,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11428,7 +11516,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11450,7 +11538,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11533,7 +11621,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11567,7 +11655,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11600,7 +11688,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11633,7 +11721,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11695,7 +11783,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11738,7 +11826,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11772,7 +11860,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11794,7 +11882,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11878,7 +11966,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11936,7 +12024,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -11970,7 +12058,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12008,7 +12096,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12034,7 +12122,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12084,7 +12172,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12118,7 +12206,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12152,7 +12240,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12174,7 +12262,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12196,7 +12284,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12222,7 +12310,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12256,7 +12344,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12278,7 +12366,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12312,7 +12400,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12338,7 +12426,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12372,7 +12460,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12414,7 +12502,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12448,7 +12536,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12470,7 +12558,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12518,7 +12606,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12566,7 +12654,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12626,7 +12714,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12664,7 +12752,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12701,7 +12789,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12727,7 +12815,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12749,7 +12837,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12771,7 +12859,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12809,7 +12897,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12831,7 +12919,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12861,7 +12949,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12905,7 +12993,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12944,7 +13032,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -12983,7 +13071,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13021,7 +13109,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13044,7 +13132,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13071,7 +13159,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13114,7 +13202,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13144,7 +13232,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13186,7 +13274,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13317,7 +13405,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13350,7 +13438,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13401,7 +13489,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13478,7 +13566,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13578,7 +13666,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13638,7 +13726,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13672,7 +13760,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13754,7 +13842,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13812,7 +13900,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13843,7 +13931,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13874,7 +13962,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13905,7 +13993,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13931,7 +14019,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -13962,7 +14050,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14014,7 +14102,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14068,7 +14156,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14106,7 +14194,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14128,7 +14216,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14181,7 +14269,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14237,7 +14325,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14271,7 +14359,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14297,7 +14385,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14394,7 +14482,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14436,7 +14524,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14538,7 +14626,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14621,7 +14709,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14701,7 +14789,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14767,7 +14855,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14811,7 +14899,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14833,7 +14921,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14856,7 +14944,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14894,7 +14982,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14920,7 +15008,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14942,7 +15030,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14959,7 +15047,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -14993,7 +15081,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15015,7 +15103,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15063,7 +15151,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15101,7 +15189,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15165,7 +15253,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15187,7 +15275,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15204,7 +15292,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15252,7 +15340,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15274,7 +15362,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15316,7 +15404,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15338,7 +15426,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15355,7 +15443,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15377,7 +15465,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15411,7 +15499,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15524,7 +15612,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15567,7 +15655,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15600,7 +15688,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15633,7 +15721,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15666,7 +15754,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15699,7 +15787,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15806,7 +15894,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15828,7 +15916,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15862,7 +15950,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15969,7 +16057,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -15996,7 +16084,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16030,7 +16118,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16073,7 +16161,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16106,7 +16194,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16213,7 +16301,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16247,7 +16335,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16281,7 +16369,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16343,7 +16431,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16395,7 +16483,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16438,7 +16526,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16472,7 +16560,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16515,7 +16603,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16604,7 +16692,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16637,7 +16725,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16670,7 +16758,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16703,7 +16791,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16745,7 +16833,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16787,7 +16875,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16820,7 +16908,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16853,7 +16941,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -16925,7 +17013,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17006,7 +17094,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17066,7 +17154,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17117,7 +17205,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17150,7 +17238,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17172,7 +17260,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17205,7 +17293,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17247,7 +17335,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17326,7 +17414,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17348,7 +17436,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17370,7 +17458,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17412,7 +17500,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17505,7 +17593,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17531,7 +17619,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17607,7 +17695,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17693,7 +17781,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17735,7 +17823,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17808,7 +17896,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17851,7 +17939,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17902,7 +17990,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17952,7 +18040,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -17974,7 +18062,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18001,7 +18089,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18044,7 +18132,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18095,7 +18183,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18161,7 +18249,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18245,7 +18333,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18279,7 +18367,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18344,7 +18432,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18361,7 +18449,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18403,7 +18491,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18436,7 +18524,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18469,7 +18557,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18491,7 +18579,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18543,7 +18631,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18586,7 +18674,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18613,7 +18701,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18647,7 +18735,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18761,7 +18849,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18794,7 +18882,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18844,7 +18932,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18887,7 +18975,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18914,7 +19002,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18947,7 +19035,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -18989,7 +19077,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19085,7 +19173,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19118,7 +19206,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19140,7 +19228,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19199,7 +19287,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19233,7 +19321,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19266,7 +19354,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19421,7 +19509,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19464,7 +19552,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19538,7 +19626,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19655,7 +19743,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19712,7 +19800,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19738,7 +19826,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19768,7 +19856,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19790,7 +19878,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19817,7 +19905,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19843,7 +19931,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19869,7 +19957,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19891,7 +19979,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19931,7 +20019,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19971,7 +20059,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -19993,7 +20081,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20023,7 +20111,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20053,7 +20141,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20087,7 +20175,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20121,7 +20209,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20143,7 +20231,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20160,7 +20248,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20177,7 +20265,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20194,7 +20282,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20216,7 +20304,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20233,7 +20321,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20266,7 +20354,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20290,7 +20378,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20314,7 +20402,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20346,7 +20434,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20378,7 +20466,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20406,7 +20494,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20430,7 +20518,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20454,7 +20542,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20478,7 +20566,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20514,7 +20602,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20542,7 +20630,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20566,7 +20654,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20590,7 +20678,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20618,7 +20706,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20642,7 +20730,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20666,7 +20754,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20690,7 +20778,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20717,7 +20805,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20744,7 +20832,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20768,7 +20856,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20792,7 +20880,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20836,7 +20924,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20876,7 +20964,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20900,7 +20988,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20924,7 +21012,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20948,7 +21036,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -20984,7 +21072,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21012,7 +21100,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21048,7 +21136,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21080,7 +21168,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21108,7 +21196,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21154,7 +21242,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21182,7 +21270,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21210,7 +21298,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21238,7 +21326,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21278,7 +21366,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21306,7 +21394,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21330,7 +21418,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21353,7 +21441,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21377,7 +21465,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21400,7 +21488,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21436,7 +21524,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21472,7 +21560,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21491,7 +21579,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21510,7 +21598,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21535,7 +21623,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21560,7 +21648,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21584,7 +21672,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21615,7 +21703,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21650,7 +21738,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21674,7 +21762,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21720,7 +21808,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21769,7 +21857,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21792,7 +21880,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21837,7 +21925,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21860,7 +21948,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21887,7 +21975,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21923,7 +22011,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21941,7 +22029,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -21983,7 +22071,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22002,7 +22090,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22045,7 +22133,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22063,7 +22151,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22081,7 +22169,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22099,7 +22187,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22117,7 +22205,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22156,7 +22244,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22174,7 +22262,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22192,7 +22280,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22231,7 +22319,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22254,7 +22342,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22277,7 +22365,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22316,7 +22404,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22343,7 +22431,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22392,7 +22480,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22427,7 +22515,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22445,7 +22533,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22464,7 +22552,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22510,7 +22598,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22555,7 +22643,7 @@
           "HTML"
         ],
         "requires": "включённый режим Host & Play. Для поиска по коду нужен настольный клиент",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22584,7 +22672,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22602,7 +22690,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22620,7 +22708,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22638,7 +22726,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22656,7 +22744,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22674,7 +22762,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22698,7 +22786,7 @@
           "HTML"
         ],
         "requires": "хост открытой комнаты",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22722,7 +22810,7 @@
           "HTML"
         ],
         "requires": "хост открытой комнаты",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22746,7 +22834,7 @@
           "HTML"
         ],
         "requires": "хост открытой комнаты",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22770,7 +22858,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22788,7 +22876,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22812,7 +22900,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22831,7 +22919,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22850,7 +22938,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22869,7 +22957,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22888,7 +22976,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22907,7 +22995,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22926,7 +23014,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22962,7 +23050,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -22994,7 +23082,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23013,7 +23101,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23032,7 +23120,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23072,7 +23160,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23096,7 +23184,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23152,7 +23240,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23171,7 +23259,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23190,7 +23278,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23226,7 +23314,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23250,7 +23338,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23275,7 +23363,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23298,7 +23386,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23321,7 +23409,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23344,7 +23432,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23371,7 +23459,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23394,7 +23482,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23429,7 +23517,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23452,7 +23540,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23470,7 +23558,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23489,7 +23577,7 @@
           "Studio",
           "HTML"
         ],
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23525,7 +23613,7 @@
           "HTML"
         ],
         "requires": "разрешение на HTTP и разрешённый адрес",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23549,7 +23637,7 @@
           "HTML"
         ],
         "requires": "разрешение на WebSocket",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23589,7 +23677,7 @@
           "HTML"
         ],
         "requires": "разрешение на WebSocket",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23613,7 +23701,7 @@
           "HTML"
         ],
         "requires": "разрешение на WebSocket",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23637,7 +23725,7 @@
           "HTML"
         ],
         "requires": "разрешение на WebSocket",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23661,7 +23749,7 @@
           "HTML"
         ],
         "requires": "разрешение на WebSocket",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23703,7 +23791,7 @@
           "HTML"
         ],
         "requires": "разрешение на операцию с выбранным файлом",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     },
@@ -23743,7 +23831,7 @@
           "HTML"
         ],
         "requires": "разрешение на операцию с выбранным файлом",
-        "version": "1.0.0-beta.2.dev.94"
+        "version": "1.0.0-beta.2.dev.95"
       },
       "category": "command"
     }

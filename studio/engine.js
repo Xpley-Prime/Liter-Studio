@@ -1515,7 +1515,77 @@ function applyPages32(){
  }
 }
 
-function renderControl12(e,o){if(o.тип==='вкладки')return renderTabs32(e,o);if(!['поле','флажок','слайдер','список'].includes(o.тип))return;let c=e.querySelector('[data-control12]');if(!c){c=document.createElement(o.тип==='поле'?(o.многострочное?'textarea':'input'):o.тип==='список'?'select':'input');c.dataset.control12='';if(o.тип==='флажок')c.type='checkbox';if(o.тип==='слайдер')c.type='range';c.style.cssText='max-width:100%;max-height:100%;box-sizing:border-box;font:inherit;pointer-events:auto;margin:0';if(o.тип==='флажок'){c.style.width='auto';c.style.flex='0 0 auto';c.style.marginRight='6px'}if(o.тип!=='флажок'){c.style.width='100%';c.style.height='100%'}e.append(c);c.addEventListener('input',ev=>{let current=widgets.get(o.имя);if(!current)return;if(current.тип==='поле')current.текст=c.value;else if(current.тип==='флажок')current.значение=c.checked;else current.значение=+c.value;guiEmit12(current.имя,'change',ev,{текст:current.текст,значение:current.значение})})}c.disabled=!!o.отключен;c.setAttribute('aria-label',o.текст||o.имя);if(o.тип==='поле'){if(c.value!==o.текст)c.value=o.текст}else if(o.тип==='флажок'){c.checked=!!o.значение;let label=e.querySelector('[data-label12]');if(!label){label=document.createElement('span');label.dataset.label12='';e.append(label)}label.textContent=o.текст}else if(o.тип==='слайдер'){c.min=o.минимум;c.max=o.максимум;c.step=o.шаг;c.value=clamp(num(o.значение),num(o.минимум),num(o.максимум))}else{if(!Array.isArray(o.варианты)||o.варианты.length>256)throw Error('Некорректные варианты GUI');let sig=JSON.stringify(o.варианты);if(c.dataset.options!==sig){c.replaceChildren(...o.варианты.map((v,i)=>new Option(String(v),String(i))));c.dataset.options=sig}c.value=String(o.значение)}}
+// Native radio grouping is scoped to one engine, even with multiple live previews.
+let nextControlId95=0;
+const radioScope95='liter-'+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2))+'-';
+add('гуи_переключатель','гуи_переключатель(имя, группа, текст, х, у, ширина, высота, значение)','Один выбор в группе. При выборе значение других переключателей группы сбрасывается. Событие гуи:имя:change получает выбранный переключатель.',(n,group,t='',x=0,y=0,w=30,h=10,value=false)=>{
+ if(typeof group!=='string'||!group.trim())throw Error('Переключателю нужно имя группы');
+ const o=widget(n,t,x,y,w,h,'переключатель','#ffffff');
+ let checked=false;
+ o.ввод=true;
+ function choose(v){
+  checked=!!v;
+  if(checked&&widgets.get(o.имя)===o)for(const other of widgets.values()){
+   if(other!==o&&other.тип==='переключатель'&&other.группа===group&&other.значение)other.значение=false;
+  }
+ }
+ Object.defineProperties(o,{
+  группа:{enumerable:true,get:()=>group,set(next){
+   if(typeof next!=='string'||!next.trim())throw Error('Переключателю нужно имя группы');
+   group=next;choose(checked);
+  }},
+  значение:{enumerable:true,get:()=>checked,set:choose}
+ });
+ choose(value);return o;
+});
+function renderControl12(e,o){
+ if(o.тип==='вкладки')return renderTabs32(e,o);
+ const radio=o.тип==='переключатель',check=radio||o.тип==='флажок';
+ if(!check&&!['поле','слайдер','список'].includes(o.тип))return;
+ const kind=o.тип==='поле'&&o.многострочное?'textarea':o.тип;
+ let c=e.querySelector('[data-control12]');
+ if(c&&c.dataset.control12!==kind){c.remove();e.querySelector('[data-label12]')?.remove();c=null}
+ if(!c){
+  c=document.createElement(kind==='textarea'?'textarea':kind==='список'?'select':'input');
+  c.dataset.control12=kind;
+  if(check)c.type=radio?'radio':'checkbox';
+  if(kind==='слайдер')c.type='range';
+  c.style.cssText='max-width:100%;max-height:100%;box-sizing:border-box;font:inherit;margin:0';
+  if(check){
+   c.style.width='auto';c.style.flex='0 0 auto';c.style.marginRight='6px';
+   c.id=radioScope95+(++nextControlId95);
+   const label=document.createElement('label');
+   label.dataset.label12='';label.htmlFor=c.id;label.style.cursor='pointer';
+   e.append(c,label);
+  }else{c.style.width='100%';c.style.height='100%';e.append(c)}
+  c.addEventListener('input',ev=>{
+   const current=widgets.get(o.имя);
+   if(!current||current.отключен||current.сквозной||current.тип!==o.тип)return;
+   if(current.тип==='поле')current.текст=c.value;
+   else if(check)current.значение=c.checked;
+   else current.значение=+c.value;
+   guiEmit12(current.имя,'change',ev,{текст:current.текст,значение:current.значение,...(radio?{группа:current.группа}:{})});
+  });
+ }
+ c.disabled=!!(o.отключен||o.сквозной);
+ c.style.pointerEvents=c.disabled?'none':'auto';
+ c.setAttribute('aria-label',o.текст||o.имя);
+ if(o.тип==='поле'){if(c.value!==o.текст)c.value=o.текст}
+ else if(check){
+  if(radio&&c.name!==radioScope95+o.группа)c.name=radioScope95+o.группа;
+  c.checked=!!o.значение;
+  const label=e.querySelector('[data-label12]');
+  if(label.textContent!==o.текст)label.textContent=o.текст;
+ }else if(o.тип==='слайдер'){
+  c.min=o.минимум;c.max=o.максимум;c.step=o.шаг;
+  c.value=clamp(num(o.значение),num(o.минимум),num(o.максимум));
+ }else{
+  if(!Array.isArray(o.варианты)||o.варианты.length>256)throw Error('Некорректные варианты GUI');
+  const sig=JSON.stringify(o.варианты);
+  if(c.dataset.options!==sig){c.replaceChildren(...o.варианты.map((v,i)=>new Option(String(v),String(i))));c.dataset.options=sig}
+  c.value=String(o.значение);
+ }
+}
 
 add('содержит_ключ','содержит_ключ(словарь, ключ)','Проверить собственный ключ словаря, не обращаясь к прототипу.',(o,k)=>{if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Ожидается словарь');return Object.hasOwn(o,String(k))});
 add('ключи','ключи(словарь)','Массив собственных ключей словаря.',o=>{if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Ожидается словарь');return Object.keys(o)});
@@ -1557,7 +1627,36 @@ add('гуи_пропорции','гуи_пропорции(имя, отноше�
 add('гуи_экран','гуи_экран(ширина, высота)','Базовое разрешение GUI, масштабируется целиком с сохранением пропорций. 0,0 возвращает адаптивную область.',(w=0,h=0)=>{w=num(w);h=num(h);if(w===0&&h===0){guiResolution15=null;return}if(w<1||h<1||w>8192||h>8192)throw Error('Размер GUI от 1 до 8192');guiResolution15=[w,h]});
 add('гуи_маска','гуи_маска(имя, тип, отступ)','Обрезка элемента и детей: нет, круг, эллипс, прямоугольник; отступ в процентах 0–49.',(n,type='нет',inset=0)=>{if(!['нет','круг','эллипс','прямоугольник'].includes(type))throw Error('Неизвестная маска');inset=num(inset);if(inset<0||inset>49)throw Error('Отступ маски от 0 до 49');guiGet12(n).маска={тип:type,отступ:inset}});
 add('гуи_девять','гуи_девять(имя, изображение, верх, право, низ, лево, ширина)','Nine-slice рамка из изображения; срезы в пикселях исходника, ширина рамки в CSS-пикселях. Пустое изображение отключает.',(n,image='',top=8,right=8,bottom=8,left=8,width=8)=>{let o=guiGet12(n);if(!image){o.девять=null;return}let im=asset(image,'image').image,values=[top,right,bottom,left,width].map(num);if(values.some(x=>x<0)||values[0]+values[2]>im.height||values[3]+values[1]>im.width)throw Error('Некорректные срезы nine-slice');o.девять={изображение:String(image),срезы:values.slice(0,4),ширина:values[4]}});
-add('гуи_анимация','гуи_анимация(имя, свойство, цель, секунды, кривая)','Анимировать числовое свойство GUI: linear, smooth, in, out. Повторный вызов заменяет анимацию того же свойства. 0 секунд задаёт сразу.',(n,prop,target,seconds=1,ease='linear')=>{let o=guiGet12(n);if(!['х','у','ширина','высота','размер','прозрачность','якорьХ','якорьУ','пивотХ','пивотУ','промежуток','отступ'].includes(prop))throw Error('Свойство не поддерживает числовую анимацию');target=num(target);seconds=num(seconds);if(seconds<0||!['linear','smooth','in','out'].includes(ease))throw Error('Некорректная анимация');if(['ширина','высота','размер'].includes(prop)&&target<=0)throw Error('Размер должен быть положительным');let key=String(n)+'\0'+prop;guiAnimations15.delete(key);if(!seconds){o[prop]=target;return}guiAnimations15.set(key,{o,prop,from:num(o[prop]),to:target,time:0,duration:seconds,ease})});
+add('гуи_анимация','гуи_анимация(имя, свойство, цель, секунды, кривая)','Анимировать координаты, размеры, якоря, pivot, отступы, прозрачность, значение полосы или слайдера, рамку, радиус, тень и цвета обычного стиля. Кривые linear, smooth, in, out. 0 секунд задаёт сразу.',(n,prop,target,seconds=1,ease='linear')=>{
+ const o=guiGet12(n);
+ const tint=['фон','цвет','цвет_рамки','цвет_тени'].includes(prop),style=tint||['рамка','радиус','тень'].includes(prop);
+ if(!style&&!['х','у','ширина','высота','размер','прозрачность','якорьХ','якорьУ','пивотХ','пивотУ','промежуток','отступ'].includes(prop)&&!(prop==='значение'&&['полоса','слайдер'].includes(o.тип)))throw Error('Свойство не поддерживает анимацию');
+ seconds=num(seconds);
+ if(seconds<0||!['linear','smooth','in','out'].includes(ease))throw Error('Некорректная анимация');
+ const normal=o.стили?.normal;
+ let from;
+ if(tint){
+  const fallback=prop==='цвет_тени'?'чёрный':prop==='цвет_рамки'?'белый':prop==='цвет'&&o.тип!=='текст'?'белый':o.цвет;
+  from=color(normal?.[prop]??fallback);target=color(target);
+ }else{
+  target=num(target);
+  if(['ширина','высота','размер'].includes(prop)&&target<=0)throw Error('Размер должен быть положительным');
+  if(style&&target<0)throw Error('Отрицательное значение оформления');
+  if(prop==='значение')target=clamp(target,o.минимум??0,o.максимум??1);
+  from=num(style?normal?.[prop]??0:o[prop]);
+ }
+ const key=String(n)+'\0'+prop;
+ const anim={o,prop,from,to:target,time:0,duration:seconds,ease,tint,style};
+ guiAnimations15.delete(key);
+ if(!seconds){guiSample95(anim,1);return}
+ guiAnimations15.set(key,anim);
+});
+function guiSample95(a,v){
+ const target=a.effect?(a.o.эффекты??={}):a.style?((a.o.стили??={}).normal??={}):a.o;
+ if(a.tint){
+  target[a.prop]='#'+a.from.map((start,i)=>Math.round(255*clamp(start+(a.to[i]-start)*v,0,1)).toString(16).padStart(2,'0')).join('');
+ }else target[a.prop]=a.from+(a.to-a.from)*v;
+}
 add('гуи_анимация_эффекта','гуи_анимация_эффекта(имя, эффект, цель, секунды, кривая)','Плавно изменить эффект. Начало берётся из текущего или унаследованного значения. Кривые linear, smooth, in и out.',(name,prop,target,seconds=1,ease='linear')=>{
  const o=guiGet12(name);checkedEffect34(prop,target);
  if(!Number.isFinite(seconds)||seconds<0||!['linear','smooth','in','out'].includes(ease))throw Error('Некорректная анимация эффекта');
@@ -1566,7 +1665,7 @@ add('гуи_анимация_эффекта','гуи_анимация_эффек
  if(seconds===0){(o.эффекты??={})[prop]=target;return}
  guiAnimations15.set(key,{o,prop,from,to:target,duration:seconds,time:0,ease,effect:true});
 });
-function guiTick15(dt){for(let [k,a] of guiAnimations15){if(widgets.get(a.o.имя)!==a.o){guiAnimations15.delete(k);continue}a.time+=dt;let t=Math.min(1,a.time/a.duration),v=a.ease==='smooth'?t*t*(3-2*t):a.ease==='in'?t*t:a.ease==='out'?1-(1-t)**2:t;const value=a.from+(a.to-a.from)*v;if(a.effect)(a.o.эффекты??={})[a.prop]=value;else a.o[a.prop]=value;if(t>=1){guiAnimations15.delete(k);guiEmit12(a.o.имя,'animationend',{}, {свойство:a.prop})}}}
+function guiTick15(dt){for(let [k,a] of guiAnimations15){if(widgets.get(a.o.имя)!==a.o){guiAnimations15.delete(k);continue}a.time+=dt;let t=Math.min(1,a.time/a.duration),v=a.ease==='smooth'?t*t*(3-2*t):a.ease==='in'?t*t:a.ease==='out'?1-(1-t)**2:t;guiSample95(a,v);if(t>=1){guiAnimations15.delete(k);guiEmit12(a.o.имя,'animationend',{}, {свойство:a.prop})}}}
 function guiStyles15(e,o){const rgb=v=>'rgb('+color(v).map(x=>Math.round(x*255)).join(',')+')';const {state,style:s}=widgetStyle31(e,o);e.dataset.state=state;
  const family=widgetFont31(e,o);e.style.fontFamily=family;
  if(o.пропорции){e.style.height='auto';e.style.aspectRatio=String(o.пропорции)}

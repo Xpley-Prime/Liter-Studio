@@ -1,16 +1,61 @@
+function guiMotion95(o,field,box){
+ const keys=['х','у','ширина','высота','размер','прозрачность','якорьХ','якорьУ','пивотХ','пивотУ','промежуток','отступ','рамка','радиус','тень','цвет','фон','цвет_рамки','цвет_тени'];
+ if(o.kind==='слайдер'||o.kind==='полоса')keys.push('значение');
+ const key=o.editMotion??'х',track=o.motion?.[key];
+ field('Свойство анимации',key,v=>o.editMotion=v,keys);
+ field('При показе',track?'анимировать':'без анимации',v=>{
+  o.motion??={};
+  if(v==='без анимации')delete o.motion[key];
+  else o.motion[key]={to:key.startsWith('цвет')||key==='фон'?'#ffffff':key==='размер'?24:1,seconds:.5,ease:'smooth'};
+ },['без анимации','анимировать']);
+ if(!track)return;
+ field('Конечное значение',track.to,v=>track.to=v);
+ field('Время анимации (с)',track.seconds,v=>track.seconds=v).step='.05';
+ field('Интерполяция',track.ease,v=>track.ease=v,['linear','smooth','in','out']);
+ const input=document.createElement('input'),label=document.createElement('label');
+ input.type='range';input.min=0;input.max=1;input.step=.01;input.value=0;
+ input.setAttribute('aria-label','Позиция анимации GUI');
+ input.oninput=()=>{
+  guiRender14();guiPreviewEngine14.previewGUI34(track.seconds*Number(input.value));guiPreviewEngine14.render();
+ };
+ label.append('Позиция анимации GUI',input);box.append(label);
+}
+function guiAppearance95(o,field,state){
+ const style=o.styles?.[state]||{};
+ for(const [key,def] of [['размер',o.size],['прозрачность',1]]){
+  field('Стиль: '+key,Object.hasOwn(style,key)?'задать':'наследовать',v=>{
+   const target=((o.styles??={})[state]??={});
+   if(v==='наследовать')delete target[key];else target[key]=def;
+  },['наследовать','задать']);
+  if(Object.hasOwn(style,key))field('Стиль: '+key+' — значение',style[key],v=>style[key]=v).step='any';
+ }
+ if(o.mask&&o.mask!=='нет')field('Отступ маски (%)',o.inset??0,v=>o.inset=v);
+ if(o.nine?.image)for(const [k,name] of [['top','верх'],['right','право'],['bottom','низ'],['left','лево']]){
+  field('Срез: '+name,o.nine[k]??o.nine.cut??8,v=>o.nine[k]=v);
+ }
+}
+
 const guiCodeBase15=guiCode,guiRenderBase15=guiRender14,guiDrawBase15=guiDraw;
 function guiDecorate15(o,a){if(o.fx)a.гуи_эффекты(o.name,o.fx);
- for(const [key,track] of Object.entries(o.fxTracks||{}))a.гуи_анимация_эффекта(o.name,key,track.to,track.seconds,track.ease);if(o.popupTitle)a.гуи_окно(o.name,o.popupTitle,o.popupModal!==false,!!o.popupOpen);if(o.contextItems?.length)a.гуи_контекст(o.name,o.contextItems);if(o.tip)a.гуи_подсказка(o.name,o.tip,o.tipDelay??0.35);if(o.tabStrip)a.гуи_страница(o.name,o.tabStrip,o.tabIndex??0);if(o.aspect)a.гуи_пропорции(o.name,o.aspect);for(let [state,style] of Object.entries(o.styles||{}))a.гуи_оформление(o.name,style,state);if(o.mask)a.гуи_маска(o.name,o.mask,0);if(o.nine?.image)a.гуи_девять(o.name,o.nine.image,o.nine.cut,o.nine.cut,o.nine.cut,o.nine.cut,o.nine.width)}
+ for(const [key,track] of Object.entries(o.fxTracks||{}))a.гуи_анимация_эффекта(o.name,key,track.to,track.seconds,track.ease);if(o.popupTitle)a.гуи_окно(o.name,o.popupTitle,o.popupModal!==false,!!o.popupOpen);if(o.contextItems?.length)a.гуи_контекст(o.name,o.contextItems);if(o.tip)a.гуи_подсказка(o.name,o.tip,o.tipDelay??0.35);if(o.tabStrip)a.гуи_страница(o.name,o.tabStrip,o.tabIndex??0);if(o.aspect)a.гуи_пропорции(o.name,o.aspect);for(let [state,style] of Object.entries(o.styles||{}))a.гуи_оформление(o.name,style,state);if(o.mask)a.гуи_маска(o.name,o.mask,o.inset??0);if(o.nine?.image)a.гуи_девять(...guiNine95(o));
+ for(const [key,t] of Object.entries(o.motion??{}))a.гуи_анимация(o.name,key,t.to,t.seconds,t.ease);
+}
 guiCode=function(){let base=guiCodeBase15();for(let o of guiItems){let n=JSON.stringify(o.name);if(o.fx)base+=`\nгуи_эффекты(${n}, ${JSON.stringify(o.fx)})`;
- for(const [key,track] of Object.entries(o.fxTracks||{}))base+=`\nгуи_анимация_эффекта(${n}, ${JSON.stringify(key)}, ${track.to}, ${track.seconds}, ${JSON.stringify(track.ease)})`;if(o.popupTitle)base+=`\nгуи_окно(${n}, ${JSON.stringify(o.popupTitle)}, ${o.popupModal!==false?'да':'нет'}, ${o.popupOpen?'да':'нет'})`;if(o.contextItems?.length)base+=`\nгуи_контекст(${n}, ${JSON.stringify(o.contextItems)})`;if(o.tip)base+=`\nгуи_подсказка(${n}, ${JSON.stringify(o.tip)}, ${o.tipDelay??0.35})`;if(o.tabStrip)base+=`\nгуи_страница(${n}, ${JSON.stringify(o.tabStrip)}, ${o.tabIndex??0})`;if(o.aspect)base+=`\nгуи_пропорции(${n}, ${o.aspect})`;for(let [state,style] of Object.entries(o.styles||{}))base+=`\nгуи_оформление(${n}, ${JSON.stringify(style)}, ${JSON.stringify(state)})`;if(o.mask)base+=`\nгуи_маска(${n}, ${JSON.stringify(o.mask)})`;if(o.nine?.image){let {image,cut,width}=o.nine;base+=`\nгуи_девять(${n}, ${JSON.stringify(image)}, ${cut}, ${cut}, ${cut}, ${cut}, ${width})`}}return base};
+ for(const [key,track] of Object.entries(o.fxTracks||{}))base+=`\nгуи_анимация_эффекта(${n}, ${JSON.stringify(key)}, ${track.to}, ${track.seconds}, ${JSON.stringify(track.ease)})`;if(o.popupTitle)base+=`\nгуи_окно(${n}, ${JSON.stringify(o.popupTitle)}, ${o.popupModal!==false?'да':'нет'}, ${o.popupOpen?'да':'нет'})`;if(o.contextItems?.length)base+=`\nгуи_контекст(${n}, ${JSON.stringify(o.contextItems)})`;if(o.tip)base+=`\nгуи_подсказка(${n}, ${JSON.stringify(o.tip)}, ${o.tipDelay??0.35})`;if(o.tabStrip)base+=`\nгуи_страница(${n}, ${JSON.stringify(o.tabStrip)}, ${o.tabIndex??0})`;if(o.aspect)base+=`\nгуи_пропорции(${n}, ${o.aspect})`;for(let [state,style] of Object.entries(o.styles||{}))base+=`\nгуи_оформление(${n}, ${JSON.stringify(style)}, ${JSON.stringify(state)})`;if(o.mask)base+='\nгуи_маска('+n+', '+JSON.stringify(o.mask)+', '+JSON.stringify(o.inset??0)+')';
+ if(o.nine?.image)base+='\nгуи_девять('+guiNine95(o).map(v=>JSON.stringify(v)).join(', ')+')';
+ for(const [key,t] of Object.entries(o.motion??{}))base+='\nгуи_анимация('+[o.name,key,t.to,t.seconds,t.ease].map(v=>JSON.stringify(v)).join(', ')+')';
+ }return base};
 guiRender14=function(){guiRenderBase15();for(let o of guiItems)guiDecorate15(o,guiPreviewEngine14.api);guiPreviewEngine14.render();for(let e of gp.querySelectorAll('[data-widget]')){e.style.outline=e.dataset.widget===guiItems[guiSel]?.name?'2px solid #c5f58a':'1px dashed #ffffff55';e.style.pointerEvents='auto'}};
-guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if(!o)return;let box=$('guiProps');function field(title,value,change,options=null){let label=document.createElement('label'),e=document.createElement(options?'select':'input');e.setAttribute('aria-label',title);if(options)for(let v of options)e.add(new Option(v,v));else e.type=typeof value==='number'?'number':'text';e.value=value;e.onchange=()=>{guiRemember14();let old=JSON.stringify(o);try{change(e.type==='number'?Number(e.value):e.value);guiDecorate15(o,guiPreviewEngine14.api);guiDraw()}catch(err){Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(old));guiDraw();$('guiMsg').textContent=err.message}};label.append(title,e);box.append(label);return e}
+guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if(!o)return;let box=$('guiProps');function field(title,value,change,options=null){let label=document.createElement('label'),e=document.createElement(options?'select':'input');e.setAttribute('aria-label',title);if(options)for(let v of options)e.add(new Option(v,v));else e.type=typeof value==='number'?'number':'text';e.value=value;e.onchange=()=>{guiRemember14();let old=JSON.stringify(o);try{change(e.type==='number'?Number(e.value):e.value);guiControl95(o);guiDecorate15(o,guiPreviewEngine14.api);
+ if(o.kind==='переключатель'&&o.checked)for(const other of guiItems)if(other!==o&&other.kind===o.kind&&(other.group??'группа')===(o.group??'группа'))other.checked=false;
+ guiDraw()}catch(err){Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,JSON.parse(old));guiDraw();$('guiMsg').textContent=err.message}};label.append(title,e);box.append(label);return e}
  alignButtons84(o,box);handle84();
  if(o.kind==='вид3д'){
   const labels=[...box.children].filter(e=>e.tagName==='LABEL');
   for(const i of [1,6,7,9,10,11,12,13,14,15,16])if(labels[i])labels[i].hidden=true;
   cameraInspector84(o,field)
  }
+ guiControlFields95(o,box,field);guiMotion95(o,field,box);
  const effect=o.editFx||'пикселизация',names=['пикселизация','квантизация','дрожание','шум','аберрация','мерцание','элт','альфа'];
  field('Эффект GUI',effect,v=>o.editFx=v,names);
  const active=Object.hasOwn(o.fx||{},effect);
@@ -43,7 +88,7 @@ guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if
  if(o.kind==='вкладки'){
   const label=document.createElement('label'),titles=document.createElement('textarea');
   titles.setAttribute('aria-label','Названия вкладок');titles.value=o.text;
-  titles.onchange=()=>{const old=o.text;guiRemember14();try{o.text=titles.value;guiValidate14();guiDraw()}catch(err){o.text=old;titles.value=old;$('guiMsg').textContent=err.message}};
+  titles.onchange=()=>{const old=o.text,prev=o.initialIndex;guiRemember14();try{o.text=titles.value;if((prev??0)>=o.text.split('\n').length)o.initialIndex=0;guiValidate14();guiDraw()}catch(err){o.text=old;o.initialIndex=prev;titles.value=old;$('guiMsg').textContent=err.message}};
   label.append('Названия вкладок (по одному на строку)',titles);box.append(label);
  }
  field('Пропорции (0 — свободно)',o.aspect||0,v=>o.aspect=v);
@@ -52,7 +97,8 @@ guiDraw=function(){guiDrawBase15();if(guiSync09)return;let o=guiItems[guiSel];if
  for(let [key,def] of [['фон',''],['цвет',''],['рамка',0],['цвет_рамки','белый'],['радиус',0],['тень',0],['цвет_тени','чёрный']])field('Стиль: '+key,st[key]??def,v=>{o.styles??={};o.styles[state]??={};if(v==='')delete o.styles[state][key];else o.styles[state][key]=v});
  const fonts=['',...[...LiterAssets.values()].filter(a=>a.kind==='font').map(a=>a.name)];
  field('Шрифт',st.шрифт||'',v=>{o.styles??={};o.styles[state]??={};if(v)o.styles[state].шрифт=v;else delete o.styles[state].шрифт},fonts);
- let images=['',...[...LiterAssets.values()].filter(a=>a.kind==='image').map(a=>a.name)];field('Nine-slice изображение',o.nine?.image||'',v=>o.nine={cut:8,width:8,...o.nine,image:v},images);field('Nine-slice срез',o.nine?.cut??8,v=>o.nine={image:'',width:8,...o.nine,cut:v});field('Nine-slice ширина',o.nine?.width??8,v=>o.nine={image:'',cut:8,...o.nine,width:v});
+ let images=['',...[...LiterAssets.values()].filter(a=>a.kind==='image').map(a=>a.name)];field('Nine-slice изображение',o.nine?.image||'',v=>o.nine={cut:8,width:8,...o.nine,image:v},images);field('Nine-slice срез',o.nine?.cut??8,v=>{o.nine={image:'',width:8,...o.nine,cut:v};for(const key of ['top','right','bottom','left'])delete o.nine[key]});field('Nine-slice ширина',o.nine?.width??8,v=>o.nine={image:'',cut:8,...o.nine,width:v});
+ guiAppearance95(o,field,state);
 };
 
 
