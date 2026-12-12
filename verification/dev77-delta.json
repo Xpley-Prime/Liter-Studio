@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.77",
+  "parent": "71a2410c8d11cfca375f73ac3fbd6157643f0fd0",
+  "indexLFsha256": "d4c057bcef819be6f717c3d3e3cbb46f1e6e88a9a494db1ddeb29a6c6f5d2178",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-intelligence.cjs + beta2-language.cjs + beta2-modules.cjs + beta2-debug-steps.cjs": "41/41",
+    "beta2-refactor.cjs": "real Chrome, F2, collision, imported references, Ctrl+Z/Y, literal replacement, fold editing and saving, three tabs edited and actual Ctrl+S v3 download. Reloaded result 17.",
+    "beta2-intelligence-browser.cjs": "class completion, inline diagnostics and signature, F12 alias and keyboard accept",
+    "tools/bench-editor77.cjs": "Backrooms 5037 lines with one signature/auto-complete probe appended. See verification/editor77.json."
+  },
+  "counts": {
+    "partial": 20,
+    "verified": 58,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

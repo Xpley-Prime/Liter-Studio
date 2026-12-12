@@ -1,0 +1,24 @@
+{
+  "test": "tools/bench-editor77.cjs",
+  "browser": "Chrome, local Windows, performance.now in renderer. Single invocations in ms, not end-to-end UI or GPU timing.",
+  "lines": 5037,
+  "chars": 160197,
+  "columns": [
+    "signature",
+    "completion",
+    "signature_repeat",
+    "completion_repeat"
+  ],
+  "before_71a2410": [
+    16780.6,
+    17472.5,
+    17308.1,
+    17631.7
+  ],
+  "after_dev77": [
+    42.4,
+    9,
+    7.8,
+    8.2
+  ]
+}

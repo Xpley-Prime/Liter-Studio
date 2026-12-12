@@ -301,9 +301,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
 #studioShell11 #inspectBody10 input[type=number]::-webkit-inner-spin-button,#studioShell11 #inspectBody10 input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 @container(max-width:330px){#studioShell11 #inspectBody10 .field11{grid-template-columns:minmax(0,1fr);gap:4px}#studioShell11 #inspectBody10 .xyz11{width:100%}#studioShell11 #inspectBody10 .field11 input{min-width:0}}
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.76</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.77</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Частицы" id="particles44">Частицы</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.76
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.77
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="draftList35"></div><div class="lvtools"><input id="projectSearch61" placeholder="Поиск проектов" aria-label="Поиск проектов"><select id="projectSort61" aria-label="Сортировка"><option value="newest">Новые сначала</option><option value="oldest">Старые сначала</option><option value="name">По имени</option></select></div><input id="projectCoverFile61" type="file" accept="image/*" hidden><div id="projectList10" data-private10></div><details id="projectTrash61"><summary id="projectTrashSummary61">Корзина (0)</summary><div id="projectTrashList61"></div></details><p id="projectMessage10" role="status"></p></dialog>
@@ -503,7 +503,7 @@ function retroImage(a){if(a.retro)return a.retro;let c=document.createElement('c
 // Литер: самостоятельный синтаксический анализатор. Не использует eval.
 const Liter=(()=>{
 const fail=(s,l,c)=>{const e=Error((l?'Строка '+l+': ':'')+s);if(c)e.column=c;throw e};
-function template33(s,line,start,depth){
+function template33(s,line,start,depth,fields77){
  if(depth>16)fail('Слишком много вложенных шаблонов',line);
  const quote=s[start+1],parts=[];let i=start+2,literal='';
  while(i<s.length){
@@ -517,18 +517,18 @@ function template33(s,line,start,depth){
   if(s[i]===ch){literal+=ch;i++;continue}
   if(ch==='}')fail('Одиночная } в шаблонной строке',line);
   if(literal){parts.push(['lit',literal]);literal=''}
-  const field=lex(s,line,i,depth,true);
+  const field=lex(s,line,i,depth,true,fields77);if(fields77)fields77.push(...field.tokens);
   parts.push(expression(field.tokens,line));i=field.next;
  }
  fail('Незакрытая шаблонная строка',line);
 }
-function lex(s,line,start=0,depth=0,field=false){let a=[],i=start;const brackets=field?[]:null;while(i<s.length){let c=s[i];if(/\s/.test(c)){i++;continue}if(c==='#')break;const tokenColumn70=i+1;
+function lex(s,line,start=0,depth=0,field=false,fields77=null){let a=[],i=start;const brackets=field?[]:null;while(i<s.length){let c=s[i];if(/\s/.test(c)){i++;continue}if(c==='#')break;const tokenColumn70=i+1;
 if(field){
  if(c==='}'&&!brackets.length)return {tokens:a,next:i+1};
  if(['(','[','{'].includes(c)){brackets.push(c);if(brackets.length>100)fail('Слишком много вложенных скобок',line)}
  if([')',']','}'].includes(c)&&brackets.pop()!=={')':'(',']':'[','}':'{'}[c])fail('Несогласованные скобки',line);
 }
-if(c==='ф'&&(s[i+1]==='"'||s[i+1]==="'")){const part=template33(s,line,i,depth+1);a.push({...part.token,col:tokenColumn70});i=part.next;continue}
+if(c==='ф'&&(s[i+1]==='"'||s[i+1]==="'")){const part=template33(s,line,i,depth+1,fields77);a.push({...part.token,col:tokenColumn70});i=part.next;continue}
 let m=s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/);if(m){a.push({t:'num',v:+m[0],col:tokenColumn70});i+=m[0].length;continue}if(c==='"'||c==="'"){let q=c,b='',closed=false;i++;while(i<s.length){c=s[i++];if(c===q){closed=true;break}if(c==='\\'){c=s[i++];b+=({n:'\n',t:'\t',r:'\r'})[c]??c}else b+=c}if(!closed)fail('Незакрытая строка',line,tokenColumn70);a.push({t:'str',v:b,col:tokenColumn70});continue}m=s.slice(i).match(/^[\p{L}_][\p{L}\p{N}_]*/u);if(m){a.push({t:'id',v:m[0],col:tokenColumn70});i+=m[0].length;continue}m=s.slice(i).match(/^(=>|==|!=|<=|>=|\+=|-=|\*=|\/=|%=|\+\+|--|[+\-*/%=<>()\[\]{},.:?])/);if(m){a.push({t:'op',v:m[0],col:tokenColumn70});i+=m[0].length;continue}fail('Неизвестный символ '+c,line,tokenColumn70)}if(field)fail('Нет закрывающей } у выражения шаблонной строки',line);return a}
 const prec={'или':1,'и':2,'==':3,'!=':3,'<':4,'>':4,'<=':4,'>=':4,'+':5,'-':5,'*':6,'/':6,'%':6};
 function expression(tokens,line){let p=0;const peek=()=>tokens[p],take=()=>tokens[p++],is=v=>peek()?.t==='op'&&peek()?.v===v,need=v=>{if(!is(v))fail('Ожидалось «'+v+'»',line);take()};function args(end){let a=[];if(!is(end)){do{a.push(parse(0));if(!is(','))break;take()}while(true)}need(end);return a}function parse(min){let t=take(),x;if(!t)fail('Ожидалось выражение',line);if(t.t==='template')x=['template',t.parts];else if(t.t==='num'||t.t==='str')x=['lit',t.v];else if(t.v==='-'||t.v==='+'||t.v==='не')x=['un',t.v,parse(7)];else if(t.v==='функция'&&is('(')){take();let params=[];if(!is(')')){do{let id=take();if(id?.t!=='id'||params.some(p=>p.name===id.v))fail('Неверные параметры анонимной функции',line);params.push({name:id.v});if(!is(','))break;take()}while(true)}need(')');need('=>');x=['lambda',params,parse(0),line]}else if(t.v==='('){x=parse(0);need(')')}else if(t.v==='[')x=['array',args(']')];else if(t.v==='{'){let pairs=[];if(!is('}')){do{let k=take();if(!k||!['id','str'].includes(k.t))fail('Ожидался ключ словаря',line);need(':');pairs.push([k.v,parse(0)]);if(!is(','))break;take()}while(true)}need('}');x=['dict',pairs]}else if(t.t==='id')x=['var',t.v];else fail('Неожиданное «'+t.v+'»',line);while(peek()){if(is('(')){take();x=['call',x,args(')')];continue}if(is('[')){take();let k=parse(0);need(']');x=['get',x,k];continue}if(is('.')){take();let k=take();if(k?.t!=='id')fail('Ожидалось свойство',line);x=['get',x,['lit',k.v]];continue}let op=peek().v,rank=peek().t==='str'||peek().t==='num'?undefined:prec[op];if(rank===undefined||rank<min)break;take();x=['bin',op,x,parse(rank+1)]}if(min===0&&is('?')){take();let yes=parse(0);need(':');x=['conditional',x,yes,parse(0)]}return x}let x=parse(0);if(p!==tokens.length)fail('Лишнее выражение: '+peek().v,line);return x}
@@ -1252,7 +1252,7 @@ function debugValue38(value){
  }
  return copy(value,0);
 }
-return {compile,runtime,compilationStats:compilationStats69,compileWatch:compileWatch39,debugValue:debugValue38,languageDocs:[{"n":"логарифм","s":"логарифм(число, основание=e)","d":"Логарифм положительного числа.","domain":"language"},{"n":"экспонента","s":"экспонента(число)","d":"e в степени числа, конечный результат.","domain":"language"},{"n":"знак","s":"знак(число)","d":"-1, 0 или 1.","domain":"language"},{"n":"смешай","s":"смешай(а, б, t)","d":"Линейная интерполяция; t может выходить за 0–1.","domain":"language"},{"n":"плавный_шаг","s":"плавный_шаг(мин, макс, число)","d":"Smoothstep: 0–1 с плавными краями.","domain":"language"},{"n":"расстояние_векторов","s":"расстояние_векторов(а, б)","d":"Евклидово расстояние двух векторов одной размерности.","domain":"language"},{"n":"тангенс","s":"тангенс(градусы)","d":"Тангенс угла в градусах; ошибка в полюсе.","domain":"language"},{"n":"арксинус","s":"арксинус(число)","d":"Арксинус [-1,1] в градусах.","domain":"language"},{"n":"арккосинус","s":"арккосинус(число)","d":"Арккосинус [-1,1] в градусах.","domain":"language"},{"n":"арктангенс","s":"арктангенс(y, x=1)","d":"atan2 в градусах.","domain":"language"},{"n":"угол_векторов","s":"угол_векторов(а, б)","d":"Угол в градусах между ненулевыми векторами одной размерности.","domain":"language"},{"n":"матрица","s":"матрица(строки)","d":"Проверенная копия числовой прямоугольной матрицы 1–16 строк/столбцов.","domain":"language"},{"n":"единичная_матрица","s":"единичная_матрица(размер)","d":"Единичная квадратная матрица.","domain":"language"},{"n":"умножь_матрицы","s":"умножь_матрицы(а, б)","d":"Произведение совместимых матриц.","domain":"language"},{"n":"транспонируй_матрицу","s":"транспонируй_матрицу(а)","d":"Новая транспонированная матрица.","domain":"language"},{"n":"определитель","s":"определитель(а)","d":"Определитель квадратной матрицы с выбором ведущей строки.","domain":"language"},{"n":"обратная_матрица","s":"обратная_матрица(а)","d":"Обратная матрица; вырожденная матрица вызывает ошибку.","domain":"language"},{"n":"матрица_вектор","s":"матрица_вектор(а, вектор)","d":"Умножение на вектор; результат вектор2/3.","domain":"language"},{"n":"матрица_поворота","s":"матрица_поворота(ось3, градусы)","d":"Матрица вращения 3×3 вокруг ненулевой оси (правило правой руки).","domain":"language"},{"n":"длина_строки","s":"длина_строки(строка)","d":"Число кодовых точек Unicode. Старая длина() по-прежнему считает UTF-16.","domain":"language"},{"n":"символы","s":"символы(строка)","d":"Массив кодовых точек Unicode, не графем.","domain":"language"},{"n":"срез","s":"срез(массив_или_строка, начало=0, конец?)","d":"Новый неглубокий срез; строка по кодовым точкам; отрицательные индексы от конца, конец исключён.","domain":"language"},{"n":"найди","s":"найди(массив_или_строка, значение, начало=0)","d":"Первый индекс равного элемента/подстроки, -1 если нет. Для строки индекс по кодовым точкам.","domain":"language"},{"n":"верхний_регистр","s":"верхний_регистр(строка)","d":"Unicode uppercase.","domain":"language"},{"n":"нижний_регистр","s":"нижний_регистр(строка)","d":"Unicode lowercase.","domain":"language"},{"n":"обрежь_строку","s":"обрежь_строку(строка)","d":"Удаление пробельных символов с краёв.","domain":"language"},{"n":"нормализуй_строку","s":"нормализуй_строку(строка, форма=\"NFC\")","d":"Unicode NFC, NFD, NFKC, NFKD.","domain":"language"},{"n":"раздели_строку","s":"раздели_строку(строка, разделитель)","d":"Разделить по буквальному разделителю; пустой — кодовые точки.","domain":"language"},{"n":"соедини_строки","s":"соедини_строки(массив_строк, разделитель=\"\")","d":"Соединить строки.","domain":"language"},{"n":"замени_строку","s":"замени_строку(строка, искомое, замена)","d":"Заменить все буквальные совпадения; искомое не пустое.","domain":"language"},{"n":"формат","s":"формат(шаблон, значения...)","d":"Позиционные {0} и {0:.2f}, экранирование {{ и }}, до 15 дробных знаков.","domain":"language"},{"n":"сортируй","s":"сортируй(массив, компаратор=пусто, убывание=нет)","d":"Стабильная неглубокая копия; числа либо строки одного типа по Unicode; компаратор(а,б) возвращает число.","domain":"language"},{"n":"отобрази","s":"отобрази(массив, функция)","d":"Новый массив результатов синхронной функции(значение,индекс).","domain":"language"},{"n":"фильтруй","s":"фильтруй(массив, функция)","d":"Новый массив ссылок на элементы, предикат(значение,индекс) возвращает да/нет.","domain":"language"},{"n":"найди_если","s":"найди_если(массив, функция)","d":"Первый элемент по логическому предикату, либо пусто.","domain":"language"},{"n":"сверни","s":"сверни(массив, функция, начальное=пусто)","d":"Последовательная свёртка функция(аккумулятор,значение,индекс).","domain":"language"},{"n":"содержит","s":"содержит(коллекция, значение)","d":"Массив — строгое равенство, строка — буквальная подстрока, словарь — собственный ключ.","domain":"language"},{"n":"пары","s":"пары(словарь)","d":"Массив [ключ, значение] собственных полей; неглубокая копия.","domain":"language"},{"n":"копия_данных","s":"копия_данных(значение)","d":"Глубокая копия данных; массивы, словари, конечные числа, логика, строки, пусто и векторы; не функции, циклы или handles.","domain":"language"},{"n":"json_строка","s":"json_строка(данные)","d":"JSON без циклов, функций и объектов движка. Векторы сохраняются как словари координат.","domain":"language"},{"n":"прочитай_json","s":"прочитай_json(строка)","d":"Строгий JSON, словари без прототипа и с изменяемыми ключами; запрещены опасные свойства.","domain":"language"},{"n":"csv_строка","s":"csv_строка(строки_таблицы, разделитель=\",\")","d":"CSV с CRLF, двойными кавычками, произвольным одним разделителем; скаляры.","domain":"language"},{"n":"прочитай_csv","s":"прочитай_csv(текст, разделитель=\",\")","d":"CSV в массив строковых ячеек; quoted delimiters, escaped quotes, multiline, CRLF, BOM.","domain":"language"},{"n":"монотонное_время","s":"монотонное_время()","d":"Секунды с создания runtime, не зависит от игрового времени.","domain":"language"},{"n":"календарное_время","s":"календарное_время()","d":"Unix-секунды текущих часов, могут измениться при коррекции системы.","domain":"language"},{"n":"дата_время","s":"дата_время(unix_секунды?)","d":"Изменяемый словарь UTC: год, месяц, день, час, минута, секунда, миллисекунда, день_недели (Пн=1).","domain":"language"},{"n":"дата_iso","s":"дата_iso(unix_секунды?)","d":"ISO 8601 UTC с миллисекундами.","domain":"language"},{"n":"прочитай_дату","s":"прочитай_дату(iso_utc)","d":"Проверенный UTC ISO YYYY-MM-DDTHH:mm:ss.sssZ в Unix-секунды.","domain":"language"},{"n":"генератор_случая","s":"генератор_случая(seed=0)","d":"Независимый непрозрачный генератор Mulberry32 из целого seed или строки; не криптографический.","domain":"language"},{"n":"сброс_генератора","s":"сброс_генератора(генератор, seed=0)","d":"Сбросить независимую последовательность на seed.","domain":"language"},{"n":"случайное_из","s":"случайное_из(генератор)","d":"Число [0,1) из заданной последовательности.","domain":"language"},{"n":"случай_из","s":"случай_из(генератор, мин=0, макс=1)","d":"Равномерное целое включительно, диапазон до 2^32 значений; rejection sampling.","domain":"language"},{"n":"подпишись","s":"подпишись(имя, функция, однократно=нет, приоритет=0)","d":"Возвращает номер подписки. Обработчик получает аргументы вызови. Больший целый приоритет вызывается раньше. При равенстве сохраняется порядок регистрации. У обработчиков при приоритет 0.","domain":"language"},{"n":"отпишись","s":"отпишись(token)","d":"Удалить будущие и queued-вызовы подписки; начатый callback продолжает работу. Возврат да/нет.","domain":"language"},{"n":"очередь_события","s":"очередь_события(имя, режим=\"пропуск\", лимит=256)","d":"Режим: пропуск, очередь, параллельно. Лимит 1–256; переполнение — ошибка.","domain":"language"},{"n":"отмени_задачу","s":"отмени_задачу(задача)","d":"Отменить pending async-задачу; возвращает да при отмене.","domain":"language"},{"n":"ожидай","s":"ожидай(задача[, таймаут])","d":"Возвращает результат или передаёт ошибку задачи. Таймаут в секундах игрового времени (0–36000) прерывает только текущее ожидание. Задачу можно ожидать снова или отменить.","domain":"language"},{"n":"импорт","s":"импорт \"rules.ter\" как правила","d":"Изолированный модуль проекта, однократная инициализация, только явные exports.","domain":"language"},{"n":"из","s":"из \"rules.ter\" импорт функция как имя","d":"Импорт отдельных живых bindings; запись в импорт запрещена.","domain":"language"},{"n":"экспорт","s":"экспорт функция имя(аргументы)","d":"Экспорт объявления/имени из модуля.","domain":"language"},{"n":"пространство","s":"пространство Имя ... конец","d":"Namespace со своими объявлениями.","domain":"language"},{"n":"перегрузка","s":"перегрузка функция f(число n)","d":"Явный набор вариантов по типам и числу аргументов.","domain":"language"}]};})();
+return {compile,runtime,editorTokens77(text,line){const fields=[];return lex(text,line,0,0,false,fields).concat(fields).sort((a,b)=>a.col-b.col)},compilationStats:compilationStats69,compileWatch:compileWatch39,debugValue:debugValue38,languageDocs:[{"n":"логарифм","s":"логарифм(число, основание=e)","d":"Логарифм положительного числа.","domain":"language"},{"n":"экспонента","s":"экспонента(число)","d":"e в степени числа, конечный результат.","domain":"language"},{"n":"знак","s":"знак(число)","d":"-1, 0 или 1.","domain":"language"},{"n":"смешай","s":"смешай(а, б, t)","d":"Линейная интерполяция; t может выходить за 0–1.","domain":"language"},{"n":"плавный_шаг","s":"плавный_шаг(мин, макс, число)","d":"Smoothstep: 0–1 с плавными краями.","domain":"language"},{"n":"расстояние_векторов","s":"расстояние_векторов(а, б)","d":"Евклидово расстояние двух векторов одной размерности.","domain":"language"},{"n":"тангенс","s":"тангенс(градусы)","d":"Тангенс угла в градусах; ошибка в полюсе.","domain":"language"},{"n":"арксинус","s":"арксинус(число)","d":"Арксинус [-1,1] в градусах.","domain":"language"},{"n":"арккосинус","s":"арккосинус(число)","d":"Арккосинус [-1,1] в градусах.","domain":"language"},{"n":"арктангенс","s":"арктангенс(y, x=1)","d":"atan2 в градусах.","domain":"language"},{"n":"угол_векторов","s":"угол_векторов(а, б)","d":"Угол в градусах между ненулевыми векторами одной размерности.","domain":"language"},{"n":"матрица","s":"матрица(строки)","d":"Проверенная копия числовой прямоугольной матрицы 1–16 строк/столбцов.","domain":"language"},{"n":"единичная_матрица","s":"единичная_матрица(размер)","d":"Единичная квадратная матрица.","domain":"language"},{"n":"умножь_матрицы","s":"умножь_матрицы(а, б)","d":"Произведение совместимых матриц.","domain":"language"},{"n":"транспонируй_матрицу","s":"транспонируй_матрицу(а)","d":"Новая транспонированная матрица.","domain":"language"},{"n":"определитель","s":"определитель(а)","d":"Определитель квадратной матрицы с выбором ведущей строки.","domain":"language"},{"n":"обратная_матрица","s":"обратная_матрица(а)","d":"Обратная матрица; вырожденная матрица вызывает ошибку.","domain":"language"},{"n":"матрица_вектор","s":"матрица_вектор(а, вектор)","d":"Умножение на вектор; результат вектор2/3.","domain":"language"},{"n":"матрица_поворота","s":"матрица_поворота(ось3, градусы)","d":"Матрица вращения 3×3 вокруг ненулевой оси (правило правой руки).","domain":"language"},{"n":"длина_строки","s":"длина_строки(строка)","d":"Число кодовых точек Unicode. Старая длина() по-прежнему считает UTF-16.","domain":"language"},{"n":"символы","s":"символы(строка)","d":"Массив кодовых точек Unicode, не графем.","domain":"language"},{"n":"срез","s":"срез(массив_или_строка, начало=0, конец?)","d":"Новый неглубокий срез; строка по кодовым точкам; отрицательные индексы от конца, конец исключён.","domain":"language"},{"n":"найди","s":"найди(массив_или_строка, значение, начало=0)","d":"Первый индекс равного элемента/подстроки, -1 если нет. Для строки индекс по кодовым точкам.","domain":"language"},{"n":"верхний_регистр","s":"верхний_регистр(строка)","d":"Unicode uppercase.","domain":"language"},{"n":"нижний_регистр","s":"нижний_регистр(строка)","d":"Unicode lowercase.","domain":"language"},{"n":"обрежь_строку","s":"обрежь_строку(строка)","d":"Удаление пробельных символов с краёв.","domain":"language"},{"n":"нормализуй_строку","s":"нормализуй_строку(строка, форма=\"NFC\")","d":"Unicode NFC, NFD, NFKC, NFKD.","domain":"language"},{"n":"раздели_строку","s":"раздели_строку(строка, разделитель)","d":"Разделить по буквальному разделителю; пустой — кодовые точки.","domain":"language"},{"n":"соедини_строки","s":"соедини_строки(массив_строк, разделитель=\"\")","d":"Соединить строки.","domain":"language"},{"n":"замени_строку","s":"замени_строку(строка, искомое, замена)","d":"Заменить все буквальные совпадения; искомое не пустое.","domain":"language"},{"n":"формат","s":"формат(шаблон, значения...)","d":"Позиционные {0} и {0:.2f}, экранирование {{ и }}, до 15 дробных знаков.","domain":"language"},{"n":"сортируй","s":"сортируй(массив, компаратор=пусто, убывание=нет)","d":"Стабильная неглубокая копия; числа либо строки одного типа по Unicode; компаратор(а,б) возвращает число.","domain":"language"},{"n":"отобрази","s":"отобрази(массив, функция)","d":"Новый массив результатов синхронной функции(значение,индекс).","domain":"language"},{"n":"фильтруй","s":"фильтруй(массив, функция)","d":"Новый массив ссылок на элементы, предикат(значение,индекс) возвращает да/нет.","domain":"language"},{"n":"найди_если","s":"найди_если(массив, функция)","d":"Первый элемент по логическому предикату, либо пусто.","domain":"language"},{"n":"сверни","s":"сверни(массив, функция, начальное=пусто)","d":"Последовательная свёртка функция(аккумулятор,значение,индекс).","domain":"language"},{"n":"содержит","s":"содержит(коллекция, значение)","d":"Массив — строгое равенство, строка — буквальная подстрока, словарь — собственный ключ.","domain":"language"},{"n":"пары","s":"пары(словарь)","d":"Массив [ключ, значение] собственных полей; неглубокая копия.","domain":"language"},{"n":"копия_данных","s":"копия_данных(значение)","d":"Глубокая копия данных; массивы, словари, конечные числа, логика, строки, пусто и векторы; не функции, циклы или handles.","domain":"language"},{"n":"json_строка","s":"json_строка(данные)","d":"JSON без циклов, функций и объектов движка. Векторы сохраняются как словари координат.","domain":"language"},{"n":"прочитай_json","s":"прочитай_json(строка)","d":"Строгий JSON, словари без прототипа и с изменяемыми ключами; запрещены опасные свойства.","domain":"language"},{"n":"csv_строка","s":"csv_строка(строки_таблицы, разделитель=\",\")","d":"CSV с CRLF, двойными кавычками, произвольным одним разделителем; скаляры.","domain":"language"},{"n":"прочитай_csv","s":"прочитай_csv(текст, разделитель=\",\")","d":"CSV в массив строковых ячеек; quoted delimiters, escaped quotes, multiline, CRLF, BOM.","domain":"language"},{"n":"монотонное_время","s":"монотонное_время()","d":"Секунды с создания runtime, не зависит от игрового времени.","domain":"language"},{"n":"календарное_время","s":"календарное_время()","d":"Unix-секунды текущих часов, могут измениться при коррекции системы.","domain":"language"},{"n":"дата_время","s":"дата_время(unix_секунды?)","d":"Изменяемый словарь UTC: год, месяц, день, час, минута, секунда, миллисекунда, день_недели (Пн=1).","domain":"language"},{"n":"дата_iso","s":"дата_iso(unix_секунды?)","d":"ISO 8601 UTC с миллисекундами.","domain":"language"},{"n":"прочитай_дату","s":"прочитай_дату(iso_utc)","d":"Проверенный UTC ISO YYYY-MM-DDTHH:mm:ss.sssZ в Unix-секунды.","domain":"language"},{"n":"генератор_случая","s":"генератор_случая(seed=0)","d":"Независимый непрозрачный генератор Mulberry32 из целого seed или строки; не криптографический.","domain":"language"},{"n":"сброс_генератора","s":"сброс_генератора(генератор, seed=0)","d":"Сбросить независимую последовательность на seed.","domain":"language"},{"n":"случайное_из","s":"случайное_из(генератор)","d":"Число [0,1) из заданной последовательности.","domain":"language"},{"n":"случай_из","s":"случай_из(генератор, мин=0, макс=1)","d":"Равномерное целое включительно, диапазон до 2^32 значений; rejection sampling.","domain":"language"},{"n":"подпишись","s":"подпишись(имя, функция, однократно=нет, приоритет=0)","d":"Возвращает номер подписки. Обработчик получает аргументы вызови. Больший целый приоритет вызывается раньше. При равенстве сохраняется порядок регистрации. У обработчиков при приоритет 0.","domain":"language"},{"n":"отпишись","s":"отпишись(token)","d":"Удалить будущие и queued-вызовы подписки; начатый callback продолжает работу. Возврат да/нет.","domain":"language"},{"n":"очередь_события","s":"очередь_события(имя, режим=\"пропуск\", лимит=256)","d":"Режим: пропуск, очередь, параллельно. Лимит 1–256; переполнение — ошибка.","domain":"language"},{"n":"отмени_задачу","s":"отмени_задачу(задача)","d":"Отменить pending async-задачу; возвращает да при отмене.","domain":"language"},{"n":"ожидай","s":"ожидай(задача[, таймаут])","d":"Возвращает результат или передаёт ошибку задачи. Таймаут в секундах игрового времени (0–36000) прерывает только текущее ожидание. Задачу можно ожидать снова или отменить.","domain":"language"},{"n":"импорт","s":"импорт \"rules.ter\" как правила","d":"Изолированный модуль проекта, однократная инициализация, только явные exports.","domain":"language"},{"n":"из","s":"из \"rules.ter\" импорт функция как имя","d":"Импорт отдельных живых bindings; запись в импорт запрещена.","domain":"language"},{"n":"экспорт","s":"экспорт функция имя(аргументы)","d":"Экспорт объявления/имени из модуля.","domain":"language"},{"n":"пространство","s":"пространство Имя ... конец","d":"Namespace со своими объявлениями.","domain":"language"},{"n":"перегрузка","s":"перегрузка функция f(число n)","d":"Явный набор вариантов по типам и числу аргументов.","domain":"language"}]};})();
 if(typeof module!=='undefined')module.exports=Liter;
 </script><script>'use strict';
 // Static editor index: never runs project code or reads runtime globals.
@@ -1260,11 +1260,26 @@ const LiterIntelligence17=(()=>{
  const id='[\\p{L}_][\\p{L}\\p{N}_]*',chain=new RegExp('('+id+'(?:\\.'+id+')*)$','u');
  const type=t=>t?t.type+(t.element?'<'+type(t.element)+'>':'')+(t.nullable?'?':''):'';
  function modulePath36(request,from){if(!request||/[\\:\0]/.test(request)||request[0]==='/')return null;let parts=request.startsWith('.')?from.split('/').slice(0,-1):[];for(let p of request.split('/')){if(!p||p==='.')continue;if(p==='..'){if(!parts.length)return null;parts.pop()}else parts.push(p)}return parts.join('/')}
+ const editorParse77=new Map();let parsedChars77=0;
+ function indexAst77(source,file){
+  const cached=editorParse77.get(file);
+  if(cached?.source===source)return cached.ast;
+  const ast=Liter.compile(source,file);
+  if(source.length<=250000){
+   if(cached){editorParse77.delete(file);parsedChars77-=cached.source.length}
+   while(editorParse77.size>=16||parsedChars77+source.length>500000){
+    const [key,old]=editorParse77.entries().next().value;
+    editorParse77.delete(key);parsedChars77-=old.source.length
+   }
+   editorParse77.set(file,{source,ast});parsedChars77+=source.length
+  }
+  return ast
+ }
  function model(source,file,modules,docs,cursor){
   const builtins=new Map(docs.map(x=>[x.n,{...x,kind:x.kind||'api',...(Array.isArray(x.members)?{members:new Map(x.members.map(m=>[m.n,m]))}:{})}])),cache=new Map(),diagnostics=[];
   const lookup=(scope,name)=>{for(let s=scope;s;s=s.parent)if(s.symbols.has(name))return s.symbols.get(name)};
   const resolve=(expr,scope)=>{if(!expr)return null;if(expr[0]==='var')return lookup(scope,expr[1]);if(expr[0]==='get'&&expr[2]?.[0]==='lit')return resolve(expr[1],scope)?.members?.get(expr[2][1]);if(expr[0]==='call'){let f=resolve(expr[1],scope);if(f?.kind==='class')return {kind:'instance',members:f.instance};if(f?.resultMembers)return {kind:'instance',members:new Map(f.resultMembers.map(n=>[n,{n,s:n,kind:'field'}]))};return null}if(expr[0]==='dict')return {kind:'dictionary',members:new Map(expr[1].map(([n,v])=>[n,{...resolve(v,scope),n,s:n,kind:'field'}]))};return null};
-  function parse(text,name,editable){try{return Liter.compile(text,name)}catch(e){diagnostics.push({file:name,line:Number(e.message.match(/^Строка (\d+):/)?.[1]||1),message:e.message});if(!editable)return [];let lines=text.split('\n'),line=text.slice(0,cursor).split('\n').length;lines[line-1]='';let recovered=lines.join('\n');for(let i=0;i<16;i++){try{return Liter.compile(recovered,name)}catch(next){if(!/Нет «конец»/.test(next.message))break;recovered+='\nконец'}}return []}}
+  function parse(text,name,editable){try{return indexAst77(text,name)}catch(e){diagnostics.push({file:name,line:Number(e.message.match(/^Строка (\d+):/)?.[1]||1),message:e.message});if(!editable)return [];let lines=text.split('\n'),line=text.slice(0,cursor).split('\n').length;lines[line-1]='';let recovered=lines.join('\n');for(let i=0;i<16;i++){try{return Liter.compile(recovered,name)}catch(next){if(!/Нет «конец»/.test(next.message))break;recovered+='\nконец'}}return []}}
   function load(text,name,editable=false){if(cache.size>=128||text.length>250000){diagnostics.push({file:name,line:1,message:'Индекс редактора: превышен предел размера/числа модулей'});return {root:{symbols:new Map(),children:[]},exports:new Map()}}if(cache.has(name))return cache.get(name);let root={symbols:new Map(),parent:{symbols:builtins},start:1,end:Infinity,children:[]},result={root,exports:new Map()};cache.set(name,result);const ast=parse(text,name,editable),exports=new Set();
    function walk(nodes,scope){for(let n of nodes){let value=resolve(n.a,scope),symbol=null,key=n.name||(n.w==='set'&&n.target[0]==='var'?n.target[1]:null);const location={file:name,line:n.l};
     if(n.w==='импорт'||n.w==='из'){let target=modulePath36(n.path,name),content=modules.get(target);if(typeof content!=='string'){diagnostics.push({...location,message:'Нет модуля проекта: '+n.path});continue}let imported=load(content,target);if(n.w==='импорт')scope.symbols.set(n.alias,{n:n.alias,s:n.alias,kind:'module',members:imported.exports,...location});else for(let item of n.names){let original=imported.exports.get(item.name);if(original)scope.symbols.set(item.alias,{...original,n:item.alias});else diagnostics.push({...location,message:'Модуль не экспортирует: '+item.name})}continue}
@@ -1285,11 +1300,40 @@ const LiterIntelligence17=(()=>{
   function at(scope){for(let child of scope.children)if(line>child.start&&line<child.end)return at(child);return scope}
   return {scope:at(result.root),lookup,diagnostics};
  }
- function context(text){let stack=[],quote=null,quoteStart=-1,comment=false;for(let i=0;i<text.length;i++){let c=text[i];if(comment){if(c==='\n')comment=false;continue}if(quote){if(c==='\\')i++;else if(c===quote)quote=null;continue}if(c==='#'){comment=true;continue}if(c==='"'||c==="'"){quote=c;quoteStart=i+1;continue}if('([{'.includes(c)){let match=text.slice(0,i).trimEnd().match(chain);stack.push({c,name:c==='('?match?.[1]:null,index:0})}else if(')]}'.includes(c))stack.pop();else if(c===','&&stack.length)stack.at(-1).index++}return {blocked:!!quote||comment,quote,quoteStart,comment,call:[...stack].reverse().find(x=>x.name)}}
+ function context(text){
+  // Track delimiters in one pass. Only open calls can supply a signature.
+  const stack=[];let quote=null,quoteStart=-1,comment=false;
+  for(let i=0;i<text.length;i++){
+   const c=text[i];
+   if(comment){if(c==='\n')comment=false;continue}
+   if(quote){if(c==='\\')i++;else if(c===quote)quote=null;continue}
+   if(c==='#'){comment=true;continue}
+   if(c==='"'||c==="'"){quote=c;quoteStart=i+1;continue}
+   if('([{'.includes(c))stack.push({c,at:i,index:0});
+   else if(')]}'.includes(c))stack.pop();
+   else if(c===','&&stack.length)stack.at(-1).index++
+  }
+  let call;
+  for(let i=stack.length-1;i>=0;i--){
+   const frame=stack[i];if(frame.c!=='(')continue;
+   let end=frame.at;while(end&&/\s/.test(text[end-1]))end--;
+   const name=tailChain77(text,end);
+   if(name){call={name,index:frame.index};break}
+  }
+  return {blocked:!!quote||comment,quote,quoteStart,comment,call}
+ }
+ function tailChain77(s,end){
+  let start=end;
+  while(start&&/[\p{L}\p{N}_.\uD800-\uDFFF]/u.test(s[start-1]))start--;
+  const names=s.slice(start,end).split('.');let i=names.length;
+  while(i>0&&/^[\p{L}_][\p{L}\p{N}_]*$/u.test(names[i-1]))i--;
+  return names.slice(i).join('.')
+ }
  function resolveName(name,m){let [head,...tail]=name.split('.'),value=m.lookup(m.scope,head);for(let key of tail)value=value?.members?.get(key);return value}
- function complete(source,cursor,{file='main.ter',modules=new Map(),docs=[],assets=[]}={}){let prefix=source.slice(0,cursor),ctx=context(prefix);if(ctx.quote&&!ctx.comment&&ctx.call){let info=docs.find(x=>x.n===ctx.call.name),kind=info?.assetArguments?.[ctx.call.index],part=prefix.slice(ctx.quoteStart);if(kind)return {start:ctx.quoteStart,end:cursor,items:assets.filter(a=>a.kind===kind&&a.name.startsWith(part)).map(a=>({n:a.name,s:a.kind,kind:'asset',insert:a.name.replaceAll('\\','\\\\').replaceAll(ctx.quote,'\\'+ctx.quote)}))}}if(ctx.blocked)return {items:[],start:cursor,end:cursor};let part=prefix.match(/[\p{L}\p{N}_]*$/u)?.[0]||'',before=prefix.slice(0,prefix.length-part.length),m=model(source,file,modules,docs,cursor),items=new Map();if(before.endsWith('.')){let owner=before.slice(0,-1).match(chain)?.[1];items=owner?resolveName(owner,m)?.members||new Map():new Map()}else for(let scope=m.scope;scope;scope=scope.parent)for(let [n,v] of scope.symbols)if(!items.has(n))items.set(n,v);return {start:cursor-part.length,end:cursor,items:[...items.values()].filter(x=>x?.n.startsWith(part)).sort((a,b)=>a.n.localeCompare(b.n,'ru')).slice(0,100),diagnostics:m.diagnostics}}
+ function complete(source,cursor,{file='main.ter',modules=new Map(),docs=[],assets=[]}={}){let prefix=source.slice(0,cursor),ctx=context(prefix);if(ctx.quote&&!ctx.comment&&ctx.call){let info=docs.find(x=>x.n===ctx.call.name),kind=info?.assetArguments?.[ctx.call.index],part=prefix.slice(ctx.quoteStart);if(kind)return {start:ctx.quoteStart,end:cursor,items:assets.filter(a=>a.kind===kind&&a.name.startsWith(part)).map(a=>({n:a.name,s:a.kind,kind:'asset',insert:a.name.replaceAll('\\','\\\\').replaceAll(ctx.quote,'\\'+ctx.quote)}))}}if(ctx.blocked)return {items:[],start:cursor,end:cursor};let start=cursor;while(start&&/[\p{L}\p{N}_\uD800-\uDFFF]/u.test(prefix[start-1]))start--;
+ let part=prefix.slice(start),before=prefix.slice(0,start),m=model(source,file,modules,docs,cursor),items=new Map();if(before.endsWith('.')){let owner=tailChain77(before,before.length-1);items=owner?resolveName(owner,m)?.members||new Map():new Map()}else for(let scope=m.scope;scope;scope=scope.parent)for(let [n,v] of scope.symbols)if(!items.has(n))items.set(n,v);return {start:cursor-part.length,end:cursor,items:[...items.values()].filter(x=>x?.n.startsWith(part)).sort((a,b)=>a.n.localeCompare(b.n,'ru')).slice(0,100),diagnostics:m.diagnostics}}
  function signature(source,cursor,options={}){let c=context(source.slice(0,cursor));if(c.blocked||!c.call)return null;let m=model(source,options.file||'main.ter',options.modules||new Map(),options.docs||[],cursor),symbol=resolveName(c.call.name,m);return symbol&&['function','api'].includes(symbol.kind)?{signature:symbol.s,argument:c.call.index,params:symbol.params||[],file:symbol.file,line:symbol.line}:null}
- function definition(source,cursor,options={}){if(context(source.slice(0,cursor)).blocked)return null;let left=source.slice(0,cursor).match(chain)?.[1]||'',right=source.slice(cursor).match(/^[\p{L}\p{N}_]*/u)?.[0]||'';if(!left&&!right)return null;let m=model(source,options.file||'main.ter',options.modules||new Map(),options.docs||[],cursor),symbol=resolveName(left+right,m);return symbol?.file?{file:symbol.file,line:symbol.line,name:symbol.n}:null}
+ function definition(source,cursor,options={}){if(context(source.slice(0,cursor)).blocked)return null;let left=tailChain77(source,cursor),right=source.slice(cursor).match(/^[\p{L}\p{N}_]*/u)?.[0]||'';if(!left&&!right)return null;let m=model(source,options.file||'main.ter',options.modules||new Map(),options.docs||[],cursor),symbol=resolveName(left+right,m);return symbol?.file?{file:symbol.file,line:symbol.line,name:symbol.n}:null}
  function checkTypes36(source,file='main.ter',options={}){
   const issues=[],seen=new Set(),empty=()=>({symbols:new Map(),classes:new Map()});
   let ast;
@@ -1477,7 +1521,91 @@ const LiterIntelligence17=(()=>{
   walk(ast,empty());return issues;
  }
 
- return {complete,signature,definition,model,modulePath:modulePath36,checkTypes:checkTypes36};
+ // Index by declaration and import path, never by global text replacement.
+ function references77(files,selected,cursor,replacement=null,reserved=[]){
+  const valid=/^[\p{L}_][\p{L}\p{N}_]*$/u;
+  const fail=msg=>{throw Error(msg)};
+  const units=new Map();
+  for(const [file,text] of files){
+   const lines=text.split('\n'),rows=[];let offset=0;
+   for(const [i,line] of lines.entries()){
+    const tokens=Liter.editorTokens77(line,i+1);
+    rows.push({line,offset,tokens});offset+=line.length+1
+   }
+   const ast=indexAst77(text,file),decls=new Set(),uses=new Map(),namespaces=new Map(),imports=new Map();
+   for(const n of ast){
+    if(n.w==='импорт'){namespaces.set(n.alias,modulePath36(n.path,file));imports.set(n.l,n);continue}
+    if(n.w==='из'){
+     imports.set(n.l,n);
+     for(const x of n.names)uses.set(x.alias,{owner:modulePath36(n.path,file),name:x.name});
+     continue
+    }
+    const key=n.name||(n.w==='set'&&n.target[0]==='var'?n.target[1]:null);
+    if(key&&['set','typed10','константа','локально','глобально','перечисление','класс','пространство','функция'].includes(n.w))decls.add(key)
+   }
+   units.set(file,{text,rows,ast,decls,uses,namespaces,imports})
+  }
+  if([...units.values()].some(u=>u.rows.some(r=>r.tokens[0]?.v==='подключи')))fail('Текстовое подключение не поддерживает безопасное переименование');
+  const main=units.get(selected);if(!main)fail('Нет текущего файла');
+  const at=main.rows.find(r=>r.offset+r.line.length>=cursor);
+  const target=at?.tokens.find(t=>t.t==='id'&&cursor>=at.offset+t.col-1&&cursor<=at.offset+t.col-1+t.v.length);
+  if(!target)fail('Установите курсор на имя в коде');
+  const name=target.v,idx=at.tokens.indexOf(target);
+  let owner=selected;
+  if(at.tokens[idx-1]?.v==='.'){
+   owner=main.namespaces.get(at.tokens[idx-2]?.v);
+   if(owner===undefined)fail('Переименование поля или метода неоднозначно')
+  }else if(main.uses.has(name)){
+   const use=main.uses.get(name);
+   if(use.name!==name)fail('Для псевдонима откройте исходное определение через F12');
+   owner=use.owner
+  }
+  if(!units.get(owner)?.decls.has(name))fail('Выберите функцию, класс или переменную верхнего уровня');
+  if(replacement!==null&&(!valid.test(replacement)||reserved.includes(replacement)||name===replacement))fail('Укажите новое свободное имя, не команду или ключевое слово');
+  const hits=[],changes=new Map();
+  for(const [file,u] of units){
+   const plain=file===owner||u.uses.get(name)?.owner===owner&&u.uses.get(name).name===name;
+   const modules=[...u.namespaces].filter(([,path])=>path===owner).map(([key])=>key);
+   if(!plain&&!modules.length&&![...u.uses.values()].some(v=>v.owner===owner&&v.name===name))continue;
+   // Refuse ambiguous bindings instead of changing a shadowed name.
+   function check(nodes,depth=0){
+    for(const n of nodes){
+     if(n.params?.some(p=>p.name===name)||n.w==='для'&&n.name===name||
+        depth&&n.name===name&&n.w!=='глобально'||depth&&['из','импорт'].includes(n.w))fail('Вложенное объявление в строке '+n.l+' мешает безопасному переименованию');
+     for(const k of ['b','c','cleanup35'])if(Array.isArray(n[k]))check(n[k],depth+1)
+    }
+   }
+   if(plain)check(u.ast);
+   if(u.rows.some(({tokens})=>tokens.some((t,i)=>t.v==='['&&tokens[i+1]?.t==='str'&&tokens[i+1]?.v===name&&tokens[i+2]?.v===']')))fail('Найден доступ по строковому ключу. Проверьте его вручную.');
+   if(modules.length&&u.rows.some(r=>r.tokens.some((t,i)=>modules.includes(t.v)&&r.tokens[i+1]?.v!=='.'&&r.tokens[i-1]?.v!=='как')))fail('Псевдоним модуля используется неоднозначно');
+   const edits=[];
+   for(const [row,{tokens,line,offset}] of u.rows.entries()){
+    const imp=u.imports.get(row+1);
+    if(tokens.some(t=>t.v===replacement&&t.t==='id'))fail('Имя уже используется в '+(file||'главном файле')+', строка '+(row+1));
+    for(const [i,t] of tokens.entries()){
+     if(t.t!=='id'||t.v!==name)continue;
+     const prev=tokens[i-1]?.v;
+     if(imp){
+      if(imp.w!=='из'||modulePath36(imp.path,file)!==owner||prev==='как')continue;
+     }else if(prev==='.'){
+      if(!modules.includes(tokens[i-2]?.v)||tokens[i-3]?.v==='.')continue
+     }else if(!plain||tokens[i+1]?.v===':'&&['{',','].includes(prev))continue;
+     if(tokens.some(t=>t.v==='=>')||prev==='поймай')fail('Неоднозначная область видимости в строке '+(row+1));
+     const hit={file,line:row+1,start:offset+t.col-1,end:offset+t.col-1+name.length,preview:line.trim().slice(0,160)};
+     edits.push(hit);hits.push(hit)
+    }
+   }
+   if(edits.length&&replacement!==null){
+    let result='',last=0;
+    for(const e of edits){result+=u.text.slice(last,e.start)+replacement;last=e.end}
+    result+=u.text.slice(last);Liter.compile(result,file);
+    changes.set(file,result)
+   }
+  }
+  if(!hits.some(h=>h.file===selected&&cursor>=h.start&&cursor<=h.end))fail('Имя не разрешено однозначно');
+  return {name,hits,changes}
+ }
+ return {references77,complete,signature,definition,model,modulePath:modulePath36,checkTypes:checkTypes36};
 })();
 // Geometry queries share rendered mesh data; no renderer or physics state mutation.
 const LiterSpatial18=(()=>{
@@ -5016,7 +5144,7 @@ examples['Арена — боёвка и камеры']=`# ЛИТЕР / Арен
  catch(fallback){engine=null;engineInitError=String(fallback.message||fallback);console.error('Liter engine init CPU: '+engineInitError);log(engineInitError,true);status('Ошибка 3D')}
 }
 function allDocs17(){return [...(engine?.docs||[]),...(Liter.languageDocs||[]),...addonDocs53(),...networkDocs57(),...gameClockDocs63(),...yandexDocs63(),...archiveDocs67(),...capabilitiesDocs67()]}
-const keywords=new Set('если иначе конец пока повтори для в локально глобально попробуй поймай подробно наконец класс наследует база статический константа асинхронная ожидай импорт из как экспорт пространство перегрузка перечисление функция верни прерви продолжи кадр при начало и или не да нет пусто дельта'.split(' '));const functions=new Set(allDocs17().map(x=>x.n)||[]);function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}function highlight(){const s=code.value;let html='',prev=0;const re=/#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?/gu;for(let m of s.matchAll(re)){html+=esc(s.slice(prev,m.index));let v=m[0],cls=v[0]==='#'?'comment':v[0]==='"'||v[0]==="'"?'str':/^\d/.test(v)?'num':keywords.has(v)?'kw':functions.has(v)?'fn':'';html+=cls?`<span class="${cls}">${esc(v)}</span>`:esc(v);prev=m.index+v.length}html+=esc(s.slice(prev));$('highlight').innerHTML=html+'\n';let n=s.split('\n').length;$('nums').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('lines').textContent='Строк: '+n;sync()}
+const keywords=new Set('если иначе конец пока повтори для в локально глобально попробуй поймай подробно наконец класс наследует база статический константа асинхронная ожидай импорт из как экспорт пространство перегрузка перечисление функция верни прерви продолжи кадр при начало и или не да нет пусто дельта'.split(' '));const functions=new Set(allDocs17().map(x=>x.n)||[]);function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}function highlightText77(s){let html='',prev=0;const re=/#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d+)?/gu;for(let m of s.matchAll(re)){html+=esc(s.slice(prev,m.index));let v=m[0],cls=v[0]==='#'?'comment':v[0]==='"'||v[0]==="'"?'str':/^\d/.test(v)?'num':keywords.has(v)?'kw':functions.has(v)?'fn':'';html+=cls?`<span class="${cls}">${esc(v)}</span>`:esc(v);prev=m.index+v.length}html+=esc(s.slice(prev));return html}function highlight(){const s=code.value;if(typeof folded77!=='undefined'&&folded77&&folded77.source!==s)unfold77(false);$('highlight').innerHTML=highlightText77(s)+'\n';let n=s.split('\n').length;$('nums').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('lines').textContent='Строк: '+n;sync()}
 function sync(){$('highlight').scrollTop=code.scrollTop;$('highlight').scrollLeft=code.scrollLeft;$('nums').scrollTop=code.scrollTop}function saveLocal(){try{localStorage.setItem('liter.code',code.value);localStorage.setItem('liter.name',filename);$('saved').textContent='Сохранено локально'}catch(e){$('saved').textContent='Автосохранение недоступно'}}function changed(){highlight();$('saved').textContent='Изменено';clearTimeout(saveTimer);saveTimer=setTimeout(saveLocal,300)}function load(s,n){stop();code.value=s;filename=n;$('filename').textContent=n;code.scrollTop=code.scrollLeft=0;changed()}
 let gameDataEvents66=[];
 function queueGameDataEvent66(event,data){if(!rt)return;if(gameDataEvents66.length>=512){log('Переполнена очередь игровых данных',true);return}gameDataEvents66.push([event,data])}
@@ -5599,7 +5727,7 @@ class AddonSandbox53{
 
 
 
-const ENGINE_VERSION53='1.0.0-beta.2.dev.76';
+const ENGINE_VERSION53='1.0.0-beta.2.dev.77';
 let addonApprovalOwner53=null,addonApprovals53=new Map(),addonEditorOwner53=null;
 const addonEditorWorkers53=new Map(),addonRun53={token:0,prepared:false,initializing:false,workers:new Map(),namespaces:Object.create(null),exports:new Map()};
 
@@ -6847,7 +6975,7 @@ function expanded(main,seen=new Set(),stack=[]){return main.split('\n').map(line
 function projectSource(){syncScript();return expanded(activeScript?(scripts.get('')??''):code.value)}
 const originalSaveLocal=saveLocal;saveLocal=function(){if(activeScript){syncScript();try{localStorage.setItem('liter.code',scripts.get('')||'');localStorage.setItem('liter.name',filename);$('saved').textContent='Сохраните .terproj для всех скриптов'}catch(e){} }else originalSaveLocal()};
 function syncScript(){let key=activeScript||'',previous=scripts.get(key),next=code.value;if(typeof previous==='string'){if(previous.replace(/\r\n|\r/g,'\n')===next)return;if(previous.includes('\r\n')&&!previous.replace(/\r\n/g,'').includes('\n'))next=next.replace(/\n/g,'\r\n')}scripts.set(key,next)}
-function switchScript(n,inspect=false){const browsing=inspect&&rt?.paused;if(!browsing)stop();syncScript();activeScript=n;code.value=scripts.get(n)||'';$('filename').textContent=n||filename;if(browsing)highlight();else changed();scriptList()}
+function switchScript(n,inspect=false){unfold77(false);const browsing=inspect&&rt?.paused;if(!browsing)stop();syncScript();activeScript=n;code.value=scripts.get(n)||'';$('filename').textContent=n||filename;if(browsing)highlight();else changed();scriptList()}
 function scriptList(){sceneEditorList28();let b=$('scriptList');b.replaceChildren();for(let n of ['',...Array.from(scripts.keys()).filter(Boolean)]){let r=document.createElement('button');r.textContent=sceneEntries28().find(item=>item.script===n)?.name||n||'main.ter';r.className=n===activeScript?'chosen':'';r.onclick=()=>{switchScript(n);$('scriptDialog').close()};b.append(r)}}
 $('scripts').onclick=()=>{syncScript();scriptList();$('scriptDialog').showModal()};$('scriptClose').onclick=()=>$('scriptDialog').close();$('scriptNew').onclick=async()=>{let n=await literPrompt('Имя нового скрипта','логика.ter');if(!n)return;if(!n.endsWith('.ter'))n+='.ter';if(scripts.has(n)||n==='main.ter')return alert('Имя занято');scripts.set(n,'# '+n+'\n');switchScript(n)};$('scriptImport').onclick=()=>$('scriptFiles').click();$('scriptFiles').onchange=async e=>{for(let f of e.target.files)if(!scripts.has(f.name))scripts.set(f.name,await f.text());e.target.value='';scriptList()};function sceneEditorList28(){
  const select=$('projectScenes28'),old=select.value;
@@ -8543,7 +8671,7 @@ const edits09=new Map();let replay09=false,find09='',complete09=null;
 function editKey09(){return activeScript||filename}
 function remember09(){if(replay09)return;let k=editKey09(),s=edits09.get(k),v=code.value;if(!s){edits09.set(k,{v,undo:[],redo:[]});return}if(v===s.v)return;s.undo.push(s.v);if(s.undo.length>80)s.undo.shift();s.v=v;s.redo=[]}
 const changedBefore09=changed;changed=function(){changedBefore09();remember09()};remember09();
-function undo09(reverse=false){let s=edits09.get(editKey09());if(!s)return;let a=reverse?s.redo:s.undo,b=reverse?s.undo:s.redo;if(!a.length)return;let pos=code.selectionStart;b.push(s.v);s.v=a.pop();replay09=true;code.value=s.v;changed();code.setSelectionRange(Math.min(pos,s.v.length),Math.min(pos,s.v.length));replay09=false}
+function undo09(reverse=false){if(replayRename77(reverse))return;let s=edits09.get(editKey09());if(!s)return;let a=reverse?s.redo:s.undo,b=reverse?s.undo:s.redo;if(!a.length)return;let pos=code.selectionStart;b.push(s.v);s.v=a.pop();replay09=true;code.value=s.v;changed();code.setSelectionRange(Math.min(pos,s.v.length),Math.min(pos,s.v.length));replay09=false}
 function findNext09(){if(!find09)return;let s=code.value.toLowerCase(),q=find09.toLowerCase(),i=s.indexOf(q,code.selectionEnd);if(i<0)i=s.indexOf(q);if(i<0){log('Не найдено: '+find09);return}code.focus();code.setSelectionRange(i,i+find09.length);code.scrollTop=Math.max(0,(code.value.slice(0,i).split('\n').length-3)*21)}
 function closeComplete09(){complete09?.remove();complete09=null}
 function suggest09(){closeComplete09();let end=code.selectionStart,part=code.value.slice(0,end).match(/[\p{L}_][\p{L}\p{N}_]*$/u)?.[0]||'',start=end-part.length;let list=allDocs17().filter(x=>x.n.startsWith(part)).slice(0,18);if(!list.length)return;let p=document.createElement('div');p.id='complete09';complete09=p;for(let x of list){let b=document.createElement('button'),small=document.createElement('small');b.textContent=x.n;small.textContent=x.s;b.append(small);b.onmousedown=e=>e.preventDefault();b.onclick=()=>{code.setRangeText(x.n,start,end,'end');changed();closeComplete09();code.focus()};p.append(b)}code.parentElement.append(p)}
@@ -10035,6 +10163,192 @@ code.addEventListener('input',()=>{closeComplete09();signatureUpdate17()});code.
 
 let completionTimer17,diagnosticTimer17;
 code.addEventListener('input',()=>{clearTimeout(completionTimer17);completionTimer17=setTimeout(()=>{if(document.activeElement!==code)return;let before=code.value.slice(0,code.selectionStart);if(/[\p{L}\p{N}_]{2}$|\.$/u.test(before))suggest09()},180);clearTimeout(diagnosticTimer17);diagnosticTimer17=setTimeout(()=>{let old=$('diagnostic17'),m=LiterIntelligence17.model(code.value,activeScript||filename,intelligenceOptions17().modules,allDocs17(),code.selectionStart),d=m.diagnostics[0];if(!d){old?.remove();return}let node=old||document.createElement('span');node.id='diagnostic17';node.style.color='#f1b3a5';node.textContent=' · '+d.file+':'+d.line+' — '+d.message;node.title=d.message;if(!old)$('lines').parentElement.append(node)},450)});
+let folded77=null;
+function unfold77(focus=true){
+ const f=folded77;if(!f)return;
+ folded77=null;
+ const pos=f.toSource(f.input.selectionStart),end=f.toSource(f.input.selectionEnd);
+ f.box.remove();code.parentElement.hidden=false;
+ if(focus){
+  code.focus({preventScroll:true});code.setSelectionRange(pos,end);
+  code.scrollTop=Math.max(0,(code.value.slice(0,pos).split('\n').length-4)*parseFloat(getComputedStyle(code).lineHeight));sync()
+ }
+}
+function fold77(all=false){
+ if(settings10.workspace!=='Код')activateWork11('Код');
+ if(document.body.classList.contains('game-only'))return;
+ if(folded77)unfold77();
+ closeComplete09();
+ const source=code.value,lines=source.split('\n'),starts=[0],at=code.selectionStart;
+ for(const line of lines)starts.push(starts.at(-1)+line.length+1);
+ const blocks=[];
+ function collect(nodes){
+  for(const n of nodes){
+   if(n.end>n.l&&n.b&&Array.isArray(n.b)){
+    const start=starts[n.l]-1,end=Math.min(source.length,starts[n.end]-1);
+    if(all||at>=starts[n.l-1]&&at<=end)blocks.push({start,end,line:n.l,count:n.end-n.l});
+    if(all)continue
+   }
+   for(const k of ['b','c','cleanup35'])if(Array.isArray(n[k]))collect(n[k])
+  }
+ }
+ try{collect(Liter.compile(source,activeScript||filename))}catch(e){log('Сворачивание: '+e.message,true);return}
+ if(!blocks.length){log('Нет многострочного блока в выбранной позиции.');return}
+ if(!all)blocks.splice(0,blocks.length-1);
+ const box=el11('div','foldEditor77','editor'),input=el11('textarea','foldInput77'),pre=el11('pre'),nums=el11('div','','nums');
+ input.spellcheck=false;input.wrap='off';input.setAttribute('aria-label','Код со свёрнутыми блоками');
+ input.title='Alt+] или двойной щелчок по метке — развернуть';
+ const f={box,input,source,view:'',toSource(pos){
+  let shift=0;
+  for(const r of blocks){if(pos<=r.left)break;if(pos<r.right)return r.start;shift+=r.end-r.start-(r.right-r.left)}
+  return pos+shift
+ }};
+ function redraw(){
+  let last=0,text='';
+  for(const r of blocks){
+   const head=f.source.slice(last,r.start);text+=head;
+   r.left=text.length;text+='  # ⋯ '+r.count+' стр.  [Alt+]';r.right=text.length;
+   last=r.end
+  }
+  text+=f.source.slice(last);f.view=text;
+  // Line numbers refer to the unfolded file.
+  let hidden=0,index=0;const actual=[];let offset=0;
+  for(const [i,row] of text.split('\n').entries()){
+   actual.push(i+1+hidden);offset+=row.length+1;
+   if(index<blocks.length&&blocks[index].right<offset)hidden+=blocks[index++].count
+  }
+  if(input.value!==text)input.value=text;
+  pre.innerHTML=highlightText77(text)+'\n';nums.textContent=actual.join('\n')
+ }
+ const scroll=()=>{pre.scrollTop=input.scrollTop;pre.scrollLeft=input.scrollLeft;nums.scrollTop=input.scrollTop};
+ input.onscroll=scroll;
+ input.addEventListener('input',()=>{
+  if(folded77!==f||code.value!==f.source){unfold77(false);return}
+  const a=f.view,b=input.value;
+  let start=0,end=a.length,after=b.length;
+  while(start<end&&start<after&&a[start]===b[start])start++;
+  while(end>start&&after>start&&a[end-1]===b[after-1]){end--;after--}
+  if(blocks.some(r=>start<r.right&&end>r.left||start===r.right)){
+   input.value=a;input.setSelectionRange(start,start);unfold77();log('Блок развёрнут. Повторите правку в исходном тексте.');return
+  }
+  const i=f.toSource(start),j=f.toSource(end),insert=b.slice(start,after);
+  f.source=f.source.slice(0,i)+insert+f.source.slice(j);
+  for(const r of blocks)if(end<=r.left){r.start+=b.length-a.length;r.end+=b.length-a.length}
+  code.value=f.source;code.setSelectionRange(i+insert.length,i+insert.length);changed();redraw();scroll()
+ });
+ input.ondblclick=()=>{if(blocks.some(r=>input.selectionStart>=r.left&&input.selectionStart<=r.right))unfold77()};
+ input.onkeydown=e=>{
+  if(e.key==='Escape'||e.altKey&&e.code==='BracketRight'){stopEvent09(e);unfold77()}
+  else if((e.ctrlKey||e.metaKey)&&['KeyZ','KeyY'].includes(e.code)){stopEvent09(e);unfold77();undo09(e.code==='KeyY'||e.shiftKey)}
+ };
+ folded77=f;box.append(pre,nums,input);code.parentElement.after(box);code.parentElement.hidden=true;redraw();input.focus();
+ const cursor=all?0:blocks[0].left;
+ input.setSelectionRange(cursor,cursor);input.scrollTop=Math.max(0,(f.view.slice(0,cursor).split('\n').length-4)*parseFloat(getComputedStyle(input).lineHeight));scroll()
+}
+code.addEventListener('focus',()=>unfold77(false));
+code.addEventListener('keydown',e=>{if(e.altKey&&e.code==='BracketLeft'){stopEvent09(e);fold77(e.shiftKey)}},true);
+
+let renameHistory77=null;
+function renameSnapshot77(){
+ syncScript();
+ return new Map([...scripts].map(([n,s])=>[n,s.replace(/\r\n?/g,'\n')]))
+}
+function applyRename77(changes){
+ // Publish one project edit. Never let per-file undo split this transaction.
+ for(const [name,text] of changes){
+  const before=scripts.get(name);
+  scripts.set(name,before.includes('\r\n')&&!before.replace(/\r\n/g,'').includes('\n')?text.replaceAll('\n','\r\n'):text);
+  const old=edits09.get(name||filename);
+  if(old){old.v=text;old.redo=[]}
+ }
+ code.value=scripts.get(activeScript||'')||'';changed();refreshTree10();drawTabs11();code.focus()
+}
+function replayRename77(reverse){
+ const h=renameHistory77;
+ if(!h||h.project!==projectExtra10||h.undone!==reverse||!h.after.has(activeScript||''))return false;
+ const now=renameSnapshot77(),expected=reverse?h.before:h.after;
+ for(const [n,s] of expected)if(now.get(n)!==s){
+  if(now.get(activeScript||'')===expected.get(activeScript||'')){log('Сначала отмените последующие изменения файла '+(n||filename));return true}
+  return false
+ }
+ applyRename77(reverse?h.after:h.before);h.undone=!reverse;return true
+}
+function editReferences77(replace=false){
+ if(document.body.classList.contains('game-only')||document.querySelector('dialog:modal'))return;
+ if(running){log('Остановите игру перед редактированием проекта.',true);return}
+ unfold77();closeComplete09();const project=projectExtra10,active=activeScript||'',cursor=code.selectionStart,files=renameSnapshot77();
+ const d=el11('dialog','refactor77','dialog'),header=el11('div','','lvhead'),title=el11('h2','','',replace?'Замена в файле':'Ссылки и переименование');
+ d.style.cssText='width:min(670px,94vw);height:auto;max-height:85dvh;overflow:auto;padding:12px';
+ const close=makeButton11('Закрыть','Закрыть окно',()=>d.close());header.append(title,close);d.append(header);
+ const row=el11('div','','lvtools'),query=el11('input','query77',''),next=el11('input','newName77',''),message=el11('p','refStatus77',''),list=el11('div','refList77','');
+ query.setAttribute('aria-label','Найти');query.placeholder='Найти';next.setAttribute('aria-label','Заменить на');next.placeholder='Заменить на';
+ const submit=makeButton11(replace?'Заменить все':'Переименовать','Применить изменения',commit);submit.id='apply77';
+ row.append(query,next,submit);list.style.cssText='display:grid;gap:3px;overflow:auto;max-height:48dvh;grid-template-columns:minmax(0,1fr)';
+ d.append(row,message,list);document.body.append(d);
+ d.addEventListener('close',()=>{d.remove();code.focus()},{once:true});
+ const reserved=[...keywords,...allDocs17().map(x=>x.n),'число','строка','логика','массив','словарь','пи'];
+ let hits=[];
+ function show(){
+  list.replaceChildren();submit.disabled=true;
+  try{
+   if(replace){
+    hits=[];const s=files.get(active),q=query.value;if(!q)throw Error('Введите текст для поиска');
+    let line=1,prev=0;
+    for(let i=s.indexOf(q);i>=0;i=s.indexOf(q,i+q.length)){
+     line+=s.slice(prev,i).split('\n').length-1;prev=i;
+     hits.push({file:active,line,start:i,end:i+q.length,preview:s.slice(i,i+100).split('\n')[0]});
+     if(hits.length>10000)throw Error('Уточните запрос. Найдено больше 10 000 совпадений')
+    }
+   }else{
+    const r=LiterIntelligence17.references77(files,active,cursor);
+    hits=r.hits;query.value=r.name
+   }
+   for(const h of hits.slice(0,250)){
+    const label=(h.file||filename)+' · '+h.line+'   '+h.preview;
+    const link=makeButton11(label,label,()=>{
+     d.close();if(h.file!==(activeScript||''))switchScript(h.file);
+     activateWork11('Код');code.setSelectionRange(h.start,h.end);code.scrollTop=Math.max(0,(h.line-4)*21);sync()
+    });
+    link.style.cssText='text-align:left;text-overflow:ellipsis;overflow:hidden;white-space:nowrap';list.append(link)
+   }
+   message.textContent='Совпадений '+hits.length+' · файлов '+new Set(hits.map(h=>h.file)).size+(hits.length>250?' · показаны первые 250':'');
+   submit.disabled=!hits.length
+  }catch(e){message.textContent=e.message}
+ }
+ function commit(){
+  try{
+   const current=renameSnapshot77();
+   if(projectExtra10!==project||active!==(activeScript||'')||current.size!==files.size||[...files].some(([n,s])=>current.get(n)!==s))throw Error('Проект изменился. Откройте окно заново.');
+   if(replace){
+    const value=files.get(active);
+    if(value.length+hits.length*(next.value.length-query.value.length)>2000000)throw Error('Файл после замены слишком велик');
+    code.value=value.split(query.value).join(next.value);changed();syncScript()
+   }else{
+    const {changes}=LiterIntelligence17.references77(files,active,cursor,next.value,reserved);
+    const before=new Map([...changes.keys()].map(n=>[n,files.get(n)]));
+    applyRename77(changes);renameHistory77={before,after:changes,project,undone:false}
+   }
+   d.close()
+  }catch(e){message.textContent=e.message}
+ }
+ query.readOnly=!replace;
+ if(replace){query.value=code.value.slice(cursor,code.selectionEnd).split('\n')[0];query.oninput=show}
+ d.showModal();show();(replace&&!query.value?query:next).focus()
+}
+if(!document.body.classList.contains('game-only')){
+ const editMenu77=$('format09').closest('.menuPopup11');
+ for(const [label,fn] of [['Свернуть блок · Alt+[',()=>fold77()],['Свернуть все блоки',()=>fold77(true)],['Развернуть · Alt+]',()=>unfold77()]]){
+  if(editMenu77)editMenu77.append(makeButton11(label,label,()=>{editMenu77.hidePopover();fn()}))
+ }
+ for(const [label,replace] of [['Ссылки и переименование · F2',false],['Заменить · Ctrl+H',true]]){
+  const menu=$('format09').closest('.menuPopup11');
+  if(menu)menu.append(makeButton11(label,label,()=>{menu.hidePopover();editReferences77(replace)}))
+ }
+ code.addEventListener('keydown',e=>{
+  const replace=(e.ctrlKey||e.metaKey)&&e.code==='KeyH';
+  if(replace||e.key==='F2'||e.shiftKey&&e.key==='F12'){stopEvent09(e);editReferences77(replace)}
+ },true)
+}
 code.addEventListener('keydown',e=>{if(e.key!=='F12')return;e.preventDefault();e.stopImmediatePropagation();let target=LiterIntelligence17.definition(code.value,code.selectionStart,intelligenceOptions17());if(!target)return;if(target.file!==activeScript&&target.file!==filename&&scripts.has(target.file))switchScript(target.file);else if(target.file===filename&&activeScript)switchScript('');let lines=code.value.split('\n'),offset=lines.slice(0,target.line-1).join('\n').length+(target.line>1?1:0);code.focus();code.setSelectionRange(offset,offset+(lines[target.line-1]?.length||0));code.scrollTop=Math.max(0,(target.line-4)*21);closeComplete09()},true);
 function profileSnapshot20(){return {version:document.querySelector('.version')?.textContent.trim(),timestamp:new Date().toISOString(),frame:profiler20.snapshot(),scene:engine?.metrics(),tasks:rt?.pending||0,jsHeapBytes:performance.memory?.usedJSHeapSize??null,functionTiming:rt?.functionProfile()||[],functionMeasurement:'Inclusive JS execution; suspended time excluded; debug mode',renderMeasurement:'CPU submission time; not GPU execution time',visibility:document.visibilityState}}
 const profileBox20=document.createElement('pre');profileBox20.id='profile20';profileBox20.style.whiteSpace='pre-wrap';profileBox20.style.overflowWrap='anywhere';$('dbgStatus09').after(profileBox20);const profileExport20=document.createElement('button');profileExport20.id='profileExport20';profileExport20.textContent='Сохранить измерения JSON';profileBox20.after(profileExport20);

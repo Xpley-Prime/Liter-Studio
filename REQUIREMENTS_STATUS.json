@@ -554,13 +554,13 @@
       "title": "Код",
       "requirement": "Вкладки скриптов, дерево, синтаксис, поиск/замена, jump to definition, folding, формат, автоотступ, подсказки пользовательских/аддон функций, проблемы и подсветка ошибок.",
       "acceptance": "Открыть 3 файла, изменить, переключить, Ctrl+S сохраняет правильные файлы; новое API появляется в autocomplete.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Контекстные подсказки, сигнатуры, F12 и диагностика без запуска проверены. Полный вывод типов, rename/references/folds и весь контракт редактора не закрыты.",
-      "source": "index.html:1286",
-      "test": "tests/beta2-intelligence.cjs; tests/beta2-intelligence-browser.cjs",
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "Проверены правки 3 файлов и сохранение через Ctrl+S, повторное открытие и исполнение v3, подсказка нового API, навигация, сворачивание и редактирование с сохранением скрытого кода, поиск/замена, проверка конфликтов, отмена и повтор переименования. Для переименования поддержаны однозначные имена верхнего уровня. Автоматический вывод произвольных динамических типов не гарантирован.",
+      "source": "index.html (LiterIntelligence17, references77, editReferences77, fold77, drawTabs11)",
+      "test": "tests/beta2-intelligence.cjs; tests/beta2-intelligence-browser.cjs; tests/beta2-refactor.cjs; tools/bench-editor77.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev77-delta.json"
     },
     {
       "id": "UI-05",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.76",
+  "build": "1.0.0-beta.2.dev.77",
   "counts": {
-    "partial": 21,
-    "verified": 57,
+    "partial": 20,
+    "verified": 58,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

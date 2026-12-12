@@ -32,3 +32,24 @@ test('multiple assignment contributes independently resolved names and fields to
  const items=complete('a,b = {баллы:1}, {уровень:2}\nx=b.ур|');
  assert.ok(items.some(x=>x.n==='уровень'));
 });
+
+test('project references and rename follow module paths, keep strings, comments, aliases and unrelated fields',()=>{
+ const mod='экспорт функция расчёт(x)\n верни x+1\nконец';
+ const main='из "lib.ter" импорт расчёт\nзначение=расчёт(3) # расчёт\nстрока=ф"расчёт {расчёт(4)}"\nд={расчёт:5}\nx=д.расчёт';
+ const files=new Map([['',main],['lib.ter',mod],['ui.ter','импорт "lib.ter" как ф\nx=ф.расчёт(1)'],['alias.ter','из "lib.ter" импорт расчёт как плюс\nx=плюс(4)'],['other.ter','расчёт=9']]);
+ const r=I.references77(files,'',main.indexOf('расчёт(')+1,'итог');
+ assert.equal(r.changes.size,4);assert.equal(r.hits.length,6);
+ assert.ok(r.changes.get('').includes('ф"расчёт {итог(4)}"'));
+ assert.ok(r.changes.get('').includes('# расчёт'));assert.ok(r.changes.get('').includes('д={расчёт:5}\nx=д.расчёт'));
+ assert.ok(r.changes.get('alias.ter').endsWith('итог как плюс\nx=плюс(4)'));
+ assert.throws(()=>I.references77(files,'',main.indexOf('расчёт('),'значение'),/уже используется/);
+ files.set('lib.ter',mod+'\nфункция иная(расчёт)\n верни расчёт\nконец');
+ assert.throws(()=>I.references77(files,'',main.indexOf('расчёт('),'итог'),/Вложенное/);
+ assert.equal(files.get(''),main)
+});
+test('signature skips completed calls, handles nested multiline calls and invalidates edited sources',()=>{
+ const full='функция расчёт(x,y)\n верни x+y\nконец\nответ=расчёт(\n 1,\n 2)';
+ const a=I.signature(full,full.length-1);assert.equal(a.argument,1);
+ const changed=full.replace('x,y','x,z');assert.match(I.signature(changed,changed.length-1).signature,/z/);
+ assert.equal(I.signature(full,full.length),null);
+});
