@@ -1,0 +1,19 @@
+{
+  "build": "1.0.0-beta.2.dev.75",
+  "parent": "9406091f14b18499b3e4bb877fc9098f26699c88",
+  "indexLFsha256": "d3bc234bfa5d25a6233aa8b1ad8c86f76da04e6f6d764a57034285566be866b4",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-net-protocol.cjs + beta2-room-host.cjs": "6/6 Node tests, real sockets, atomic denial, duplicate request and event, old peer, resume",
+    "beta2-network.cjs": "two browser processes and dedicated server, movement, animation, malformed actions and reconnect",
+    "beta2-room-game.cjs": "Studio host/guest actual password, kick, reconnect and close",
+    "beta2-lan-game.cjs": "UDP search + private join by code",
+    "beta2-lan-world.cjs": "same-machine Windows LAN host and separate kit. Two runs 105 and 112 ms from click through interpolated guest pose. Late state, duplicate prevention, visibility, NPC representation, disconnect, guest mutation denied."
+  },
+  "counts": {
+    "partial": 22,
+    "verified": 56,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

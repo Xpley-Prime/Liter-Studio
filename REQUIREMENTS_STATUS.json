@@ -479,13 +479,13 @@
       "title": "Мультиплеер",
       "requirement": "Сетевой API, rooms/session, authoritative server, tick, snapshots/replication IDs, input validation, reconnect, интерполяция, тестовый сервер и два клиента; не доверять клиентскому урону.",
       "acceptance": "Два процесса подключаются, видят движение/общий объект, отключение/reconnect, сервер отклоняет неверный payload.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P1",
-      "finding": "Сервер Node (CLI/собранный runtime, комнаты/token/session), desktop loopback IPC с lease, типизированные сообщения/rate/caps, authoritative движение и range/allowlist действия, room-isolated snapshots/replication IDs/properties/animation, интерполяция, RTT, chat/events, reconnect с тем же ID и expiry. Два независимых браузерных процесса (Studio / HTML) реально играют; четыре поддельных действия отклонены, объект не изменился. Дополнительный desktop server + независимый WS клиент. Повторный аудит BUG-005 обнаружил, что привязка поддерживает только положение, yaw и клип, пропускает удалённый объект. Расширенное состояние мира пока не прошло приёмку.",
-      "source": "engine/net-protocol.cjs; engine/net-client.cjs; server/liter-server.cjs; index.html (network57); desktop/main.cjs; desktop/preload.cjs",
-      "test": "tests/beta2-net-protocol.cjs; tests/beta2-network.cjs --desktop",
-      "acceptance_passed": false,
-      "verification": "verification/dev74-delta.json"
+      "finding": "Исходный критерий повторно пройден. Отдельный сервер, два процесса Studio/HTML, LAN с экспортированным desktop runtime, действия, возврат, поздний вход, создание и удаление, общие переменные и отклонение запрещённых изменений. Отдельная проверка внешнего аддона Liter Sync остаётся открытой.",
+      "source": "server/liter-server.cjs, engine/net-protocol.cjs, engine/net-client.cjs, index.html (networkFrame57)",
+      "test": "tests/beta2-room-host.cjs; tests/beta2-net-protocol.cjs; tests/beta2-network.cjs; tests/beta2-lan-world.cjs; tests/beta2-room-game.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev75-delta.json"
     },
     {
       "id": "ENG-15",
@@ -1179,10 +1179,10 @@
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.74",
+  "build": "1.0.0-beta.2.dev.75",
   "counts": {
-    "partial": 23,
-    "verified": 55,
+    "partial": 22,
+    "verified": 56,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

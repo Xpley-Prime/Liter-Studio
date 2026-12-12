@@ -43,19 +43,39 @@ function config(raw={}){
 function inside(p,b){return ['x','y','z'].every(k=>bounded(p[k],b['min'+k.toUpperCase()],b['max'+k.toUpperCase()]))}
 function clampPoint(p,b){for(let k of ['x','y','z'])p[k]=Math.max(b['min'+k.toUpperCase()],Math.min(b['max'+k.toUpperCase()],p[k]))}
 function eventData(schema,payload){checkFields(payload,Object.keys(schema.fields));for(let [k,t] of Object.entries(schema.fields))if(typeof payload[k]!==t||t==='string'&&!textOk(payload[k],256)||t==='number'&&!bounded(payload[k],-1e6,1e6))throw Error('Сеть: неверное поле события '+k);return data(payload,{max:2048,nodes:64})}
+function pose(v){
+ checkFields(v,['pitch','roll','width','height','depth','visible']);
+ if(typeof v.visible!=='boolean'||!['width','height','depth'].every(k=>bounded(v[k],.001,10000))||!['pitch','roll'].every(k=>bounded(v[k],-360,360)))throw Error('Сеть: неверный размер, угол или видимость');
+ return v
+}
 function clientMessage(v){
  v=data(v,{max:MAX_MESSAGE,nodes:512});if(!plain(v)||typeof v.type!=='string')throw Error('Сеть: неверное сообщение');
+ if(['world','action','event'].includes(v.type)&&v.request!==undefined&&(!Number.isSafeInteger(v.request)||v.request<1))throw Error('Сеть: неверный номер запроса');
  switch(v.type){
+  case 'subscribe':checkFields(v,['type']);break;
+  case 'world':{
+   checkFields(v,['type','request','put','remove'],['variables']);
+   if(!Array.isArray(v.put)||!Array.isArray(v.remove)||v.put.length+v.remove.length>32||!v.remove.every(idOk))throw Error('Сеть: до 32 изменений мира');
+   const ids=new Set(v.remove);
+   for(const e of v.put){
+    checkFields(e,['id','kind','x','y','z'],['pose','properties','rotation','animation']);
+    if(!idOk(e.id)||!idOk(e.kind))throw Error('Сеть: неверный ID объекта');
+    if(e.pose!==undefined)pose(e.pose);ids.add(e.id)
+   }
+   if(ids.size!==v.put.length+v.remove.length)throw Error('Сеть: повтор ID');
+   if(v.variables!==undefined){if(!plain(v.variables))throw Error('Сеть: требуется словарь мира');data(v.variables,{max:2048,nodes:128,depth:8})}
+   break
+  }
   case 'hello':checkFields(v,['type','version','room','name'],['resume','token']);if(v.version!==VERSION||!idOk(v.room)||!textOk(v.name,48)||v.resume!==undefined&&!idOk(v.resume)||v.token!==undefined&&(typeof v.token!=='string'||v.token.length>128))throw Error('Сеть: неверное подключение');break;
   case 'input':checkFields(v,['type','seq','dx','dz','rotation']);if(!Number.isSafeInteger(v.seq)||v.seq<1||!bounded(v.dx,-1,1)||!bounded(v.dz,-1,1)||!bounded(v.rotation,-360,360))throw Error('Сеть: неверный ввод');break;
   case 'animation':checkFields(v,['type','name']);if(!idOk(v.name))throw Error('Сеть: неверная анимация');break;
   case 'chat':checkFields(v,['type','text']);if(!textOk(v.text,256))throw Error('Сеть: неверный чат');break;
-  case 'action':checkFields(v,['type','name','target'],['data']);if(!idOk(v.name)||!idOk(v.target))throw Error('Сеть: неверное действие');v.data=data(v.data??null,{max:2048,nodes:128});break;
-  case 'event':checkFields(v,['type','name','data']);if(!idOk(v.name))throw Error('Сеть: неверное событие');v.data=data(v.data,{max:2048,nodes:128});break;
+  case 'action':checkFields(v,['type','name','target'],['data','request']);if(!idOk(v.name)||!idOk(v.target))throw Error('Сеть: неверное действие');v.data=data(v.data??null,{max:2048,nodes:128});break;
+  case 'event':checkFields(v,['type','name','data'],['request']);if(!idOk(v.name))throw Error('Сеть: неверное событие');v.data=data(v.data,{max:2048,nodes:128});break;
   case 'ping':checkFields(v,['type','nonce']);if(!Number.isSafeInteger(v.nonce)||v.nonce<0)throw Error('Сеть: неверный ping');break;
   case 'leave':checkFields(v,['type']);break;
   default:throw Error('Сеть: неизвестный или неавторизованный тип сообщения')
  }return v
 }
-module.exports={VERSION,MAX_MESSAGE,MAX_SNAPSHOT,idOk,textOk,plain,bounded,data,checkFields,config,inside,clampPoint,eventData,clientMessage};
+module.exports={pose,VERSION,MAX_MESSAGE,MAX_SNAPSHOT,idOk,textOk,plain,bounded,data,checkFields,config,inside,clampPoint,eventData,clientMessage};
 

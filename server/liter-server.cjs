@@ -11,8 +11,35 @@ function createLiterServer(raw={},hooks={}){
  function send(c,message){let ws=c?.ws;if(!ws||ws.readyState!==WebSocket.OPEN)return false;const json=JSON.stringify(message);if(Buffer.byteLength(json)>P.MAX_SNAPSHOT){ws.close(1011,'Snapshot overflow');return false}if(ws.bufferedAmount>256*1024){ws.close(1013,'Client too slow');return false}ws.send(json);return true}
  function broadcast(room,message){for(let p of room.players.values())if(p.socket)send(p.socket,message)}
  function error(c,code,message,invalid=false){send(c,{type:'error',code,message:String(message).slice(0,256)});if(invalid&&++c.invalid>=8)c.ws.close(1008,'Invalid messages')}
- function roomFor(id){let room=rooms.get(id);if(!room){if(rooms.size>=cfg.maxRooms)throw Error('Слишком много комнат');room={id,players:new Map(),sessions:new Map(),entities:new Map(cfg.entities.map(e=>[e.id,clone(e)])),tick:0,snapshotAccum:0,hostId:null};rooms.set(id,room)}return room}
- function snapshot(room){return {type:'snapshot',tick:room.tick,players:[...room.players.values()].map(playerState),entities:[...room.entities.values()].map(clone)}}
+ function roomFor(id){let room=rooms.get(id);if(!room){if(rooms.size>=cfg.maxRooms)throw Error('Слишком много комнат');room={id,players:new Map(),sessions:new Map(),entities:new Map(cfg.entities.map(e=>[e.id,clone(e)])),tick:0,snapshotAccum:0,hostId:null,revision:0,serial:0,variables:{}};rooms.set(id,room)}return room}
+ function snapshot(room,modern=false){
+  const entities=[...room.entities.values()].map(e=>{if(modern||!e.pose)return e;let {pose,...legacy}=e;return legacy});
+  return {type:'snapshot',tick:room.tick,players:[...room.players.values()].map(playerState),entities,...(modern?{revision:room.revision,variables:room.variables}:{})}
+ }
+ function publish(room){
+  let current,legacy;
+  for(const p of room.players.values())if(p.socket)send(p.socket,p.socket.modern?(current??=snapshot(room,true)):(legacy??=snapshot(room)))
+ }
+ function worldChange(room,p,v){
+  if(!policy||p.role!=='host'||p.id!==room.hostId)throw Error('Изменять мир может только хост');
+  const next=new Map(room.entities),variables=v.variables??room.variables;
+  for(const id of v.remove){
+   if(cfg.actions.some(action=>action.target===id))throw Error('Нельзя удалить цель серверного правила');
+   next.delete(id)
+  }
+  for(const e of v.put){
+   const {pose,...row}=e;
+   const obj=P.config({bounds:cfg.bounds,spawn:cfg.spawn,animations:cfg.animations,entities:[row]}).entities[0];
+   if(pose)obj.pose=pose;
+   const old=next.get(obj.id);
+   if(old&&old.kind!==obj.kind)throw Error('Нельзя сменить тип объекта');
+   for(const rule of cfg.actions)if(rule.target===obj.id&&typeof obj.properties[rule.property]!==typeof old.properties[rule.property])throw Error('Свойство действия несовместимо');
+   next.set(obj.id,obj)
+  }
+  if(next.size>32||Buffer.byteLength(JSON.stringify([...next.values()]))>36000||Buffer.byteLength(JSON.stringify(variables))>4096)throw Error('Лимит состояния мира');
+  // Commit only after validating the whole transaction, including UTF-8 volume.
+  room.entities=next;room.variables=variables;room.revision++;publish(room)
+ }
  function removePlayer(room,p){if(policy&&p.id===room.hostId){room.hostId=null;if(!closed)queueMicrotask(()=>policy.hostGone?.())}room.players.delete(p.id);room.sessions.delete(p.token);broadcast(room,{type:'presence',id:p.id,online:false,left:true});if(!room.players.size)rooms.delete(room.id)}
  function disconnect(c,explicit=false){if(c.detached)return;c.detached=true;clients.delete(c);clearTimeout(c.helloTimer);let p=c.player,room=c.room;if(p&&p.socket===c){p.socket=null;p.dx=p.dz=0;p.lastInput=0;p.expires=Date.now()+cfg.resumeMs;if(explicit)removePlayer(room,p);else broadcast(room,{type:'presence',id:p.id,online:false,left:false})}}
  function handshake(c,v){
@@ -20,9 +47,9 @@ function createLiterServer(raw={},hooks={}){
   if(!role||!policy&&cfg.roomToken&&v.token!==cfg.roomToken){error(c,'unauthorized','Неверная комната или пароль');c.ws.close(1008,'Unauthorized');return}
   let room;try{room=roomFor(v.room)}catch(e){error(c,'room_full',e.message);c.ws.close(1013,'Room limit');return}
   let p=null;if(v.resume!==undefined){p=room.sessions.get(v.resume);if(!p||p.expires<Date.now()||p.socket||policy&&role!=='resume'&&p.role!==role){error(c,'resume_invalid','Сессия недействительна или уже подключена');c.ws.close(1008,'Resume invalid');if(!room.players.size)rooms.delete(room.id);return}}
-  else{if(policy&&(role==='guest'&&!room.hostId||role==='host'&&room.hostId)){error(c,'unauthorized','Хост ещё не подключён или уже существует');c.ws.close(1008,'Unauthorized');if(!room.players.size)rooms.delete(room.id);return}if(room.players.size>=cfg.maxPlayers){error(c,'room_full','Комната заполнена');c.ws.close(1013,'Room full');return}let id='p_'+(++serial).toString(36)+'_'+crypto.randomBytes(6).toString('hex');p={id,name:v.name,...cfg.spawn,rotation:0,animation:cfg.animations[0],seq:0,dx:0,dz:0,lastInput:0,lastChat:0,lastAction:0,lastEvent:0,expires:Infinity,socket:null,role,token:token()};room.players.set(id,p);if(policy&&role==='host')room.hostId=id;room.sessions.set(p.token,p)}
+  else{if(policy&&(role==='guest'&&!room.hostId||role==='host'&&room.hostId)){error(c,'unauthorized','Хост ещё не подключён или уже существует');c.ws.close(1008,'Unauthorized');if(!room.players.size)rooms.delete(room.id);return}if(room.players.size>=cfg.maxPlayers){error(c,'room_full','Комната заполнена');c.ws.close(1013,'Room full');return}let id='p_'+(++serial).toString(36)+'_'+crypto.randomBytes(6).toString('hex');p={id,name:v.name,...cfg.spawn,rotation:0,animation:cfg.animations[0],seq:0,dx:0,dz:0,lastInput:0,lastChat:0,lastAction:0,lastEvent:0,expires:Infinity,socket:null,role,lastRequest:0,token:token()};room.players.set(id,p);if(policy&&role==='host')room.hostId=id;room.sessions.set(p.token,p)}
   clearTimeout(c.helloTimer);c.player=p;c.room=room;p.socket=c;p.expires=Infinity;p.dx=p.dz=0;p.lastInput=0;
-  send(c,{type:'welcome',version:P.VERSION,id:p.id,resume:p.token,room:room.id,tickHz:cfg.tickHz,snapshotHz:cfg.snapshotHz,tick:room.tick,resumeMs:cfg.resumeMs,seq:p.seq,...(policy?{roomInfo:policy.publicInfo(room.hostId)}:{})});
+  send(c,{type:'welcome',version:P.VERSION,worldSync:1,lastRequest:p.lastRequest,id:p.id,resume:p.token,room:room.id,tickHz:cfg.tickHz,snapshotHz:cfg.snapshotHz,tick:room.tick,resumeMs:cfg.resumeMs,seq:p.seq,...(policy?{roomInfo:policy.publicInfo(room.hostId)}:{})});
   send(c,snapshot(room));broadcast(room,{type:'presence',id:p.id,online:true,left:false})
  }
  function context(room,p){
@@ -36,7 +63,10 @@ function createLiterServer(raw={},hooks={}){
  function process(c,v){
   if(!c.player){if(v.type!=='hello')throw Error('Сначала hello');return handshake(c,v)}
   let p=c.player,room=c.room,now=Date.now();
+  if(v.request!==undefined){if(v.request<=p.lastRequest)return;p.lastRequest=v.request}
   switch(v.type){
+   case 'subscribe':if(!c.modern){c.modern=true;send(c,snapshot(room,true))}break;
+   case 'world':worldChange(room,p,v);break;
    case 'hello':throw Error('Уже подключён');
    case 'input':if(v.seq<=p.seq)throw Error('Устаревший ввод');p.seq=v.seq;let len=Math.hypot(v.dx,v.dz)||1;p.dx=v.dx/Math.max(1,len);p.dz=v.dz/Math.max(1,len);p.rotation=v.rotation;p.lastInput=now;break;
    case 'animation':if(!cfg.animations.includes(v.name))throw Error('Анимация не разрешена сервером');p.animation=v.name;break;
@@ -45,10 +75,10 @@ function createLiterServer(raw={},hooks={}){
     if(now-p.lastAction<200)throw Error('Слишком частое действие');p.lastAction=now;let rule=cfg.actions.find(a=>a.name===v.name&&a.target===v.target),e=room.entities.get(v.target);
     if(!rule||!e)throw Error('Действие не разрешено сервером');if(Math.hypot(p.x-e.x,p.y-e.y,p.z-e.z)>rule.range)throw Error('Объект вне дистанции');
     const ctx=context(room,p),request=Object.freeze({name:v.name,target:v.target,data:v.data});if(hooks.validateAction&&hooks.validateAction(ctx,request)!==true)throw Error('Действие отклонено сервером');
-    let old=e.properties[rule.property],next=rule.op==='toggle'?!old:rule.op==='increment'?Math.max(-1000000,Math.min(1000000,old+rule.value)):rule.value;ctx.setProperty(e.id,rule.property,next);hooks.onAction?.(ctx,request);broadcast(room,{type:'action',id:p.id,name:v.name,target:e.id,tick:room.tick});break
+    let old=e.properties[rule.property],next=rule.op==='toggle'?!old:rule.op==='increment'?Math.max(-1000000,Math.min(1000000,old+rule.value)):rule.value;ctx.setProperty(e.id,rule.property,next);hooks.onAction?.(ctx,request);room.revision++;publish(room);broadcast(room,{type:'action',serial:++room.serial,id:p.id,name:v.name,target:e.id,tick:room.tick});break
    }
    case 'event':{
-    if(now-p.lastEvent<80)throw Error('Слишком частое событие');p.lastEvent=now;let schema=cfg.events.find(e=>e.name===v.name);if(!schema)throw Error('Событие не разрешено сервером');let data=P.eventData(schema,v.data),ctx=context(room,p),request={name:v.name,data};if(hooks.validateEvent&&hooks.validateEvent(ctx,request)!==true)throw Error('Событие отклонено сервером');hooks.onEvent?.(ctx,request);broadcast(room,{type:'event',id:p.id,name:v.name,data,tick:room.tick});break
+    if(now-p.lastEvent<80)throw Error('Слишком частое событие');p.lastEvent=now;let schema=cfg.events.find(e=>e.name===v.name);if(!schema)throw Error('Событие не разрешено сервером');let data=P.eventData(schema,v.data),ctx=context(room,p),request={name:v.name,data};if(hooks.validateEvent&&hooks.validateEvent(ctx,request)!==true)throw Error('Событие отклонено сервером');hooks.onEvent?.(ctx,request);room.revision++;publish(room);broadcast(room,{type:'event',serial:++room.serial,id:p.id,name:v.name,data,tick:room.tick});break
    }
    case 'ping':send(c,{type:'pong',nonce:v.nonce,tick:room.tick});break;
    case 'leave':send(c,{type:'left'});disconnect(c,true);c.ws.close(1000,'Left');break;
@@ -69,7 +99,7 @@ function createLiterServer(raw={},hooks={}){
     if(cfg.animations.includes('walk')&&cfg.animations.includes('idle')&&['walk','idle'].includes(p.animation))p.animation=Math.hypot(p.dx,p.dz)>.01?'walk':'idle';
    }
    if(!rooms.has(room.id))continue;try{hooks.onTick?.(context(room,null),dt)}catch(e){hooks.onError?.(e)}
-   room.snapshotAccum+=cfg.snapshotHz;if(room.snapshotAccum>=cfg.tickHz){room.snapshotAccum-=cfg.tickHz;broadcast(room,snapshot(room))}
+   room.snapshotAccum+=cfg.snapshotHz;if(room.snapshotAccum>=cfg.tickHz){room.snapshotAccum-=cfg.tickHz;publish(room)}
   }
  }
  async function start({host='127.0.0.1',port=0}={}){

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 16613440677,
+    "name": "Liter-Studio-UI-Verification",
+    "bytes": 4837628,
+    "expired": false,
+    "digest": "sha256:992afd8deb67e7e319f33106be58ede4bd0c0a2fa3a46e76a5d7d13b1a8ed2bc",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563545/artifacts/16613440677"
+  },
+  {
+    "id": 16613042405,
+    "name": "Liter-Studio-Installer",
+    "bytes": 96744273,
+    "expired": false,
+    "digest": "sha256:e9d5ebaf17bab103e2ac381d5d07e491bd3236aba74fcd1a52236f20110ca3c9",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563545/artifacts/16613042405"
+  },
+  {
+    "id": 16612797656,
+    "name": "Liter-Studio-Web",
+    "bytes": 490773,
+    "expired": false,
+    "digest": "sha256:f2c8bb0587bce341d22b76a6622dafc34fe7ebe390e03225b5e7f5e12f3675fe",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563545/artifacts/16612797656"
+  },
+  {
+    "id": 16612687792,
+    "name": "Liter-Network-Server",
+    "bytes": 35313,
+    "expired": false,
+    "digest": "sha256:76758b797984911ef713e25d1e588db5379946cb0e8a235f98b64e3fb8a4c0bc",
+    "url": "https://github.com/Xpley-Prime/Liter-Studio/actions/runs/48964563545/artifacts/16612687792"
+  }
+]

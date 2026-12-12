@@ -37,3 +37,23 @@ test('repeated create/close and host leave close the owning service',async()=>{
  for(let n=0;n<10;n++){const q=request({password:''}),r=await h.create(q);assert.ok(!codes.has(r.info.code));codes.add(r.info.code);assert.equal(await h.close(crypto.randomUUID()),false);await h.close(q.lease);await refused(r.info.port)}
  let q=request(),r=await h.create(q),p=await peer(r.connect.url);try{p.send(hello(r.info.code,'host',r.connect.token));await p.wait(m=>m.type==='welcome');p.send({type:'leave'});for(let i=0;i<100&&h.current;i++)await sleep(20);assert.equal(h.current,null);await sleep(220);await refused(r.info.port)}finally{p.close();await h.close()}
 });
+
+test('BUG-005: world transactions, request deduplication, legacy peer and event serial',async()=>{
+ const h=new RoomHost(),q=request({config:{events:[{name:'bell',fields:{on:'boolean'}}]}}),r=await h.create(q);
+ let a,g;
+ try{
+  a=await peer(r.connect.url);a.send(hello(r.info.code,'host',r.connect.token));await a.wait(m=>m.type==='welcome');a.send({type:'subscribe'});
+  g=await peer(r.connect.url);g.send(hello(r.info.code,'old','secret'));await g.wait(m=>m.type==='welcome');
+  const obj={id:'a',kind:'door',x:1,y:0,z:0,pose:{width:2,height:1,depth:1,pitch:2,roll:3,visible:false}};
+  const msg={type:'world',request:1,put:[obj],remove:[],variables:{n:2}};
+  a.send(msg);a.send({...msg,variables:{n:999}});await a.wait(m=>m.variables?.n===2);
+  const old=await g.wait(m=>m.entities?.length===1);assert.equal(old.entities[0].pose,undefined);assert.equal(old.revision,undefined);
+  a.send({...msg,request:2,put:[{...obj,x:0},{...obj,id:'b',x:1000}],variables:{n:3}});
+  await a.wait(m=>m.code==='rejected');
+  const event={type:'event',name:'bell',request:3,data:{on:true}};a.send(event);await sleep(125);a.send(event);await sleep(150);
+  const last=a.inbox.filter(m=>m.type==='snapshot').at(-1);assert.equal(last.variables.n,2);assert.equal(last.entities[0].x,1);assert.equal(last.entities[0].pose.visible,false);
+  const events=g.inbox.filter(m=>m.type==='event');assert.equal(events.length,1);assert.equal(events[0].serial,1);
+  let emitted=0;const {Client}=require('../engine/net-client.cjs'),c=new Client({WebSocketImpl:WS,emit:t=>{if(t==='event')emitted++}});
+  c._message(events[0]);c._message(events[0]);assert.equal(emitted,1);
+ }finally{a?.close();g?.close();await h.close(q.lease)}
+});
