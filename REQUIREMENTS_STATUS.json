@@ -227,7 +227,7 @@
       "status": "verified",
       "priority": "P1",
       "finding": "Actual public Liter capability I/O: user-declared exact origin policy plus per-run consent; limited renderer HTTP/WS, no privileged proxy/implicit HTTP cookies/redirects, quotas and cancellation; user-chosen file read/write through native Studio safe IPC or actual browser file input/download; no arbitrary path/FS. In-memory safe ZIP pack/unpack, traversal/symlink/duplicate/CRC refusal, WebCrypto SHA/HMAC/random, platform introspection/matrix. Browser and standalone HTTP real servers and text/binary sockets, actual downloads and reopen ZIP; Electron actual selected file I/O, negative IPC before dialog. Android offline wrapper explicitly reports unavailable file/network, no fake support.",
-      "source": "engine/capabilities.cjs; engine/capability-archive.cjs; desktop/game-files.cjs; desktop/main.cjs/preload.cjs; index.html (capabilitiesApi67, archiveApi67, openCapabilityDialog67)",
+      "source": "engine/capabilities.cjs; engine/capability-archive.cjs; desktop/game-files.cjs; desktop/main.cjs; desktop/preload.cjs; index.html (capabilitiesApi67, archiveApi67, openCapabilityDialog67)",
       "test": "tests/beta2-capabilities-unit.cjs; tests/beta2-capability-archive.cjs; tests/beta2-capability-archive-game.cjs; tests/beta2-capabilities-game.cjs; tests/beta2-capabilities-game.cjs --desktop-files",
       "acceptance_passed": true,
       "verification": "verification/dev67-delta.json; CAPABILITIES_DEV.md"
@@ -269,13 +269,13 @@
       "title": "Совместимость",
       "requirement": "Не удалять команды 0.9. Проверить все 231 записи, 225 runtime returns, 15 программ и исходные CI; при намеренном изменении ошибки дать migration note.",
       "acceptance": "Все поддерживаемые старые примеры проходят либо изменение утверждено и документировано; реальные игровые проекты загружаются.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "15 встроенных примеров проходят; сохранены 219 engine API имён dev.6. Это не полная семантическая проверка всех команд.",
-      "source": "index.html:660",
-      "test": "tests/browser09.cjs; tests/beta2-api.cjs",
-      "acceptance_passed": false,
-      "verification": "Частичная автоматизированная проверка; не полная приёмка"
+      "finding": "231/231 записей API 0.9 выполнены, 225/225 типов результата совпали. Запущены 15/15 архивных проектов, загружены реальные игры dev.66 и Backrooms 1.3 в dev.76. Сохранены имена dev.6. Исходные команды CI выполняются на ветке. Это проверка совместимости примеров, без полного прохождения игр.",
+      "source": "index.html (runtimeBuiltins53, setBusVolume51); .github/workflows/build.yml",
+      "test": "tests/beta2-compat09.cjs; tests/browser09.cjs; tests/beta2-api.cjs; tests/beta2-audio-mixer.cjs; tests/beta2-backrooms.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev78-delta.json"
     },
     {
       "id": "ENG-01",
@@ -362,7 +362,7 @@
       "status": "partial",
       "priority": "P1",
       "finding": "Исправлены проверенные UV куба и непрозрачный OBJ-шов; прозрачность/сортировка требуют отдельных тестов. Воспроизведены и исправлены пропадание света в центре большой стены и вытеснение лампы прожекторами, смотрящими в противоположную сторону. Ограничение в 4 источника на объект остаётся.",
-      "source": "index.html:405",
+      "source": "index.html (nearestLights092, renderCPU, pushMesh09)",
       "test": "tests/beta2-uv.cjs; tests/beta2-light-selection.cjs; tests/beta2-backrooms.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка; verification/dev76-delta.json"
@@ -512,7 +512,7 @@
       "status": "partial",
       "priority": "P1",
       "finding": "Дизайн dev.6 сохранён; повторная визуальная приёмка текущего среза ещё требуется.",
-      "source": "index.html:1206",
+      "source": "index.html (setupDock11)",
       "test": "tests/layout11.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -602,7 +602,7 @@
       "status": "partial",
       "priority": "P1",
       "finding": "Пять тем и настройки есть; пользовательская тема/полный набор не завершены.",
-      "source": "index.html:1207",
+      "source": "index.html (applySettings10, saveSettings10)",
       "test": "tests/studio10.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -632,7 +632,7 @@
       "status": "partial",
       "priority": "P1",
       "finding": "Ограниченные статические правки проверены; весь контракт конфликтов не закрыт.",
-      "source": "index.html:1111",
+      "source": "index.html (syncScript)",
       "test": "tests/browser09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
@@ -677,8 +677,8 @@
       "status": "partial",
       "priority": "P1",
       "finding": "Базовые docs есть; структурированные defaults/return/platforms не завершены.",
-      "source": "index.html:932",
-      "test": null,
+      "source": "index.html (allDocs17, LiterIntelligence17, runtimeBuiltins53)",
+      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs",
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
     },
@@ -857,8 +857,8 @@
       "status": "partial",
       "priority": "P0",
       "finding": "Нет единого undo и stable asset IDs для всех редакторов.",
-      "source": "index.html:1042",
-      "test": null,
+      "source": "engine/project-codec.cjs; index.html (pushMesh09, syncScript)",
+      "test": "tests/beta2-model-topology.cjs; tests/beta2-gui-editor.cjs; tests/beta2-project-v3.cjs",
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
     },
@@ -1094,13 +1094,13 @@
       "title": "Аудит текущего состояния",
       "requirement": "Сопоставить каждый ID с текущим исходником, существующими API и тестами; собрать baseline до изменений; отличить existing/partial/new, не дублировать.",
       "acceptance": "Матрица ID→файлы→тесты, сохранены исходные команды и baseline результаты.",
-      "status": "partial",
+      "status": "verified",
       "priority": "P0",
-      "finding": "Первичная матрица всех 78 ID создана; не является закрытием требований.",
-      "source": null,
-      "test": null,
-      "acceptance_passed": false,
-      "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
+      "finding": "78 исходных ID, приоритетов, требований и критериев сопоставлены с путями реализации и проверок. Сохранены результаты сравнений 0.9 и dev.6. Покрытие каждого критерия отражено отдельно.",
+      "source": "REQUIREMENTS_STATUS.json; verification/compat09-dev78.json; verification/runtime-api.json",
+      "test": "tests/beta2-requirement-matrix.cjs; tests/beta2-compat09.cjs; tests/beta2-api.cjs",
+      "acceptance_passed": true,
+      "verification": "verification/dev78-delta.json"
     },
     {
       "id": "ARC-02",
@@ -1157,8 +1157,8 @@
       "status": "partial",
       "priority": "P0",
       "finding": "Реестр частичный; полный machine-readable contract не завершён.",
-      "source": "index.html:932",
-      "test": null,
+      "source": "index.html (allDocs17, LiterIntelligence17, runtimeBuiltins53)",
+      "test": "tests/beta2-api.cjs; tests/beta2-intelligence.cjs; tests/beta2-compat09.cjs",
       "acceptance_passed": false,
       "verification": "Проверка исходного кода; runtime-приёмка не выполнена"
     },
@@ -1172,17 +1172,17 @@
       "status": "partial",
       "priority": "P0",
       "finding": "Существующие регрессии пройдены, все K01–K12 отдельно не закрыты.",
-      "source": null,
-      "test": "tests/foundation10.test.cjs",
+      "source": "index.html (runtimeBuiltins53, syncScript); RUNTIME_SAFETY_DEV70.md",
+      "test": "tests/foundation10.test.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-compat09.cjs",
       "acceptance_passed": false,
       "verification": "Частичная автоматизированная проверка; не полная приёмка"
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.77",
+  "build": "1.0.0-beta.2.dev.78",
   "counts": {
-    "partial": 20,
-    "verified": 58,
+    "partial": 18,
+    "verified": 60,
     "implemented_pending_acceptance": 0,
     "not_started": 0
   }

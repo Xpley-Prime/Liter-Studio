@@ -23,7 +23,7 @@ const script='# Лаборатория звука. Откройте дверь, 
   await web.locator('[data-widget="открыть"]').click();await web.waitForFunction(()=>!engine.api.состояние_звука('голос приемника').преграда);await web.waitForFunction(()=>engine.api.состояние_звука('щелчок механизма')?.позиция>.02);
   const doppler=await web.evaluate(()=>{let a=engine.api;for(let i=0;i<4;i++){a.двигай('приёмник',0,0,-.6);engine.update(.04)}return a.состояние_звука('голос приемника')});assert.ok(doppler.доплер>1.02&&doppler.скорость>1.02,JSON.stringify(doppler));
   await web.evaluate(()=>engine.api.камера(8,1,-4));await web.waitForFunction(()=>engine.api.активная_звуковая_зона()===null&&engine.api.состояние_звука('голос приемника').реверберация<.02);
-  await web.evaluate(()=>{let a=engine.api;a.камера(0,1,-4);a.группа_звука('игровая',0)});await web.waitForFunction(()=>engine.api.состояние_шины('игровая').rms<.0001);
+  await web.evaluate(()=>{let a=engine.api;a.камера(0,1,-4);if(a.группа_звука('игровая',0)!==undefined)throw Error('0.9 group volume setter must return undefined')});await web.waitForFunction(()=>engine.api.состояние_шины('игровая').rms<.0001);
   const muted=await web.evaluate(()=>({parent:engine.api.состояние_шины('игровая'),child:engine.api.состояние_шины('радио')}));assert.equal(muted.child.итоговая,0);assert.ok(muted.parent.rms<.0001);
   await web.evaluate(()=>engine.api.группа_звука('игровая',1));await web.waitForFunction(()=>engine.api.состояние_шины('игровая').rms>.005);
   await web.locator('[data-widget="песня"]').click();await web.waitForFunction(()=>engine.api.состояние_звука('тема A')&&engine.api.состояние_звука('тема B'));

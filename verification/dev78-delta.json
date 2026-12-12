@@ -1,0 +1,19 @@
+{
+  "build": "1.0.0-beta.2.dev.78",
+  "parent": "ea6faf296ff56ab4b359a06cdaaf8fa66da0a3af",
+  "indexLFsha256": "bffb7257125106efebf2bb8bd32ccae2467ce4430647ca435f42241749a74104",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-compat09.cjs": "verification/compat09-dev78.json",
+    "beta2-requirement-matrix.cjs": "original 78 IDs and associated evidence files",
+    "beta2-api.cjs": "dev.6 names and metadata for additions",
+    "beta2-audio-mixer.cjs": "legacy group return and bus volume",
+    "webgl-audio09.cjs": "browser WebGL/audio regression"
+  },
+  "counts": {
+    "partial": 18,
+    "verified": 60,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
