@@ -205,6 +205,85 @@ function capabilitiesDocs67(){return [
  ['файл_прочитай','ожидай(файл_прочитай(расширения=[], формат="text"))','Выбранный пользователем файл ≤2 МиБ, {имя,байты,формат,данные} или пусто при отмене; нет пути.'],
  ['файл_сохрани','ожидай(файл_сохрани(имя, данные, формат="text"))','Выбор места/реальное сохранение Studio desktop, либо явно запрошенная загрузка web; {имя,байты,статус} или пусто.']
  ].map(([n,s,d])=>({n,s,d,domain:'capability'}))}
+// An allowlist keeps command arguments, code, error text and data out of disk reports.
+const operations101=[],faultKey101='liter:studio:script-faults:101';
+let faults101=[],lastFault101=-Infinity,lastType101='';
+function withOperations101(api){
+ operations101.length=0;lastFault101=-Infinity;
+ if(document.body.classList.contains('game-only'))return api;
+ for(const name of ['обнови_чанки','обнови_чанк','загрузи_чанк','выгрузи_чанк','снимок_чанка','модель','медиаресурс','звук','удали_звук','удали_объект','загрузи_сцену']){
+  const fn=api[name];if(typeof fn!=='function')continue;
+  api[name]=function(...args){
+   if(operations101.length===24)operations101.shift();
+   operations101.push(name);
+   return fn.apply(this,args);
+  };
+ }
+ return api;
+}
+function readFaults101(){
+ if(faults101.length)return faults101;
+ try{
+  const raw=localStorage.getItem(faultKey101);
+  if(raw&&raw.length<=64000){
+   const rows=JSON.parse(raw);
+   if(Array.isArray(rows))faults101=rows.slice(-5);
+  }
+ }catch{}
+ return faults101;
+}
+function saveFault101(e,scope){
+ if(document.body.classList.contains('game-only'))return;
+ try{
+  const {file,n}=errorLine09(e),raw=String(e.message),now=performance.now();
+  const kind=/Лимит действий/.test(raw)?'budget':/глубина событий/.test(raw)?'event-depth':
+   /рекурс|глубин.*вызов/i.test(raw)?'recursion':/удалён|устаревш|недействительн/i.test(raw)?'invalid-reference':'script';
+  const type=kind+'|'+scope;
+  if(now-lastFault101<250||type===lastType101&&now-lastFault101<2000)return;
+  lastFault101=now;lastType101=type;
+  const id=s=>String(s||'').replace(/[^\p{L}\d_. -]/gu,'_').slice(0,72);
+  const stack=Array.isArray(e.literStack)?e.literStack.slice(-16).map(f=>({name:id(f.name),line:Number(f.line)||0})):[];
+  const entry={version:ENGINE_VERSION53,at:new Date().toISOString(),kind,scope,
+   file:id(String(file||'').split(/[\\/]/).pop()),line:Number(n)||0,stack,
+   budget:rt?.budgetStats?.(),objects:engine?.count,tasks:rt?.pending,
+   heap:performance.memory?.usedJSHeapSize??null,operations:operations101.slice()};
+  faults101=[...readFaults101().slice(-4),entry];
+  localStorage.setItem(faultKey101,JSON.stringify(faults101));
+ }catch{} // A full or disabled storage area must not prevent Stop or recovery.
+}
+function openFaults101(){
+ const output=$('faultText101');
+ output.textContent=readFaults101().length?JSON.stringify(faults101,null,2):'Ошибок пока нет.';
+ $('faultClear101').onclick=()=>{
+  try{localStorage.removeItem(faultKey101);faults101=[];output.textContent='История очищена.'}
+  catch{output.textContent='Браузер заблокировал очистку локальных данных.'}
+ };
+ $('faultClose101').onclick=()=>$('faultDialog101').close();
+ $('faultDialog101').showModal();
+}
+
+function openBudget101(){
+ const dialog=$('budgetDialog101'),message=$('budgetStatus101');
+ function fill(limits){
+  $('frameLimit101').value=limits.frame;
+  $('taskLimit101').value=limits.task;
+  message.textContent='';
+ }
+ try{fill(Liter.gameBudget(projectExtra10.gameBudget101))}
+ catch(e){fill(Liter.gameBudget());message.textContent=e.message+'. Показаны стандартные значения.'}
+ const usage=running&&rt?.budgetStats();
+ $('budgetUsage101').textContent=usage?'Кадр '+usage.frameNumber+' · операций '+usage.last+' · пик '+usage.peak+' · превышений '+usage.overruns:'Изменения вступят в силу при следующем запуске игры.';
+ $('faultOpen101').onclick=openFaults101;
+ $('budgetDefault101').onclick=()=>fill(Liter.gameBudget());
+ $('budgetClose101').onclick=()=>dialog.close();
+ $('budgetSave101').onclick=()=>{
+  try{
+   projectExtra10.gameBudget101=Liter.gameBudget({frame:$('frameLimit101').valueAsNumber,task:$('taskLimit101').valueAsNumber});
+   changed();dialog.close();status('Бюджет изменён. Применится при следующем запуске.');
+  }catch(e){message.textContent=e.message}
+ };
+ dialog.showModal();
+}
 function openMultiplayer73(){
  const d=$('multiplayerDialog73'),p=networkPolicy73(),fields={mpPlayers73:'maxPlayers',mpTick73:'tickHz',mpSnapshot73:'snapshotHz',mpResume73:'resumeMs',mpTimeout73:'connectTimeoutMs',mpDiscoveryMs73:'discoveryTimeoutMs'};
  $('mpEnabled73').checked=p.enabled;$('mpDedicated73').checked=p.modes.includes('dedicated');$('mpHost73').checked=p.modes.includes('host');$('mpLAN73').checked=p.modes.includes('lan');$('mpDiscovery73').checked=p.discovery;$('mpDiagnostics73').checked=p.diagnostics;for(let [id,key] of Object.entries(fields))$(id).value=p[key];
@@ -842,7 +921,7 @@ function addonExportLock53(lock,target){
 }
 
 
-function startRuntime28(ast){rt=Liter.runtime(runtimeBuiltins53(),{gameTasks:true,sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:e=>reportScript09(e),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
+function startRuntime28(ast){rt=Liter.runtime(withOperations101(runtimeBuiltins53()),{gameTasks:true,gameBudget:projectExtra10.gameBudget101,sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:e=>reportScript09(e),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
 var launchScene28=null;
 function previewScene28(id){
  launchScene28=findScene28(id);try{run()}finally{launchScene28=null}

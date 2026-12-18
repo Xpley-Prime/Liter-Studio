@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.101",
+  "parent": "61ba6e0b788f69aa490ab074bf19731cd64ee448",
+  "indexLFsha256": "54a701794a9c1e08f52fa75a50f1712c649be9d4c5a38d3bf06a4d2fad147848",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-game-budget.cjs": "5 passed. T07 limits and isolation, T08 module vs monolith, nested dispatch, T09 loop and storm.",
+    "beta2-game-budget-ui.cjs": "Studio, v3 and HTML, 90006 peak operations. Budget failure and event exception followed by another Play. Stack and selected operations after reload, sample values excluded, deletion verified.",
+    "regression": "30 unit checks including the five budget checks, startup, 1024 task wave, safety game, generated Studio, 580 command entries and 75 literal examples. No physical device or native crash claim."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

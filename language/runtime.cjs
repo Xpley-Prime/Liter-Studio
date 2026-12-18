@@ -2,7 +2,44 @@
 const {compile,fail,memberName38,compileWatch39}=require('./parser.cjs');
 const {schedulerState,advanceTimers,matchingHandlers}=require('./scheduler.cjs');
 const {scriptMemory}=require('./memory.cjs');
+// Only the trusted game host can select these limits. Add-ons and tools keep
+// their smaller fixed allowances, even when the game opts into larger frames.
+function gameBudget101(raw={}) {
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>k!=='frame'&&k!=='task'))
+  throw Error('Некорректные поля бюджета Литера');
+ const {frame=200000,task=30000}=raw;
+ if(!Number.isInteger(frame)||frame<10000||frame>600000)
+  throw Error('Бюджет кадра должен быть целым числом от 10 000 до 600 000');
+ if(!Number.isInteger(task)||task<1000||task>100000||task>frame)
+  throw Error('Бюджет задачи должен быть целым числом от 1 000 до 100 000 в пределах кадра');
+ return Object.freeze({frame,task});
+}
 function runtime(builtins={},options={}){
+ const limits101=options.gameTasks===true?gameBudget101(options.gameBudget):null;
+ let eventDepth101=0,shared101=false,spent101=0,last101=0,peak101=0,over101=0,frame101=0;
+ function charge101(amount){
+  budget-=amount;
+  if(shared101){
+   spent101+=amount;
+   if(spent101>limits101.frame||budget<0){
+    const frame=spent101>limits101.frame;
+    over101++;
+    fail('Лимит действий: исчерпан бюджет '+(frame?'кадра '+limits101.frame:'задачи '+limits101.task)+
+     '. Кадр '+(frame101+1)+', расход '+spent101+'.'+(literalLoop74?' Проверьте «пока да» в строке '+literalLoop74+'.':''),loc);
+   }
+  }
+ }
+ function closeFrame101(){
+  if(!limits101)return;
+  last101=spent101;peak101=Math.max(peak101,last101);spent101=0;frame101++;
+ }
+ function budgetStats101(){
+  return limits101&&{...limits101,frameNumber:frame101,last:last101,peak:peak101,pending:spent101,overruns:over101};
+ }
+ function started101(){
+  shared101=!!limits101;
+  event('начало');
+ }
  const globals=Object.create(null),typed10=new WeakMap(),constants16=new WeakMap(),arrayTypes16=new WeakMap(),classes16=new WeakMap(),privateSlots38=new WeakMap(),accessors38=new WeakMap(),functionMeta17=new WeakMap(),asyncTasks16=new WeakMap(),asyncErrors16=new Set(),root={v:globals,parent:null},{frames,events,tasks,timers09,eventQueue,eventSettings17,activeHandlers17}=schedulerState(!!options.debug);
  let taskLimit99=128;
  function taskCount99(){
@@ -90,7 +127,7 @@ function runtime(builtins={},options={}){
  function bind10(o,k,t,v){safe(k);if(constants16.get(o)?.has(k))fail('Константу нельзя изменить: '+k,loc);if(reservedConstant70(k))fail('Константу нельзя изменить: '+k,loc);check10(t,v);memory81.reserve(o,k,v);let map=typed10.get(o)||new Map();map.set(k,t);typed10.set(o,map);o[k]=v;return v}
  function vector10(...a){if(![2,3].includes(a.length)||!a.every(x=>typeof x==='number'&&Number.isFinite(x)))fail('Ожидались конечные координаты вектора',loc);let v=Object.create(null);Object.defineProperty(v,'__вектор10',{value:a.length});v.х=a[0];v.у=a[1];if(a.length===3)v.з=a[2];v.длина=Math.hypot(...a);return Object.freeze(v)}
  const coords10=v=>v!==null&&typeof v==='object'?(v.__вектор10===2?[v.х,v.у]:v.__вектор10===3?[v.х,v.у,v.з]:null):null;
- const child=e=>({v:Object.create(null),parent:e}),find=(e,k)=>{for(;e;e=e.parent){if(e.private38&&Object.hasOwn(e.private38.v,k))return e.private38;if(Object.hasOwn(e.v,k))return e}return null},safe=k=>{if(['__proto__','prototype','constructor'].includes(String(k)))fail('Недоступное свойство',loc);return k},get=(e,k)=>{let f=find(e,k);if(!f)fail('Неизвестное имя «'+k+'»',loc);return f.v[k]},binding33=(e,k,v)=>{safe(k);let f=e.classFields?e:(find(e,k)||(e.implicitParent||e));if(f===root&&Object.hasOwn(builtins,k)&&globals[k]===builtins[k])options.onWarn?.('Имя «'+k+'» совпадает со встроенной командой');if(reservedConstant70(k))fail('Константу нельзя изменить: '+k,loc);if(constants16.get(f.v)?.has(k))fail('Константу нельзя изменить: '+k,loc);return [f.v,k,check10(typed10.get(f.v)?.get(k),v)]},set=(e,k,v)=>{const [store,key,value]=binding33(e,k,v);return memory81.write(store,key,value)},tick=()=>{if(--budget<0)fail('Лимит действий: исчерпан вычислительный бюджет. Разделите вычисление на части.'+(literalLoop74?' Проверьте условие и выход из «пока да» в строке '+literalLoop74+'.':''),loc)};
+ const child=e=>({v:Object.create(null),parent:e}),find=(e,k)=>{for(;e;e=e.parent){if(e.private38&&Object.hasOwn(e.private38.v,k))return e.private38;if(Object.hasOwn(e.v,k))return e}return null},safe=k=>{if(['__proto__','prototype','constructor'].includes(String(k)))fail('Недоступное свойство',loc);return k},get=(e,k)=>{let f=find(e,k);if(!f)fail('Неизвестное имя «'+k+'»',loc);return f.v[k]},binding33=(e,k,v)=>{safe(k);let f=e.classFields?e:(find(e,k)||(e.implicitParent||e));if(f===root&&Object.hasOwn(builtins,k)&&globals[k]===builtins[k])options.onWarn?.('Имя «'+k+'» совпадает со встроенной командой');if(reservedConstant70(k))fail('Константу нельзя изменить: '+k,loc);if(constants16.get(f.v)?.has(k))fail('Константу нельзя изменить: '+k,loc);return [f.v,k,check10(typed10.get(f.v)?.get(k),v)]},set=(e,k,v)=>{const [store,key,value]=binding33(e,k,v);return memory81.write(store,key,value)},tick=()=>{charge101(1);if(budget<0)fail('Лимит действий: исчерпан вычислительный бюджет. Разделите вычисление на части.'+(literalLoop74?' Проверьте условие и выход из «пока да» в строке '+literalLoop74+'.':''),loc)};
  const finiteValue70=v=>{if(typeof v==='number'&&!Number.isFinite(v))fail('Число не является конечным (NaN/Infinity)',loc);if(typeof v==='string'&&v.length>2000000)fail('Строка превышает 2000000 символов',loc);return v};
  const binary=(op,a,b)=>{let x=coords10(a),y=coords10(b);if((x||y)&&['+','-','*','/'].includes(op)){if(x&&y&&x.length===y.length&&['+','-'].includes(op))return vector10(...x.map((v,i)=>op==='+'?v+y[i]:v-y[i]));if(x&&typeof b==='number'&&op==='*')return vector10(...x.map(v=>v*b));if(y&&typeof a==='number'&&op==='*')return vector10(...y.map(v=>v*a));if(x&&typeof b==='number'&&op==='/'&&b!==0)return vector10(...x.map(v=>v/b));fail('Несовместимая операция над векторами',loc)}switch(op){case '+':if(typeof a==='string'&&typeof b==='string'&&a.length+b.length>2000000)fail('Строка превышает 2000000 символов',loc);return finiteValue70(a+b);case '-':return finiteValue70(a-b);case '*':return finiteValue70(a*b);case '/':if(Number(b)===0)fail('Деление на ноль',loc);return finiteValue70(a/b);case '%':if(Number(b)===0)fail('Остаток от деления на ноль',loc);return finiteValue70(a%b);case '==':return a===b;case '!=':return a!==b;case '<':return a<b;case '>':return a>b;case '<=':return a<=b;case '>=':return a>=b}};
  const methods={скрой:['видимость',false],покажи:['видимость',true],вращай:['вращай'],позиция:['позиция'],двигай:['двигай'],иди_к:['иди_к'],удали:['удали'],крась:['крась'],размер:['размер'],анимируй:['анимируй'],компонент:['компонент'],родитель:['родитель'],дочерние:['дочерние'],локальная_позиция:['локальная_позиция']};
@@ -347,7 +384,7 @@ function runtime(builtins={},options={}){
   let t={gen,stack35:callStack.slice(),asyncRecord:record,externalName53:label,done:r=>{memory81.retain(r);record.value=r??null;record.status='выполнена'}};
   record.task=t;tasks.add(t);resume(t);return handle
  }
- function externalCall53(fn,args){if(typeof fn!=='function'||!Array.isArray(args))fail('Некорректный внешний вызов',loc);if(activeTask35||debugTask)fail('Внешний вызов во время текущего сценария',loc);budget=30000;return fn(...args)}
+ function externalCall53(fn,args){if(typeof fn!=='function'||!Array.isArray(args))fail('Некорректный внешний вызов',loc);if(activeTask35||debugTask)fail('Внешний вызов во время текущего сценария',loc);budget=limits101?.task??30000;return fn(...args)}
 
 
  function taskRecord16(handle){let r=handle&&asyncTasks16.get(handle);if(!r)fail('Ожидалась задача текущего runtime',loc);return r}
@@ -510,15 +547,24 @@ function runtime(builtins={},options={}){
  }
  function enqueue17(key,args,handlers){let limit=eventSettings17.get(key)?.limit||256;if(eventQueue.length>=256||eventQueue.filter(q=>q.key===key).length>=limit)fail('Переполнение очереди событий',loc);memory81.retain([key,args]);eventQueue.push({key,args,handlers})}
  function* callback17(f,args){let result=options.debug?yield* invoke40(f.callback,args,'обработчик'):f.callback(...args),record=result&&asyncTasks16.get(result);if(record){record.observed=true;if(record.status==='ожидание')yield {kind:'async',record,line:loc};if(record.status==='ошибка')throw record.error;if(record.status==='отменена')fail('Задача отменена',loc)}}
- function dispatch10(key,args,handlers){if(debugTask){enqueue17(key,args,handlers);return}let prev=budget,pl=loc;try{for(let i=0;i<handlers.length;i++){let f=handlers[i];if(f.cancelled||f.onceFired)continue;let active=activeHandlers17.get(f)||0,mode=eventSettings17.get(key)?.mode||'пропуск';if(active&&mode!=='параллельно'){if(mode==='очередь')enqueue17(key,args,[f]);continue}if(taskCount99()>=taskLimit99)fail('Слишком много параллельных событий',loc);let e=child(f.e||root);e.implicitParent=f.e||root;memory81.write(e.v,'аргументы',args);let t={f,gen:f.callback?callback17(f,args):exec(f.b,e),wait:null};if(f.once){f.onceFired=true;let index=events.indexOf(f);if(index>=0)events.splice(index,1)}activeHandlers17.set(f,active+1);tasks.add(t);budget=30000;resume(t);if(debugTask){if(i+1<handlers.length)enqueue17(key,args,handlers.slice(i+1));break}}}finally{budget=prev;loc=pl}}
+ function dispatch10(key,args,handlers){if(debugTask){enqueue17(key,args,handlers);return}let prev=budget,pl=loc;
+  // Initial script evaluation also owns events it invokes. A handler cannot
+  // mint a new startup slice, including when it calls another handler.
+  const initializing=!!limits101&&!shared101;
+  try{for(let i=0;i<handlers.length;i++){let f=handlers[i];if(f.cancelled||f.onceFired)continue;let active=activeHandlers17.get(f)||0,mode=eventSettings17.get(key)?.mode||'пропуск';if(active&&mode!=='параллельно'){if(mode==='очередь')enqueue17(key,args,[f]);continue}if(taskCount99()>=taskLimit99)fail('Слишком много параллельных событий',loc);let e=child(f.e||root);e.implicitParent=f.e||root;memory81.write(e.v,'аргументы',args);let t={f,gen:f.callback?callback17(f,args):exec(f.b,e),wait:null};if(f.once){f.onceFired=true;let index=events.indexOf(f);if(index>=0)events.splice(index,1)}activeHandlers17.set(f,active+1);tasks.add(t);if(!initializing)budget=shared101?limits101.frame:30000;
+   resume(t);if(debugTask){if(i+1<handlers.length)enqueue17(key,args,handlers.slice(i+1));break}}}finally{if(!initializing)budget=prev;loc=pl}}
  function event(key,...args){if(forcedCleanup35)return;
   key=String(key);
-  const handlers=matchingHandlers(events,key);
-  dispatch10(key,args,handlers);try{options.onEvent?.(key,args)}catch(e){options.onError?.(annotate(e))}
+  if(eventDepth101>=64)fail('Превышена глубина событий (64)',loc);
+  eventDepth101++;
+  try{
+   const handlers=matchingHandlers(events,key);
+   dispatch10(key,args,handlers);try{options.onEvent?.(key,args)}catch(e){options.onError?.(annotate(e))}
+  }finally{eventDepth101--}
  }
 
  const nativeHigher52=new WeakMap(),rngStates52=new WeakMap(),clockStart52=performance.now();
- function stdCharge52(n){budget-=Math.ceil(n/64);if(budget<0)fail('Лимит действий: слишком большая стандартная операция',loc)}
+ function stdCharge52(n){charge101(Math.ceil(n/64));if(budget<0)fail('Лимит действий: слишком большая стандартная операция',loc)}
  function stdNumber52(v,name='число'){if(typeof v!=='number'||!Number.isFinite(v))fail('Ожидалось конечное '+name,loc);return v}
  function stdInteger52(v,name='целое число'){if(!Number.isSafeInteger(v))fail('Ожидалось '+name,loc);return v}
  function stdString52(v){if(typeof v!=='string'||v.length>2000000)fail('Ожидалась строка до 2 млн символов UTF-16',loc);stdCharge52(v.length);return v}
@@ -633,12 +679,12 @@ function runtime(builtins={},options={}){
  Object.assign(globals,standard52);if(!Object.hasOwn(globals,'ключи'))globals.ключи=q=>Object.keys(stdDict52(q));if(!Object.hasOwn(globals,'значения'))globals.значения=q=>Object.values(stdDict52(q));if(!Object.hasOwn(globals,'содержит_ключ'))globals.содержит_ключ=(q,k)=>Object.hasOwn(stdDict52(q),String(safe(k)));
  moduleBuiltins17=Object.freeze(Object.assign(Object.create(null),globals));
  return {globals,memoryUsage:memory81.collect,nativeTask:nativeTask53,callExternal:externalCall53,isTask:v=>asyncTasks16.has(v),hotReload:hotReload62,start(ast){activeAst62=ast;budget=100000;if(options.sliceStartup&&!options.debug){
-   startup74={gen:exec(ast,root),syncOnly:true,init:true,remaining:4000000,poll:0,done:()=>{startup74=null;event('начало')}};
+   startup74={gen:exec(ast,root),syncOnly:true,init:true,remaining:4000000,poll:0,done:()=>{startup74=null;started101()}};
    tasks.add(startup74);continueStartup74()
-  }else if(!options.debug){sync(ast,root);event('начало')}else{let t={gen:exec(ast,root),syncOnly:true,init:true,done:()=>event('начало')};tasks.add(t);resume(t)}},get initializing(){return !!startup74},continueStartup:continueStartup74,frame(dt){if(!Number.isFinite(dt)||dt<0)throw Error('Неверная дельта');if(startup74){continueStartup74();return}if(debugTask)return;for(let r of [...asyncErrors16]){asyncErrors16.delete(r);if(!r.observed&&!r.waiters){if(options.onError)options.onError(r.error);else throw r.error}}globals.дельта=dt;for(let queued=eventQueue.length;queued>0&&eventQueue.length&&!debugTask;queued--){let q=eventQueue.shift();dispatch10(q.key,q.args,q.handlers)}if(debugTask)return;if(!advanceTimers(timers09,dt,name=>{event('таймер:'+name);return !debugTask}))return;for(let t of tasks.ready(dt)){if(!tasks.has(t)||!t.wait||t.wait.kind==='debug')continue;budget=30000;let w=t.wait,ready=false;loc=w.line;locColumn70=w.column35||1;locFile17=w.file35||options.filename||'';try{if(w.kind==='time'){w.left-=dt;ready=w.left<=1e-9}else if(w.kind==='condition')ready=!!val(w.expr,w.e);else if(w.kind==='async'){
+  }else if(!options.debug){sync(ast,root);started101()}else{let t={gen:exec(ast,root),syncOnly:true,init:true,done:started101};tasks.add(t);resume(t)}},get initializing(){return !!startup74},continueStartup:continueStartup74,budgetStats:budgetStats101,frame(dt){if(!Number.isFinite(dt)||dt<0)throw Error('Неверная дельта');if(startup74){continueStartup74();return}if(debugTask)return;try{for(let r of [...asyncErrors16]){asyncErrors16.delete(r);if(!r.observed&&!r.waiters){if(options.onError)options.onError(r.error);else throw r.error}}globals.дельта=dt;for(let queued=eventQueue.length;queued>0&&eventQueue.length&&!debugTask;queued--){let q=eventQueue.shift();dispatch10(q.key,q.args,q.handlers)}if(debugTask)return;if(!advanceTimers(timers09,dt,name=>{event('таймер:'+name);return !debugTask}))return;for(let t of tasks.ready(dt)){if(!tasks.has(t)||!t.wait||t.wait.kind==='debug')continue;budget=limits101?.task??30000;let w=t.wait,ready=false;loc=w.line;locColumn70=w.column35||1;locFile17=w.file35||options.filename||'';try{if(w.kind==='time'){w.left-=dt;ready=w.left<=1e-9}else if(w.kind==='condition')ready=!!val(w.expr,w.e);else if(w.kind==='async'){
    ready=w.record.status!=='ожидание';
    if(!ready&&w.left!=null){w.left-=dt;ready=w.left<=1e-9}
-  }else ready=!!w.test()}catch(err){const error=annotate(err);if(!error.literStack?.length&&t.stack35)error.literStack=t.stack35.slice();resume(t,error);if(debugTask)return;continue}if(ready)resume(t);if(debugTask)return}budget=50000;for(let f of frames){if(!options.debug)sync(f.b,f.e);else{let t={f,gen:exec(f.b,f.e),syncOnly:true};tasks.add(t);resume(t);if(debugTask)return}}builtins._tickScripts?.(dt,err=>options.onError?options.onError(annotate(err)):null)},event,dispose(report=options.onError){const errors=[];budget=100000;for(let t of [...tasks]){const error=remove(t);if(error)errors.push(error)}startup74=null;frames.length=events.length=eventQueue.length=0;timers09.clear();eventSettings17.clear();activeHandlers17.clear();asyncErrors16.clear();moduleCache17.clear();liveScopes81.clear();for(const err of errors){if(report)report(err);else throw err}},get pending(){return tasks.size},get paused(){return !!debugTask},debugInfo(){if(!debugTask)return null;let w=debugTask.wait,scope=Object.create(null);for(let e=w.scope;e&&e!==root;e=e.parent)for(const k of Object.keys(e.v))if(!Object.hasOwn(scope,k)){const d=Object.getOwnPropertyDescriptor(e.v,k);scope[k]=Object.hasOwn(d,'value')?d.value:'[вычисляемое свойство]'}return {line:w.line,file:w.file35,reason:w.reason,condition:w.condition,message:w.message,stack:w.stack,locals:scope,task:debugTask.f?.key||'инициализация/кадр'}},debugActivity(){
+  }else ready=!!w.test()}catch(err){const error=annotate(err);if(!error.literStack?.length&&t.stack35)error.literStack=t.stack35.slice();resume(t,error);if(debugTask)return;continue}if(ready)resume(t);if(debugTask)return}budget=limits101?.frame??50000;for(let f of frames){if(!options.debug)sync(f.b,f.e);else{let t={f,gen:exec(f.b,f.e),syncOnly:true};tasks.add(t);resume(t);if(debugTask)return}}builtins._tickScripts?.(dt,err=>options.onError?options.onError(annotate(err)):null)}finally{closeFrame101()}},event,dispose(report=options.onError){shared101=false;const errors=[];budget=100000;for(let t of [...tasks]){const error=remove(t);if(error)errors.push(error)}startup74=null;frames.length=events.length=eventQueue.length=0;timers09.clear();eventSettings17.clear();activeHandlers17.clear();asyncErrors16.clear();moduleCache17.clear();liveScopes81.clear();for(const err of errors){if(report)report(err);else throw err}},get pending(){return tasks.size},get paused(){return !!debugTask},debugInfo(){if(!debugTask)return null;let w=debugTask.wait,scope=Object.create(null);for(let e=w.scope;e&&e!==root;e=e.parent)for(const k of Object.keys(e.v))if(!Object.hasOwn(scope,k)){const d=Object.getOwnPropertyDescriptor(e.v,k);scope[k]=Object.hasOwn(d,'value')?d.value:'[вычисляемое свойство]'}return {line:w.line,file:w.file35,reason:w.reason,condition:w.condition,message:w.message,stack:w.stack,locals:scope,task:debugTask.f?.key||'инициализация/кадр'}},debugActivity(){
  return {
   tasks:Array.from(tasks,t=>({name:t.profile39?.name||t.f?.key||(t.init?'инициализация':'кадр'),state:t===debugTask?'пауза':t.wait?.kind||'выполняется',line:t.wait?.line||0,file:t.wait?.file35||'',remaining:tasks.remaining(t)})),
   events:eventQueue.map(q=>({name:q.key,handlers:q.handlers?.length??null})),
@@ -671,4 +717,4 @@ function debugValue38(value){
  }
  return copy(value,0);
 }
-module.exports={runtime,debugValue38};
+module.exports={runtime,debugValue38,gameBudget101};
