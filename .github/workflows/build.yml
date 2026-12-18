@@ -142,6 +142,7 @@ jobs:
       - run: node tests/beta2-ccd-browser.cjs
       - run: node tests/beta2-grid-browser.cjs
       - run: node tests/beta2-spatial-browser.cjs
+      - run: node tests/beta2-contact.cjs
       - run: node tests/beta2-profiler-browser.cjs
       - run: node tests/beta2-instancing.cjs
       - run: node tests/beta2-effects-budget.cjs

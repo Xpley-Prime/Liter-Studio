@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0-beta.2.dev.99",
-  "sha256LF": "891dce6231d1f7d4db4b337c1ea5a45c08b6a77b921aa134e73156fed73a9d87",
+  "version": "1.0.0-beta.2.dev.100",
+  "sha256LF": "f0071edfefb45198855036e54e0527cc3d419fd3765f28a3528ed430083e6f57",
   "segments": [
     {
       "source": "studio/assets.js",
@@ -26,112 +26,112 @@
     {
       "source": "studio/spatial.js",
       "start": 4635,
-      "end": 4671,
+      "end": 4728,
       "original": 4,
       "column": 0
     },
     {
       "source": "studio/pose-and-scene.js",
-      "start": 4672,
-      "end": 5073,
+      "start": 4729,
+      "end": 5130,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/navigation.js",
-      "start": 5076,
-      "end": 5309,
+      "start": 5133,
+      "end": 5366,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/engine.js",
-      "start": 5310,
-      "end": 8481,
+      "start": 5367,
+      "end": 8550,
       "original": 1,
       "column": 0
     },
     {
       "source": "studio/examples.js",
-      "start": 8482,
-      "end": 8749,
+      "start": 8551,
+      "end": 8818,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/play-and-export.js",
-      "start": 8750,
-      "end": 8755,
+      "start": 8819,
+      "end": 8824,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/play-and-export.js",
-      "start": 8778,
-      "end": 9666,
+      "start": 8847,
+      "end": 9735,
       "original": 9,
       "column": 0
     },
     {
       "source": "studio/assets-and-level.js",
-      "start": 9667,
-      "end": 10580,
+      "start": 9736,
+      "end": 10649,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/gui.js",
-      "start": 10581,
-      "end": 10595,
+      "start": 10650,
+      "end": 10664,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/projects.js",
-      "start": 10596,
-      "end": 10928,
+      "start": 10665,
+      "end": 10997,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/model.js",
-      "start": 10929,
-      "end": 11793,
+      "start": 10998,
+      "end": 11862,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/reference.js",
-      "start": 11796,
-      "end": 11819,
+      "start": 11865,
+      "end": 11888,
       "original": 1,
       "column": 17
     },
     {
       "source": "studio/workspace.js",
-      "start": 11839,
-      "end": 14065,
+      "start": 11908,
+      "end": 14134,
       "original": 1,
       "column": 2498
     },
     {
       "source": "studio/timeline.js",
-      "start": 14066,
-      "end": 14488,
+      "start": 14135,
+      "end": 14557,
       "original": 1,
       "column": 0
     },
     {
       "source": "studio/gui-layout.js",
-      "start": 14491,
-      "end": 14771,
+      "start": 14560,
+      "end": 14840,
       "original": 1,
       "column": 0
     },
     {
       "source": "studio/editing.js",
-      "start": 14774,
-      "end": 15111,
+      "start": 14843,
+      "end": 15180,
       "original": 1,
       "column": 0
     }

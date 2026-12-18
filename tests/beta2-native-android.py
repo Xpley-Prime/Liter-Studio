@@ -14,10 +14,11 @@ def tree():
     xml=adb('exec-out','cat','/sdcard/liter-window.xml')
     (out/'latest-window.xml').write_bytes(xml)
     return ET.fromstring(xml)
-def element(text,timeout=60):
+def element(text,timeout=60,stable_button=False):
     until=time.monotonic()+timeout
     last=None
     waited_for_launcher=False
+    previous=None
     while time.monotonic()<until:
         try:
             nodes=list(tree().iter('node'))
@@ -29,13 +30,28 @@ def element(text,timeout=60):
                 if wait is not None:
                     screen('launcher-anr.png')
                     tap_node(wait)
+                    previous=None
                     waited_for_launcher=True
                     print('Waited for Pixel Launcher system dialog')
                     continue
-            for node in nodes:
-                if text in (node.attrib.get('text','').strip(),node.attrib.get('content-desc','').strip()):
-                    return node
+            # Never mistake the launcher or a system notification for the game.
+            match=next((node for node in nodes if node.get('package')==PKG and
+                        text in (node.get('text','').strip(),node.get('content-desc','').strip())),None)
+            if match is not None and not stable_button:
+                return match
+            # The activity switches to landscape and the launcher can briefly
+            # own focus. Require the same actionable bounds on two fresh dumps
+            # before sending exactly one start tap. Never retry a game tap.
+            if match is not None and match.get('clickable')=='true' and match.get('enabled')=='true':
+                bounds=match.get('bounds')
+                if bounds and previous==bounds:
+                    (out/'ready-to-start.xml').write_bytes((out/'latest-window.xml').read_bytes())
+                    return match
+                previous=bounds
+            else:
+                previous=None
         except (subprocess.SubprocessError,ET.ParseError) as e:
+            previous=None
             last=str(e)
         time.sleep(1)
     raise AssertionError(f'Visible accessibility label not found: {text!r}; last dump error={last}')
@@ -53,7 +69,7 @@ def start():
 try:
     adb('logcat','-c')
     start()
-    tap('НАЧАТЬ ИГРУ')
+    tap_node(element('НАЧАТЬ ИГРУ',stable_button=True))
     element('Счёт: 0')
     tap('Вперёд'); element('Счёт: 1')
     tap('Вперёд'); element('Счёт: 2')

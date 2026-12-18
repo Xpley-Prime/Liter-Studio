@@ -366,9 +366,9 @@ body:not(.game-only) #studioShell11 dialog.docked11[open]{flex:0 0 auto;min-heig
  #particleDialog44>.lvtools{grid-template-columns:minmax(0,1fr)}
 }
 </style></head><body>
-<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.99</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
+<header class="top"><div class="brand"><b class="brand10"><svg viewBox="0 0 64 64" aria-label="Л" width="22" height="22"><path d="M10 49L26 13H40L55 49H43L32 23L21 49Z" fill="#a5db8c"/><path d="M26 49H38V55H26Z" fill="#609f76"/></svg>ИТЕР STUDIO</b><span class="version"> 1.0 Beta 2 · dev.100</span></div><div class="toolbar"><button id="settings10">Настройки</button><div class="toolgroup"><button id="new">Новый</button><button id="open">Открыть .ter</button><button id="save">Сохранить .ter</button><button id="projectOpen">Открыть проект</button><button id="projectSave">Сохранить проект</button></div><div class="toolgroup"><button id="scripts">Скрипты</button><button id="level">Уровень</button><button id="guiEditor">GUI</button><button id="assets">Ресурсы</button><button id="modeler">Модели</button><button id="devices">Устройства</button></div><div class="toolgroup"><select id="examples" aria-label="Примеры"></select><button id="help">Справочник</button><button id="check09">Проверить код</button><button id="debug09">Отладка</button><button id="timeline09">Шкала</button><button id="format09" title="Форматировать отступы">Формат</button><button id="goto09" title="Найти определение слова под курсором">К определению</button><button id="hotReload62" title="Ctrl+Shift+F5">Обновить код без перезапуска</button><button id="hotAsset62">Горячая замена ресурса</button><button id="exportGame">HTML</button><button id="exportSettings58">Параметры экспорта</button><button id="capabilities67">Возможности игры</button><button id="multiplayerSettings73">Мультиплеер</button><button id="nativeExport" hidden>EXE / APK</button><button id="nativeTools" hidden>SDK</button></div><div class="toolgroup playback"><button id="run">▶ Запуск</button><button id="stop">■ Стоп</button></div></div></header>
 <nav id="work10" class="work10" aria-label="Рабочие пространства"><button data-work10="Проекты" id="projects10">Проекты</button><button data-work10="Сцена" data-target10="level">Сцена</button><button data-work10="Код" id="codeWork10">Код</button><button data-work10="Модели" data-target10="modeler">Модели</button><button data-work10="Текстуры" id="texture10">Текстуры</button><button data-work10="GUI" data-target10="guiEditor">GUI</button><button data-work10="Анимации" data-target10="timeline09">Анимации</button><button data-work10="Частицы" id="particles44">Частицы</button><button data-work10="Ресурсы" data-target10="assets">Ресурсы</button><button data-work10="Устройства" data-target10="devices">Устройства</button><button data-work10="Отладка" data-target10="debug09">Отладка</button></nav>
-<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint hint83">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.99
+<main class="layout"><aside id="tree10"><div class="bar10">ПРОЕКТ <button id="treeToggle10" title="Свернуть дерево">−</button></div><div id="treeContent10" data-private10></div></aside><div id="splitTree10" class="split10" role="separator" aria-label="Ширина дерева" tabindex="0"></div><section class="left"><div class="tabs"><span class="name" id="filename">main.ter</span><span class="hint hint83">Ctrl+S — проект · Ctrl+Space — подсказки · F5 — запуск</span></div><div class="editor"><pre id="highlight" aria-hidden="true"></pre><div class="nums" id="nums"></div><textarea id="code" aria-label="Код Литер" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div class="status"><span id="lines">Строк: 0</span><span id="saved">Автосохранение</span></div></section><div id="splitCode10" class="split10" role="separator" aria-label="Ширина кода" tabindex="0"></div><section class="right"><div class="tabs"><span class="name">СЦЕНА</span><span class="hint" id="stats">WebGL / PS1</span><label id="text09Setting" title="Пикселизация текста в текущем просмотре">Текст <input id="text09" type="range" min="0" max="1" step=".1" value=".6"></label><button id="full" title="Полноэкранный режим">Экран</button></div><div class="view" id="view"><canvas id="scene" tabindex="0"></canvas><div class="hud" id="hud"></div><div class="overlay" id="overlay">Нажмите «Запуск», затем кликните по сцене</div><div id="customControls"></div><button id="gameStart" hidden>НАЧАТЬ ИГРУ</button><div class="mobile"><div><i></i><button data-key="w">↑</button><i></i><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button></div><div class="action"><button data-key="e">E</button><button data-key=" ">↟</button></div></div><div id="touchStick65" role="group" aria-label="Сенсорный джойстик" hidden><span aria-hidden="true"></span></div></div><div id="inspector10"><div class="bar10">ИНСПЕКТОР · ПОСЛЕДНИЙ ЗАПУСК <button id="inspectRefresh10">Обновить</button></div><div id="inspectBody10" data-private10></div></div><div class="console"><div class="tabs"><span>КОНСОЛЬ</span><span class="hint" id="state">Готово</span><button id="clear">Очистить</button></div><pre id="log">Литер 1.0 · разработка Beta 2 dev.100
 </pre></div><div class="status"><b>Литер Studio</b><span>Локально · без интернета</span></div></section></main>
 
 <dialog id="projectsDialog10" class="dialog panel10"><div class="lvhead"><h2>Проекты</h2><button data-close10="projectsDialog10">Закрыть</button></div><p id="projectPath10"></p><div class="lvtools"><label>Шаблон <select id="projectExample18"><option value="">Пустой проект</option></select></label><button id="projectNew10">Создать</button><button id="projectImport10">Импорт .terproj</button><button id="projectKeep10">Сохранить текущий в каталог</button><button id="projectFolder10" hidden>Выбрать папку</button><input id="projectImportFile10" type="file" accept=".terproj" hidden></div><div id="draftList35"></div><div class="lvtools"><input id="projectSearch61" placeholder="Поиск проектов" aria-label="Поиск проектов"><select id="projectSort61" aria-label="Сортировка"><option value="newest">Новые сначала</option><option value="oldest">Старые сначала</option><option value="name">По имени</option></select></div><input id="projectCoverFile61" type="file" accept="image/*" hidden><div id="projectList10" data-private10></div><details id="projectTrash61"><summary id="projectTrashSummary61">Корзина (0)</summary><div id="projectTrashList61"></div></details><p id="projectMessage10" role="status"></p></dialog>
@@ -4641,7 +4641,64 @@ const LiterSpatial18=(()=>{
  function obb(o,mesh){let b=bounds(mesh),scale=[o.ширина,o.высота,o.глубина],axes=basis(o),local=b.lo.map((v,i)=>(v+b.hi[i])/2*scale[i]);return {axes,center:[o.х,o.у,o.з].map((v,i)=>v+axes.reduce((sum,a,j)=>sum+a[i]*local[j],0)),half:b.lo.map((v,i)=>(b.hi[i]-v)*scale[i]/2)}}
  function sphere(center,radius,box){let delta=sub(center,box.center),closest=box.center.slice();for(let i=0;i<3;i++){let d=Math.max(-box.half[i],Math.min(box.half[i],dot(delta,box.axes[i])));for(let k=0;k<3;k++)closest[k]+=box.axes[i][k]*d}return Math.hypot(...sub(center,closest))<=radius+1e-8}
  function overlap(a,b){let delta=sub(b.center,a.center),axes=[...a.axes,...b.axes];for(let x of a.axes)for(let y of b.axes)axes.push(cross(x,y));for(let axis of axes){if(dot(axis,axis)<1e-16)continue;let extent=box=>box.axes.reduce((s,v,i)=>s+box.half[i]*Math.abs(dot(v,axis)),0);if(Math.abs(dot(delta,axis))>extent(a)+extent(b)+1e-8)return false}return true}
- return {ray,unit,basis,obb,sphere,overlap};
+ // Test a box or a sphere centred at the origin. Work after non-uniform
+ // scaling, in the query's axes, so a sphere stays a sphere.
+ function triangleBox(a,b,c,half){
+  const eps=1e-8;
+  for(let i=0;i<3;i++){
+   if(Math.min(a[i],b[i],c[i])>half[i]+eps||Math.max(a[i],b[i],c[i])< -half[i]-eps)return false;
+  }
+  function separated(axis){
+   const h=Math.abs(axis[0])*half[0]+Math.abs(axis[1])*half[1]+Math.abs(axis[2])*half[2]+eps*Math.hypot(...axis);
+   const p=dot(a,axis),q=dot(b,axis),r=dot(c,axis);
+   return Math.min(p,q,r)>h||Math.max(p,q,r)< -h;
+  }
+  const ab=sub(b,a),bc=sub(c,b);
+  if(separated(cross(ab,bc)))return false;
+  for(const [x,y,z] of [ab,bc,sub(a,c)]){
+   if(separated([0,z,-y])||separated([-z,0,x])||separated([y,-x,0]))return false;
+  }
+  return true;
+ }
+ function triangleSphere(a,b,c,radius){
+  const limit=(radius+1e-8)**2;
+  const ab=sub(b,a),bc=sub(c,b),ca=sub(a,c),n=cross(ab,bc),nn=dot(n,n);
+  function close(p,d){
+   const dd=dot(d,d),t=dd?Math.max(0,Math.min(1,-dot(p,d)/dd)):0;
+   return (p[0]+t*d[0])**2+(p[1]+t*d[1])**2+(p[2]+t*d[2])**2<=limit;
+  }
+  if(close(a,ab)||close(b,bc)||close(c,ca))return true;
+  if(!nn||dot(a,n)**2>limit*nn)return false;
+  // The orthogonal projection must lie on the inner side of all edges.
+  return dot(cross(a,b),n)>=0&&dot(cross(b,c),n)>=0&&dot(cross(c,a),n)>=0;
+ }
+ function crossesX(a,b,c){
+  // Half-open rule in the YZ projection. Two triangles sharing an edge
+  // count it once, independent of vertex winding and UV seams.
+  const side=(p,q)=>p[1]*q[2]-p[2]*q[1];
+  let d=side(a,b)+side(b,c)+side(c,a);
+  if(!d)return false;
+  if(d<0){[b,c]=[c,b];d=-d}
+  function inside(p,q,w){return w>0||w===0&&(q[2]>p[2]||q[2]===p[2]&&q[1]<p[1])}
+  const wa=side(b,c),wb=side(c,a),wc=side(a,b);
+  return inside(b,c,wa)&&inside(c,a,wb)&&inside(a,b,wc)&&a[0]*wa+b[0]*wb+c[0]*wc>0;
+ }
+ function contact(o,mesh,center,extent,solid){
+  const axes=basis(o),scale=[o.ширина,o.высота,o.глубина],offset=sub([o.х,o.у,o.з],center);
+  const data=mesh.data,isSphere=typeof extent==='number';
+  function vertex(i){
+   const x=data[i]*scale[0],y=data[i+1]*scale[1],z=data[i+2]*scale[2];
+   return offset.map((v,k)=>v+axes[0][k]*x+axes[1][k]*y+axes[2][k]*z);
+  }
+  let inside=false;
+  for(let i=0;i+23<data.length;i+=24){
+   const a=vertex(i),b=vertex(i+8),c=vertex(i+16);
+   if(isSphere?triangleSphere(a,b,c,extent):triangleBox(a,b,c,extent))return true;
+   if(solid&&crossesX(a,b,c))inside=!inside;
+  }
+  return inside;
+ }
+ return {ray,unit,basis,obb,sphere,overlap,contact};
 })();
 
 class LiterFrameProfile20{
@@ -7821,9 +7878,21 @@ add('тег','тег(объект, имя, включён)','Добавить и
 add('теги','теги(объект)','Новый массив тегов объекта.',o=>[...(tags18.get(obj(o))||[])]);
 add('поиск_объектов','поиск_объектов(фильтр)','Подходящие объекты по тегу/компоненту/видимости; нетвёрдые включены по умолчанию.',(filter={})=>{let q=filter18({твердые:false,...filter});return [...objects.values()].filter(q.accept).slice(0,q.limit)});
 add('ближайшие_объекты','ближайшие_объекты(точка, радиус, фильтр)','Объекты по расстоянию до центра, в пределах радиуса; нетвёрдые включены по умолчанию.',(point,radius=100,filter={})=>{point=point18(point);radius=num(radius);if(radius<0)throw Error('Радиус не может быть отрицательным');let q=filter18({твердые:false,...filter});return [...candidates22(point[0]-radius,point[2]-radius,point[0]+radius,point[2]+radius)].filter(q.accept).map(o=>({o,d:Math.hypot(o.х-point[0],o.у-point[1],o.з-point[2])})).filter(q=>q.d<=radius).sort((a,b)=>a.d-b.d).slice(0,q.limit).map(q=>q.o)});
-add('пересечения_сферы','пересечения_сферы(центр, радиус, фильтр)','Пересечение сферы с ориентированными габаритами сеток. Для полых/вогнутых моделей это консервативный запрос, не точная коллизия поверхности.',(center,radius,filter={})=>{center=point18(center);radius=num(radius);if(radius<0)throw Error('Радиус не может быть отрицательным');let q=filter18(filter),out=[];for(let o of candidates22(center[0]-radius,center[2]-radius,center[0]+radius,center[2]+radius))if(q.accept(o)&&LiterSpatial18.sphere(center,radius,LiterSpatial18.obb(o,mesh18(o)))){out.push(o);if(out.length>=q.limit)break}return out});
-add('пересечения_объёма','пересечения_объёма(центр, размер, фильтр)','Пересечение осевого объёма с ориентированными габаритами сеток (SAT). Размер — [ширина,высота,глубина]; касание включено.',(center,size,filter={})=>{center=point18(center);size=point18(size);if(size.some(v=>v<=0))throw Error('Размер объёма должен быть положительным');let box={center,half:size.map(v=>v/2),axes:[[1,0,0],[0,1,0],[0,0,1]]},q=filter18(filter),out=[];for(let o of candidates22(center[0]-size[0]/2,center[2]-size[2]/2,center[0]+size[0]/2,center[2]+size[2]/2))if(q.accept(o)&&LiterSpatial18.overlap(box,LiterSpatial18.obb(o,mesh18(o)))){out.push(o);if(out.length>=q.limit)break}return out});
-add('свободно_место','свободно_место(центр, размер, фильтр)','Нет пересечений объёма с габаритами объектов; касание тоже занято. Для соседних блоков проверяй чуть меньший объём.',(center,size,filter={})=>api.пересечения_объёма(center,size,{...filter,лимит:1}).length===0);
+function contactFilter100(filter){
+ if(filter===null||typeof filter!=='object'||Array.isArray(filter))throw Error('Фильтр — словарь');
+ const {точность='габариты',...options}=filter;
+ if(!['габариты','поверхность','тело'].includes(точность))throw Error('Точность — габариты, поверхность или тело');
+ return {mode:точность,...filter18(options)};
+}
+function contact100(q,o,center,extent,box){
+ if(!q.accept(o))return false;
+ const mesh=mesh18(o),bounds=LiterSpatial18.obb(o,mesh);
+ if(!(box?LiterSpatial18.overlap(box,bounds):LiterSpatial18.sphere(center,extent,bounds)))return false;
+ return q.mode==='габариты'||LiterSpatial18.contact(o,mesh,center,extent,q.mode==='тело');
+}
+add('пересечения_сферы','пересечения_сферы(центр, радиус, фильтр)','Фильтр точность — габариты (по умолчанию), поверхность (треугольники) или тело (с внутренностью замкнутой сетки). Касание включено.',(center,radius,filter={})=>{center=point18(center);radius=num(radius);if(radius<0)throw Error('Радиус не может быть отрицательным');let q=contactFilter100(filter),out=[];for(let o of candidates22(center[0]-radius,center[2]-radius,center[0]+radius,center[2]+radius))if(contact100(q,o,center,radius)){out.push(o);if(out.length>=q.limit)break}return out});
+add('пересечения_объёма','пересечения_объёма(центр, размер, фильтр)','Осевой объём [ширина,высота,глубина]. Фильтр точность — габариты (по умолчанию), поверхность (треугольники) или тело (замкнутая сетка). Касание включено.',(center,size,filter={})=>{center=point18(center);size=point18(size);if(size.some(v=>v<=0))throw Error('Размер объёма должен быть положительным');let box={center,half:size.map(v=>v/2),axes:[[1,0,0],[0,1,0],[0,0,1]]},q=contactFilter100(filter),out=[];for(let o of candidates22(center[0]-size[0]/2,center[2]-size[2]/2,center[0]+size[0]/2,center[2]+size[2]/2))if(contact100(q,o,center,box.half,box)){out.push(o);if(out.length>=q.limit)break}return out});
+add('свободно_место','свободно_место(центр, размер, фильтр)','Нет пересечений объёма. Фильтр точность — габариты, поверхность или тело. Касание тоже занято. Для соседних блоков проверяй чуть меньший объём.',(center,size,filter={})=>api.пересечения_объёма(center,size,{...filter,лимит:1}).length===0);
 add('габариты_объекта','габариты_объекта(объект)','Мировое начало, центр ориентированной коробки, локальные размеры с масштабом, минимум, максимум и размеры в мировых осях по вершинам.',o=>{
  o=obj(o);const mesh=mesh18(o);return LiterFootprint.dimensions(o,mesh,LiterSpatial18.obb(o,mesh));
 });
@@ -8752,7 +8821,7 @@ examples['Арена — боёвка и камеры']=`# ЛИТЕР / Арен
  try{try{engine?.dispose()}catch{}const original=scene,replacement=original.cloneNode(false);original.replaceWith(replacement);scene=replacement;engine=makeEngine(scene,$('hud'),log,{forceCPU:true});engine.render();log('Включён программный CPU 3D');status('CPU 3D')}
  catch(fallback){engine=null;engineInitError=String(fallback.message||fallback);console.error('Liter engine init CPU: '+engineInitError);log(engineInitError,true);status('Ошибка 3D')}
 }
-const ENGINE_VERSION53='1.0.0-beta.2.dev.99';
+const ENGINE_VERSION53='1.0.0-beta.2.dev.100';
 /* LITER_REGISTRY_BEGIN */
 const registry88=function registry(rows,interfaces,version){
  return rows.map(row=>{

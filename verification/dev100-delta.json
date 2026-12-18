@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.100",
+  "parent": "05092f042c660c46e8fa1181b4e8d1dd72ea0633",
+  "indexLFsha256": "f0071edfefb45198855036e54e0527cc3d419fd3765f28a3528ed430083e6f57",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-contact.cjs": "500 deterministic rotated-box comparisons each for spheres and boxes, tangencies, degenerate faces and rotated, non-uniform geometry. OBJ door project in Studio and exported HTML via E.",
+    "beta2-footprint.cjs, beta2-spatial-browser.cjs, beta2-navigation.cjs": "Existing Chrome movement, geometry, NPC and input regressions.",
+    "check:studio, beta2-api.cjs, beta2-registry.cjs, beta2-standalone.cjs, command-registry.cjs --check": "Build, API and registry checks before publication. Android test acceptance is recorded separately in CI."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

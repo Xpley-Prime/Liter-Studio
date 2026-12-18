@@ -10,7 +10,64 @@ const LiterSpatial18=(()=>{
  function obb(o,mesh){let b=bounds(mesh),scale=[o.ширина,o.высота,o.глубина],axes=basis(o),local=b.lo.map((v,i)=>(v+b.hi[i])/2*scale[i]);return {axes,center:[o.х,o.у,o.з].map((v,i)=>v+axes.reduce((sum,a,j)=>sum+a[i]*local[j],0)),half:b.lo.map((v,i)=>(b.hi[i]-v)*scale[i]/2)}}
  function sphere(center,radius,box){let delta=sub(center,box.center),closest=box.center.slice();for(let i=0;i<3;i++){let d=Math.max(-box.half[i],Math.min(box.half[i],dot(delta,box.axes[i])));for(let k=0;k<3;k++)closest[k]+=box.axes[i][k]*d}return Math.hypot(...sub(center,closest))<=radius+1e-8}
  function overlap(a,b){let delta=sub(b.center,a.center),axes=[...a.axes,...b.axes];for(let x of a.axes)for(let y of b.axes)axes.push(cross(x,y));for(let axis of axes){if(dot(axis,axis)<1e-16)continue;let extent=box=>box.axes.reduce((s,v,i)=>s+box.half[i]*Math.abs(dot(v,axis)),0);if(Math.abs(dot(delta,axis))>extent(a)+extent(b)+1e-8)return false}return true}
- return {ray,unit,basis,obb,sphere,overlap};
+ // Test a box or a sphere centred at the origin. Work after non-uniform
+ // scaling, in the query's axes, so a sphere stays a sphere.
+ function triangleBox(a,b,c,half){
+  const eps=1e-8;
+  for(let i=0;i<3;i++){
+   if(Math.min(a[i],b[i],c[i])>half[i]+eps||Math.max(a[i],b[i],c[i])< -half[i]-eps)return false;
+  }
+  function separated(axis){
+   const h=Math.abs(axis[0])*half[0]+Math.abs(axis[1])*half[1]+Math.abs(axis[2])*half[2]+eps*Math.hypot(...axis);
+   const p=dot(a,axis),q=dot(b,axis),r=dot(c,axis);
+   return Math.min(p,q,r)>h||Math.max(p,q,r)< -h;
+  }
+  const ab=sub(b,a),bc=sub(c,b);
+  if(separated(cross(ab,bc)))return false;
+  for(const [x,y,z] of [ab,bc,sub(a,c)]){
+   if(separated([0,z,-y])||separated([-z,0,x])||separated([y,-x,0]))return false;
+  }
+  return true;
+ }
+ function triangleSphere(a,b,c,radius){
+  const limit=(radius+1e-8)**2;
+  const ab=sub(b,a),bc=sub(c,b),ca=sub(a,c),n=cross(ab,bc),nn=dot(n,n);
+  function close(p,d){
+   const dd=dot(d,d),t=dd?Math.max(0,Math.min(1,-dot(p,d)/dd)):0;
+   return (p[0]+t*d[0])**2+(p[1]+t*d[1])**2+(p[2]+t*d[2])**2<=limit;
+  }
+  if(close(a,ab)||close(b,bc)||close(c,ca))return true;
+  if(!nn||dot(a,n)**2>limit*nn)return false;
+  // The orthogonal projection must lie on the inner side of all edges.
+  return dot(cross(a,b),n)>=0&&dot(cross(b,c),n)>=0&&dot(cross(c,a),n)>=0;
+ }
+ function crossesX(a,b,c){
+  // Half-open rule in the YZ projection. Two triangles sharing an edge
+  // count it once, independent of vertex winding and UV seams.
+  const side=(p,q)=>p[1]*q[2]-p[2]*q[1];
+  let d=side(a,b)+side(b,c)+side(c,a);
+  if(!d)return false;
+  if(d<0){[b,c]=[c,b];d=-d}
+  function inside(p,q,w){return w>0||w===0&&(q[2]>p[2]||q[2]===p[2]&&q[1]<p[1])}
+  const wa=side(b,c),wb=side(c,a),wc=side(a,b);
+  return inside(b,c,wa)&&inside(c,a,wb)&&inside(a,b,wc)&&a[0]*wa+b[0]*wb+c[0]*wc>0;
+ }
+ function contact(o,mesh,center,extent,solid){
+  const axes=basis(o),scale=[o.ширина,o.высота,o.глубина],offset=sub([o.х,o.у,o.з],center);
+  const data=mesh.data,isSphere=typeof extent==='number';
+  function vertex(i){
+   const x=data[i]*scale[0],y=data[i+1]*scale[1],z=data[i+2]*scale[2];
+   return offset.map((v,k)=>v+axes[0][k]*x+axes[1][k]*y+axes[2][k]*z);
+  }
+  let inside=false;
+  for(let i=0;i+23<data.length;i+=24){
+   const a=vertex(i),b=vertex(i+8),c=vertex(i+16);
+   if(isSphere?triangleSphere(a,b,c,extent):triangleBox(a,b,c,extent))return true;
+   if(solid&&crossesX(a,b,c))inside=!inside;
+  }
+  return inside;
+ }
+ return {ray,unit,basis,obb,sphere,overlap,contact};
 })();
 
 class LiterFrameProfile20{
