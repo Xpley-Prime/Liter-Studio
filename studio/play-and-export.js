@@ -528,7 +528,24 @@ function networkDocs57(){return [
  ].map(([n,s,d])=>({n,s,d,domain:'network'})).concat(roomDocs71())}
 
 
-function stop(keepAddons53=false){closeCapabilities67();if(typeof hotResourceUndo62!=='undefined')hotResourceUndo62=null;closeNetwork57();if(keepAddons53!==true)closeAddonRuntime53();cancelScene28();if(typeof preview12!=='undefined')preview12.stop();running=false;cancelAnimationFrame(raf);rt?.dispose(err=>log((err.file||'')+' '+err.message,true));rt=null;if(document.pointerLockElement===scene)document.exitPointerLock();engine?.resetInput();engine?.disableStick();engine?.api.гуи_отмени_перетаскивание();engine?.stopAudio();stopGameClock63();engine?.api.замеры_gpu(false);engine?.stopTransientUI33();$('overlay').textContent='Нажмите «Запуск», затем кликните по сцене';status('Остановлено');$('stop').disabled=true}function err(e){stop();status('Ошибка');log('Ошибка в '+(e.file||activeScript||filename)+': '+e.message,true);let m=e.message.match(/^Строка (\d+):/);if(m&&!activeScript&&!code.value.includes('подключи ')){let n=+m[1],a=code.value.split('\n').slice(0,n-1).join('\n').length+(n>1?1:0);code.focus();code.setSelectionRange(a,a+(code.value.split('\n')[n-1]||'').length)}}
+// The inspector may keep scalar values from the last frame. Do not retain
+// entities, components, GUI controls or closures owned by the stopped game.
+let stoppedObjects103=null;
+function releaseGame103(hadRuntime){
+ stoppedObjects103=null;
+ if(!hadRuntime||!engine)return;
+ if(!document.body.classList.contains('game-only')){
+  const keys=['имя','тип','х','у','з','ширина','высота','глубина','поворот','наклон','крен','цвет','прозрачность','свечение','твердый','видимый','ресурс'];
+  stoppedObjects103=engine.snapshot().map(o=>{
+   const row={};
+   for(const k of keys)if(['string','number','boolean'].includes(typeof o[k]))row[k]=o[k];
+   try{row.components103=engine.api.компоненты(o.имя).join(', ')}catch{}
+   return row;
+  });
+ }
+ engine.reset();
+}
+function stop(keepAddons53=false){const hadRuntime=!!rt||running;closeCapabilities67();if(typeof hotResourceUndo62!=='undefined')hotResourceUndo62=null;closeNetwork57();if(keepAddons53!==true)closeAddonRuntime53();cancelScene28();if(typeof preview12!=='undefined')preview12.stop();running=false;cancelAnimationFrame(raf);rt?.dispose(err=>log((err.file||'')+' '+err.message,true));rt=null;if(document.pointerLockElement===scene)document.exitPointerLock();engine?.resetInput();engine?.disableStick();engine?.api.гуи_отмени_перетаскивание();engine?.stopAudio();stopGameClock63();engine?.api.замеры_gpu(false);engine?.stopTransientUI33();releaseGame103(hadRuntime);$('overlay').textContent='Нажмите «Запуск», затем кликните по сцене';status('Остановлено');$('stop').disabled=true}function err(e){stop();status('Ошибка');log('Ошибка в '+(e.file||activeScript||filename)+': '+e.message,true);let m=e.message.match(/^Строка (\d+):/);if(m&&!activeScript&&!code.value.includes('подключи ')){let n=+m[1],a=code.value.split('\n').slice(0,n-1).join('\n').length+(n>1?1:0);code.focus();code.setSelectionRange(a,a+(code.value.split('\n')[n-1]||'').length)}}
 function addonFrameBootstrap53(){
  let initialized=false;
  addEventListener('message',event=>{
@@ -926,7 +943,7 @@ var launchScene28=null;
 function previewScene28(id){
  launchScene28=findScene28(id);try{run()}finally{launchScene28=null}
 }
-function run(){if(!addonRun53.prepared&&addonRuntimeRows53().length)return runWithAddons53();const keep=addonRun53.prepared;addonRun53.prepared=false;stop(keep);profiler20.reset();logbox.textContent='';try{if(!engine)throw Error('3D-движок недоступен'+(engineInitError?': '+engineInitError:''));let source;
+function run(){if(!addonRun53.prepared&&addonRuntimeRows53().length)return runWithAddons53();const keep=addonRun53.prepared;addonRun53.prepared=false;stop(keep);stoppedObjects103=null;profiler20.reset();logbox.textContent='';try{if(!engine)throw Error('3D-движок недоступен'+(engineInitError?': '+engineInitError:''));let source;
  if(launchScene28){
   syncScript();const prepared=sceneSource28(launchScene28.script);projectLineMap09=prepared.map;source=prepared.text;activeScene28=launchScene28.id;
  }else source=typeof projectSource==='function'?projectSource():code.value;

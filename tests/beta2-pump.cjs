@@ -23,7 +23,7 @@ const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require(
   await play(p);const file=path.join(dir,'pump.html');await fs.writeFile(file,await p.evaluate(()=>gameHTML()));
   const game=await browser.newPage();await game.goto(pathToFileURL(file).href);await game.locator('#gameStart').click();await play(game);await game.close();
   await p.getByRole('button',{name:'Пуск',exact:true}).click();await p.waitForFunction(()=>engine.api.объект('вентиль').поворот===90);
-  assert.deepEqual(await p.evaluate(()=>{const t=rt.globals.задание;stop();return [t.состояние,engine.api.объект('вентиль').поворот,rt===null]}),['отменена',0,true]);
+  assert.deepEqual(await p.evaluate(()=>{const t=rt.globals.задание,handle=engine.api.объект('вентиль');stop();return [t.состояние,handle.поворот,rt===null&&engine.count===0]}),['отменена',0,true]);
   console.log('Pump station PASS: a 3D valve closes on success, an operator cancellation, a pressure fault and Studio Stop. Standalone HTML reports the cause and starts a fresh cycle.');
  }finally{await app?.close();await browser.close();await fs.rm(dir,{recursive:true,force:true,maxRetries:3,retryDelay:100})}
 })().catch(e=>{console.error(e);process.exitCode=1});

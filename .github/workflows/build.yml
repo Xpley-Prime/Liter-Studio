@@ -68,6 +68,8 @@ jobs:
       - run: node tests/beta2-runtime-safety-game.cjs
       - run: node --test tests/beta2-game-budget.cjs
       - run: node tests/beta2-game-budget-ui.cjs
+      - run: node tests/beta2-session-release.cjs
+      - run: node tests/beta2-chunk-release.cjs
       - run: node tests/beta2-startup-budget.cjs
       - run: node tests/beta2-workspaces.cjs
       - run: node tests/beta2-frustum-render.cjs

@@ -1,0 +1,19 @@
+{
+  "build": "1.0.0-beta.2.dev.103",
+  "parent": "77774f81398f731a5c3662120abdb5d74bed554c",
+  "indexLFsha256": "97934841bd006ce2c8073dd7ae1d5d1b22e5e5568c575da2d89593d844210957",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-session-release.cjs": "20 Play/Stop cycles in Studio with STATION_GUIDE, physics, HUD, NPC, timer, task and audio. Zero active counters after each Stop. Read-only inspection snapshot.",
+    "beta2-chunk-release.cjs": "Warmup 10 + 100 cycles, two chunks alternating, double load, NPC removal, ray, camera and meshes. Optional --long for 100 + 2500.",
+    "beta2-pump.cjs, beta2-radio-room.cjs": "Retained references before Stop; pump cancellation position and released modal plus removal from live scene verified.",
+    "browser09.cjs, beta2-profiler-browser.cjs, beta2-game-budget-ui.cjs": "Legacy scenes and export, profiler, local fault reporting, project round-trip and recovery.",
+    "core": "30 tests, 581 commands, 75 examples, check:studio, API probe."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

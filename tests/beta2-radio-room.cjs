@@ -50,7 +50,8 @@ const {pathToFileURL}=require('node:url'),{chromium,_electron:electron}=require(
    const lower=document.querySelector('[data-widget="панель"]');
    const blocked=lower.inert;
    a.гуи_удали('дочернее');engine.render();const resumed=!lower.inert&&engine.modalOpen;
-   stop();return [blocked,resumed,engine.modalOpen,document.querySelector('[data-widget="рация"]').inert];
+   const radio=document.querySelector('[data-widget="рация"]');
+   stop();return [blocked,resumed,engine.modalOpen,radio.inert||radio.isConnected];
   });assert.deepEqual(stack,[true,true,false,false]);
   await p.evaluate(()=>{load('меню(да)','визуальный.ter');$('guiEditor').click()});
   await p.locator('#guiType').selectOption('контейнер');await p.locator('#guiAdd').click();
