@@ -504,7 +504,13 @@ if(typeof module!=='undefined')module.exports=Liter;
 <h3>Ошибки скриптов</h3>
 <p>До пяти последних записей на этом устройстве. Имена файлов и функций включены. Тексты сообщений и значения аргументов не сохраняются. Частые повторы пропускаются.</p>
 <pre id="faultText101" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto"></pre>
-<div class="row"><button id="faultClear101">Очистить</button><button id="faultClose101">Закрыть</button></div>
+<section id="processReports107" hidden>
+<h3>Завершения процессов Studio</h3>
+<p>Последние пять нештатных завершений окна редактора и вспомогательных процессов на этом компьютере.</p>
+<pre id="processText107" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24vh;overflow:auto"></pre>
+<button id="processClear107">Очистить завершения процессов</button>
+</section>
+<div class="row"><button id="faultClear101">Очистить ошибки скриптов</button><button id="faultClose101">Закрыть</button></div>
 </dialog><dialog id="budgetDialog101" class="dialog" style="width:min(490px,94vw);max-height:85vh;overflow:auto">
 <h3>Бюджет Литера</h3>
 <p>Лимиты операций для игры в Studio и при экспорте. Большой бюджет может замедлить кадр.</p>

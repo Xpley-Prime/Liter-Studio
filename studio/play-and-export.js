@@ -207,9 +207,10 @@ function capabilitiesDocs67(){return [
  ].map(([n,s,d])=>({n,s,d,domain:'capability'}))}
 // An allowlist keeps command arguments, code, error text and data out of disk reports.
 const operations101=[],faultKey101='liter:studio:script-faults:101';
-let faults101=[],lastFault101=-Infinity,lastType101='';
+let faults101=[];
+const recentFaults107=new Map();
 function withOperations101(api){
- operations101.length=0;lastFault101=-Infinity;
+ operations101.length=0;recentFaults107.clear();
  if(document.body.classList.contains('game-only'))return api;
  for(const name of ['обнови_чанки','обнови_чанк','загрузи_чанк','выгрузи_чанк','снимок_чанка','модель','медиаресурс','звук','удали_звук','удали_объект','загрузи_сцену']){
   const fn=api[name];if(typeof fn!=='function')continue;
@@ -238,9 +239,12 @@ function saveFault101(e,scope){
   const {file,n}=errorLine09(e),raw=String(e.message),now=performance.now();
   const kind=/Лимит действий/.test(raw)?'budget':/глубина событий/.test(raw)?'event-depth':
    /рекурс|глубин.*вызов/i.test(raw)?'recursion':/удалён|устаревш|недействительн/i.test(raw)?'invalid-reference':'script';
-  const type=kind+'|'+scope;
-  if(now-lastFault101<250||type===lastType101&&now-lastFault101<2000)return;
-  lastFault101=now;lastType101=type;
+  // A failure in a sibling task must not hide another failing line in the same frame.
+  const key=JSON.stringify([kind,scope,file,n]);
+  if(now-(recentFaults107.get(key)??-Infinity)<2000)return;
+  for(const [k,at] of recentFaults107)if(now-at>=2000)recentFaults107.delete(k);
+  if(recentFaults107.size>=5)return;
+  recentFaults107.set(key,now);
   const id=s=>String(s||'').replace(/[^\p{L}\d_. -]/gu,'_').slice(0,72);
   const stack=Array.isArray(e.literStack)?e.literStack.slice(-16).map(f=>({name:id(f.name),line:Number(f.line)||0})):[];
   const entry={version:ENGINE_VERSION53,at:new Date().toISOString(),kind,scope,
@@ -259,6 +263,22 @@ function openFaults101(){
   catch{output.textContent='Браузер заблокировал очистку локальных данных.'}
  };
  $('faultClose101').onclick=()=>$('faultDialog101').close();
+ const host=window.literDesktop;
+ if(host?.processReports){
+  const block=$('processReports107'),text=$('processText107'),clear=$('processClear107');
+  block.hidden=false;
+  async function update(remove){
+   clear.disabled=true;text.textContent='Чтение журнала…';
+   try{
+    if(remove&&!await host.clearProcessReports())throw Error();
+    const {rows,failed}=await host.processReports();
+    text.textContent=(failed?'Ошибка файла журнала. Данные могут быть неполными.\n':'')+
+     (rows.length?JSON.stringify(rows,null,2):'Записей нет.');
+   }catch{text.textContent='Не удалось обновить журнал процессов.'}
+   finally{clear.disabled=false}
+  }
+  clear.onclick=()=>update(true);update(false);
+ }
  $('faultDialog101').showModal();
 }
 
@@ -938,7 +958,7 @@ function addonExportLock53(lock,target){
 }
 
 
-function startRuntime28(ast){rt=Liter.runtime(withOperations101(runtimeBuiltins53()),{gameTasks:true,gameBudget:projectExtra10.gameBudget101,sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:e=>reportScript09(e),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
+function startRuntime28(ast){rt=Liter.runtime(withOperations101(runtimeBuiltins53()),{gameTasks:true,gameBudget:projectExtra10.gameBudget101,sliceStartup:true,validateMember:engine.validateMember,onEvent:addonEventDispatch55,modules:new Map(scripts),filename:filename,onError:(e,scope)=>reportScript09(e,scope),onWarn:s=>log('Предупреждение: '+s),debug:debugEnabled09&&!document.body.classList.contains('game-only')?debugBreakpoint39:null});rt.start(ast);}
 var launchScene28=null;
 function previewScene28(id){
  launchScene28=findScene28(id);try{run()}finally{launchScene28=null}

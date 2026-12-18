@@ -22,6 +22,8 @@ app.whenReady().then(async()=>{
  const template=app.isPackaged?path.join(process.resourcesPath,'android-template'):path.join(__dirname,'..','android-template');
  manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
  win=new BrowserWindow({width:1550,height:940,minWidth:640,minHeight:400,title:'Liter Studio '+app.getVersion(),backgroundColor:'#141917',icon:path.join(__dirname,'..','build','icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
+ const exits=require('./process-reports.cjs').installReports(app,win.webContents);
+ handle('processReports',exits.get);handle('clearProcessReports',exits.clear);
  win.webContents.on('will-prevent-unload',event=>{
   const answer=dialog.showMessageBoxSync(win,{
    type:'warning',title:'Liter Studio',message:'В проекте есть несохранённые изменения.',

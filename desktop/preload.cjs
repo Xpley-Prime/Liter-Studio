@@ -1,5 +1,7 @@
 const {contextBridge,ipcRenderer}=require('electron');
 contextBridge.exposeInMainWorld('literDesktop',{
+ processReports:()=>ipcRenderer.invoke('liter:processReports'),
+ clearProcessReports:()=>ipcRenderer.invoke('liter:clearProcessReports'),
  openNetworkTest:request=>ipcRenderer.invoke('liter:openNetworkTest',request),
  closeNetworkTests:()=>ipcRenderer.invoke('liter:closeNetworkTests'),
  networkStart:request=>ipcRenderer.invoke('liter:networkStart',request),

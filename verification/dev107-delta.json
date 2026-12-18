@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.107",
+  "parent": "a9f11c3968966b12e8e78ad40136cfe68d345bdc",
+  "indexLFsha256": "1c826cedd580c1d74051d7918b8374ddd5c70035d09b875c59366a762ab2ce26",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-concurrent-errors.cjs": "Before: only line 10 reported. Now lines 10 (deleted object), 14 (event), 5 (unobserved task). Stop and replay, deduplication and payload privacy.",
+    "beta2-process-reports.cjs": "Electron, hidden isolated about:blank renderer termination, relaunch Studio and clear through UI. Mock child exit rotation, clean-exit exclusion, malformed file.",
+    "beta2-game-budget-ui.cjs, beta2-session-release.cjs, beta2-chunk-plan.cjs": "v3, Studio and HTML budget, 20 Play/Stop cycles, streaming and cancellation.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
