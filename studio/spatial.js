@@ -140,6 +140,36 @@ class LiterGrid22{
  clear(){this.cells.clear();this.records.clear();this.dirty.clear();this.overflow.clear();this.serial=0;this.lastCandidates=0}
  configure(size){if(!Number.isFinite(size)||size<.25||size>64)throw Error('Размер ячейки индекса: 0.25–64');if(size===this.size)return;this.size=size;this.cells.clear();this.overflow.clear();for(let [o,r] of this.records){r.keys=[];this.dirty.add(o)}}
  flush(){for(let o of this.dirty){let r=this.records.get(o);if(!r)continue;this.detach(o,r);let radius=Math.hypot(o.ширина,o.высота,o.глубина)/2,x=o.х,z=o.з;if(o.тип==='модель'||o.тип==='местность'||![radius,x,z].every(Number.isFinite)||radius<0){this.overflow.add(o);continue}let loX=Math.floor((x-radius)/this.size),hiX=Math.floor((x+radius)/this.size),loZ=Math.floor((z-radius)/this.size),hiZ=Math.floor((z+radius)/this.size);if(![loX,hiX,loZ,hiZ].every(Number.isSafeInteger)||(hiX-loX+1)*(hiZ-loZ+1)>256){this.overflow.add(o);continue}for(let a=loX;a<=hiX;a++)for(let b=loZ;b<=hiZ;b++){let key=a+','+b,cell=this.cells.get(key);if(!cell){cell=new Set();this.cells.set(key,cell)}cell.add(o);r.keys.push(key)}}this.dirty.clear()}
+ // Visit only the Z interval crossed in each X column, preserving ties on
+ // cell boundaries and stable scene order. Oversized records stay eligible.
+ segment(x0,z0,x1,z1,radius=0){
+  const size=this.size;
+  if(x0>x1){[x0,x1]=[x1,x0];[z0,z1]=[z1,z0]}
+  const dx=x1-x0,dz=z1-z0;
+  const pad=radius+1e-7+8*Number.EPSILON*Math.max(Math.abs(x0),Math.abs(x1),Math.abs(z0),Math.abs(z1));
+  const lo=Math.floor((x0-pad)/size),hi=Math.floor((x1+pad)/size);
+  if(![lo,hi].every(Number.isSafeInteger)||hi-lo>=4096||hi-lo<=1||Math.abs(dz)<size)
+   return this.query(x0-pad,Math.min(z0,z1)-pad,x1+pad,Math.max(z0,z1)+pad);
+  this.flush();
+  const found=new Set(this.overflow);
+  let cells=0;
+  for(let ix=lo;ix<=hi;ix++){
+   const ta=dx?Math.max(0,(ix*size-pad-x0)/dx):0;
+   const tb=dx?Math.min(1,((ix+1)*size+pad-x0)/dx):1;
+   const za=z0+dz*ta,zb=z0+dz*tb;
+   const a=Math.floor((Math.min(za,zb)-pad)/size),b=Math.floor((Math.max(za,zb)+pad)/size);
+   cells+=b-a+1;
+   if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||cells>4096){
+    this.lastCandidates=this.records.size;return [...this.records.keys()];
+   }
+   for(let iz=a;iz<=b;iz++){
+    const cell=this.cells.get(ix+','+iz);
+    if(cell)for(const obj of cell)found.add(obj);
+   }
+  }
+  this.lastCandidates=found.size;
+  return [...found].sort((a,b)=>this.records.get(a).serial-this.records.get(b).serial);
+ }
  query(x0,z0,x1,z1){this.flush();if(x0>x1)[x0,x1]=[x1,x0];if(z0>z1)[z0,z1]=[z1,z0];let loX=Math.floor(x0/this.size),hiX=Math.floor(x1/this.size),loZ=Math.floor(z0/this.size),hiZ=Math.floor(z1/this.size);if(![loX,hiX,loZ,hiZ].every(Number.isSafeInteger)||(hiX-loX+1)*(hiZ-loZ+1)>4096){this.lastCandidates=this.records.size;return [...this.records.keys()]}let found=new Set(this.overflow);for(let a=loX;a<=hiX;a++)for(let b=loZ;b<=hiZ;b++)for(let o of this.cells.get(a+','+b)||[])found.add(o);this.lastCandidates=found.size;return [...found].sort((a,b)=>this.records.get(a).serial-this.records.get(b).serial)}
 }
 

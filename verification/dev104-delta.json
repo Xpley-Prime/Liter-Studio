@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.104",
+  "parent": "fa74c68beb316de2708c085aa9cc8bb888d18e0b",
+  "indexLFsha256": "fc729c573bdf00e00c1ff891137db726529c0ea5c543082accd27fc891049e9c",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-indexed-paths.cjs": "600 paths x 350 records, 128 indexed vs full traversal comparisons for ray and camera, layer lists, collision mask, sphere overlap and nearest objects.",
+    "beta2-ray-benchmark.cjs": "Windows Chrome CPU wall clock, same analytical results before and after moves and deletions. Three p95 runs each, see verification/ray-query104.json.",
+    "regression": "Camera clearance, spatial, footprint, contact, API, 30 unit tests and generated Studio."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
