@@ -70,6 +70,7 @@ jobs:
       - run: node tests/beta2-game-budget-ui.cjs
       - run: node tests/beta2-session-release.cjs
       - run: node tests/beta2-chunk-release.cjs
+      - run: node tests/beta2-chunk-plan.cjs
       - run: node tests/beta2-startup-budget.cjs
       - run: node tests/beta2-workspaces.cjs
       - run: node tests/beta2-frustum-render.cjs

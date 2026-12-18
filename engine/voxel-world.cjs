@@ -28,7 +28,7 @@ class World{
  solid(id){return this.palette.get(id)?.твёрдый===true}
  addChunk(l){if(this.chunks.size>=this.maxChunks)fail('лимит чанков');let c={coord:l.c.slice(),data:new Uint16Array(this.n**3),count:0,revision:0};this.chunks.set(l.key,c);let k=key2(l.c[0],l.c[2]),ys=this.columns.get(k);if(!ys)this.columns.set(k,ys=new Set());ys.add(l.c[1]);return c}
  dropChunk(k,c){this.chunks.delete(k);let column=key2(c.coord[0],c.coord[2]),ys=this.columns.get(column);ys?.delete(c.coord[1]);if(!ys?.size)this.columns.delete(column)}
- touch(l){this.dirty.add(l.key);for(let d=0;d<3;d++){if(l.l[d]===0){let r=l.c.slice();r[d]--;let key=key3(...r);if(this.chunks.has(key))this.dirty.add(key)}if(l.l[d]===this.n-1){let r=l.c.slice();r[d]++;let key=key3(...r);if(this.chunks.has(key))this.dirty.add(key)}}}
+ touch(l){this.stream?.invalidate(l.key);this.dirty.add(l.key);for(let d=0;d<3;d++){if(l.l[d]===0){let r=l.c.slice();r[d]--;let key=key3(...r);if(this.chunks.has(key))this.dirty.add(key)}if(l.l[d]===this.n-1){let r=l.c.slice();r[d]++;let key=key3(...r);if(this.chunks.has(key))this.dirty.add(key)}}}
  record(x,y,z,id){if(this.changeOverflow)return;let key=key3(x,y,z);if(!this.changes.has(key)&&this.changes.size>=MAX_BATCH){this.changes.clear();this.changeOverflow=true;return}this.changes.set(key,[x,y,z,id])}
  set(x,y,z,id){coords(x,y,z);this.validId(id);return this.setRaw(x,y,z,id)}
  setRaw(x,y,z,id){
@@ -72,16 +72,21 @@ class World{
  clearChanges(){this.changes.clear();this.changeOverflow=false;return true}
  validChunk(coord){if(!Array.isArray(coord)||coord.length!==3||!coord.every(k=>Number.isInteger(k)&&k*this.n>=-COORD&&(k+1)*this.n<=COORD))fail('неверные координаты чанка');return coord}
  chunkSnapshot(cx,cy,cz){let coord=this.validChunk([cx,cy,cz]),c=this.chunks.get(key3(...coord));if(!c)return null;let runs=[],last=c.data[0],count=1;for(let i=1;i<c.data.length;i++){let id=c.data[i];if(id===last)count++;else{runs.push(count,last);count=1;last=id}}runs.push(count,last);return {coord:c.coord.slice(),runs}}
- touchChunk(coord){let key=key3(...coord);this.dirty.add(key);for(let d=0;d<3;d++)for(let sign of [-1,1]){let c=coord.slice();c[d]+=sign;let k=key3(...c);if(this.chunks.has(k))this.dirty.add(k)}}
- applyChunk(row){
+ touchChunk(coord){let key=key3(...coord);this.stream?.invalidate(key);this.dirty.add(key);for(let d=0;d<3;d++)for(let sign of [-1,1]){let c=coord.slice();c[d]+=sign;let k=key3(...c);if(this.chunks.has(k))this.dirty.add(k)}}
+ applyChunk(row){return this.installChunk(this.decodeChunk(row))}
+ decodeChunk(row){
   if(!plain(row)||Object.keys(row).some(k=>!['coord','runs'].includes(k))||!Array.isArray(row.coord)||!Array.isArray(row.runs)||row.runs.length<2||row.runs.length%2||row.runs.length>2*this.n**3)fail('неверный чанк');
   let coord=this.validChunk(row.coord.slice()),key=key3(...coord),data=new Uint16Array(this.n**3),index=0,count=0;
   for(let i=0;i<row.runs.length;i+=2){let n=row.runs[i],id=this.validId(row.runs[i+1]);if(!Number.isInteger(n)||n<1||index+n>data.length)fail('неверный RLE');data.fill(id,index,index+n);index+=n;if(id)count+=n}
-  if(index!==data.length)fail('неполный RLE');let old=this.chunks.get(key);if(count&&!old&&this.chunks.size>=this.maxChunks)fail('лимит чанков');
-  if(!count){if(old){this.cells-=old.count;this.dropChunk(key,old);this.touchChunk(coord);this.revision++}return false}
+  if(index!==data.length)fail('неполный RLE');
+  return {coord,key,data,count}
+ }
+ installChunk({coord,key,data,count}){
+  let old=this.chunks.get(key);if(count&&!old&&this.chunks.size>=this.maxChunks)fail('лимит чанков');
+  this.stream?.invalidate(key);if(!count){if(old){this.cells-=old.count;this.dropChunk(key,old);this.touchChunk(coord);this.revision++}return false}
   if(!old)old=this.addChunk({key,c:coord});this.cells+=count-old.count;old.data=data;old.count=count;old.revision++;this.revision++;this.touchChunk(coord);return true
  }
- unload(cx,cy,cz){let row=this.chunkSnapshot(cx,cy,cz);if(!row)return null;let key=key3(...row.coord),c=this.chunks.get(key);this.cells-=c.count;this.dropChunk(key,c);this.revision++;this.touchChunk(row.coord);return row}
+ unload(cx,cy,cz){let row=this.chunkSnapshot(cx,cy,cz);if(!row){this.stream?.invalidate(key3(cx,cy,cz));return null}let key=key3(...row.coord),c=this.chunks.get(key);this.cells-=c.count;this.dropChunk(key,c);this.revision++;this.touchChunk(row.coord);return row}
  snapshot(){
   const chunks=[];for(let c of this.chunks.values())chunks.push(this.chunkSnapshot(...c.coord))
   chunks.sort((a,b)=>a.coord[0]-b.coord[0]||a.coord[1]-b.coord[1]||a.coord[2]-b.coord[2]);return {version:1,chunkSize:this.n,blockSize:this.blockSize,origin:this.origin.slice(),maxChunks:this.maxChunks,palette:[...this.palette.values()].map(v=>({...v})).sort((a,b)=>a.id-b.id),chunks}
@@ -117,4 +122,100 @@ class World{
  }
  stats(){return {cells:this.cells,chunks:this.chunks.size,pending:this.dirty.size,revision:this.revision,maxChunks:this.maxChunks,chunkSize:this.n}}
 }
-module.exports={World,MAX_CHUNKS,MAX_BATCH,MAX_TRIANGLES};
+// A world owns at most eight outstanding tickets. Delayed results are
+// identified by number rather than coordinates (leave, return, late reply).
+let serial106=0;
+class ChunkStream {
+ constructor(world){
+  this.world=world;this.targets=new Map();this.pending=new Map();this.empty=new Set();
+  this.cancelled=0;this.applied=0;this.error='';this.budget=1;
+ }
+ plan(list,budget=1){
+  if(!Array.isArray(list)||list.length>this.world.maxChunks||!Number.isInteger(budget)||budget<1||budget>2)
+   fail('список координат в пределах ёмкости мира и порция 1 или 2');
+  const next=new Map();
+  for(const row of list){
+   const coord=this.world.validChunk(row).slice(),key=key3(...coord);
+   if(next.has(key))fail('повтор координат в плане');
+   next.set(key,coord);
+  }
+  for(const key of this.pending.keys())if(!next.has(key))this.invalidate(key);
+  for(const key of this.empty)if(!next.has(key))this.empty.delete(key);
+  this.targets=next;this.budget=budget;this.error='';
+  return next.size;
+ }
+ invalidate(key){
+  if(this.pending.delete(key))this.cancelled++;
+  this.empty.delete(key);
+ }
+ distance(coord,eye){
+  const w=this.world,s=w.n*w.blockSize;
+  let d=0;
+  for(let i=0;i<3;i++){
+   const x=(eye[i]-w.origin[i])/s-coord[i];
+   d+=Math.max(0,-x,x-1)**2;
+  }
+  return d;
+ }
+ next(eye){
+  let key=null,dist=Infinity;
+  for(const [k,c] of this.targets){
+   if(this.world.chunks.has(k)||this.pending.has(k)||this.empty.has(k))continue;
+   const d=this.distance(c,eye);
+   if(d<dist){dist=d;key=k}
+  }
+  if(key===null)return null;
+  if(this.pending.size>=8){
+   let far=null;
+   for(const [k,t] of this.pending){
+    if(t.data)continue;
+    const d=this.distance(this.targets.get(k),eye);
+    if(d>dist){far=k;dist=d}
+   }
+   if(far===null)return null;
+   this.invalidate(far);
+  }
+  const id=++serial106;
+  this.pending.set(key,{id,data:null});
+  return {номер:id,координаты:this.targets.get(key).slice(),размер:this.world.n};
+ }
+ submit(id,runs){
+  for(const [k,t] of this.pending){
+   if(t.id!==id||t.data&&runs!==null)continue;
+   if(runs===null){this.invalidate(k);return true}
+   t.data=this.world.decodeChunk({coord:this.targets.get(k),runs});
+   return true;
+  }
+  return false;
+ }
+ step(eye,budget){
+  const ready=[...this.pending].filter(([,t])=>t.data);
+  ready.sort((a,b)=>this.distance(a[1].data.coord,eye)-this.distance(b[1].data.coord,eye));
+  for(const [k,t] of ready.slice(0,Math.min(this.budget,budget))){
+   if(t.data.count&&this.world.chunks.size>=this.world.maxChunks){
+    this.error='Освободите ненужные чанки для продолжения потока';break;
+   }
+   this.pending.delete(k);
+   if(t.data.count)this.world.installChunk(t.data);
+   else this.empty.add(k);
+   this.error='';this.applied++;
+  }
+ }
+ protects(coord,body){
+  if(!body)return false;
+  const w=this.world,s=w.n*w.blockSize;
+  return coord.every((x,i)=>{
+   const a=w.origin[i]+s*x;
+   return body[i]<=a+s+1e-6&&body[i+3]>=a-1e-6;
+  });
+ }
+ stats(body){
+  let waiting=0,ready=0;
+  for(const t of this.pending.values())if(t.data)ready++;
+  for(const k of this.targets.keys())if(!this.pending.has(k)&&!this.world.chunks.has(k)&&!this.empty.has(k))waiting++;
+  const release=[];
+  for(const [k,c] of this.world.chunks)if(!this.targets.has(k)&&!this.protects(c.coord,body))release.push(c.coord.slice());
+  return {ожидают:waiting,выданы:this.pending.size-ready,готовы:ready,применено:this.applied,отменено:this.cancelled,выгружаемые:release,ошибка:this.error};
+ }
+}
+module.exports={World,ChunkStream,MAX_CHUNKS,MAX_BATCH,MAX_TRIANGLES};

@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.106",
+  "parent": "c691727e83142758b3f410d1bff3c941e22f7272",
+  "indexLFsha256": "363d4bb0ab4c6c02cd59be96982e7f5a4f4458bc254e2d22a8094f12d3d2024c",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-chunk-plan.cjs": "100 request reversals, nearest priority, delayed results, RLE validation, manual edits, empty chunk response, capacity retry, player protection and E shift in Studio + HTML.",
+    "beta2-voxel-game.cjs, beta2-chunk-release.cjs, beta2-session-release.cjs": "Controls and load, mesh disposal, 20 Play/Stop cycles.",
+    "beta2-indexed-paths.cjs, beta2-camera-clearance.cjs": "Index versus complete scans, camera clearance and representative ceiling pixels.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

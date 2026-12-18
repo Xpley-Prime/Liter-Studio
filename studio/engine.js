@@ -2452,7 +2452,9 @@ function voxelFlush68(r,limit=4,explicit=true){
 function updateVoxel68(){
  let worlds=[...voxelWorlds68.values()];if(!worlds.length)return;let budget=4;
  for(let i=0;i<worlds.length&&budget;i++){
-  let r=worlds[(voxelCursor68+i)%worlds.length];if(!r.world.dirty.size||r.failedRevision===r.world.revision&&r.failedCapacity===sceneCapacity21)continue;
+  let r=worlds[(voxelCursor68+i)%worlds.length];
+  if(!r.world.dirty.size&&r.world.stream)r.world.stream.step([cam.х,cam.у,cam.з],budget);
+  if(!r.world.dirty.size||r.failedRevision===r.world.revision&&r.failedCapacity===sceneCapacity21)continue;
   budget-=voxelFlush68(r,Math.min(2,budget),false)
  }
  voxelCursor68=(voxelCursor68+1)%worlds.length
@@ -2474,7 +2476,27 @@ add('изменения_блоков','изменения_блоков(мир, �
 add('очисти_изменения_блоков','очисти_изменения_блоков(мир)','Очистить журнал изменений после полного снимка.',n=>voxelRecord68(n).world.clearChanges());
 add('снимок_чанка','снимок_чанка(мир, cx,cy,cz)','RLE одного чанка или пусто.',(n,x,y,z)=>voxelRecord68(n).world.chunkSnapshot(x,y,z));
 add('загрузи_чанк','загрузи_чанк(мир, снимок_чанка)','Проверить RLE, заменить данные одного чанка и соседние границы.',(n,row)=>voxelRecord68(n).world.applyChunk(row));
-add('выгрузи_чанк','выгрузи_чанк(мир, cx,cy,cz)','Удалить данные чанка, вернуть его snapshot для стриминга; сетка и границы обновляются.',(n,x,y,z)=>voxelRecord68(n).world.unload(x,y,z));
+function playerBounds106(){
+ if(!player)return null;
+ return [cam.х-player.r,cam.у-player.h,cam.з-player.r,cam.х+player.r,cam.у,cam.з+player.r];
+}
+function stream106(n){
+ const stream=voxelRecord68(n).world.stream;
+ if(!stream)throw Error('Сначала план_чанков()');
+ return stream;
+}
+add('план_чанков','план_чанков(мир, координаты, порция=1)','Заменить список нужных чанков. Координаты — массив троек индексов. Порция 1 или 2. Снятые заявки отменяются, данные сохраняются.',(n,list,budget=1)=>{
+ const w=voxelRecord68(n).world,s=w.stream||new LiterVoxel.ChunkStream(w);
+ const count=s.plan(list,budget);w.stream=s;return count;
+});
+add('заявка_чанка','заявка_чанка(мир)','Ближайшая к игроку или камере заявка с номером, координатами и размером, либо пусто.',n=>stream106(n).next([cam.х,cam.у,cam.з]));
+add('ответ_чанка','ответ_чанка(мир, номер, серии)','Принять RLE для следующего обновления мира. Пусто отменяет заявку. Устаревший ответ возвращает нет.',(n,id,runs)=>stream106(n).submit(id,runs));
+add('поток_чанков','поток_чанков(мир)','Счётчики запросов, ошибка и список доступных для выгрузки чанков за пределами плана.',n=>stream106(n).stats(playerBounds106()));
+add('выгрузи_чанк','выгрузи_чанк(мир, cx,cy,cz)','Вернуть снимок и удалить чанк. В мире с планом защищены чанки под игроком и на его позиции.',(n,x,y,z)=>{
+ const w=voxelRecord68(n).world,coord=w.validChunk([x,y,z]);
+ if(w.stream?.protects(coord,playerBounds106()))throw Error('Нельзя выгрузить чанк игрока');
+ return w.unload(x,y,z);
+});
 add('луч_блоков','луч_блоков(мир, начало, направление, дальность=50)','DDA пересечение ячеек: {х,у,з,блок,нормаль,расстояние,точка} или пусто.',(n,o,d,max=50)=>voxelHit68(voxelRecord68(n).world.ray(point18(o),point18(d),max)));
 add('взгляд_блоков','взгляд_блоков(мир, дальность=12)','Луч из активной игровой камеры по данным блочного мира.',(n,max=12)=>{let c=cameraBy(activeCamera);return voxelHit68(voxelRecord68(n).world.ray([c.х,c.у,c.з],aim(c),max))});
 add('удали_блочный_мир','удали_блочный_мир(имя)','Освободить данные, сетки, объекты и буферы мира.',n=>deleteVoxelWorld68(voxelName68(n)));
