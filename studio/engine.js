@@ -939,7 +939,16 @@ function visible(o){if(options.projection45?.skip.has(o))return false;if(!o.ви
  return o.тип==='местность'||d+r>=p.near&&d-r<=p.far;
  }if(!cull)return true;let x=o.х-cam.х,y=o.у-cam.у,z=o.з-cam.з,r=Math.hypot(o.ширина,o.высота,o.глубина)/2;if(o.тип==='местность')r+=Math.max(...o.вершины.map(Math.abs));let d=Math.hypot(x,y,z);if(d-r>range)return false;if(d<=r)return true;const {sa,ca,sb,cb,half}=view92,dot=x*sa*cb+y*sb+z*ca*cb;return Math.acos(clamp(dot/d,-1,1))<=half+Math.asin(clamp(r/d,0,1))}
 add('качание','качание(амплитуда, частота)','Покачивание камеры при ходьбе; не влияет на физику.',(a=.045,f=10)=>{bob={a:clamp(num(a),0,1),f:clamp(num(f),0,40)}});add('тряска','тряска(сила, секунды)','Временная тряска камеры.',(a=.15,t=.5)=>shake={a:clamp(num(a),0,3),start:elapsed,t:clamp(num(t),.01,30)});
-function viewFX(draw){let y=cam.у,x=cam.х,p=cam.поворот;if(player&&player.ground&&!menu&&!modalInput33()&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].some(k=>keys.has(k)))cam.у+=Math.sin(elapsed*bob.f)*bob.a;if(shake){let s=1-(elapsed-shake.start)/shake.t;if(s>0){cam.х+=Math.sin(elapsed*97)*shake.a*s;cam.у+=Math.cos(elapsed*83)*shake.a*s;cam.поворот+=Math.sin(elapsed*67)*shake.a*5*s}else shake=null}try{draw()}finally{cam.х=x;cam.у=y;cam.поворот=p}}
+function viewFX(draw){let y=cam.у,x=cam.х,p=cam.поворот;if(player&&player.ground&&!menu&&!modalInput33()&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].some(k=>keys.has(k)))cam.у+=Math.sin(elapsed*bob.f)*bob.a;if(shake){let s=1-(elapsed-shake.start)/shake.t;if(s>0){cam.х+=Math.sin(elapsed*97)*shake.a*s;cam.у+=Math.cos(elapsed*83)*shake.a*s;cam.поворот+=Math.sin(elapsed*67)*shake.a*5*s}else shake=null}
+ const z=cam.з;
+ try{
+  if(player&&!player.disabled&&!cut&&!links.has(cam)){
+   const target=[cam.х,cam.у,z];
+   cam.х=x;cam.у=y;
+   [cam.х,cam.у,cam.з]=guardedEye102(target,eyeRadius102(),null);
+  }
+  draw();
+ }finally{cam.х=x;cam.у=y;cam.з=z;cam.поворот=p}}
 function widget(n,t,x,y,w,h,kind,c){n=String(n);let o={имя:n,тип:kind,текст:String(t),х:clamp(num(x),0,100),у:clamp(num(y),0,100),ширина:clamp(num(w),1,100),высота:clamp(num(h),1,100),цвет:String(c),видимый:true,значение:1,размер:18,родитель:'',единицы:'%',layout:'absolute',якорьХ:0,якорьУ:0,пивотХ:0,пивотУ:0,слой:0,прозрачность:1,прокрутка:false,обрезка:true,сквозной:false,отключен:false,ввод:false,перетаскивать:false,принимать:false,поглощать:true,ретро:true,фильтр:'nearest',промежуток:0,отступ:0,столбцы:2};color(c);widgets.set(n,o);uiDirty=true;return o}
 add('гуи_текст','гуи_текст(имя, текст, х, у, ширина, высота, цвет)','Текст в процентах экрана.',(n,t,x=3,y=5,w=40,h=10,c='#ffffff')=>widget(n,t,x,y,w,h,'текст',c));add('гуи_кнопка','гуи_кнопка(имя, текст, х, у, ширина, высота, цвет)','Кнопка; событие при "гуи:имя".',(n,t,x=30,y=40,w=40,h=12,c='#405348')=>widget(n,t,x,y,w,h,'кнопка',c));add('гуи_панель','гуи_панель(имя, х, у, ширина, высота, цвет)','Цветная панель.',(n,x=20,y=20,w=60,h=60,c='#22282c')=>widget(n,'',x,y,w,h,'панель',c));add('гуи_полоса','гуи_полоса(имя, х, у, ширина, высота, цвет)','Полоса заполнения, свойство значение от 0 до 1.',(n,x=3,y=3,w=30,h=4,c='#6ab46a')=>widget(n,'',x,y,w,h,'полоса',c));add('гуи_картинка','гуи_картинка(имя, файл, х, у, ширина, высота)','Картинка из ресурсов.',(n,f,x=10,y=10,w=30,h=30)=>{asset(f,'image');return widget(n,f,x,y,w,h,'картинка','#ffffff')});add('гуи','гуи(имя)','Получить виджет для изменения его свойств.',n=>{let o=widgets.get(String(n));if(!o)throw Error('Нет GUI: '+n);return o});add('гуи_удали','гуи_удали(имя)','Удалить виджет.',n=>{n=String(n);let remove=new Set([n]);for(let changed=true;changed;){changed=false;for(let [k,o] of widgets)if(remove.has(o.родитель)&&!remove.has(k)){remove.add(k);changed=true}}for(const [id,g] of guiGestures19)if(remove.has(g.name)||(id===guiDrag12?.id&&remove.has(guiDrag12.name)))cancelPointer91(id,'removed');for(const o of widgets.values())if(remove.has(o.вкладки)){delete o.вкладки;delete o.страница}for(let k of remove){disposeViewport12(k);widgets.delete(k);for(let event of guiEvents12.keys())if(event===k||event.startsWith(k+':'))guiEvents12.delete(event)}uiDirty=true});add('меню','меню(да/нет)','Освободить мышь и остановить управление игроком (не игровую логику).',v=>{menu=!!v;input65.reset();resetStick65();mouse.x=mouse.y=0;if(menu&&document.pointerLockElement===canvas)document.exitPointerLock();if(!menu&&!modalInput33())restorePointer12(canvas)});
 // Beta2 GUI hierarchy and pointer events. Widget state stays in the public model.
@@ -2602,7 +2611,7 @@ add('гуи_объем','гуи_объем(имя, x, y, z, ширина, выс
 add('гуи_угол','гуи_угол(имя, x, y, z)','Поворот экранного элемента в перспективе (градусы).',(n,x=0,y=0,z=0)=>{api.гуи(n).угол=[num(x),num(y),num(z)]});
 add('меч','меч(имя, урон, дальность, задержка)','Создать оружие ближнего боя без патронов.',(n,d=25,r=2,delay=.5)=>api.оружие(n,d,r,delay,0,0,0));
 add('взмах','взмах(оружие, цель, боец)','Удар мечом по цели; если цель не задана — луч из камеры. Учитывает задержку, дальность и стены.',(v,t=null,s='игрок')=>{let w=weapon(v);if(elapsed<w.готово)return false;w.готово=elapsed+w.задержка;t=t??api.луч(w.дальность);if(!t)return false;let target;try{target=entity(t)}catch(e){return false}if(!fighters.has(target))return false;return api.ближний_бой(s,t,w.урон,w.дальность)});
-function update(dt){physicsMs20=0;updateVoxel68();updatePlayer(dt);gameplayUpdate();updateThird09();updateCameraTransition47(dt);update09(dt);update092(dt);updateFinal09(dt);tickAnimators46(dt);for(let [o,m] of rigMeshes)if(objects.get(o.имя)!==o){freeMesh48(m);rigMeshes.delete(o);rigAnims.delete(o)}}
+function update(dt){physicsMs20=0;updateVoxel68();updatePlayer(dt);gameplayUpdate();updateThird09(dt);updateCameraTransition47(dt);update09(dt);update092(dt);updateFinal09(dt);tickAnimators46(dt);for(let [o,m] of rigMeshes)if(objects.get(o.имя)!==o){freeMesh48(m);rigMeshes.delete(o);rigAnims.delete(o)}}
 function render(){updateLinks();updateThird09();updateTargets41();renderPost09();let main=cam;if(activeCamera==='игрок')viewFX(renderBase);else{try{cam=cameraBy(activeCamera);renderBase();renderUI()}finally{cam=main}return}renderUI()}
 // 0.9: interaction, triggers, positional audio and readable retro text.
 const interactions09=new Map(),zones09=new Map(),audio09=new Set();let focused09=null,hold09=0,textFX09=.6;
@@ -3139,8 +3148,75 @@ let third09=null,voice09=null;function defaultDialog09(){return {bg:'#20272d',te
 function lightColor09(l){return l.цвет!==undefined?color(l.цвет).map(v=>v*clamp(num(l.сила),0,8)):l.c}
 add('прожектор','прожектор(имя, х, у, з, поворот, наклон, угол, цвет, сила, радиус)','Направленный источник с коническим затуханием; использует общий лимит ламп.',(n,x,y,z,yaw=0,pitch=0,a=35,c='белый',s=2,r=10)=>{let l=api.лампа(n,x,y,z,c,s,r);l.cone=[...aim({поворот:num(yaw),наклон:num(pitch)}),Math.cos(rad(clamp(num(a),1,170)/2))];return l});
 add('свет_сила','свет_сила(имя, сила)','Изменить силу лампы или прожектора.',(n,v)=>{let l=lights.get(String(n));if(!l)throw Error('Нет света');l.сила=clamp(num(v),0,8)});
-add('третье_лицо','третье_лицо(дальность, высота, объект)','Камера позади игрока с проверкой стены. Необязательный объект — модель персонажа. Дальность 0 возвращает FPS.',(d=3,h=.5,o=null)=>{if(!player)throw Error('Сначала игрок()');d=clamp(num(d),0,20);if(d===0){third09=null;activeCamera='игрок';cameras.delete('@third');return}if(o!==null){o=obj(o);o.твердый=false}let c=cameras.get('@third')||{имя:'@third',х:0,у:0,з:0,поворот:0,наклон:0,обзор:cam.обзор};cameras.set('@third',c);engineHandles70.add(c);third09={c,d,h:clamp(num(h),-2,5),o};activeCamera='@third';updateThird09();return c});
-function updateThird09(){if(!third09||!player)return;let {c,d,h,o}=third09,a=aim(cam),v=[-a[0]*d,-a[1]*d+h,-a[2]*d],len=Math.hypot(...v)||1,u=v.map(x=>x/len),origin=[cam.х,cam.у,cam.з],dist=len;for(let b of objects.values()){if(b===o||!b.твердый||b.тип==='местность')continue;let t=rayBox(origin,u,b,dist);if(t!==null)dist=Math.max(.15,t-.15)}[c.х,c.у,c.з]=origin.map((x,i)=>x+u[i]*dist);let target=origin.map((x,i)=>x+a[i]*3),delta=target.map((x,i)=>x-[c.х,c.у,c.з][i]);c.поворот=Math.atan2(delta[0],delta[2])*180/Math.PI;c.наклон=Math.atan2(delta[1],Math.hypot(delta[0],delta[2]))*180/Math.PI;c.обзор=cam.обзор;if(o&&aliveEntity(o)){o.х=cam.х;o.у=cam.у-player.h+o.высота/2;o.з=cam.з;o.поворот=cam.поворот}}
+add('третье_лицо','третье_лицо(дальность, высота, объект)','Камера позади игрока с проверкой стены. Необязательный объект — модель персонажа. Дальность 0 возвращает FPS.',(d=3,h=.5,o=null)=>{if(!player)throw Error('Сначала игрок()');d=clamp(num(d),0,20);if(d===0){third09=null;activeCamera='игрок';cameras.delete('@third');return}if(o!==null){o=obj(o);o.твердый=false}let c=cameras.get('@third')||{имя:'@third',х:0,у:0,з:0,поворот:0,наклон:0,обзор:cam.обзор};cameras.set('@third',c);engineHandles70.add(c);third09={c,d,distance:third09?.distance,h:clamp(num(h),-2,5),o};activeCamera='@third';updateThird09();return c});
+// The corner of the near rectangle is farther away than the centre.
+function eyeRadius102(){
+ const aspect=canvas.width/Math.max(1,canvas.height);
+ const h=Math.tan(rad(clamp(cam.обзор,30,120))/2);
+ return .06*Math.hypot(1,h,h*aspect)+.008;
+}
+function sweepEye102(from,to,r,ignore){
+ const delta=to.map((v,i)=>v-from[i]),len=Math.hypot(...delta);
+ const dir=delta.map(v=>v/(len||1));
+ let distance=len,blocker=null,push=null;
+ const x=Math.min(from[0],to[0])-r,z=Math.min(from[2],to[2])-r;
+ const X=Math.max(from[0],to[0])+r,Z=Math.max(from[2],to[2])+r;
+ for(const o of candidates22(x,z,X,Z)){
+  if(o===ignore||!o.твердый||!layerMatch09(cam,o)||o.тип==='местность')continue;
+  const shape=colliders09.get(o),surface=shape==='сетка';
+  const box=surface||o.тип==='модель'&&shape!=='сфера'?LiterSpatial18.obb(o,getMesh(o)):
+   {center:[o.х,o.у,o.з],axes:LiterSpatial18.basis(o),half:[o.ширина/2,o.высота/2,o.глубина/2]};
+  let hit=LiterSpatial18.cameraBox(from,dir,distance,r,box);
+  if(hit&&surface)hit=LiterSpatial18.cameraMesh(o,getMesh(o),from,dir,distance,r);
+  if(!hit)continue;
+  distance=hit.distance;blocker=o;push=hit.push;
+  if(!distance)break;
+ }
+ // Clip against occupied cells without materialising a collider per block.
+ for(const {world} of voxelWorlds68.values()){
+  const n=Math.max(1,Math.ceil(distance/r*2));
+  for(let i=0;i<=n;i++){
+   const t=i*distance/n;
+   if(!world.intersectsCylinder(from[0]+dir[0]*t,from[1]+dir[1]*t+r,from[2]+dir[2]*t,r,2*r))continue;
+   distance=Math.max(0,t-distance/n);blocker='ячейка';push=null;break;
+  }
+ }
+ const safe=blocker?Math.max(0,distance-.001):len;
+ return {length:len,dir,safe,blocker,push,point:from.map((q,i)=>q+dir[i]*safe)};
+}
+function guardedEye102(target,r,ignore){
+ // Start below the eyes so a ceiling is hit even if the eyes are flush
+ // with its underside. Resolve an initially embedded box by its nearest face.
+ let anchor=[cam.х,cam.у-Math.min(player.h*.45,r+.05),cam.з];
+ for(let i=0;i<5;i++){
+  const hit=sweepEye102(anchor,target,r,ignore);
+  if(!hit.push)return hit.point;
+  anchor=anchor.map((v,k)=>v+hit.push[k]);
+ }
+ return anchor;
+}
+add('проверка_камеры','проверка_камеры(опора, цель, радиус?, исключить?)','Проверить путь камеры между двумя векторами. Радиус не меньше размера ближней плоскости. Учитывает слои игрока, твёрдые объекты и блоки.',(from,to,r=0,ignore=null)=>{
+ from=point18(from);to=point18(to);r=num(r);
+ if(r<0||r>5||Math.hypot(...to.map((v,i)=>v-from[i]))>100)throw Error('Радиус камеры от 0 до 5, длина пути до 100');
+ r=Math.max(eyeRadius102(),r);
+ const h=sweepEye102(from,to,r,ignore===null?null:obj(ignore));
+ return {позиция:vector18(h.point),радиус:r,расстояние:h.safe,преграда:!!h.blocker,имя:h.blocker?.имя|| (h.blocker?'ячейка':'')};
+});
+function updateThird09(dt=0){
+ if(!third09||!player)return;
+ const {c,d,h,o}=third09,a=aim(cam),r=Math.max(.15,eyeRadius102());
+ const origin=guardedEye102([cam.х,cam.у,cam.з],r,o);
+ const desired=[origin[0]-a[0]*d,origin[1]-a[1]*d+h,origin[2]-a[2]*d];
+ const hit=sweepEye102(origin,desired,r,o);
+ const last=third09.distance??hit.safe;
+ // Pull in instantly, recover smoothly along the newly checked direction.
+ const distance=third09.distance=Math.min(hit.safe,last+(hit.safe-last)*(1-Math.exp(-9*dt)));
+ [c.х,c.у,c.з]=origin.map((x,i)=>x+hit.dir[i]*distance);
+ const delta=origin.map((x,i)=>x+a[i]*3-[c.х,c.у,c.з][i]);
+ c.поворот=Math.atan2(delta[0],delta[2])*180/Math.PI;
+ c.наклон=Math.atan2(delta[1],Math.hypot(delta[0],delta[2]))*180/Math.PI;c.обзор=cam.обзор;
+ if(o&&aliveEntity(o)){o.х=cam.х;o.у=cam.у-player.h+o.высота/2;o.з=cam.з;o.поворот=cam.поворот}
+}
 function stopVoice09(){if(voice09)retireLegacy51(voice09)}
 function playVoice09(f){let data=asset(f,'audio').data;stopVoice09();try{admitSounds51(1,10)}catch(e){log('Голос: '+e.message);return}let a=new Audio(data);routeLegacy51(a,'голос',1);voice09=a;playing.add(a);a.onended=()=>retireLegacy51(a);a.play().catch(e=>{retireLegacy51(a);log('Голос: '+e.message)})}
 add('стиль_диалога','стиль_диалога(фон, текст, кнопки, размер, портрет, озвучка)','Настроить вид последующих диалогов; портрет и озвучка — имена импортированных ресурсов или пустые строки.',(bg='#20272d',t='#ffffff',b='#435348',s=18,p='',v='')=>{[bg,t,b].forEach(color);if(p)asset(p,'image');if(v)asset(v,'audio');dialogStyle09={bg,text:t,button:b,size:clamp(num(s),8,60),portrait:String(p),voice:String(v)}});

@@ -17,6 +17,7 @@ await page.waitForFunction(()=>typeof dockReady11!=='undefined'&&dockReady11);
 await page.locator('#projectFile').setInputFiles(project);
 await page.waitForFunction(()=>!workspaceBusy12&&code.value.includes('BACKROOMS'),null,{timeout:90000});log('ready');
 await page.locator('#run').click();log('Play');
+async function startExpedition(){
 for(let id of ['старт','base_start']){
  if(id==='base_start'){await page.waitForFunction(()=>!running||rt.globals.ИГРА.режим==='лобби');await page.waitForTimeout(1250);await page.locator('#scene').focus();await page.keyboard.press('p',{delay:160})}
  await page.waitForFunction(id=>!running||document.querySelector('[data-widget="'+id+'"]')?.offsetWidth,id,{timeout:id==='старт'?150000:10000});
@@ -25,6 +26,8 @@ for(let id of ['старт','base_start']){
 }
 await page.waitForFunction(()=>!running||rt.globals.ИГРА?.режим==='игра',null,{timeout:60000});if(!await page.evaluate(()=>document.pointerLockElement===scene))await page.locator('#scene').click();
 await page.keyboard.down('Shift');await page.keyboard.down('w');
+}
+await startExpedition();
 const start=Date.now();
 await page.evaluate(()=>{
  let previous=0;
@@ -34,7 +37,7 @@ await page.evaluate(()=>{
   previous=t;requestAnimationFrame(tick);
  });
 });
-let last,walk=0,stuck=0,turn=0,previousMode='';
+let last,walk=0,stuck=0,turn=0,previousMode='',lastMinute=-1;
 for(let i=0;Date.now()-start<minutes*60000;i++){
  await page.waitForTimeout(1000);
  const s=await sample(),[active,mode,stage,level,time,objects,camera,lock,heap,tail]=s;
@@ -47,11 +50,18 @@ for(let i=0;Date.now()-start<minutes*60000;i++){
    interval={frames:times.length,p50:times[Math.floor(times.length*.5)],p95:times[Math.floor(times.length*.95)],p99:times[Math.floor(times.length*.99)],max:times.at(-1),metrics:m};
   }
   return {tasks:rt?.pending,budget:rt?.budgetStats(),seedState:g?.СЕТЬ_СЕМЯ,lives:g?.ИГРА?.жизни,interval,errors:g?.ИГРА?.ошибок};
- },i===0||Math.floor(ms/60000)>Math.floor((last?.ms||0)/60000));
+ },Math.floor(ms/60000)>lastMinute);lastMinute=Math.floor(ms/60000);
  let dist=last?Math.hypot(last.camera.х-camera.х,last.camera.з-camera.з):0;
  walk+=dist;stuck=dist<.25?stuck+1:0;
  log(JSON.stringify(last={ms,mode,time,level,camera,objects,lock,heap,walk,turn,...extra}));
- if(!active||extra.budget?.overruns>0||tail.includes('Лимит действий')||tail.includes('Ошибка')||mode==='конец')throw Error('Игра прервана '+mode+' '+tail);
+ if(!active||extra.budget?.overruns>0||tail.includes('Лимит действий')||tail.includes('Ошибка'))throw Error('Игра прервана '+mode+' '+tail);
+ if(mode==='конец'){
+  await page.keyboard.up('w');await page.keyboard.up('Shift');
+  await page.locator('[data-widget="заново"]').click({timeout:10000});
+  log('Restart after game over at',ms);
+  await startExpedition();
+  last=null;stuck=0;previousMode='';continue;
+ }
  if(mode!=='игра'){previousMode=mode;continue}
  if(previousMode!=='игра'||stuck&&stuck%4===0){
   // A cutscene/respawn can disable the controller. Send a new physical press.

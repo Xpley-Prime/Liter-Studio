@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.102",
+  "parent": "7154aa6a45889e270b548e2c11e151f7a5d3fd23",
+  "indexLFsha256": "24af5b54049060e7dbd65e1db1a61563a02287f1bd03dcb437cca3ff1ebebe6b",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-camera-clearance.cjs": "T13 subset: CPU ceiling centre changed from background [96,168,107] on dev.101 to [157,50,50] on dev.102, background restored on removal. Third-person boom with off-axis obstacle: -3 to -0.839. Moving wall -0.15 to -0.099. Mesh face/edge/vertex and masks.",
+    "beta2-player-course.cjs, beta2-camera-pass.cjs, beta2-footprint.cjs, beta2-contact.cjs, browser09.cjs": "Controls, 7 passes in each renderer, geometry and legacy standalone export passed.",
+    "check:studio, beta2-api.cjs, command-registry.cjs --check, unit": "581 names and 75 literal examples, 30 unit tests."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

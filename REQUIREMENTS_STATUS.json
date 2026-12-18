@@ -1173,13 +1173,13 @@
       "priority": "P0",
       "finding": "K01–K12 сопоставлены с исполненными тестами. K04 и K05 сохраняют исторические правила. В K11 исправлена высота стоп при падении. Проверены переходы задач, ввод, группы звука, коллизии и автономный HTML. Отдельно проверен запуск Backrooms в локальном EXE dev.79. В dev.96 все 18 учебных проектов последовательно открыты из меню и запущены. На части проектов выполнены игровые действия. В dev.97 проверены новый контроллер NPC, прежние варианты целей и бюджет пересчёта маршрутов. В dev.100 проверены новые режимы пространственных запросов, сохранён режим габаритов.",
       "source": "index.html (updatePlayer, playerFloor29, runtimeBuiltins53); REGRESSIONS_DEV80.md; RUNTIME_SAFETY_DEV70.md, studio/workspace.js, tools/lessons.cjs, studio/navigation.js, studio/engine.js, studio/spatial.js, studio/engine.js",
-      "test": "tests/foundation10.test.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-floor.cjs; tests/beta2-audio-mixer.cjs; tests/beta2-input-devices.cjs; tests/beta2-compat09.cjs; tests/beta2-lessons.cjs; tests/beta2-navigation.cjs; tests/beta2-contact.cjs",
+      "test": "tests/foundation10.test.cjs; tests/beta2-runtime-safety.cjs; tests/beta2-runtime-safety-game.cjs; tests/beta2-floor.cjs; tests/beta2-audio-mixer.cjs; tests/beta2-input-devices.cjs; tests/beta2-compat09.cjs; tests/beta2-lessons.cjs; tests/beta2-navigation.cjs; tests/beta2-contact.cjs; tests/beta2-camera-clearance.cjs",
       "acceptance_passed": true,
-      "verification": "verification/dev80-delta.json; verification/dev96-delta.json; verification/dev97-delta.json; verification/dev100-delta.json"
+      "verification": "verification/dev80-delta.json; verification/dev96-delta.json; verification/dev97-delta.json; verification/dev100-delta.json; verification/dev102-delta.json"
     }
   ],
   "baseline": "d1a40ba5c96ca231264f993b3bf2e57a35b1210e",
-  "build": "1.0.0-beta.2.dev.101",
+  "build": "1.0.0-beta.2.dev.102",
   "counts": {
     "partial": 2,
     "verified": 76,

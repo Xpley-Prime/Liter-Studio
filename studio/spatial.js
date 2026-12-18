@@ -67,7 +67,61 @@ const LiterSpatial18=(()=>{
   }
   return inside;
  }
- return {ray,unit,basis,obb,sphere,overlap,contact};
+ // Camera clearance. Sweep an enclosing ball continuously. The slab test
+ // expands each local box axis conservatively (square corners). Mesh mode
+ // then tests the faces and rounded edges of each triangle.
+ function cameraBox(origin,dir,limit,radius,box){
+  const offset=sub(origin,box.center);
+  let enter=0,exit=limit,penetration=Infinity,push=null;
+  for(let i=0;i<3;i++){
+   const axis=box.axes[i],h=box.half[i]+radius,p=dot(offset,axis),v=dot(dir,axis);
+   if(h-Math.abs(p)<penetration){
+    penetration=h-Math.abs(p);
+    push=axis.map(q=>q*(p<0?-1:1)*(penetration+.0001));
+   }
+   if(Math.abs(v)<1e-10){if(Math.abs(p)>h)return null;continue}
+   const a=(-h-p)/v,b=(h-p)/v;
+   enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
+   if(enter>exit)return null;
+  }
+  return {distance:enter,push:penetration>0?push:null};
+ }
+ function cameraMesh(o,mesh,origin,dir,limit,radius){
+  const axes=basis(o),offset=sub([o.х,o.у,o.з],origin),data=mesh.data;
+  const r2=radius*radius;
+  let best=limit,found=false;
+  function vertex(i){
+   const x=data[i]*o.ширина,y=data[i+1]*o.высота,z=data[i+2]*o.глубина;
+   return offset.map((p,j)=>p+x*axes[0][j]+y*axes[1][j]+z*axes[2][j]);
+  }
+  function hit(t){if(t>=0&&t<=best){found=true;best=t}}
+  function edge(a,b){
+   const d=sub(b,a),dd=dot(d,d),da=dot(d,a),dv=dot(d,dir),av=dot(a,dir),aa=dot(a,a)-r2;
+   const disk=av*av-aa;
+   if(disk>=0)hit(av-Math.sqrt(disk));
+   if(dd<1e-16)return;
+   const A=1-dv*dv/dd,B=av-dv*da/dd,C=aa-da*da/dd,D=B*B-A*C;
+   if(A<=1e-14||D<0)return;
+   const t=(B-Math.sqrt(D))/A,s=t*dv-da;
+   if(s>=0&&s<=dd)hit(t);
+  }
+  for(let i=0;i+23<data.length;i+=24){
+   const a=vertex(i),b=vertex(i+8),c=vertex(i+16);
+   if(triangleSphere(a,b,c,radius))return {distance:0};
+   const n=cross(sub(b,a),sub(c,a)),v=dot(dir,n);
+   if(Math.abs(v)>1e-14){
+    const t=(dot(a,n)-Math.sign(v)*radius*Math.sqrt(dot(n,n)))/v;
+    if(t>=0&&t<=best){
+     const shift=dir.map(q=>q*t);
+     if(triangleSphere(sub(a,shift),sub(b,shift),sub(c,shift),radius))hit(t);
+    }
+   }
+   edge(a,b);edge(b,c);edge(c,a);
+  }
+  return found?{distance:best}:null;
+ }
+
+ return {ray,unit,basis,obb,sphere,overlap,contact,cameraBox,cameraMesh};
 })();
 
 class LiterFrameProfile20{
