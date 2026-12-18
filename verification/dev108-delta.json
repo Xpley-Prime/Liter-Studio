@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.108",
+  "parent": "a74901edd262e9f73b6f71417f2e5e5674b4f916",
+  "indexLFsha256": "3c02403d1189b6b555230aabafabfed3564c89a48c4cdd5916849ddf4253da8d",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-npc-crowd.cjs": "T16: 10, 50, 100 agents. Two orders x 3 runs per size and build. Verify arrival, offscreen state change, poses, visibility, route budget and no dangling tasks.",
+    "beta2-path-invalidation.cjs": "128 routes compared to dev.107 across disabled grid and 3 grid sizes. Moving, teleported and resized obstacles, a second agent, deletion.",
+    "beta2-navigation.cjs, beta2-servo-rig.cjs, beta2-session-release.cjs, beta2-grid-browser.cjs, beta2-camera-clearance.cjs, beta2-sprint-physics.cjs, beta2-footprint.cjs": "Local regression suite passed.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

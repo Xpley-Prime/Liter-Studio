@@ -302,7 +302,7 @@ function roof87(x,z,r,head,limit){
  }
  return limit;
 }
-function coll(x,y,z,r,h,ignore,pairMode=false){for(let o of candidates22(x-r,z-r,x+r,z+r))if(o!==ignore&&!(pairMode&&bodies.get(o)?.контакт)&&o.тип!=='местность'&&o.твердый&&layerMatch09(ignore||cam,o)&&supportSlice87(o,x,z,r,-Infinity,y-h,y).blocked)return true;for(const r68 of voxelWorlds68.values())if(r68.world.intersectsCylinder(x,y,z,r,h))return true;return false}
+function coll(x,y,z,r,h,ignore,pairMode=false,nearby=null){for(let o of nearby??candidates22(x-r,z-r,x+r,z+r))if(o!==ignore&&!(pairMode&&bodies.get(o)?.контакт)&&o.тип!=='местность'&&o.твердый&&layerMatch09(ignore||cam,o)&&supportSlice87(o,x,z,r,-Infinity,y-h,y).blocked)return true;for(const r68 of voxelWorlds68.values())if(r68.world.intersectsCylinder(x,y,z,r,h))return true;return false}
 function resolveAsset30(name){if(options.editorAsset43){const resource=options.editorAsset43(name);if(resource)return resource}return voxelAssets68.get(name)||(options.source41?options.source41.asset(name):residentSceneAssets30.get(name)||LiterAssets.get(name))}
 function asset(n,k){let a=resolveAsset30(String(n));if(!a||a.kind!==k)throw Error('Нет ресурса «'+n+'» ('+k+')');return a}
 const rigMeshes=new Map(),rigAnims=new Map();

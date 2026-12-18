@@ -97,6 +97,8 @@ jobs:
       - run: node tests/beta2-gui-choice.cjs
       - run: node tests/beta2-lessons.cjs
       - run: node tests/beta2-navigation.cjs
+      - run: node tests/beta2-path-invalidation.cjs
+      - run: node tests/beta2-npc-crowd.cjs
       - run: node tests/beta2-task-wave.cjs
       - run: node tests/beta2-gui-camera.cjs
       - run: node tests/beta2-debugger-game.cjs

@@ -102,20 +102,43 @@ function navigation97({add,api,agents,obj,entity,pressed,num,coll,candidates22,a
   Object.assign(profile(o),{areas:bounds,step:range(step,.5,4),avoid:!!avoid,active:true});
   a.путь=[];a.таймер=0;
  });
- function allowed(o,p,x,z){
+ // A single synchronous A* search cannot move scene objects. Reuse a
+ // conservative neighbourhood across its many adjacent edge samples. Keep
+ // this local: the next agent, even in the same frame, can see a new scene.
+ function neighbourhood(o,p,x,z,r,cache){
+  const u=Math.floor(x/4)*4,v=Math.floor(z/4)*4,key=u+','+v;
+  let hit=cache.get(key);
+  if(hit)return hit;
+  hit={solids:[],agents:[]};
+  for(const other of candidates22(u-r,v-r,u+4+r,v+4+r)){
+   if(other===o)continue;
+   // Mesh geometry may extend far beyond the model origin.
+   if(other.твердый)hit.solids.push(other);
+   if(p.avoid&&agents.has(other)){
+    const pad=r+Math.max(other.ширина,other.глубина)/2;
+    if(other.х<u-pad||other.х>u+4+pad||other.з<v-pad||other.з>v+4+pad)continue;
+    hit.agents.push(other);
+   }
+  }
+  if(cache.size>=8)cache.delete(cache.keys().next().value);
+  cache.set(key,hit);
+  return hit;
+ }
+ function allowed(o,p,x,z,cache){
   if(p.areas.length&&!p.areas.some(b=>x>=b[0]&&z>=b[1]&&x<=b[2]&&z<=b[3]))return false;
   const r=Math.max(o.ширина,o.глубина)/2;
-  if(coll(x,o.у+o.высота/2,z,r,o.высота,o))return false;
-  if(p.avoid)for(const other of candidates22(x-r,z-r,x+r,z+r)){
+  const near=cache?neighbourhood(o,p,x,z,r,cache):null;
+  if(coll(x,o.у+o.высота/2,z,r,o.высота,o,false,near?.solids))return false;
+  if(p.avoid)for(const other of near?.agents??candidates22(x-r,z-r,x+r,z+r)){
    if(other===o||!agents.has(other)||Math.abs(o.у-other.у)*2>=o.высота+other.высота)continue;
    if(Math.hypot(x-other.х,z-other.з)<r+Math.max(other.ширина,other.глубина)/2)return false;
   }
   return true;
  }
- function segment(o,p,x,z,u,v){
+ function segment(o,p,x,z,u,v,cache){
   const n=Math.max(1,Math.ceil(Math.hypot(u-x,v-z)/Math.max(.05,Math.min(.25,Math.max(o.ширина,o.глубина)*.5))));
   if(n>128)return false;
-  for(let i=1;i<=n;i++)if(!allowed(o,p,x+(u-x)*i/n,z+(v-z)*i/n))return false;
+  for(let i=1;i<=n;i++)if(!allowed(o,p,x+(u-x)*i/n,z+(v-z)*i/n,cache))return false;
   return true;
  }
  function directContact(o,q,x,z,t){
@@ -128,7 +151,7 @@ function navigation97({add,api,agents,obj,entity,pressed,num,coll,candidates22,a
  // Never snap a goal across a blocked edge. Closest-point search visits only
  // reachable cells and returns the best encountered cell within the same cap.
  function search(o,p,x,z,nearest=false,stopDistance=0){
-  const s=p.step,heap=[],cost=new Map();
+  const s=p.step,heap=[],cost=new Map(),cache=new Map();
   const less=(a,b)=>a.f<b.f||a.f===b.f&&a.h<b.h;
   function push(q){
    let i=heap.length;while(i>0){const parent=(i-1)>>1;if(!less(q,heap[parent]))break;heap[i]=heap[parent];i=parent}
@@ -148,14 +171,14 @@ function navigation97({add,api,agents,obj,entity,pressed,num,coll,candidates22,a
    }
    return first;
   }
-  if(!allowed(o,p,o.х,o.з))return null;
-  const valid=allowed(o,p,x,z);
+  if(!allowed(o,p,o.х,o.з,cache))return null;
+  const valid=allowed(o,p,x,z,cache);
   if(!nearest&&!valid&&!stopDistance)return null;
   function insert(i,j,parent){
    const k=i+','+j,g=parent?parent.g+s:0;
    if((cost.get(k)??Infinity)<=g)return;
    const u=o.х+i*s,v=o.з+j*s;
-   if(parent&&!segment(o,p,parent.u,parent.v,u,v))return;
+   if(parent&&!segment(o,p,parent.u,parent.v,u,v,cache))return;
    const h=Math.hypot(x-u,z-v);
    cost.set(k,g);push({i,j,k,u,v,g,h,f:g+h,parent});
   }
@@ -164,7 +187,7 @@ function navigation97({add,api,agents,obj,entity,pressed,num,coll,candidates22,a
   for(let n=0;n<2048&&heap.length;n++){
    const q=pop();if(cost.get(q.k)!==q.g)continue;
    if(!best||q.h<best.h)best=q;
-   if((!stopDistance&&valid&&q.h<=s*1.42&&segment(o,p,q.u,q.v,x,z))||
+   if((!stopDistance&&valid&&q.h<=s*1.42&&segment(o,p,q.u,q.v,x,z,cache))||
       (stopDistance>0&&q.h<=stopDistance&&directContact(o,q,x,z,p.follow))){
     if(nearest)return [x,z];
     const result=[];
