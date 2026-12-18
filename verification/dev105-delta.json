@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.105",
+  "parent": "7019fef15c104fbafee2d1be99217b56a36f5b56",
+  "indexLFsha256": "413f1d1f798e2c9002c5867e2dd0da20100f7f607a77c9fe5f83959f8bd9296e",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-sprint-physics.cjs": "78 cases: 15/30/60/120 equivalent timesteps and artificial .2/.25 s, yaw 0/37/89, player radii .05/.28, standard and traversal controls, CCD sphere at speed 960. No tower or moving-platform acceptance claimed.",
+    "beta2-play-shortcuts.cjs": "Physical Play keys, Ctrl+S/Ctrl+Enter isolation, explicit emergency Stop, line 5000 selection and synchronized scroll with simulated 1.25 scale.",
+    "regression": "Player course, footprint, continuous collision, input, 30 unit tests, 581 commands, 75 literal examples."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

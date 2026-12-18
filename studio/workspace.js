@@ -641,6 +641,12 @@ function openHotAsset62(){
  d.showModal()
 }
 $('hotReload62').onclick=hotCode62;$('hotAsset62').onclick=openHotAsset62;
+// F6 alone belongs to the focused game. Emergency Stop must also work
+// during sliced startup, a modal HUD or a paused debugger.
+window.addEventListener('keydown',e=>{
+ if(!running||document.body.classList.contains('game-only')||e.code!=='F6'||!e.ctrlKey||!e.shiftKey||e.altKey||e.metaKey)return;
+ e.preventDefault();e.stopImmediatePropagation();stop();code.focus();
+},true);
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.code==='F5'&&!document.body.classList.contains('game-only')){e.preventDefault();e.stopImmediatePropagation();hotCode62()}},true);
 
 
@@ -876,7 +882,7 @@ $('lvApply').onclick=apply;
 // Concise guides and searchable API.
 wikiArticles['Первая игра']=['Три строки — и можно ходить по 3D-сцене. Нажми F5. WASD — ходьба, мышь — обзор.','пол("земля", 0, 0, 0, 30, 30, "серый")\nигрок(0, 1.7, 0, 5)\nкуб("ящик", 0, 1, 5, 2, 2, 2, "красный")'];
 wikiArticles['Взаимодействия']=['Интерактив сам проверяет взгляд, расстояние и препятствия. Ждать не останавливает игру.','игрок(0, 1.7, 0, 4)\nзаписка = куб("записка", 0, 1.7, 1.5, 0.4, 0.4, 0.1, "белый")\nинтерактив(записка, 2, "Прочитать")\nпри взаимодействие(записка)\n    пиши "Не открывай дверь"\n    ждать(2)\n    записка.скрой()\nконец'];
-wikiArticles['Горячие клавиши']=['Ctrl+S — проект; Ctrl+O — открыть; Ctrl+Z/Y — отмена/повтор; Ctrl+F и F3 — поиск; Ctrl+D — дублировать строку; Ctrl+/ — комментарий; Ctrl+Space — подсказки; F5/F6 — запуск/стоп; F1 — справочник. В моделях: E — выдавить, мышь — глубина, ЛКМ — готово, Esc — отмена.','пиши "Привет!"'];
+wikiArticles['Горячие клавиши']=['Ctrl+S — проект; Ctrl+O — открыть; Ctrl+Z/Y — отмена/повтор; Ctrl+F и F3 — поиск; Ctrl+D — дублировать строку; Ctrl+/ — комментарий; Ctrl+Space — подсказки; F5/F6 — запуск/стоп в редакторе, Ctrl+Shift+F6 — остановка из игры; F1 — справочник. В моделях: E — выдавить, мышь — глубина, ЛКМ — готово, Esc — отмена.','пиши "Привет!"'];
 wikiArticles['Данные и события']=['Для перебирает массив. Локально создаёт переменную текущей области. При событие() и вызови() позволяют связывать скрипты.','очки = 0\nдля число в [1, 2, 3]\n    очки += число\nконец\nпри событие("победа")\n    пиши аргументы[0]\nконец\nвызови("победа", очки)'];
 wikiGroups['Взаимодействия и события']='интерактив интерактивность взаимодействие наведение зона вход_в_зону выход_из_зоны ждать ждать_пока ждать_диалог ждать_анимацию ждать_катсцену событие вызови отмени';
 wikiGroups['GUI и звук']+=' звук3д стоп_звук3д ретро_текст идет_диалог';

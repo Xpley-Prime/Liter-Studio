@@ -897,18 +897,32 @@ add('состояние_игрока','состояние_игрока()','Вы�
  return {высота:player.h,радиус:player.r,стопы:cam.у-player.h,присел:!!player.traversal?.crouched,
   среда:player.traversal?.area??(player.ground?'земля':'воздух'),на_земле:player.ground,вертикальная_скорость:player.v};
 });
+// The cap limits work, never the denominator of a displacement. Keep the
+// existing sampling for ordinary motion. For a spike, stride stays at most
+// one radius. At 100 speed x 10 sprint x .25 s even r=.05 fits 5000 steps.
+function horizontal105(p,dx,dz,walk){
+ const travel=Math.hypot(dx,dz);
+ if(!Number.isFinite(travel))throw Error('Неверное перемещение игрока');
+ const stride=Math.min(p.r,Math.max(.05,p.r/2,travel/2048));
+ const steps=Math.max(1,Math.ceil(travel/stride));
+ const sx=dx/steps,sz=dz/steps;
+ for(let i=0;i<Math.min(steps,5000);i++){
+  const x=cam.х,z=cam.з,y=cam.у;
+  if(sx||!i)walk(cam.х+sx,cam.з);
+  if(sz||!i)walk(cam.х,cam.з+sz);
+  if(cam.х===x&&cam.з===z&&cam.у===y)break;
+ }
+}
 function updatePlayer(dt){elapsed+=dt;let platform=support09();effects(dt);carry09(platform);extraUpdate(dt);if(!player||menu||modalInput33()||cut||player.disabled||links.has(cam)){mouse.x=mouse.y=0;return;}let playerStart20=performance.now(),p=player;if(p.traversal)posture29(p);cam.поворот+=mouse.x*(p.sense??.15);cam.наклон=clamp(cam.наклон-mouse.y*(p.sense??.15),-85,85);mouse.x=mouse.y=0;let a=rad(cam.поворот),f=actionStrength65('вперед')-actionStrength65('назад'),s=actionStrength65('вправо')-actionStrength65('влево'),m=Math.max(1,Math.hypot(f,s)),v=dt*(p.traversal?.area==='вода'?p.traversal.swim:p.traversal?.crouched?p.speed*p.traversal.factor:p.speed*(actionDown09('бег')?(p.run??1.6):1)),dx=(Math.sin(a)*f+Math.cos(a)*s)*v/m,dz=(Math.cos(a)*f-Math.sin(a)*s)*v/m;if(p.accel){let tx=dx/dt,tz=dz/dt,k=1-Math.exp(-dt*(f||s?p.accel:p.brake));p.vx=(p.vx||0)+(tx-(p.vx||0))*k;p.vz=(p.vz||0)+(tz-(p.vz||0))*k;dx=p.vx*dt;dz=p.vz*dt}function walk(x,z){let feet=cam.у-p.h,floor=groundAt(x,z,Infinity,feet+(p.step??.45));if(floor>feet+(p.step??.45))return false;if(p.ground){
  const contact={grade:Infinity},support=playerFloor29(x,z,feet+(p.step??.45)+1e-7,p,floor,contact);
  if(contact.grade>1e-8&&Number.isFinite(contact.grade))floor=support;
 }
 let y=Math.max(cam.у,floor+p.h);if(coll(x,y,z,p.r,p.h-1e-7))return false;cam.х=x;cam.з=z;if(p.ground&&floor>feet){cam.у=y}return true}if(p.traversal){
- const count=Math.min(2048,Math.max(1,Math.ceil(Math.hypot(dx,dz)/Math.max(.05,p.r/2))));
- for(let i=0;i<count;i++){walk29(p,cam.х+dx/count,cam.з);walk29(p,cam.х,cam.з+dz/count)}
+ horizontal105(p,dx,dz,(x,z)=>walk29(p,x,z));
  p.traversal.area=movementArea29(p);
  if(p.traversal.area){verticalArea29(p,dt,f);physicsMs20+=performance.now()-playerStart20;return}
 }else{
- const count=Math.min(2048,Math.max(1,Math.ceil(Math.hypot(dx,dz)/Math.max(.05,p.r/2))));
- for(let i=0;i<count;i++){walk(cam.х+dx/count,cam.з);walk(cam.х,cam.з+dz/count)}
+ horizontal105(p,dx,dz,walk);
 }if(actionDown09('прыжок',true)&&p.ground){p.v=p.jump??5;p.ground=false}p.v-=(p.gravity??12)*dt;let dy=p.v*dt;const feet=cam.у-p.h;
  let floor=-Infinity;
  if(dy<=0){
