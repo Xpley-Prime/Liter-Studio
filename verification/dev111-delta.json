@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.111",
+  "parent": "b7dc46bba4b00f4d41ccc76ac063ae08badeaa80",
+  "indexLFsha256": "e81796f87d361670bbf64da6bd9411d5a3f56332c140093b01d7fe53f12cb2e0",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-gui-layers.cjs": "Studio and exported game at 1280x720, 1920x1080, 1024x768. Emulated deviceScaleFactor 1, 1.25, 1.5. Pointer clicks, mask, clipping, parent stacking, modal and Escape, changing sizes and styles, smooth label and retro button at 150x45 then 288x101. No physical high DPI device claim.",
+    "regression": "GUI, style, scene release, GUI cameras, inventory edges, profiler operations, HUD canvas reuse, gestures and radio room passed.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

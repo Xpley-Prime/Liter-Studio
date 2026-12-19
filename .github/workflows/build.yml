@@ -93,6 +93,7 @@ jobs:
       - run: node tests/beta2-transparent-depth.cjs
       - run: node tests/beta2-gui.cjs
       - run: node tests/beta2-hud-canvas.cjs
+      - run: node tests/beta2-gui-layers.cjs
       - run: node tests/beta2-gui-gestures.cjs
       - run: node tests/beta2-gui-editor.cjs
       - run: node tests/beta2-gui-choice.cjs
