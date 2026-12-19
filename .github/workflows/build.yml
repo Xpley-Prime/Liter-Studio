@@ -122,6 +122,7 @@ jobs:
       - run: node tests/beta2-refactor.cjs
       - run: node tests/beta2-source-edits.cjs
       - run: node tests/beta2-asset-history.cjs
+      - run: node tests/beta2-asset-icons.cjs
       - run: node tests/beta2-effects-history.cjs
       - run: npm run check:studio
       - run: node tools/command-registry.cjs --check

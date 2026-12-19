@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.114",
+  "parent": "f59a289460e1ba8c35ecffcbb4b2541cbfeeefd7",
+  "indexLFsha256": "cce11f9df1b197998b442e4c398e0777f8c0b248fba8798224f0d92ed81ee400",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-asset-icons.cjs": "Studio manager with PNG, OBJ, WAV, TTF from real fixtures. Missing decoded image previously aborted the list, now both this failure and invalid PNG show a warning. Rebind missing texture, search by extension, six theme settings at 800x640 passed. Windows Explorer visual check separate.",
+    "regression": "Asset and effect history, object pool and spatial reuse, transitions, HUD layers, scene release, backup recovery, keyboard input, new project and audio passed.",
+    "core": "35 unit tests, 586 API names and 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

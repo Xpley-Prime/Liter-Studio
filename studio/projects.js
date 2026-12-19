@@ -269,7 +269,48 @@ function renameAsset(a,n){
  const step={rename:true,label:'Переименование '+old+' → '+n,asset:a,old,next:n,changes,cost};
  applyRename88(step,false);recordAsset88(step);
 }
-assetList=function(){let box=$('assetList');box.replaceChildren();let q=($('assetSearch')?.value||'').toLowerCase(),kind=$('assetKind')?.value||'';for(let a of LiterAssets.values()){if((kind&&a.kind!==kind)||!a.name.toLowerCase().includes(q))continue;let row=document.createElement('div');row.className='assetrow';if(a.kind==='image'){let im=document.createElement('img');im.src=retroImage(a);row.append(im)}let t=document.createElement('span');t.textContent=({model:'OBJ',image:'IMG',audio:'SND',font:'Шрифт'})[a.kind]+' / '+a.name;row.append(t);let btn=(title,fn)=>{let b=document.createElement('button');b.textContent=title;b.onclick=fn;row.append(b)};btn('Имя',async()=>{let n=await literPrompt('Новое имя',a.name);if(n)try{renameAsset(a,n)}catch(e){alert(e.message)}});if(a.kind==='model'){let sel=document.createElement('select');sel.append(new Option('Без текстуры',''));for(let v of LiterAssets.values())if(v.kind==='image')sel.append(new Option(v.name,v.name));sel.value=a.texture||'';sel.onchange=()=>{try{reviseAssets82('Текстура '+a.name,[{...a,texture:sel.value}])}catch(e){sel.value=a.texture||'';alert(e.message)}};row.append(sel);btn('Модель',()=>{$('assetDialog').close();openModel(a)})}if(a.kind==='audio'){btn('▶',()=>preview12.play(a));btn('Монтаж',()=>{$('assetDialog').close();activateWork11('Звук');$('soundAsset50').value=a.name})}btn('↓',()=>{if(a.kind==='model')download(a.data,a.name,'text/plain');else{let b=document.createElement('a');b.href=a.data;b.download=a.name;b.click()}});btn('×',()=>{if(packageOwnsAsset53(a.name)){alert('Ресурс принадлежит аддону. Удалите пакет в менеджере.');return}if(a.kind==='audio'&&audioReferenced50(a.name)){alert('Ресурс используется в монтаже. Сначала удалите его клипы.');return}if(confirm('Удалить '+a.name+'? Проверьте ссылки в коде.'))try{reviseAssets82('Удаление '+a.name,[],[a.name])}catch(e){alert(e.message)}});box.append(row)}if(!box.children.length)box.textContent='Нет подходящих ресурсов.';$('assetCount').textContent=LiterAssets.size+' ресурсов';soundRefreshAssets50();};
+const assetGlyphs114={
+ model:['Модель','M12 2 21 7 12 12 3 7ZM3 7V17L12 22 21 17V7M12 12V22'],
+ audio:['Звук','M3 11V13M7 6V18M11 3V21M15 8V16M19 5V19M23 11V13'],
+ font:['Шрифт','M2 19 8 4 14 19M4 14H12M16 11C23 8 22 14 22 19M22 14C12 12 15 23 22 18'],
+ image:['Изображение','M3 4H21V20H3ZM3 17 10 10 14 14 17 11 21 15M16 8H16.1'],
+ broken:['Миниатюра недоступна','M4 4H20V20H4ZM12 8V13M12 16V16.2']
+};
+function assetIcon114(a){
+ const glyph=kind=>{
+  const [title,path]=assetGlyphs114[kind]||assetGlyphs114.broken;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const line=document.createElementNS(svg.namespaceURI,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',title+' · '+a.name);
+  svg.setAttribute('class','assetIcon114');svg.dataset.kind=kind;
+  line.setAttribute('d',path);svg.append(line);return svg
+ };
+ if(a.kind!=='image')return glyph(a.kind);
+ try{
+  const src=retroImage(a);
+  if(!src.startsWith('data:image/png;base64,'))return glyph('broken');
+  const img=document.createElement('img');
+  img.alt='Изображение · '+a.name;
+  img.addEventListener('error',()=>img.replaceWith(glyph('broken')),{once:true});
+  img.src=src;return img
+ }catch{return glyph('broken')}
+}
+function assetTextureOptions114(select,model){
+ select.append(new Option('Без текстуры',''));
+ let found=!model.texture;
+ for(const asset of LiterAssets.values())if(asset.kind==='image'){
+  select.append(new Option(asset.name,asset.name));
+  if(asset.name===model.texture)found=true;
+ }
+ if(!found){
+  const missing=new Option('Нет файла · '+model.texture,model.texture);
+  missing.disabled=true;select.append(missing);
+ }
+ select.value=model.texture||'';
+ select.setAttribute('aria-label','Текстура · '+model.name);
+}
+assetList=function(){let box=$('assetList');box.replaceChildren();let q=($('assetSearch')?.value||'').toLowerCase(),kind=$('assetKind')?.value||'';for(let a of LiterAssets.values()){if((kind&&a.kind!==kind)||!a.name.toLowerCase().includes(q))continue;let row=document.createElement('div');row.className='assetrow';row.append(assetIcon114(a));let t=document.createElement('span');t.textContent=({model:'OBJ',image:'IMG',audio:'SND',font:'Шрифт'})[a.kind]+' / '+a.name;row.append(t);let btn=(title,fn)=>{let b=document.createElement('button');b.textContent=title;b.onclick=fn;row.append(b)};btn('Имя',async()=>{let n=await literPrompt('Новое имя',a.name);if(n)try{renameAsset(a,n)}catch(e){alert(e.message)}});if(a.kind==='model'){let sel=document.createElement('select');assetTextureOptions114(sel,a);sel.onchange=()=>{try{reviseAssets82('Текстура '+a.name,[{...a,texture:sel.value}])}catch(e){sel.value=a.texture||'';alert(e.message)}};row.append(sel);btn('Модель',()=>{$('assetDialog').close();openModel(a)})}if(a.kind==='audio'){btn('▶',()=>preview12.play(a));btn('Монтаж',()=>{$('assetDialog').close();activateWork11('Звук');$('soundAsset50').value=a.name})}btn('↓',()=>{if(a.kind==='model')download(a.data,a.name,'text/plain');else{let b=document.createElement('a');b.href=a.data;b.download=a.name;b.click()}});btn('×',()=>{if(packageOwnsAsset53(a.name)){alert('Ресурс принадлежит аддону. Удалите пакет в менеджере.');return}if(a.kind==='audio'&&audioReferenced50(a.name)){alert('Ресурс используется в монтаже. Сначала удалите его клипы.');return}if(confirm('Удалить '+a.name+'? Проверьте ссылки в коде.'))try{reviseAssets82('Удаление '+a.name,[],[a.name])}catch(e){alert(e.message)}});box.append(row)}if(!box.children.length)box.textContent='Нет подходящих ресурсов.';$('assetCount').textContent=LiterAssets.size+' ресурсов';soundRefreshAssets50();};
 if(!document.body.classList.contains('game-only')){let panel=document.createElement('div');panel.id='audioPreview12';panel.style.cssText='display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:6px;border-bottom:1px solid var(--line)';panel.innerHTML='<span data-name>Нет предпрослушивания</span><button data-pause>Пауза</button><button data-stop>Стоп</button><input data-seek aria-label="Позиция звука" type="range" min="0" max="1" step="0.01" disabled><span data-time>0 / 0 с</span><label>Громкость редактора <input data-volume aria-label="Громкость предпрослушивания" type="range" min="0" max="1" step="0.01" value="1"></label><label><input data-loop type="checkbox">Повтор</label><button data-all>Остановить все звуки</button>';$('assetList').before(panel);panel.querySelector('[data-pause]').onclick=()=>preview12.pause();panel.querySelector('[data-stop]').onclick=()=>preview12.stop();panel.querySelector('[data-all]').onclick=()=>{preview12.stop();engine?.stopAudio()};panel.querySelector('[data-seek]').oninput=e=>{if(preview12.audio)preview12.audio.currentTime=+e.target.value};panel.querySelector('[data-volume]').oninput=e=>{preview12.volume=+e.target.value;if(preview12.audio)preview12.audio.volume=preview12.volume};panel.querySelector('[data-loop]').onchange=e=>{preview12.loop=e.target.checked;if(preview12.audio)preview12.audio.loop=preview12.loop};$('assetDialog').addEventListener('close',()=>preview12.stop());window.addEventListener('pagehide',()=>preview12.stop())}
 
 $('assetSearch').oninput=assetList;$('assetKind').onchange=assetList;
