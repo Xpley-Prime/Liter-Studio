@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.115",
+  "parent": "a8cd2eb5fc034ccfea475313e89dac4346f9bc6e",
+  "indexLFsha256": "e7711969b4ffc34ba079e85d3a8a348a939e1f2addeba64abc9ac1dbcc8aad07",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-library-startup.cjs": "Real Electron app and isolated profile. Operating system dialog responses automated. Previously EEXIST on a file occupying the library path. Now normal startup, malformed config, retry, cancel and temporary location work. Creation and Ctrl+S verified on disk, original preferences and file unchanged. Did not run elevated.",
+    "regression": "Asset icons and history, codec, backup integrity, file associations via second source instance, project recovery, new project, HUD layers, scene cancellation and session release passed locally.",
+    "core": "35 unit tests, 586 API names and 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

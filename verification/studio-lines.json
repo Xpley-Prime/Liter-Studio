@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0-beta.2.dev.114",
-  "sha256LF": "cce11f9df1b197998b442e4c398e0777f8c0b248fba8798224f0d92ed81ee400",
+  "version": "1.0.0-beta.2.dev.115",
+  "sha256LF": "e7711969b4ffc34ba079e85d3a8a348a939e1f2addeba64abc9ac1dbcc8aad07",
   "segments": [
     {
       "source": "studio/assets.js",

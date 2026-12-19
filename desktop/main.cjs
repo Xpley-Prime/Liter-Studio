@@ -1,6 +1,6 @@
 const {app,BrowserWindow,dialog,ipcMain,Menu}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto');
-const {ProjectLibrary,atomicWrite}=require('./projects.cjs');const ProjectCodec=require('../engine/project-codec.cjs');
+const {ProjectLibrary,atomicWrite,openLibrary115}=require('./projects.cjs');const ProjectCodec=require('../engine/project-codec.cjs');
 const {BuildManager,validateText,checkTools}=require('./builder.cjs');
 const {SaveSession}=require('./save-session.cjs');const saves=new SaveSession();let win,manager,library,roomIPC71,testClients73;
 let localNetwork57=null;
@@ -18,7 +18,8 @@ else{
   if(win&&!win.isDestroyed()){if(win.isMinimized())win.restore();win.show();win.focus();win.webContents.send('liter:fileAvailable')}
  });
 app.whenReady().then(async()=>{
- library=new ProjectLibrary(path.join(app.getPath('documents'),'Liter Studio','Projects'),path.join(app.getPath('userData'),'project-library.json'));await library.init();
+ library=new ProjectLibrary(path.join(app.getPath('documents'),'Liter Studio','Projects'),path.join(app.getPath('userData'),'project-library.json'));
+ if(!await openLibrary115(library,dialog)){app.quit();return}
  const template=app.isPackaged?path.join(process.resourcesPath,'android-template'):path.join(__dirname,'..','android-template');
  manager=new BuildManager(template,s=>{if(win&&!win.isDestroyed())win.webContents.send('liter:log',s)});
  win=new BrowserWindow({width:1550,height:940,minWidth:640,minHeight:400,title:'Liter Studio '+app.getVersion(),backgroundColor:'#141917',icon:path.join(__dirname,'..','build','icon.png'),webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});

@@ -6,6 +6,8 @@ on:
     paths:
       - language/**
       - desktop/builder.cjs
+      - desktop/main.cjs
+      - desktop/projects.cjs
       - desktop/room-*.cjs
       - desktop/lan-discovery.cjs
       - server/**
