@@ -197,11 +197,28 @@ function copySceneData28(value){
 
 var activeScene28='главная', pendingScene28=null,sceneData28=null;
 function releaseSceneWorker28(request){
- request.worker?.terminate();request.worker=null;
+ if(request.workerTimer!=null){clearTimeout(request.workerTimer);request.workerTimer=null}
+ const worker=request.worker;
+ if(worker){
+  request.worker=null;
+  worker.onmessage=worker.onerror=null;
+  if(request.decodeFailure)worker.removeEventListener('messageerror',request.decodeFailure);
+  request.decodeFailure=null;
+  worker.terminate();
+ }
  if(request.url){URL.revokeObjectURL(request.url);request.url=null}
 }
+// Invalidate the request before aborting: callbacks may run during abort.
+// Keep the active runtime, transition data and resident resources until commit.
+function discardSceneRequest112(includePreview=false){
+ const request=pendingScene28;
+ if(!request||(!includePreview&&request.preview))return false;
+ pendingScene28=null;
+ request.abort.abort();releaseSceneWorker28(request);
+ return true;
+}
 function cancelScene28(){
- if(pendingScene28){pendingScene28.abort.abort();releaseSceneWorker28(pendingScene28)}
+ discardSceneRequest112(true);
  if(residentSceneAssets30.size){residentSceneAssets30.clear();engine?.reset()}
  pendingScene28=null;activeScene28='главная';sceneData28=null;
 }
@@ -218,14 +235,28 @@ function queueScene28(key,data=null,preview=false){
   const finish=result=>{
    if(pendingScene28!==request||request.ready)return;
    Object.assign(request,result);
-   if(result.error){request.abort.abort();releaseSceneWorker28(request)}
    request.ready=!!request.error||!!request.ast&&!!request.assets;
+   if(result.error){request.abort.abort();releaseSceneWorker28(request)}
   };
-  worker.onmessage=event=>{releaseSceneWorker28(request);finish(event.data)};
+  const decodeFailure=()=>finish({error:'Не удалось получить результат компиляции сцены'});
+  request.decodeFailure=decodeFailure;
+  worker.addEventListener('messageerror',decodeFailure);
+  worker.onmessage=event=>{
+   if(request.worker!==worker)return;
+   releaseSceneWorker28(request);
+   const payload=event.data;
+   if(payload?.error)finish({error:String(payload.error)});
+   else if(payload?.ast)finish({ast:payload.ast});
+   else decodeFailure();
+  };
+  // Only measure compilation. Asset loading can continue after termination.
+  request.workerTimer=setTimeout(()=>{
+   if(request.worker===worker)finish({error:'Компиляция сцены превысила 30 секунд'});
+  },30000);
   worker.onerror=event=>{event.preventDefault();finish({error:event.message||'Ошибка загрузки сцены'})};
   worker.postMessage(source.text);
   loadSceneAssets30(request).then(assets=>finish({assets}),error=>finish({error:(request.resource||request.entry.name)+': '+error.message}));
- }catch(error){releaseSceneWorker28(request);pendingScene28=null;throw error}
+ }catch(error){if(pendingScene28===request)discardSceneRequest112(true);throw error}
  return true;
 }
 function sceneBoundary28(){

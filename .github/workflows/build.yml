@@ -27,6 +27,7 @@ jobs:
       - run: node tests/beta2-scene-cache.cjs
       - run: node tests/beta2-cargo.cjs
       - run: node tests/beta2-scenes.cjs
+      - run: node tests/beta2-scene-cancel.cjs
       - run: node tests/beta2-data-rpg.cjs
       - run: node tests/beta2-addon-sandbox.cjs
       - run: node tests/beta2-addon-market.cjs --browser

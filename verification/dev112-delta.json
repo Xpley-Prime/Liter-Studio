@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.112",
+  "parent": "07609fb2dd22f59e97d0f67ef988bbea1ec3ad18",
+  "indexLFsha256": "7e15ec63f1666438b0a8373baabbaa524f7f8fdf1a70901efc3d815c9b192c37",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-scene-cancel.cjs": "Studio and HTML, real Observatory levels and models. 64 cancellations each, 63 delayed callbacks injected per target, no repeated releases, retry after simulated messageerror. Real compilation completed before cancellation during game pause. Separate local 30s watchdog probe with forced worker termination in Studio passed.",
+    "regression": "Scenes, cache, assets, session release, HUD layers, cameras, inventory, profiler, canvas reuse passed.",
+    "core": "35 unit tests, 586 API names and 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
