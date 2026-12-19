@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.110",
+  "parent": "a9a6adddfdde2dda2be70862049b530b036b5bf9",
+  "indexLFsha256": "2c7168443bd57bd0ebfe9d897a44edc4757ae7adcc65a5be5726722ab4477a6e",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-hud-canvas.cjs": "16 smooth labels, 120 frames, before 1920 canvases and unstable text, now zero canvases. Changing retro values retain one canvas, pixels and accessible name change. Four additional Chrome screenshot crops matched dev.109 byte-for-byte.",
+    "beta2-gui.cjs, beta2-gui-style.cjs, beta2-session-release.cjs, beta2-gui-camera.cjs, beta2-inventory-edges.cjs, beta2-profile-operations.cjs": "Local regression suite passed. No claim of fixed EXE memory retention.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
