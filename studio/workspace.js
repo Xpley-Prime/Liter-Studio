@@ -972,6 +972,7 @@ $('dbgWatchAdd39').onclick=()=>{
 };
 $('dbgWatch39').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('dbgWatchAdd39').click()}};
 $('dbgSource40').onclick=()=>{const paused=rt?.debugInfo();if(!paused)return;activateWork11('Код',false);revealScriptLine40(debugLocation39(paused.line,paused.file),true)};
+$('profileSort109').onchange=()=>refreshDebug09();
 function refreshWatches39(info){
  $('dbgSource40').disabled=!info;
  const active=rt?.debugActivity(),activity=$('dbgActivity40');
@@ -983,9 +984,9 @@ function refreshWatches39(info){
  }else activity.textContent='';
  const frames=info?.stack||[];
  $('dbgStack39').textContent=frames.length?'Стек вызовов\n'+frames.map(f=>{const at=debugLocation39(f.line,f.file);return f.name+' · '+at.file+':'+at.line}).join('\n'):'';
- const profile=rt?.functionProfile()||[];
- $('dbgFunctions39').textContent=profile.length?'Функции · включённое время JS, мс\n'+profile.slice(0,12).map(r=>{
-  const at=debugLocation39(r.line,r.file);return r.name+' · '+at.file+':'+at.line+' · вызовов '+r.calls+' · '+r.totalMs.toFixed(2)+' мс';
+ const profile=rt?.functionProfile($('profileSort109').value)||[];
+ $('dbgFunctions39').textContent=profile.length?'Функции · с учётом вложенных вызовов\n'+profile.slice(0,12).map(r=>{
+  const at=debugLocation39(r.line,r.file);return r.name+' · '+at.file+':'+at.line+' · вызовов '+r.calls+' · операций '+r.operations+' · '+r.totalMs.toFixed(2)+' мс';
  }).join('\n'):'';
 
  const box=$('dbgWatchRows39');

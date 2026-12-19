@@ -157,6 +157,7 @@ jobs:
       - run: node tests/beta2-sprint-physics.cjs
       - run: node tests/beta2-play-shortcuts.cjs
       - run: node tests/beta2-profiler-browser.cjs
+      - run: node tests/beta2-profile-operations.cjs
       - run: node tests/beta2-instancing.cjs
       - run: node tests/beta2-effects-budget.cjs
       - run: node tests/beta2-capacity.cjs

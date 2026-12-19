@@ -17,13 +17,17 @@ function gameBudget101(raw={}) {
 function runtime(builtins={},options={}){
  const limits101=options.gameTasks===true?gameBudget101(options.gameBudget):null;
  let eventDepth101=0,shared101=false,spent101=0,last101=0,peak101=0,over101=0,frame101=0;
+ const profiling109=!!options.debug;
+ let operations109=0,overrun109=null;
  function charge101(amount){
+  if(profiling109)operations109+=amount;
   budget-=amount;
   if(shared101){
    spent101+=amount;
    if(spent101>limits101.frame||budget<0){
     const frame=spent101>limits101.frame;
     over101++;
+    overrun109={scope:frame?'frame':'task',line:loc,frame:frame101+1,limit:frame?limits101.frame:limits101.task};
     fail('Лимит действий: исчерпан бюджет '+(frame?'кадра '+limits101.frame:'задачи '+limits101.task)+
      '. Кадр '+(frame101+1)+', расход '+spent101+'.'+(literalLoop74?' Проверьте «пока да» в строке '+literalLoop74+'.':''),loc);
    }
@@ -34,7 +38,7 @@ function runtime(builtins={},options={}){
   last101=spent101;peak101=Math.max(peak101,last101);spent101=0;frame101++;
  }
  function budgetStats101(){
-  return limits101&&{...limits101,frameNumber:frame101,last:last101,peak:peak101,pending:spent101,overruns:over101};
+  return limits101&&{...limits101,frameNumber:frame101,last:last101,peak:peak101,pending:spent101,overruns:over101,lastOverrun:overrun109&&{...overrun109}};
  }
  function started101(){
   shared101=!!limits101;
@@ -201,7 +205,7 @@ function runtime(builtins={},options={}){
    const body=exec(node.b,scope);
    let done=false;
    function advance(op,arg){
-    const start=profile?performance.now():0;
+    const start=profile?startSegment109():0;
     try{return body[op](arg)}finally{finishSegment39(profile,start)}
    }
    try{
@@ -276,12 +280,16 @@ function runtime(builtins={},options={}){
   let key=JSON.stringify([file,line,name,async]);
   if(functionProfiles39.size>=1024&&!functionProfiles39.has(key)){key='overflow';name='Прочие функции';file='';line=0;async=null}
   let row=functionProfiles39.get(key);
-  if(!row){row={name,file,line,async,calls:0,segments:0,totalMs:0,maxSegmentMs:0};functionProfiles39.set(key,row)}
+  if(!row){row={name,file,line,async,calls:0,segments:0,totalMs:0,maxSegmentMs:0,operations:0,maxSegmentOperations:0};functionProfiles39.set(key,row)}
   row.calls++;return row;
  }
+ // Per-invocation snapshots keep recursion independent. A resumed generator
+ // gets a fresh snapshot, so another task's work during a wait is excluded.
+ function startSegment109(){return {time:performance.now(),operations:operations109}}
  function finishSegment39(row,start){
   if(!row)return;
-  const elapsed=performance.now()-start;
+  const elapsed=performance.now()-start.time,used=operations109-start.operations;
+  row.operations+=used;row.maxSegmentOperations=Math.max(row.maxSegmentOperations,used);
   row.segments++;row.totalMs+=elapsed;row.maxSegmentMs=Math.max(row.maxSegmentMs,elapsed);
  }
 
@@ -495,7 +503,7 @@ function runtime(builtins={},options={}){
  }
  function bindParam40(scope,p,value){safe(p.name);if(reservedConstant70(p.name))fail('Константу нельзя изменить: '+p.name,loc);if(p.type)bind10(scope.v,p.name,p.type,value);else memory81.write(scope.v,p.name,value)}
  function bindArguments40(n,scope,args){n.params.forEach((p,i)=>{let value=i<args.length?args[i]:p.def?val(p.def,scope):null;bindParam40(scope,p,value)})}
- function makeFunction16(n,e){const originalFile62=n.file||locFile17,originalLine62=n.l||loc;let fn=(...args)=>{const file39=n.file||originalFile62,line39=n.l||originalLine62;if(++depth>64){depth--;fail('Слишком глубокий вызов',loc)}const profile=beginFunction39(n.name||'лямбда',file39,line39,!!n.async),start=profile&&!n.async?performance.now():0;let scope=child(e);try{bindArguments40(n,scope,args);if(n.async&&forcedCleanup35)fail('Запуск задачи во время остановки недоступен',loc);if(!n.async)return check10(n.returns,sync(n.b,scope)?.value??null);if(taskCount99()>=taskLimit99)fail('Слишком много параллельных задач',loc);let record={status:'ожидание',value:null,error:null,observed:false,waiters:0,task:null},handle=Object.create(null);for(let [name,get] of Object.entries({состояние:()=>record.status,готово:()=>record.status!=='ожидание',результат:()=>record.value,ошибка:()=>{record.observed=true;return record.error?.message||null},подробности:()=>{record.observed=true;return errorDetails35(record.error)}}))Object.defineProperty(handle,name,{enumerable:true,get});Object.freeze(handle);asyncTasks16.set(handle,record);let t={gen:exec(n.b,scope),profile39:profile,stack35:callStack.slice(),asyncRecord:record,done:r=>{const value=check10(n.returns,r?.value??null);memory81.retain(value);record.value=value;record.status='выполнена'}};record.task=t;tasks.add(t);if(stepPlan40?.mode==='into'&&stepPlan40.task===activeTask35)stepPlan40.task=t;resume(t);return handle}finally{if(profile&&!n.async)finishSegment39(profile,start);depth--}};if(options.debug)functions40.set(fn,{node:n,closure:e,get file(){return n.file||originalFile62},get line(){return n.l||originalLine62}});lexicalScopes81.set(fn,e);functionMeta17.set(fn,[{node:n,fn}]);return fn}
+ function makeFunction16(n,e){const originalFile62=n.file||locFile17,originalLine62=n.l||loc;let fn=(...args)=>{const file39=n.file||originalFile62,line39=n.l||originalLine62;if(++depth>64){depth--;fail('Слишком глубокий вызов',loc)}const profile=beginFunction39(n.name||'лямбда',file39,line39,!!n.async),start=profile&&!n.async?startSegment109():0;let scope=child(e);try{bindArguments40(n,scope,args);if(n.async&&forcedCleanup35)fail('Запуск задачи во время остановки недоступен',loc);if(!n.async)return check10(n.returns,sync(n.b,scope)?.value??null);if(taskCount99()>=taskLimit99)fail('Слишком много параллельных задач',loc);let record={status:'ожидание',value:null,error:null,observed:false,waiters:0,task:null},handle=Object.create(null);for(let [name,get] of Object.entries({состояние:()=>record.status,готово:()=>record.status!=='ожидание',результат:()=>record.value,ошибка:()=>{record.observed=true;return record.error?.message||null},подробности:()=>{record.observed=true;return errorDetails35(record.error)}}))Object.defineProperty(handle,name,{enumerable:true,get});Object.freeze(handle);asyncTasks16.set(handle,record);let t={gen:exec(n.b,scope),profile39:profile,stack35:callStack.slice(),asyncRecord:record,done:r=>{const value=check10(n.returns,r?.value??null);memory81.retain(value);record.value=value;record.status='выполнена'}};record.task=t;tasks.add(t);if(stepPlan40?.mode==='into'&&stepPlan40.task===activeTask35)stepPlan40.task=t;resume(t);return handle}finally{if(profile&&!n.async)finishSegment39(profile,start);depth--}};if(options.debug)functions40.set(fn,{node:n,closure:e,get file(){return n.file||originalFile62},get line(){return n.l||originalLine62}});lexicalScopes81.set(fn,e);functionMeta17.set(fn,[{node:n,fn}]);return fn}
  function defineFunction17(n,e){let fn=makeFunction16(n,e);if(!n.overload){set(e,n.name,fn);return}let old=Object.hasOwn(e.v,n.name)?e.v[n.name]:null,variants=old?functionMeta17.get(old):[];if(old&&!variants)fail('Перегрузка только пользовательской функции',loc);variants=[...(variants||[]),{node:n,fn}];let signature=v=>JSON.stringify(v.node.params.map(p=>[p.type||null,!!p.def]));if(new Set(variants.map(signature)).size!==variants.length)fail('Повтор сигнатуры перегрузки',loc);const choose=args=>{let matches=[];for(let v of variants){let params=v.node.params,min=0;params.forEach((p,i)=>{if(!p.def)min=i+1});if(args.length<min||args.length>params.length)continue;let ok=true;try{args.forEach((a,i)=>check10(params[i].type,a,true))}catch{ok=false}if(ok)matches.push({v,score:(args.length===params.length?1:0)+params.slice(0,args.length).filter(p=>p.type&&p.type.type!=='любой').length*2})}matches.sort((a,b)=>b.score-a.score);if(!matches.length)fail('Нет подходящей перегрузки '+n.name,loc);if(matches[1]?.score===matches[0].score)fail('Неоднозначная перегрузка '+n.name,loc);return matches[0].v.fn};const dispatch=(...args)=>choose(args)(...args);if(options.debug)overloads40.set(dispatch,choose);functionMeta17.set(dispatch,variants);set(e,n.name,dispatch)}
  function initializeMembers38(meta,scope,stat){
   scope.owner38=meta;scope.classFields=true;
@@ -514,7 +522,7 @@ function runtime(builtins={},options={}){
  function finishTask17(t){if(stepPlan40?.task===t)stepPlan40=null;if(tasks.delete(t)&&t.f){let n=(activeHandlers17.get(t.f)||1)-1;if(n)activeHandlers17.set(t.f,n);else activeHandlers17.delete(t.f)}}
  function remove(t){
   finishTask17(t);if(t.asyncRecord?.status==='ожидание')t.asyncRecord.status='отменена';if(debugTask===t)debugTask=null;
-  const saved=loc,savedColumn=locColumn70,file=locFile17,previousTask=activeTask35,profile=t.executing?null:t.profile39,start39=profile?performance.now():0;const savedStack=callStack.slice();if(t.stack35)callStack.splice(0,callStack.length,...t.stack35);activeTask35=t;forcedCleanup35++;
+  const saved=loc,savedColumn=locColumn70,file=locFile17,previousTask=activeTask35,profile=t.executing?null:t.profile39,start39=profile?startSegment109():0;const savedStack=callStack.slice();if(t.stack35)callStack.splice(0,callStack.length,...t.stack35);activeTask35=t;forcedCleanup35++;
   try{t.gen.return()}catch(err){const error=annotate(err);if(t.asyncRecord){t.asyncRecord.status='ошибка';t.asyncRecord.error=error}return error}finally{callStack.splice(0,callStack.length,...savedStack);if(profile)finishSegment39(profile,start39);activeTask35=previousTask;forcedCleanup35--;loc=saved;locColumn70=savedColumn;locFile17=file}
  }
  function cancelTask35(t){
@@ -524,7 +532,7 @@ function runtime(builtins={},options={}){
   t.cancelling=true;if(debugTask===t)debugTask=null;resume(t,null,true);return true;
  }
  function resume(t,waitError,cancel=false){
-  const start39=t.profile39?performance.now():0;
+  const start39=t.profile39?startSegment109():0;
   const prev=loc,prevColumn=locColumn70,prevFile=locFile17,prevStack=callStack.slice(),previousTask=activeTask35;tasks.wake(t);t.executing=true;activeTask35=t;
   if(t.stack35)callStack.splice(0,callStack.length,...t.stack35);
   try{
@@ -690,7 +698,11 @@ function runtime(builtins={},options={}){
   events:eventQueue.map(q=>({name:q.key,handlers:q.handlers?.length??null})),
   timers:Array.from(timers09,([name,t])=>({name,remaining:t.left,period:t.time,repeat:t.loop}))
  };
-},functionProfile(){return Array.from(functionProfiles39.values(),r=>({...r})).sort((a,b)=>b.totalMs-a.totalMs)},debugWatch(text){
+},queueStats(){return {tasks:taskCount99(),capacity:taskLimit99,events:eventQueue.length,timers:timers09.size}},
+functionProfile(by='time'){
+ const rows=Array.from(functionProfiles39.values(),r=>({...r}));
+ return rows.sort(by==='operations'?(a,b)=>b.operations-a.operations||b.totalMs-a.totalMs:(a,b)=>b.totalMs-a.totalMs);
+},debugWatch(text){
  if(!debugTask)return {ok:false,error:'Игра не на паузе'};
  try{return {ok:true,value:debugValue38(watch39(text,debugTask.wait.scope))}}catch(err){return {ok:false,error:err.message}}
 },debugContinue(step=false){if(!debugTask)return false;let t=debugTask;debugTask=null;stepOnce=false;

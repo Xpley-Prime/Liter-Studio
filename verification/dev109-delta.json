@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.109",
+  "parent": "e36e1576d9fbe3d57819487aa7827a3e7f8ca970",
+  "indexLFsha256": "aa3250c555c80944371f7ac6ae761d68e3df5c8444b598cd0d01c4e1b933a5c7",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-profile-operations.cjs": "T17 UI and JSON, two calls cost 4512 operations, suspended sibling 4. Correct counts for actor, wall, sleeping task, empty event queue and timer. Disable on restart.",
+    "beta2-watch.cjs, beta2-debug-steps.cjs, beta2-game-budget.cjs": "16 tests, timing, async, steps and budget limits.",
+    "beta2-profiler-browser.cjs, beta2-debugger-game.cjs, beta2-session-release.cjs, beta2-concurrent-errors.cjs, beta2-game-budget-ui.cjs, beta2-npc-crowd.cjs, beta2-path-invalidation.cjs": "Local regression suite passed. CPU and SwiftShader profiler coverage.",
+    "core": "35 unit tests, 585 API names, 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
