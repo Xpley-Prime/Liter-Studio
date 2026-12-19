@@ -1,0 +1,17 @@
+{
+  "build": "1.0.0-beta.2.dev.116",
+  "parent": "f03d064e9953be984454b8fca5b9c9aeec6cb87a",
+  "indexLFsha256": "dcd3758ff02e456477330749a051059d216685433a15a8ea6b75d427af0ded9c",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-short-effects.cjs": "Studio and exported HTML. Before both spatial emitters survived immediate object removal, 2 HTML play calls. Now one remains, 2 independent voices and a shared buffer. 1000 repeats, RMS, signed stereo, pause and offsets, budget, idle eviction and loop fallback passed. No claim about long term memory growth.",
+    "regression": "Audio mixer, audio editor, object pool, scene cancellation, HUD layers, scene assets, session release, canvas reuse and browser entry passed locally.",
+    "core": "35 unit tests, 586 API names and 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}
