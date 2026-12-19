@@ -37,11 +37,24 @@ for(const [marker,prefix] of [['>>> ЛИТЕР УРОВЕНЬ','ДАННЫЕ'],[
   const file=JSON.parse(await fs.readFile(await (await d).path(),'utf8'));
   assert.deepEqual(file.config,full);
   await select('Дым');const smoke=await read();
+  // Delay redraw so a completed file read deterministically wins the race.
+  await p.evaluate(()=>{cancelAnimationFrame(previewTick44);previewTick44=0;previewDirty44=true});
   const importFile=data=>p.locator('#effectFile88').setInputFiles({name:'fire.particles.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
   await importFile({...file,config:{...file.config,текстуры:['missing.png']}});
   await p.waitForFunction(()=>document.querySelector('#effectMessage44').textContent.includes('Ошибка импорта'));
+  await p.evaluate(()=>effectTick44(performance.now()));
+  assert.match(await p.locator('#effectMessage44').innerText(),/Ошибка импорта/);
   assert.deepEqual(await read(),smoke);
+  // A slow failed read from the previous selection cannot overwrite the next result.
+  await p.evaluate(()=>{
+   const input=document.querySelector('#effectFile88');
+   const file={size:32,text:()=>new Promise((resolve,reject)=>{window.rejectPrevious=reject})};
+   window.olderImport=input.onchange({target:{files:[file],value:'old'}});
+  });
   await importFile(file);await p.waitForFunction(()=>effectDraft44.текстуры.length===1);
+  await p.waitForFunction(()=>!previewDirty44);
+  await p.evaluate(async()=>{window.rejectPrevious(new Error('older selection'));await window.olderImport});
+  assert.match(await p.locator('#effectMessage44').innerText(),/Параметры загружены/);
   assert.deepEqual(await read(),full);
   await p.locator('#effectName44').fill('Сигнал');await p.locator('#effectSave44').click();
   const disk=()=>p.evaluate(()=>encodeProjectDisk60(pack(),null,true).file);

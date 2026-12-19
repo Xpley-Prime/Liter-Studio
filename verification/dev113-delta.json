@@ -1,0 +1,18 @@
+{
+  "build": "1.0.0-beta.2.dev.113",
+  "parent": "7092a9c9e86aa3947d452fa5f0f58c6f22c5f662",
+  "indexLFsha256": "1d6c7fdb1e74445421298712663d09c0a3ce8f1043f23ebbcc13d99d36585795",
+  "scope": "Local Windows, Electron, Chrome (local Edge unavailable). GitHub Actions tested separately.",
+  "tests": {
+    "beta2-pool-reuse.cjs": "1000 cycles. Plain 6000 spatial accessor pairs, leased 6000 before and 0 after. Measured 512 iterations median 2.1 / 2.5 ms plain / pooled. No general speedup claim. Clean NPC, body, custom state and tags, distinct event keys, stale writes blocked, five ray checks passed.",
+    "beta2-effects-history.cjs": "Forced preview redraw after invalid import previously erased missing texture diagnostics. Error and success text preserved, previous failed read ignored.",
+    "regression": "Asset history, pool workshop, scene cancellation, HUD layers, session release, canvas reuse, inventory edges and profile operations passed locally.",
+    "core": "35 unit tests, 586 API names and 75 literal examples in command registry."
+  },
+  "counts": {
+    "partial": 2,
+    "verified": 76,
+    "implemented_pending_acceptance": 0,
+    "not_started": 0
+  }
+}

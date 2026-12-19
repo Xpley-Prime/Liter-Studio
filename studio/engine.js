@@ -2566,36 +2566,57 @@ function poolCreate68(n,template,count=64){
  n=voxelName68(n);if(poolNames68.has(n)||poolNames68.size>=16)throw Error('Имя пула занято или больше 16 пулов');
  if(!Number.isInteger(count)||count<1||count>2048||[...poolNames68.values()].reduce((a,p)=>a+p.slots.length,0)+count>8192)throw Error('Ёмкость 1..2048, до 8192 слотов');
  const t=poolTemplate68(template),p={name:n,id:++poolSerial68,template:t,slots:[],free:[],active:new Map(),acquired:0,reused:0};
- for(let i=0;i<count;i++){let slot={index:i,uses:0,data:{...t}};p.slots.push(slot);p.free.push(slot)}
+ for(let i=0;i<count;i++){let slot={index:i,uses:0,data:{...t},record:{keys:[],serial:0}};p.slots.push(slot);p.free.push(slot)}
  poolNames68.set(n,p);return n
 }
+// One shared handler, one distinct handle per checkout. A stale handle
+// keeps its name but cannot address the slot's next occupant.
+const poolSpatial113=new Set(['х','з','ширина','высота','глубина','тип']);
+const poolHandler113={
+ get:(t,k)=>Reflect.get(t.data||t,k),
+ has:(t,k)=>Reflect.has(t.data||t,k),
+ ownKeys:t=>Reflect.ownKeys(t.data||t),
+ getOwnPropertyDescriptor:(t,k)=>Reflect.getOwnPropertyDescriptor(t.data||t,k),
+ set(t,k,v){
+  if(!t.data||k==='имя')return false;
+  const spatial=poolSpatial113.has(k)&&t.data[k]!==v;
+  const ok=Reflect.set(t.data,k,v);
+  if(ok&&spatial)grid22.dirty.add(t.view);
+  return ok;
+ },
+ deleteProperty(t,k){
+  if(!t.data||k==='имя')return false;
+  if(poolSpatial113.has(k))grid22.dirty.add(t.view);
+  return Reflect.deleteProperty(t.data,k);
+ },
+ defineProperty(t,k,d){
+  if(!t.data||k==='имя'||d.configurable!==true)return false;
+  if(poolSpatial113.has(k))grid22.dirty.add(t.view);
+  return Reflect.defineProperty(t.data,k,d);
+ },
+ preventExtensions:()=>false,setPrototypeOf:()=>false
+};
 function poolLease68(data,name){
- let active=data,dead={имя:name},target={};
- let view=new Proxy(target,{
-  get:(t,k)=>Reflect.get(active||dead,k),
-  set:(t,k,v)=>active&&k!=='имя'?Reflect.set(active,k,v):false,
-  deleteProperty:(t,k)=>active&&k!=='имя'?Reflect.deleteProperty(active,k):false,
-  has:(t,k)=>Reflect.has(active||dead,k),
-  ownKeys:()=>Reflect.ownKeys(active||dead),
-  getOwnPropertyDescriptor:(t,k)=>{let d=Reflect.getOwnPropertyDescriptor(active||dead,k);return d?{...d,configurable:true}:undefined},
-  defineProperty:(t,k,d)=>active&&k!=='имя'&&d.configurable===true?Reflect.defineProperty(active,k,d):false,
-  preventExtensions:()=>false,setPrototypeOf:()=>false
- });
- return {view,detach:()=>{active=null}}
+ const lease={имя:name,data};
+ lease.view=new Proxy(lease,poolHandler113);
+ return lease;
 }
 function poolAcquire68(n,x,y,z){
  let p=poolLookup68(n);if(!p.free.length)return null;if(objects.size>=sceneCapacity21)throw Error('Лимит объектов сцены: '+sceneCapacity21);
- let pos=[num(x??p.template.х),num(y??p.template.у),num(z??p.template.з)],slot=p.free[p.free.length-1],serial=slot.uses+1;
+ x=num(x??p.template.х);y=num(y??p.template.у);z=num(z??p.template.з);
+ let slot=p.free[p.free.length-1],serial=slot.uses+1;
  let name='@pool68/'+p.id+'/'+slot.index+'/'+serial;if(objects.has(name))throw Error('Конфликт внутреннего имени пула');
- for(let k of Reflect.ownKeys(slot.data))delete slot.data[k];Object.assign(slot.data,p.template,{имя:name,х:pos[0],у:pos[1],з:pos[2]});
- const lease=poolLease68(slot.data,name),o=lease.view;grid22.track(o);engineHandles70.add(o);objects.set(name,o);p.free.pop();slot.uses=serial;p.acquired++;if(serial>1)p.reused++;
+ const data=slot.data;Object.assign(data,p.template);data.имя=name;data.х=x;data.у=y;data.з=z;
+ const lease=poolLease68(slot.data,name),o=lease.view;grid22.trackLease(o,slot.record);engineHandles70.add(o);objects.set(name,o);p.free.pop();slot.uses=serial;p.acquired++;if(serial>1)p.reused++;
  let entry={pool:p,slot,lease};p.active.set(o,entry);poolActive68.set(o,entry);pressed.add('создание:'+name);return o
 }
 function releasePoolObject68(o){
  let e=poolActive68.get(o);if(!e)return false;let p=e.pool;poolActive68.delete(o);p.active.delete(o);
  // Standard removal clears colliders, components, owned children, tracks and render memberships.
  api.удали(o);tags18.delete(o);movementAreas29.delete(o);boneFrames30.delete(o);let m=rigMeshes.get(o);if(m){freeMesh48(m);rigMeshes.delete(o)}
- persistent29.delete(o);e.lease.detach();for(let k of Reflect.ownKeys(e.slot.data))delete e.slot.data[k];p.free.push(e.slot);return true
+ persistent29.delete(o);delete e.lease.data;delete e.lease.view;
+ for(const k of Reflect.ownKeys(e.slot.data))delete e.slot.data[k];
+ p.free.push(e.slot);return true
 }
 function poolRelease68(n,o){let p=poolLookup68(n);if(typeof o==='string')o=objects.get(o);if(!o||poolActive68.get(o)?.pool!==p)return false;return releasePoolObject68(o)}
 function poolDelete68(n){let p=poolNames68.get(n);if(!p)return false;for(let o of [...p.active.keys()])releasePoolObject68(o);poolNames68.delete(n);return true}

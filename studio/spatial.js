@@ -134,8 +134,14 @@ class LiterFrameProfile20{
 // Conservative XZ broad phase. Exact narrow-phase tests remain unchanged.
 class LiterGrid22{
  constructor(size=4){this.size=size;this.cells=new Map();this.records=new Map();this.dirty=new Set();this.overflow=new Set();this.serial=0;this.lastCandidates=0}
+ // Pool leases intercept spatial writes themselves. A retired record never
+ // keeps its previous object alive. Preserve fresh ordering on each checkout.
+ trackLease(o,record){
+  record.serial=++this.serial;
+  this.records.set(o,record);this.dirty.add(o);
+ }
  track(o){if(this.records.has(o))return o;this.records.set(o,{keys:[],serial:++this.serial});for(let key of ['х','з','ширина','высота','глубина','тип']){let value=o[key];Object.defineProperty(o,key,{enumerable:true,configurable:true,get:()=>value,set:next=>{if(next!==value){value=next;if(this.records.has(o))this.dirty.add(o)}}})}this.dirty.add(o);return o}
- detach(o,record){for(let key of record.keys){let cell=this.cells.get(key);cell?.delete(o);if(cell?.size===0)this.cells.delete(key)}record.keys=[];this.overflow.delete(o)}
+ detach(o,record){for(let key of record.keys){let cell=this.cells.get(key);cell?.delete(o);if(cell?.size===0)this.cells.delete(key)}record.keys.length=0;this.overflow.delete(o)}
  remove(o){let record=this.records.get(o);if(!record)return;this.detach(o,record);this.records.delete(o);this.dirty.delete(o)}
  clear(){this.cells.clear();this.records.clear();this.dirty.clear();this.overflow.clear();this.serial=0;this.lastCandidates=0}
  configure(size){if(!Number.isFinite(size)||size<.25||size>64)throw Error('Размер ячейки индекса: 0.25–64');if(size===this.size)return;this.size=size;this.cells.clear();this.overflow.clear();for(let [o,r] of this.records){r.keys=[];this.dirty.add(o)}}

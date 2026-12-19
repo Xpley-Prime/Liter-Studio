@@ -2000,7 +2000,7 @@ function startPreview85(){
  return engine
 }
 const fieldLabels44={форма:'Форма',геометрия:'Геометрия',область:'Размер области X/Y/Z',поток:'Частиц/сек',всплеск:'Всплеск при запуске',жизнь:'Время жизни, с',разброс_жизни:'Разброс жизни',скорость:'Скорость',разброс_скорости:'Разброс скорости',направление:'Направление X/Y/Z',конус:'Конус, °',гравитация:'Гравитация',сопротивление:'Сопротивление',размер:'Размер',вращение:'Вращение, °',разброс_вращения:'Разброс вращения',угловая_скорость:'Вращение, °/с',локально:'Локальное пространство',столкновения:'Столкновения',упругость:'Упругость',кадры:'Кадров/сек',наложение:'Наложение',лимит:'Бюджет источника',зерно:'Зерно случайности'};
-let effectUndo88=[],effectRedo88=[],effectLast88=null;
+let effectUndo88=[],effectRedo88=[],effectLast88=null,effectImportSeq113=0;
 function effectButtons88(){
  $('effectUndo88').disabled=!effectUndo88.length;
  $('effectRedo88').disabled=!effectRedo88.length;
@@ -2042,17 +2042,18 @@ $('effectExport88').onclick=()=>{
 $('effectImport88').onclick=()=>$('effectFile88').click();
 $('effectFile88').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- const owner=projectExtra10,token=effectLast88;
+ const owner=projectExtra10,token=effectLast88,seq=++effectImportSeq113;
+ const current=()=>owner===projectExtra10&&token===effectLast88&&seq===effectImportSeq113&&$('particleDialog44').open;
  try{
   if(file.size>256*1024)throw Error('Максимальный размер файла эффекта — 256 КиБ');
   const data=JSON.parse(await file.text());
-  if(owner!==projectExtra10||token!==effectLast88)return;
+  if(!current())return;
   if(data?.format!=='liter-particles'||data.version!==1||!data.config||typeof data.config!=='object'||Array.isArray(data.config))throw Error('Неверный формат эффекта');
   const config=particleConfig44(data.config,LiterAssets);
   validateParticleAssets44([{name:'Импорт',config}],LiterAssets);
   effectDraft44=config;$('effectPreset44').value='';effectEditorFields44();dirtyEffect44();
   $('effectMessage44').textContent='Параметры загружены в текущий эффект. Для записи нажмите «Сохранить эффект».';
- }catch(e){if(owner===projectExtra10)$('effectMessage44').textContent='Ошибка импорта: '+e.message}
+ }catch(e){if(current())$('effectMessage44').textContent='Ошибка импорта: '+e.message}
 };
 function dirtyEffect44(record=true){if(record)editEffect88();previewDirty44=true;scheduleEffect44();$('effectMessage44').textContent='Изменения ещё не сохранены'}
 function effectControl44(key,value,change){
@@ -2100,7 +2101,7 @@ function refreshParticleLibrary44(name){
 function pausePreview44(pause=true){
  previewPlaying44=!pause;$('effectPlay44').textContent=pause?'Продолжить':'Пауза';
 }
-function restartEffectPreview44(){
+function restartEffectPreview44(automatic=false){
  try{
   const q=particleConfig44(effectDraft44,LiterAssets);
   if(!effectPreview44)try{effectPreview44=startPreview85()}catch(error){recoverPreview85(effectPreviewCanvas44,error);return}
@@ -2111,7 +2112,9 @@ function restartEffectPreview44(){
   const height=['Дождь','Снег'].includes($('effectPreset44').value)?3:.3;
   effectPreview44.api.эффект_частиц('preview',q,0,height,0,parent);effectPreview44.render();
   previewDirty44=false;previewTime44=0;previewCarry44=0;pausePreview44(false);
-  $('effectMessage44').textContent='Предпросмотр запущен';scheduleEffect44();
+  // A queued redraw must not overwrite an import error or unsaved-state notice.
+  if(automatic!==true)$('effectMessage44').textContent='Предпросмотр запущен';
+  scheduleEffect44();
  }catch(e){$('effectMessage44').textContent=e.message||'Ошибка предпросмотра';previewDirty44=false;cancelAnimationFrame(previewTick44);previewTick44=0}
 }
 function scheduleEffect44(){
@@ -2120,7 +2123,7 @@ function scheduleEffect44(){
 }
 function effectTick44(time){
  previewTick44=0;if(!$('particleDialog44').open||!effectPreview44)return;
- if(previewDirty44){restartEffectPreview44();return}
+ if(previewDirty44){restartEffectPreview44(true);return}
  let dt=previewTime44?Math.min(.1,(time-previewTime44)/1000):0;previewTime44=time;
  if(previewPlaying44){
   previewCarry44+=dt;
